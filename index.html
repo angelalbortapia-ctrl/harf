@@ -8732,7 +8732,7 @@ function lessonTick(){
   if(s.k==="wrap"){peekHide();clearTimeout(MZ.idleT);wrapMount();return}
   const a=lesson.ans;
   if(MZ.lastI!==lesson.i){MZ.lastI=lesson.i;clearTimeout(MZ.idleT);if(!a)peekHide();
-    if(s.k==="intro"&&lesson.part===0&&!lesson.review&&MZ.introFor!==lesson){MZ.introFor=lesson;setTimeout(()=>{const m=peekShow();if(!m)return;let g=String(u.goal||"").split(/[.;]/)[0];m.say(`${SP().word} ${g?"Hoy vas a "+g.charAt(0).toLowerCase()+g.slice(1)+".":"¡Vamos con todo!"}`,{mood:"wave"})},500)}
+    if(s.k==="scene"&&s.hook&&!lesson.review&&MZ.introFor!==lesson){MZ.introFor=lesson;setTimeout(()=>{const m=peekShow();if(!m)return;m.say(`${SP().word} Escucha cómo suena. Aún no tienes que entenderla.`,{mood:"wave"})},500)}
     const q=["mc","check","sceneq","tone","order","listen","spell","type","typeS"].includes(s.k);
     if(q&&!a){MZ.idleT=setTimeout(()=>{if(lesson&&lesson.steps[lesson.i]===s&&!lesson.ans){const m=peekShow();m&&m.say(hintFor(s,u),{mood:"think"})}},20000)}}
   if(a&&a!==MZ.lastAns){MZ.lastAns=a;clearTimeout(MZ.idleT);if(s.k==="match"||s.k==="card")return;
@@ -8924,6 +8924,172 @@ render=function(){
   }catch(e){}return r};
   document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-avx]");if(!b)return;e.stopPropagation();e.preventDefault();b.dataset.avx==="exp"?doExport():doImport()},true);
   window.H31={pack,unpack};
+})();
+</script>
+<style>/* v32: escena, estaciones, portada y gramática por colores */
+.stn{display:flex;align-items:flex-start;padding:2px 2px 6px;margin:0 -2px}
+.stn-s{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:56px}
+.stn-s b{width:26px;height:26px;border-radius:50%;background:var(--surface);border:2px solid var(--line);display:grid;place-items:center;font-size:12px;font-weight:800;color:var(--ink3)}
+.stn-s b svg{width:14px;height:14px}
+.stn-s span{font-size:11px;font-weight:700;color:var(--ink3)}
+.stn-s.on b{background:var(--acc);border-color:var(--acc);color:#fff;box-shadow:0 0 0 3px var(--tint2)}.stn-s.on span{color:var(--acc)}
+.stn-s.done b{background:var(--good);border-color:var(--good);color:#fff}.stn-s.done span{color:var(--good)}
+.stn-l{flex:1;height:3px;border-radius:2px;background:var(--line);margin:12px -10px 0}
+/* escena */
+.sca{position:relative;height:200px;border-radius:22px;overflow:hidden;background:linear-gradient(var(--sk),color-mix(in srgb,var(--sk) 45%,#fff) 60%,var(--gr) 60%);border:2px solid var(--line);flex:none}
+.sca.sm{height:132px}
+.sca-pl{position:absolute;right:10px;top:10px;width:44px;height:44px;padding:6px;border-radius:50%;background:rgba(255,255,255,.75);box-shadow:0 2px 0 rgba(20,40,110,.10)}
+.sca.sm .sca-pl{width:38px;height:38px;padding:5px;top:8px;right:8px}
+.sca-t{position:absolute;left:18%;right:18%;bottom:20px;height:14px;border-radius:6px;background:#B98A57;box-shadow:0 3px 0 #9C6F40}
+.sca-o{position:absolute;bottom:32px;width:42px;height:42px}.sca-o.o0{left:calc(50% - 82px)}.sca-o.o1{left:calc(50% - 23px)}.sca-o.o2{left:calc(50% + 36px)}
+.sca.sm .sca-o{width:32px;height:32px;bottom:30px}.sca.sm .sca-o.o0{left:calc(50% - 60px)}.sca.sm .sca-o.o2{left:calc(50% + 26px)}
+.sca-w{position:absolute;display:flex;align-items:flex-end;gap:6px;max-width:64%}
+.sca-w.l{left:10px;top:12px;max-width:72%}.sca-w.r{right:10px;top:66px;flex-direction:row-reverse;max-width:72%}
+.sca.sm .sca-w.l{top:10px;left:8px;max-width:76%}
+.sca-b{background:#fff;border-radius:14px 14px 14px 4px;padding:6px 10px;font-size:13.5px;font-weight:700;line-height:1.25;box-shadow:0 2px 0 rgba(20,40,110,.12);color:var(--ink)}
+.sca-w.r .sca-b{border-radius:14px 14px 4px 14px;background:#FFF6E8}
+.sca-av{flex:none;width:28px;height:28px;border-radius:50%;background:#E8EEF9;color:var(--acc);font-weight:800;font-size:12.5px;display:inline-grid;place-items:center;border:2px solid #fff}
+.sca-av.b{background:#FDE8D8;color:#B4561B}.sca-av.sm{width:22px;height:22px;font-size:11px;margin-right:6px;vertical-align:-6px;border-width:1px}
+/* portada */
+.stage.cv{gap:14px}
+.cv-h{position:relative;border-radius:24px;background:var(--acc);color:#fff;padding:16px 16px 18px;overflow:hidden}
+.cv-tl{position:absolute;inset:0;opacity:.16;background:radial-gradient(circle,#fff 0 6px,transparent 7px) 0 0/32px 32px,linear-gradient(45deg,transparent 46%,#fff 47% 53%,transparent 54%) 0 0/32px 32px;pointer-events:none}
+.cv-h>*{position:relative}
+.cv-e{font-size:12px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;opacity:.85;margin:0 0 4px}
+.cv-h h1{color:#fff;font-size:28px;line-height:1.12;margin:0 0 6px}
+.cv-g{font-size:14.5px;line-height:1.4;opacity:.92;margin:0}
+.cv-set{margin:-4px 2px 0;font-size:14.5px;color:var(--ink2);font-style:italic}
+.cv-i{display:grid;gap:8px;grid-template-columns:minmax(0,1fr);min-width:0}
+.cv-r{display:flex;align-items:center;gap:12px;background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:10px 12px;box-shadow:0 3px 0 var(--line)}
+.cv-r div{flex:1;min-width:0;display:flex;flex-direction:column}.cv-r b{font-size:15.5px}.cv-r small{font-size:12.5px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cv-n{flex:none;width:30px;height:30px;border-radius:10px;background:var(--sunk);display:grid;place-items:center;font-weight:800;color:var(--ink3);font-size:14px}.cv-n svg{width:16px;height:16px}
+.cv-m{font-size:12px;font-weight:700;color:var(--ink3);white-space:nowrap}
+.cv-r.done{opacity:.72}.cv-r.done .cv-n{background:var(--good);color:#fff}
+.cv-r.on{border-color:var(--acc);box-shadow:0 3px 0 var(--acc)}.cv-r.on .cv-n{background:var(--acc);color:#fff}.cv-r.on .cv-m{color:var(--acc)}
+.cv-r.cul .cv-n{background:#FFF2C2;color:#7A5600}
+.cv-f{font-size:12.5px!important;margin-top:2px}
+/* escena al empezar */
+.hk-play{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px 16px;border-radius:18px;border:2px solid var(--acc);background:var(--tint);color:var(--ink);box-shadow:0 4px 0 var(--acc)}
+.hk-play>svg{flex:none;width:44px;height:44px;padding:10px;border-radius:50%;background:var(--acc);color:#fff}
+.hk-play span{display:flex;flex-direction:column}.hk-play b{font-size:16.5px}.hk-play small{font-size:13px;color:var(--ink2)}
+.hk-play:active{transform:translateY(3px);box-shadow:0 1px 0 var(--acc)}
+.hk-n{font-size:14.5px;line-height:1.45;color:var(--ink2);margin:0 2px}
+.ctx.inscene .k{display:flex;align-items:center}
+/* gramática por colores */
+.stage.gram .body17{background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 3px 0 var(--line)}
+mark.gf,b.gf{background:var(--vbbg,#E3EAFB);color:var(--acc);border-radius:7px;padding:1px 6px;font-weight:800;box-shadow:inset 0 -2px 0 var(--tint2)}
+mark.gf.sx{padding:1px 3px;margin-left:1px}
+.stage.gram .exs .ex{background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:10px 12px}
+.stage.gram .exs .ex .t{font-size:19px;font-weight:700;line-height:1.5}
+.gleg{font-size:13px;color:var(--ink3);margin:-10px 2px 0}
+.gft{border-color:var(--tint2)!important;color:var(--acc)!important;background:var(--vbbg,#E3EAFB)!important}
+
+body.v32cover #mzpeek{display:none!important}
+</style>
+<script>/* v32: clases con forma — la escena como hilo (A) y portada con índice + gramática por colores (B) */
+(()=>{
+const PAL=[["#CFE0FF","#F3E3C9"],["#FFE2C8","#F6EBD9"],["#D9F1E4","#EFE6D2"],["#E8DEFF","#F1E7DA"],["#FFE0E0","#F4E8D8"],["#D6EEF7","#EDE6D6"]];
+const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg>';
+const CHK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const pic=w=>window.H29&&H29.pic?H29.pic(w):null;
+const who=n=>typeof speakerRef==="function"?speakerRef(n):n;
+const ini=n=>esc(String(n||"?").charAt(0).toUpperCase());
+const tgt=t=>`<span class="${scr(t)}" ${scr(t)==="ar"?'dir="rtl"':""} lang="${S.lang}">${esc(t)}</span>`;
+const okLes=()=>lesson&&tab==="path"&&!lesson.exam&&!lesson.syn&&!lesson.review&&!lesson.warm;
+const curU=()=>{try{return LU()}catch(e){return null}};
+
+/* ---------- la escena ilustrada de cada unidad ---------- */
+function sceneArt(u,ui,small){
+  if(!u||!u.d||!u.d.l||!u.d.l.length)return "";
+  const p=PAL[ui%PAL.length],place=typeof u3dName==="function"?u3dName(S.lang,ui,u):"star";
+  const objs=u.v.map(w=>pic(w)).filter(Boolean).filter((h,i,a)=>a.indexOf(h)===i).slice(0,3);
+  const sp=[...new Set(u.d.l.map(z=>z[0]))];
+  const l0=u.d.l[0],l1=u.d.l.find(z=>z[0]!==l0[0])||u.d.l[1];
+  const bub=(z,side)=>z?`<div class="sca-w ${side}"><span class="sca-av ${sp.indexOf(z[0])%2?"b":""}">${ini(z[0])}</span><span class="sca-b">${tgt(z[1].length>44?z[1].slice(0,42).replace(/\s+\S*$/,"")+"…":z[1])}</span></div>`:"";
+  return `<div class="sca${small?" sm":""}" style="--sk:${p[0]};--gr:${p[1]}" aria-hidden="true">
+    <img class="sca-pl" src="img/u/${place}.webp" alt="">
+    ${bub(l0,"l")}${small?"":bub(l1,"r")}
+    <div class="sca-t"></div>${objs.map((h,i)=>`<img class="sca-o o${i}" src="img/om/${h}.webp" alt="">`).join("")}</div>`;
+}
+
+/* ---------- estaciones de la parte ---------- */
+const STN=[["e","Escucha"],["a","Aprende"],["p","Practica"],["h","Habla"]];
+const stOf=s=>s.k==="scene"||s.k==="sceneq"||(s.k==="mc"&&s.type==="listen")||s.k==="listen"?"e":s.k==="card"||s.k==="match"||s.k==="teach"?"a":s.k==="say"?"h":s.k==="intro"||s.k==="wrap"?null:"p";
+function stations(){
+  const st=lesson.steps,cur=st[lesson.i],ck=stOf(cur);if(!ck)return "";
+  const have=STN.filter(([k])=>st.some(s=>!s.retry&&stOf(s)===k));if(have.length<2)return "";
+  const rest=k=>st.slice(lesson.i+1).some(s=>stOf(s)===k);
+  return `<div class="stn" aria-label="Estaciones de esta parte">${have.map(([k,t],n)=>{const on=k===ck,done=!on&&!rest(k)&&st.slice(0,lesson.i).some(s=>stOf(s)===k);
+    return `${n?'<i class="stn-l"></i>':""}<div class="stn-s ${on?"on":done?"done":""}"><b>${done?CHK:n+1}</b><span>${t}</span></div>`}).join("")}</div>`;
+}
+
+/* ---------- portada de la unidad con índice ---------- */
+function cover(u,ui){
+  const p=prog(S.lang)[ui]||{},ps=p.parts||[],part=lesson.part,np=3,B=typeof blocksOf==="function"?blocksOf(u.v.length):[],cut=Math.ceil(B.length/2);
+  const n0=[].concat(...B.slice(0,cut)).length,n1=u.v.length-n0;
+  const rows=[["Palabras",`${n0} palabras con dibujo y audio`],["Palabras y gramática",`${n1} palabras · ${u.g[0]?u.g[0].h:""}`],["Escena y práctica",`El diálogo completo${u.g[1]?" · "+u.g[1].h:""}`]];
+  const idx=rows.map(([t,d],k)=>{const done=!!ps[k],on=k===part;return `<div class="cv-r ${done?"done":on?"on":""}"><span class="cv-n">${done?CHK:k+1}</span><div><b>${t}</b><small>${esc(d)}</small></div><span class="cv-m">${on?"ahora":done?"lista":"5 a 7 min"}</span></div>`}).join("")
+    +`<div class="cv-r cul"><span class="cv-n">★</span><div><b>Cultura</b><small>Al terminar la unidad</small></div><span class="cv-m">1 min</span></div>`;
+  return `<div class="cv-h"><div class="cv-tl"></div><p class="cv-e">Unidad ${ui+1} · ${typeof LV==="function"?LV():"A1"} · Parte ${part+1} de ${np}</p><h1>${esc(u.t)}</h1><p class="cv-g">${esc(u.goal||"")}</p></div>
+    ${sceneArt(u,ui)}<p class="cv-set">${esc(u.d.set||"")}</p>
+    <div class="cv-i">${idx}</div>`;
+}
+
+/* ---------- gramática por colores ---------- */
+function focusOf(g){
+  if(g._fx)return g._fx;const out={w:[],s:[]};const exs=(g.ex||[]).map(e=>String(e[0]));
+  String(g.b||"").replace(/<b>(.*?)<\/b>/g,(m,x)=>{x=x.replace(/<[^>]+>/g,"").trim();
+    if(/^[-‑–]/.test(x)){x.split(/[\/,]|\s+o\s+/).forEach(y=>{y=y.replace(/^[\s\-‑–]+|[\s.?!]+$/g,"");if(y&&y.length<=6)out.s.push(y)});return}
+    const lead=/^…/.test(x);x=x.replace(/^…|…$/g,"").replace(/[?!¿¡.,]/g,"").trim();if(!x)return;
+    const tk=x.split(/\s+/);if(!lead&&tk.length>=2&&/^[A-ZÇĞİÖŞÜ]/.test(x))return; /* frase completa de ejemplo: no es el foco */
+    if(tk.length>3)return;
+    if(exs.some(e=>e.toLocaleLowerCase().includes(x.toLocaleLowerCase())))out.w.push(x)});
+  out.w=[...new Set(out.w)].sort((a,b)=>b.length-a.length);out.s=[...new Set(out.s)];
+  return g._fx=out;
+}
+function markText(el,fx){
+  if(!el||(!fx.w.length&&!fx.s.length)||el.dataset.gf)return;el.dataset.gf=1;
+  let h=el.textContent,html=esc(h);
+  fx.w.forEach(w=>{const re=new RegExp("("+w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")","giu");html=html.replace(re,'<mark class="gf">$1</mark>')});
+  if(fx.s.length&&S.lang==="tr")html=html.replace(/(^|[\s>])([A-Za-zÇĞİÖŞÜçğıöşü']+)/g,(m,a,t)=>{if(m.includes("gf"))return m;const s=fx.s.find(x=>t.toLocaleLowerCase("tr").endsWith(x.toLocaleLowerCase("tr"))&&t.length>x.length+1);return s?`${a}${t.slice(0,t.length-s.length)}<mark class="gf sx">${t.slice(-s.length)}</mark>`:m});
+  el.innerHTML=html;
+}
+
+/* ---------- la escena al empezar cada parte ---------- */
+if(typeof buildLesson==="function"){const _bl=buildLesson;buildLesson=function(ui,part){
+  const les=_bl.apply(this,arguments);
+  try{const u=L().units[ui];if(les&&les.part!=null&&les.part<2&&u&&u.d&&u.d.l&&u.d.l.length&&!les.steps.some(s=>s.hook)){
+    les.steps.splice(1,0,{k:"scene",aud:hasVoice(L().tts),hook:true})}}catch(e){}
+  return les}}
+
+/* ---------- render ---------- */
+const _r=render;
+render=function(){
+  _r.apply(this,arguments);
+  try{
+    if(!okLes()){document.body.classList.remove("v32cover");return}const s=lesson.steps[lesson.i],u=curU(),ui=lesson.u;if(!s||!u||u.read)return;
+    const lw=document.querySelector(".lesson"),stg=document.querySelector(".lesson .stage");if(!lw||!stg)return;
+    lw.classList.add("v32");document.body.classList.toggle("v32cover",s.k==="intro"&&lesson.part!=null);
+    if(s.k!=="intro"&&s.k!=="wrap"&&lesson.part!=null){const h=stations();if(h&&!lw.querySelector(".stn")){const lh=lw.querySelector(".lhead");lh&&lh.insertAdjacentHTML("afterend",h)}}
+    if(s.k==="intro"&&lesson.part!=null){const keep=stg.querySelector(".foot");stg.innerHTML=cover(u,ui);stg.classList.add("cv");if(keep){keep.classList.add("cv-f");stg.appendChild(keep)}}
+    else if(s.k==="scene"&&s.hook){
+      stg.innerHTML=`<p class="steplab">Escucha la escena</p><div class="lh"><h2>${esc(u.d.set||u.t)}</h2></div><button class="hk-play" data-act="playall">${SPK}<span><b>Escuchar la escena</b><small>${u.d.l.length} frases · ${[...new Set(u.d.l.map(z=>who(z[0])))].join(" y ")}</small></span></button>${sceneArt(u,ui)}
+        
+        ${S.mz!==false?"":`<p class="hk-n">Todavía no tienes que entenderla. Escucha cómo suena: en esta parte aprendes palabras que salen aquí, y al final de la unidad la vas a entender completa.</p>`}`;
+      const nb=document.querySelector('.lesson .dock [data-act="next"]');if(nb)nb.textContent="Siguiente";
+      const pv=document.querySelector('.lesson .dock [data-act="prev"]');if(pv)pv.remove()}
+    else if(s.k==="scene"){const lh=stg.querySelector(".lh");if(lh&&!stg.querySelector(".sca"))lh.insertAdjacentHTML("afterend",sceneArt(u,ui,true))}
+    else if(s.k==="card"){const c=stg.querySelector(".ctx");if(c){const t=(c.querySelector(".t")||c).textContent.trim(),z=u.d.l.find(x=>audNorm(S.lang,x[1]).replace(/[.!?。！？؟]+$/,"")===audNorm(S.lang,t).replace(/[.!?。！？؟]+$/,""));
+        const k=c.querySelector(".k");if(z&&k){k.innerHTML=`<span class="sca-av sm">${ini(z[0])}</span>En la escena · ${esc(who(z[0]))} dice`;c.classList.add("inscene")}}}
+    else if(s.k==="teach"){const g=u.g[s.gi];if(g){const fx=focusOf(g);stg.classList.add("gram");
+        stg.querySelectorAll(".exs .ex .t").forEach(t=>markText(t,fx));
+        const bd=stg.querySelector(".body17");if(bd)bd.querySelectorAll("b").forEach(b=>{const x=b.textContent.replace(/^…|…$/g,"").replace(/[?!¿¡.,]/g,"").trim();if(fx.w.some(w=>w.toLocaleLowerCase()===x.toLocaleLowerCase())||/^[-‑–]/.test(b.textContent))b.classList.add("gf")});
+        if((fx.w.length||fx.s.length)&&!stg.querySelector(".gleg"))(stg.querySelector(".exk")||stg).insertAdjacentHTML("afterend",`<p class="gleg"><mark class="gf">azul</mark> = lo que aprendes en este tema</p>`)}}
+    else if(s.k==="check"){const g=u.g[s.gi];if(g){const fx=focusOf(g);stg.querySelectorAll(".opt .t").forEach(t=>markText(t,fx))}}
+    else if(s.k==="order"&&s.g!=null){const g=u.g[s.g];if(g){const fx=focusOf(g);if(fx.w.length)stg.querySelectorAll(".tile,.tok,[data-tile],[data-bi]").forEach(t=>{const x=t.textContent.trim().toLocaleLowerCase();if(fx.w.some(w=>w.toLocaleLowerCase().split(/\s+/).includes(x)))t.classList.add("gft")})}}
+  }catch(e){}
+};
+window.H32={sceneArt,focusOf};
 })();
 </script>
 <script>/* versión instalable (GitHub Pages): service worker y «guardar para usar sin internet» */
