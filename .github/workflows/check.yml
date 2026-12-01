@@ -1,0 +1,18 @@
+name: Revisar pagina
+on:
+  push:
+    paths: ['.github/workflows/check.yml']
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Abrir la pagina
+        run: |
+          U=https://angelalbortapia-ctrl.github.io/harf/
+          code=$(curl -s -o page.html -w '%{http_code}' -A 'Mozilla/5.0 Chrome/130' $U)
+          echo "::notice title=HTTP::$code bytes=$(wc -c < page.html)"
+          for f in sw.js manifest.webmanifest files.json audio/sfx.json icons/icon-192.png; do c=$(curl -s -o /dev/null -w '%{http_code}' $U$f); echo "::notice title=$f::$c"; done
+          google-chrome --headless=new --no-sandbox --disable-gpu --enable-logging=stderr --v=0 --virtual-time-budget=15000 --dump-dom $U > dom.html 2> chrome.log || true
+          echo "::notice title=DOM::$(wc -c < dom.html) bytes; view=$(grep -o 'class="hm' dom.html | head -1); tabs=$(grep -c 'data-tab' dom.html)"
+          grep -i 'console\|error\|uncaught' chrome.log | head -15 | while read l; do echo "::warning title=chrome::${l:0:300}"; done
