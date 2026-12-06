@@ -9666,46 +9666,68 @@ html.th-brut .mapl .lvb{background:var(--pink)!important;color:#111!important;bo
     return t.split(/\s+/).filter(Boolean).map(raw=>({raw,n:normTok(l,raw)})).filter(x=>x.n)}
   function lev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let p=Array.from({length:n+1},(_,j)=>j);
     for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
-  function sim(a,b){if(a===b)return 1;const d=lev(a,b);return 1-d/Math.max(a.length,b.length)}
+  const fold=w=>String(w).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ı/g,"i");
+  const NUM={tr:"sıfır bir iki üç dört beş altı yedi sekiz dokuz on",en:"zero one two three four five six seven eight nine ten",fr:"zéro un deux trois quatre cinq six sept huit neuf dix",ar:"صفر واحد اثنان ثلاثة أربعة خمسة ستة سبعة ثمانية تسعة عشرة",zh:"零一二三四五六七八九十"};
+  function numW(l,d){const a=l==="zh"?[...NUM.zh]:(NUM[l]||"").split(" ");return a[+d]!=null?normTok(l,a[+d]):d}
+  function sim(a,b){if(a===b)return 1;if(fold(a)===fold(b))return .99;const d=lev(a,b);return 1-d/Math.max(a.length,b.length)}
   /* alineación tipo LCS con coincidencias aproximadas */
   function compare(l,target,heard){
-    const T=tokens(l,target),R=tokens(l,heard),m=T.length,n=R.length;
-    const sc=(i,j)=>{const s=sim(T[i].n,R[j].n);return s>=.999?2:s>=.7?1:0};
+    const T=tokens(l,target),R=tokens(l,heard).map(x=>/^\d{1,2}$/.test(x.n)&&+x.n<=10?{raw:x.raw,n:numW(l,x.n)}:x),m=T.length,n=R.length;
+    const sc=(i,j)=>{const s=sim(T[i].n,R[j].n);return s>=.98?2:s>=.6?1:0};
     const D=Array.from({length:m+1},()=>new Array(n+1).fill(0));
     for(let i=m-1;i>=0;i--)for(let j=n-1;j>=0;j--){const s=sc(i,j);D[i][j]=Math.max(D[i+1][j],D[i][j+1],s?D[i+1][j+1]+s:0)}
     const res=T.map(t=>({raw:t.raw,st:"miss"}));let i=0,j=0;
     while(i<m&&j<n){const s=sc(i,j);if(s&&D[i][j]===D[i+1][j+1]+s){res[i].st=s===2?"ok":"near";i++;j++}else if(D[i+1][j]>=D[i][j+1])i++;else j++}
-    const pts=res.reduce((a,r)=>a+(r.st==="ok"?1:r.st==="near"?.6:0),0);
-    return {res,score:m?pts/m:0}}
+    const pts=res.reduce((a,r)=>a+(r.st==="ok"?1:r.st==="near"?.8:0),0);
+    let score=m?pts/m:0;
+    /* respaldo: frase completa sin espacios (el dictado a veces junta o separa palabras) */
+    const J=x=>fold(x.map(t=>t.n).join(""));const js=T.length&&R.length?sim(J(T),J(R)):0;
+    if(js>=.8&&js>score){score=js;res.forEach(r=>{if(r.st==="miss")r.st="near"})}
+    return {res,score}}
   H.compare=compare;
 
   /* ---------- reconocimiento ---------- */
   let rec=null;
   let tmr=[];const clr=()=>{tmr.forEach(clearTimeout);tmr=[]};
-  function stopRec(soft){clr();if(soft&&rec){try{rec.stop();return}catch(e){}}try{rec&&rec.abort()}catch(e){}rec=null;try{window.H44&&H44.sess('playback')}catch(_){};}
+  function stopRec(soft){clr();if(!soft)H.rec=false;if(soft&&rec){try{rec.stop();return}catch(e){}}try{rec&&rec.abort()}catch(e){}rec=null;try{window.H44&&H44.sess('playback')}catch(_){};}
   function listen(l,target,cb){
     stopRec();
     if(!SRC){cb({err:"nosupport"});return}
     try{if(typeof stopAudio==="function")stopAudio();else if(typeof audStop==="function")audStop()}catch(e){}
-    const r=new SRC();rec=r;r.lang=LOC[l]||"en-US";r.interimResults=true;r.maxAlternatives=4;r.continuous=false;
-    let best=null,last="",done=false;
+    H.rec=true;try{window.H44&&H44.sess('play-and-record')}catch(_){}
+    let tries=0;
+    const begin=()=>{
+    const r=new SRC();rec=r;r.lang=LOC[l]||"en-US";r.interimResults=true;r.maxAlternatives=5;r.continuous=false;
+    let best=null,last="",done=false;const t0=Date.now();
+    const end=()=>{H.rec=false;try{window.H44&&H44.sess('playback')}catch(_){}};
     r.onresult=e=>{
-      const res=e.results[e.results.length-1];last=res[0].transcript;
-      const alts=[];for(let k=0;k<res.length;k++)alts.push(res[k].transcript);
+      /* iPhone parte la frase en varios resultados: se juntan todos */
+      const N=e.results.length,head=[];for(let k=0;k<N-1;k++)head.push(e.results[k][0].transcript);
+      const res=e.results[N-1],pre=head.join(" ");
+      last=(pre+" "+res[0].transcript).trim();
+      const alts=[];for(let k=0;k<res.length;k++)alts.push((pre+" "+res[k].transcript).trim());
       cb({interim:last});
       for(const a of alts){const c=compare(l,target,a);if(!best||c.score>best.score||(res.isFinal&&c.score>=best.score))best={...c,heard:a}}
       /* corte automático: frase completa, o silencio tras hablar */
       clr();const soft=()=>{if(rec===r)try{r.stop()}catch(_){}};
-      if(res.isFinal||(best&&best.score>=.99))tmr.push(setTimeout(soft,res.isFinal?150:450));
-      else tmr.push(setTimeout(soft,1400));
+      if(best&&best.score>=.99)tmr.push(setTimeout(soft,500));
+      else if(res.isFinal)tmr.push(setTimeout(soft,900));
+      else tmr.push(setTimeout(soft,1800));
       tmr.push(setTimeout(soft,12000));
     };
-    r.onerror=e=>{clr();try{window.H44&&H44.sess('playback')}catch(_){};if(done)return;done=true;rec=null;cb({err:e.error||"error"})};
-    r.onend=()=>{clr();try{window.H44&&H44.sess('playback')}catch(_){};if(done)return;done=true;rec=null;
+    r.onerror=e=>{clr();if(done)return;
+      /* el iPhone a veces falla al primer intento justo después de sonar audio: se reintenta solo */
+      if(!last&&tries<1&&Date.now()-t0<1500&&/no-speech|aborted|audio-capture|network/.test(e.error||"")){done=true;tries++;setTimeout(begin,350);return}
+      done=true;rec=null;end();cb({err:e.error||"error"})};
+    r.onend=()=>{clr();if(done)return;
+      if(!last&&tries<1&&Date.now()-t0<1200){done=true;tries++;setTimeout(begin,350);return}
+      done=true;rec=null;end();
       if(!best&&last){const c=compare(l,target,last);best={...c,heard:last}}
       cb(best?{final:best}:{err:"no-speech"})};
-    try{window.H44&&H44.sess('play-and-record')}catch(_){}
-    try{r.start();cb({start:true});tmr.push(setTimeout(()=>{if(rec===r&&!last)try{r.stop()}catch(_){}},7000))}catch(e){done=true;cb({err:"start"})}
+    try{r.start();if(!tries)cb({start:true});tmr.push(setTimeout(()=>{if(rec===r&&!last)try{r.stop()}catch(_){}},8000))}catch(e){done=true;end();cb({err:"start"})}
+    };
+    /* pausa corta: en iPhone el micrófono no capta bien si arranca justo cuando acaba de sonar algo */
+    setTimeout(begin,250);
   }
 
   H.listen=listen;H.stopRec=stopRec;H.SRC=!!SRC;
@@ -9714,7 +9736,7 @@ html.th-brut .mapl .lvb{background:var(--pink)!important;color:#111!important;bo
   function sayStep(){try{const s=lesson&&tab==="path"&&lesson.steps[lesson.i];return s&&s.k==="say"?s:null}catch(e){return null}}
   function sayState(){lesson.x=lesson.x||{};return lesson.x.sr=lesson.x.sr||{}}
   function chips(r){return r.res.map(t=>`<span class="srw ${t.st}">${esc(t.raw)}</span>`).join(S.lang==="zh"?"":" ")}
-  function verdict(sc){return sc>=.85?["¡Te entendí perfecto!","good"]:sc>=.5?["Casi. Revisa las palabras en amarillo y rojo.","meh"]:["No se entendió bien. Escucha y vuelve a intentar.","bad"]}
+  function verdict(sc){return sc>=.8?["¡Te entendí perfecto!","good"]:sc>=.45?["Casi. Revisa las palabras en amarillo y rojo.","meh"]:["No se entendió bien. Escucha y vuelve a intentar.","bad"]}
   function decorateSay(){
     const s=sayStep();if(!s||!SRC)return;
     const u=LU(),sen=u.s[s.si];if(!sen)return;
@@ -9736,7 +9758,7 @@ html.th-brut .mapl .lvb{background:var(--pink)!important;color:#111!important;bo
     box.outerHTML=html;
     const d=document.querySelector(".dock");
     if(d){
-      if(st.res){const k=st.res.score>=.85?2:st.res.score>=.5?1:0;
+      if(st.res){const k=st.res.score>=.8?2:st.res.score>=.45?1:0;
         d.innerHTML=`<div class="row"><button class="btn sec" data-sr="go">Otra vez</button><button class="btn x2" data-sr="next" data-k="${k}">Continuar</button></div>`}
       else if(!st.on){const b=d.querySelector('[data-act="sayrev"]');if(b){b.classList.add("sec");b.innerHTML=`${SPK}Escuchar primero`}}
     }
@@ -9748,7 +9770,7 @@ html.th-brut .mapl .lvb{background:var(--pink)!important;color:#111!important;bo
       if(ev.start)return;
       st.on=false;
       if(ev.err){st.err=ev.err;render();return}
-      if(ev.final){st.res=ev.final;try{sfx(ev.final.score>=.85?"ok":ev.final.score>=.5?"part":"no")}catch(e){}render()}
+      if(ev.final){st.res=ev.final;try{sfx(ev.final.score>=.8?"ok":ev.final.score>=.45?"part":"no")}catch(e){}render()}
     })}
   document.addEventListener("click",e=>{
     const b=e.target.closest("[data-sr]");if(!b)return;e.preventDefault();e.stopPropagation();
@@ -11737,6 +11759,7 @@ function libScreen(){const l=S.lang,K=libItems(l),e=E();
      <button class="btn wide" data-h48="libgo">Practicar ${Math.min(8,K.length)} ahora</button>`
    :`<p class="gm-ok">Tu libreta está vacía. Cuando falles algo, ${esc(NM())} lo anota para repasarlo contigo.</p>`}
    <p class="gm-tip">Has dominado ${S.m48|0} cosas de tu libreta.</p></div>`)}
+H.libGo=()=>libGo();
 function libGo(){const K=libItems(S.lang).slice(0,8);const les=pedSession(K,"review");if(!les){toast("No hay suficiente para practicar.");return}closeOv();stopAuto();lesson=les;tab="path";window.scrollTo(0,0);render();try{autoAudio()}catch(e){}}
 
 /* ---------- 5 · charla del día ---------- */
@@ -12471,11 +12494,16 @@ function launch(s){clearInterval(watch);setTimeout(()=>{const ovEl=[...document.
   watch=setInterval(()=>{if(document.body.contains(ovEl))return;clearInterval(watch);if(!lesson)return;const st=lesson.steps[lesson.i];if(st!==s)return;s.done55=1;P("chime");lesson.i++;render()},300)},80)}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-x55]");if(!b||!lesson)return;const s=lesson.steps[lesson.i];if(!s||s.k!=="x55")return;
   if(b.dataset.x55==="skip"){e.preventDefault();e.stopPropagation();lesson.i++;render();return}
+  if(b.dataset.x55==="go"&&s.t==="lib"){e.preventDefault();e.stopPropagation();
+    /* el repaso es otra lección: se guarda la clase y se regresa a ella al terminar o cerrar el repaso */
+    const par=lesson;try{window.H48&&H48.libGo&&H48.libGo()}catch(_){}
+    if(lesson&&lesson!==par){PAR=par}else{s.done55=1;lesson.i++;render()}return}
   if(b.dataset.x55==="go"){launch(s)} /* deja pasar el clic al lanzador de la actividad */
 },true);
-let MC={key:null,el:null};
+let MC={key:null,el:null},PAR=null;
 /* ================= render ================= */
 const _r=render;render=function(){
+  if(!lesson&&PAR){const p=PAR;PAR=null;const s=p.steps[p.i];if(s&&s.k==="x55"){s.done55=1;p.i++}lesson=p;tab="path";try{P("chime")}catch(_){}}
   inject();let swap=null;try{const s=lesson&&tab==="path"&&lesson.steps[lesson.i];if(s&&s.k==="x55"){swap=s;lesson.steps[lesson.i]={k:"intro",_x55:1}}}catch(e){}
   try{_r.apply(this,arguments)}finally{if(swap)lesson.steps[lesson.i]=swap}
   try{
@@ -12532,6 +12560,8 @@ const _r=render;render=function(){
 .v58-btn{border:3px solid #111!important;box-shadow:0 5px 0 #111!important;color:#111!important;background:#FFD43B!important}
 .v58-tip button:not(.x){border:2.5px solid #111;box-shadow:0 3px 0 #111;color:#111;background:#6FA8FF}
 .v58-ti{border-width:2.5px}
+/* un solo personaje en la pregunta: el que pregunta también reacciona */
+body:has(.h60-ask) .rx48,body:has(.h60-ask) .mzpeek{display:none!important}
 </style><script>/* v60 · inicio: Pamuk en su cuarto, «Lo de hoy», ¡Vamos! y tu camino abajo · lección: Pamuk pregunta */
 (function(){
 const PN=["Palabras","Gramática","Escena"];
