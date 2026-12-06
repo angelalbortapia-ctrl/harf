@@ -11673,7 +11673,7 @@ function setPick(i){S.profile=S.profile||{};S.profile.av=i;S.comp48=1;save();try
 /* tarjetas del perfil: nombre y forma de ser */
 function decorProfile(){const g=document.querySelector("#profov .avgrid");if(!g||g.dataset.m48)return;g.dataset.m48=1;g.classList.add("m48-avg");
   g.querySelectorAll(".avopt").forEach((b,i)=>{const m=MZ_SPECIES.list[i];if(!m)return;b.insertAdjacentHTML("beforeend",`<b>${m.name}</b><small>${PERS[i]}</small>`)});
-  const p=document.querySelector("#profov .pfl");if(p)p.textContent="Elige a tu compañero (te acompaña en los 5 idiomas)"}
+  const ps=document.querySelectorAll("#profov .pfl");if(ps.length>1){ps[1].textContent="Elige a tu compañero (te acompaña en todos los idiomas)"}}
 
 /* ---------- 2 · inicio «Misión del día» ---------- */
 const GAMES=[["rain","Lluvia de palabras"],["mem","Memorama"],["tf","Contrarreloj"],["ws","Sopa de letras"]];
@@ -12788,6 +12788,52 @@ const MAP={ok:"ok",no:"no",combo:"combo",tap:"tick",tile:"tick",flip:"flip",undo
 if(typeof sfx==="function"){const _s=sfx;sfx=function(name){if(MAP[name]&&X[MAP[name]])return play(MAP[name]);return _s.apply(this,arguments)}}
 if(window.H50){H50.play=play}
 window.H61={play,unlock};
+})();
+</script>
+<style>/* ===== v67 · bienvenida al estilo de la app + recuperar avance ===== */
+:root{--c-fr:#2F4FA8}
+html.th-brut .onb,html.th-brut .onb-main,html.th-brut .onb-bar{background:#FFF4D6}
+html.th-brut .onb-art{border-bottom:3px solid #111}
+html.th-brut .onb-main{border-radius:0;margin-top:0;padding-top:22px}
+html.th-brut .onb-bar{border-top:3px solid #111}
+html.th-brut .onb-hello{font-family:var(--fh,inherit);font-weight:800}
+html.th-brut .onb h1{font-family:var(--fh,inherit);font-weight:800;letter-spacing:-.02em}
+html.th-brut .odots i{height:8px;width:26px;border-radius:99px;border:2px solid #111;background:#fff}
+html.th-brut .ovals li{background:#fff;border:3px solid #111;border-radius:16px;box-shadow:4px 4px 0 #111;padding:12px 14px;font-size:16px;line-height:21px}
+html.th-brut .ovals svg{color:#111;background:var(--yel,#FFD43B);border:2px solid #111;border-radius:10px;padding:5px;width:34px;height:34px;box-sizing:border-box}
+html.th-brut .olang .gl{border:2px solid #111}
+.v67-rec{display:block;margin:10px auto 0;background:none;border:0;font:inherit;font-weight:700;font-size:15px;text-decoration:underline;text-underline-offset:3px;color:#111;padding:6px}
+.v67-ov{position:fixed;inset:0;z-index:400;background:rgba(17,17,17,.45);display:flex;align-items:flex-end;justify-content:center}
+.v67-box{width:100%;max-width:520px;background:#FFF4D6;border-top:3px solid #111;border-radius:22px 22px 0 0;padding:22px 20px calc(20px + env(safe-area-inset-bottom));box-sizing:border-box}
+.v67-box h3{font-family:var(--fh,inherit);font-size:24px;font-weight:800;margin:0 0 6px}
+.v67-box p{margin:0 0 14px;font-size:15px;line-height:21px;color:#333}
+.v67-box .opt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:#fff;border:3px solid #111;border-radius:16px;box-shadow:4px 4px 0 #111;padding:12px 14px;margin-bottom:12px;font:inherit;color:#111}
+.v67-box .opt b{display:block;font-size:16px}.v67-box .opt small{display:block;font-size:13px;color:#555;line-height:17px}
+.v67-box .opt i{font-style:normal;flex:none;width:40px;height:40px;border:2px solid #111;border-radius:12px;display:grid;place-items:center;background:var(--yel,#FFD43B);font-size:20px}
+.v67-box .close{display:block;margin:4px auto 0;background:none;border:0;font:inherit;font-weight:700;text-decoration:underline;padding:8px;color:#111}
+.avbox,.avov,.v58-ov{z-index:410!important}
+html.th-brut .onb:not(.compact) .onb-art{height:30vh;min-height:210px}html.th-brut .onb:not(.compact) .onb-hello{margin-top:2vh}
+</style><script>/* ===== v67 · bienvenida: idiomas al día, estilo de la app y «Ya tenía avance» ===== */
+(function(){
+const names=()=>{const n=Object.values(HARF).map(v=>v.name.toLowerCase());return n.length>1?n.slice(0,-1).join(", ")+" o "+n[n.length-1]:n[0]};
+function box(){const o=document.createElement("div");o.className="v67-ov";
+  o.innerHTML=`<div class="v67-box" role="dialog" aria-label="Recuperar tu avance"><h3>Recupera tu avance</h3>
+   <p>Si borraste la app del inicio o la instalaste otra vez, tu avance se queda en donde lo usabas. Tráelo así:</p>
+   <button class="opt" data-v58="restore"><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></svg></i><span><b>Abrir un respaldo</b><small>El archivo «respaldo-…json» que guardaste en Archivos</small></span></button>
+   <button class="opt" data-avx="imp"><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></svg></i><span><b>Pegar un código</b><small>Abre harf en Safari (sin el ícono), ve a Ajustes → Exportar avance, copia el código y pégalo aquí</small></span></button>
+   <button class="close" data-v67="panel">Empezar sin avance</button></div>`;
+  o.addEventListener("click",e=>{if(e.target===o)o.remove();const b=e.target.closest("[data-v58],[data-avx]");if(b)setTimeout(()=>o.remove(),50)});
+  document.body.appendChild(o)}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-v67]");if(!b)return;e.preventDefault();e.stopPropagation();
+  if(b.dataset.v67==="rec")box();
+  else if(b.dataset.v67==="panel"){document.querySelectorAll(".v67-ov").forEach(n=>n.remove());const s=document.querySelector('[data-onb="skip"]');if(s)s.click()}},true);
+if(typeof renderOnb==="function"){const _o=renderOnb;renderOnb=function(){_o.apply(this,arguments);try{
+  const el=document.getElementById("onb");if(!el||el.hidden)return;
+  const h=el.querySelector(".onb-main h1");if(h&&/^Aprende /.test(h.textContent))h.textContent=`Aprende ${names()} desde cero.`;
+  const sk=el.querySelector('[data-onb="skip"]');if(sk&&!el.querySelector(".v67-rec")){sk.hidden=true;sk.insertAdjacentHTML("afterend",`<button class="v67-rec" data-v67="rec">Ya tenía avance</button>`)}
+}catch(e){}}}
+if(typeof profOverlay==="function"){const _p=profOverlay;profOverlay=function(){_p.apply(this,arguments);try{const el=document.getElementById("profov");if(!el||el.querySelector(".v67-rec"))return;
+  const sv=el.querySelector('[data-act="pfsave"]');if(sv&&/Empezar/.test(sv.textContent))sv.insertAdjacentHTML("afterend",`<button class="v67-rec" data-v67="rec">Ya tenía avance</button>`)}catch(e){}}}
 })();
 </script>
 <script>/* versión instalable (GitHub Pages): service worker y «guardar para usar sin internet» */
