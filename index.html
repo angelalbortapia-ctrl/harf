@@ -9850,7 +9850,7 @@ html.th-brut .mapl .lvb{background:var(--pink)!important;color:#111!important;bo
 (function(){
   const DICT={},LOAD={};const H={};window.H38=H;
   const POS={noun:"sustantivo",verb:"verbo",adj:"adjetivo",adv:"adverbio",pron:"pronombre",prep:"preposición",postp:"posposición",conj:"conjunción",intj:"interjección",num:"número",name:"nombre propio",particle:"partícula",phrase:"frase",character:"carácter",det:"determinante",suffix:"sufijo",prefix:"prefijo",article:"artículo",classifier:"clasificador",proverb:"refrán"};
-  function load(l){if(DICT[l])return Promise.resolve(DICT[l]);if(!LOAD[l])LOAD[l]=fetch(`dict/${l}.json`).then(r=>r.ok?r.json():null).then(j=>(DICT[l]=j)).catch(()=>{delete LOAD[l];return null});return LOAD[l]}
+  function load(l){if(DICT[l])return Promise.resolve(DICT[l]);if(!LOAD.all)LOAD.all=fetch("dict/all.json").then(r=>r.ok?r.json():null).then(j=>{if(j)Object.assign(DICT,j);return j}).catch(()=>{delete LOAD.all;return null});return LOAD.all.then(()=>DICT[l]||null)}
   H.load=load;
   function stripAr(t){return t.replace(/[ً-ٰٟـ]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي")}
   function norm(l,w){w=String(w||"").trim();if(l==="tr")w=w.replace(/I/g,"ı").replace(/İ/g,"i").toLowerCase();else w=w.toLowerCase();if(l==="ar")w=stripAr(w);
