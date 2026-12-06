@@ -9671,7 +9671,8 @@ html.th-brut .mapl .lvb{background:var(--pink)!important;color:#111!important;bo
 
   /* ---------- reconocimiento ---------- */
   let rec=null;
-  function stopRec(){try{rec&&rec.abort()}catch(e){}rec=null;try{window.H44&&H44.sess('playback')}catch(_){};}
+  let tmr=[];const clr=()=>{tmr.forEach(clearTimeout);tmr=[]};
+  function stopRec(soft){clr();if(soft&&rec){try{rec.stop();return}catch(e){}}try{rec&&rec.abort()}catch(e){}rec=null;try{window.H44&&H44.sess('playback')}catch(_){};}
   function listen(l,target,cb){
     stopRec();
     if(!SRC){cb({err:"nosupport"});return}
@@ -9682,14 +9683,19 @@ html.th-brut .mapl .lvb{background:var(--pink)!important;color:#111!important;bo
       const res=e.results[e.results.length-1];last=res[0].transcript;
       const alts=[];for(let k=0;k<res.length;k++)alts.push(res[k].transcript);
       cb({interim:last});
-      if(res.isFinal){for(const a of alts){const c=compare(l,target,a);if(!best||c.score>best.score)best={...c,heard:a}}}
+      for(const a of alts){const c=compare(l,target,a);if(!best||c.score>best.score||(res.isFinal&&c.score>=best.score))best={...c,heard:a}}
+      /* corte automático: frase completa, o silencio tras hablar */
+      clr();const soft=()=>{if(rec===r)try{r.stop()}catch(_){}};
+      if(res.isFinal||(best&&best.score>=.99))tmr.push(setTimeout(soft,res.isFinal?150:450));
+      else tmr.push(setTimeout(soft,1400));
+      tmr.push(setTimeout(soft,12000));
     };
-    r.onerror=e=>{try{window.H44&&H44.sess('playback')}catch(_){};if(done)return;done=true;rec=null;cb({err:e.error||"error"})};
-    r.onend=()=>{try{window.H44&&H44.sess('playback')}catch(_){};if(done)return;done=true;rec=null;
+    r.onerror=e=>{clr();try{window.H44&&H44.sess('playback')}catch(_){};if(done)return;done=true;rec=null;cb({err:e.error||"error"})};
+    r.onend=()=>{clr();try{window.H44&&H44.sess('playback')}catch(_){};if(done)return;done=true;rec=null;
       if(!best&&last){const c=compare(l,target,last);best={...c,heard:last}}
       cb(best?{final:best}:{err:"no-speech"})};
     try{window.H44&&H44.sess('play-and-record')}catch(_){}
-    try{r.start();cb({start:true})}catch(e){done=true;cb({err:"start"})}
+    try{r.start();cb({start:true});tmr.push(setTimeout(()=>{if(rec===r&&!last)try{r.stop()}catch(_){}},7000))}catch(e){done=true;cb({err:"start"})}
   }
 
   H.listen=listen;H.stopRec=stopRec;H.SRC=!!SRC;
@@ -9715,7 +9721,7 @@ html.th-brut .mapl .lvb{background:var(--pink)!important;color:#111!important;bo
     }else{
       const on=st.on;
       html=`<div class="srbox"><button class="srmic ${on?"on":""}" data-sr="go" aria-label="${on?"Escuchando":"Toca y habla"}">${MIC}</button>
-        <p class="srhint">${on?(st.interim?`<span class="${S.lang}"${dir}>${esc(st.interim)}</span>`:"Te escucho…"):st.err?esc(ERR[st.err]||ERR.start):"Toca el micrófono y dilo completo en voz alta. Te digo qué palabras se entendieron."}</p></div>`;
+        <p class="srhint">${on?(st.interim?`<span class="${S.lang}"${dir}>${esc(st.interim)}</span>`:"Te escucho… cuando termines, paro solo."):st.err?esc(ERR[st.err]||ERR.start):"Toca el micrófono y dilo completo. Cuando termines de hablar, yo paro y te califico."}</p></div>`;
     }
     box.outerHTML=html;
     const d=document.querySelector(".dock");
@@ -9737,7 +9743,7 @@ html.th-brut .mapl .lvb{background:var(--pink)!important;color:#111!important;bo
   document.addEventListener("click",e=>{
     const b=e.target.closest("[data-sr]");if(!b)return;e.preventDefault();e.stopPropagation();
     const a=b.dataset.sr;
-    if(a==="go"){const st=sayStep()&&sayState();if(st&&st.on){stopRec();st.on=false;render();return}go_()}
+    if(a==="go"){const st=sayStep()&&sayState();if(st&&st.on){stopRec(true);return}go_()}
     else if(a==="next"){const s=sayStep();if(!s)return;stopRec();lesson.say=lesson.say||{};lesson.say[s.si]=+b.dataset.k;lesson.x.sr=null;go(1)}
   },true);
 
@@ -10261,7 +10267,7 @@ function build(sp){
   const ex=owl?[88,132]:[90,130],ey=cam?90:owl?98:100,er=owl?[17,18]:pan?[11,12.5]:[14,16];
   /* cola */
   let t1="",t2="",t3="";
-  if(cat){t1=st("M138 228L160 224","#111",21)+st("M138 228L160 224",c.fur,15);t2=st("M160 224L176 204","#111",20)+st("M160 224L176 204",c.fur,14);t3=st("M176 204L174 180","#111",19)+st("M176 204L174 180",c.fur,13)+st("M175 190L174 180",c.dk,13)}
+  if(cat){t1=st("M138 228L160 224",c.fur,15);t2=st("M160 224L176 204",c.fur,14);t3=st("M176 204L174 180",c.fur,13)+st("M175 190L174 180",c.dk,13)}
   else if(cam){t1=st("M140 226L146 240",c.fur,7);t2=st("M146 240L150 252",c.fur,6);t3=`<ellipse cx="151" cy="256" rx="6" ry="8" fill="${c.dk}"/>`}
   else if(bun){t1=`<circle cx="148" cy="232" r="12" fill="#fff"/>`}
   else if(bear){t1=`<circle cx="146" cy="232" r="10" fill="${c.dk}"/>`}
@@ -10277,8 +10283,8 @@ function build(sp){
   let aL,aR;
   if(owl){const w=s=>{const x=110-s*28;return `<path d="M${x} 166q${-s*30} 10 ${-s*30} 44q0 18 ${s*6} 24q${s*14}-14 ${s*22}-34z" fill="${c.dk}"/><path d="M${x-s*22} 196q${s*6}-6 ${s*14}-6M${x-s*22} 208q${s*6}-6 ${s*14}-6" stroke="${c.lt}" stroke-width="3" stroke-linecap="round" fill="none"/>`};aL=w(1);aR=w(-1)}
   else{const f=pan?c.blk:c.fur,pw=pan?c.blk:cam?c.dk:c.belly,sh=pan?c.blkL:c.dk;
-    aL=st("M82 172Q68 194 72 212","#111",22)+st("M82 172Q68 194 72 212",f,16)+`<circle cx="72" cy="215" r="10.5" fill="${pw}"/>`;
-    aR=st("M138 172Q152 194 148 212","#111",22)+st("M138 172Q152 194 148 212",f,16)+`<circle cx="148" cy="215" r="10.5" fill="${pw}"/>`}
+    aL=st("M82 172Q68 194 72 212",f,16)+`<circle cx="72" cy="215" r="10.5" fill="${pw}"/>`;
+    aR=st("M138 172Q152 194 148 212",f,16)+`<circle cx="148" cy="215" r="10.5" fill="${pw}"/>`}
   /* cuerpo */
   const bodyP="M70 205C70 168 88 146 110 146C132 146 150 168 150 205C150 230 132 243 110 243C88 243 70 230 70 205Z";
   let body=`<path d="${bodyP}" fill="${c.fur}"/><path d="M150 205C150 230 132 243 110 243C130 236 142 222 143 200C144 182 139 165 131 154C143 164 150 182 150 205Z" fill="${c.dk}" class="sh"/>`;
@@ -11320,7 +11326,7 @@ function myDock(z,st){const sr=window.H37&&H37.SRC;
   if(!sr)return `<div class="row"><button class="btn sec" data-h46="say" data-t="${esc(z[1])}">${SPKs}Escuchar</button><button class="btn" data-h46="rpself">Ya lo dije</button></div>`;
   return `<div class="row"><button class="btn sec" data-h46="say" data-t="${esc(z[1])}">${SPKs}Escuchar</button><button class="btn rp-mic ${st.on?"on":""}" data-h46="rpmic">${MICi}${st.on?"Escuchando…":"Decirlo"}</button></div>`}
 const ERRS={"not-allowed":"Sin permiso de micrófono. En iPhone: Ajustes → Safari → Micrófono.","service-not-allowed":"Activa el dictado: Ajustes → General → Teclado → Dictado.","no-speech":"No te oí. Habla cerca del teléfono.","nosupport":"Este navegador no reconoce voz."};
-function rpMic(){const R=H.rp,z=R.lines[R.i],st=R.cur;if(st.on){H37.stopRec();st.on=false;rpStep();return}
+function rpMic(){const R=H.rp,z=R.lines[R.i],st=R.cur;if(st.on){H37.stopRec(true);return}
   st.on=true;st.err=null;st.res=null;st.interim="";rpStep();
   H37.listen(S.lang,z[1],ev=>{if(!H.rp||H.rp.cur!==st)return;
     if(ev.interim!=null){st.interim=ev.interim;const h=ov&&ov.querySelector(".rp-heard");if(h)h.textContent=ev.interim;return}if(ev.start)return;
@@ -11530,7 +11536,7 @@ if(typeof u3dName==="function"){const _u=u3dName;u3dName=function(lang,i,u){cons
 .m48-acc{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
 .m48-ac{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;background:#F3ECDC;border:2.5px solid #111;border-radius:14px;padding:8px 6px;color:#111}
 .m48-ac.ok{background:#fff;box-shadow:3px 3px 0 #111}.m48-ac.on{background:var(--lime)}.m48-ac:disabled{opacity:.7}
-.m48-acs{width:56px;height:56px}.m48-ac b{font:800 14px var(--fh)}.m48-ac small{font-size:11px;line-height:1.2}
+.m48-acs{width:64px;height:64px;border-radius:50%;background:#FFF6E0;overflow:hidden}.m48-acs.gift{background:none;border-radius:0}.m48-ac.lock{opacity:1;background:#F3ECDC}.m48-ac.lock small{color:#6b5f52}.m48-ac b{font:800 14px var(--fh)}.m48-ac small{font-size:11px;line-height:1.2}
 .m48root .hm-link{border:0;background:none;font-weight:800;color:#111;text-decoration:underline}
 
 body.m48-coaching #mzpeek{display:none!important}
@@ -11541,6 +11547,14 @@ body.m48-coaching #mzpeek{display:none!important}
 .m48-map{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#fff;border:2.5px solid #111;border-radius:16px;box-shadow:3px 3px 0 #111;padding:10px 12px;margin:0 0 12px;color:#111}
 .m48-map span{flex:1}.m48-map b{display:block;font:800 15px var(--fh)}.m48-map small{font-size:12px;color:#5E5850}
 .m48-pc{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+
+.m52-gift{position:fixed;inset:0;z-index:90;background:rgba(17,17,17,.45);display:flex;align-items:center;justify-content:center;padding:20px;animation:m52f .2s ease-out}
+.m52-gc{background:#FFF8E8;border:3px solid #111;border-radius:22px;box-shadow:6px 6px 0 #111;width:100%;max-width:340px;padding:14px 18px 18px;text-align:center;animation:m52p .35s cubic-bezier(.3,1.6,.5,1)}
+.m52-burst{margin:-4px auto 0;width:92%}.m52-gm{width:150px;height:190px;margin:0 auto}
+.m52-gc h3{font:800 21px var(--fh);margin:6px 0 4px;color:#111}.m52-gc p{margin:0 0 14px;color:#4a4036;font-size:15px}.m52-gc .row{display:flex;gap:10px}.m52-gc .row .btn{flex:1}
+@keyframes m52f{from{opacity:0}}@keyframes m52p{from{transform:scale(.7);opacity:0}}
+@media (prefers-reduced-motion:reduce){.m52-gift,.m52-gc{animation:none}}
+.m52-gc .btn.sec{background:#fff;color:#111}
 </style>
 <script>/* ===== v48 · tu compañero en todo: inicio «Misión del día», 4 idiomas, explica errores, libreta, charla, historia y crece contigo ===== */
 (function(){
@@ -11568,14 +11582,26 @@ function party(){try{if(typeof confetti==="function")confetti({particleCount:100
 
 /* ---------- accesorios: se ganan aprendiendo, se ponen en el personaje ---------- */
 const ACC=[
- {k:"gorro",n:"Gorro",r:"Termina 5 unidades",ok:()=>tot("done")>=5,svg:'<path d="M66 64C70 30 150 30 154 64C130 56 90 56 66 64Z" fill="#E8453C" stroke="#111" stroke-width="3" stroke-linejoin="round"/><path d="M64 66Q110 52 156 66" stroke="#FFF" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M64 66Q110 52 156 66" stroke="#111" stroke-width="2.5" fill="none" stroke-linecap="round" transform="translate(0 4)"/><circle cx="110" cy="30" r="9" fill="#FFF" stroke="#111" stroke-width="3"/>',at:"head"},
- {k:"bufanda",n:"Bufanda",r:"7 días de racha",ok:()=>(S.streak|0)>=7,svg:'<path d="M76 144Q110 160 144 144L146 158Q110 174 74 158Z" fill="#2E9E6A" stroke="#111" stroke-width="3" stroke-linejoin="round"/><path d="M126 156L132 190L118 192L114 160Z" fill="#2E9E6A" stroke="#111" stroke-width="3" stroke-linejoin="round"/><path d="M118 186l14-2" stroke="#111" stroke-width="2.5"/>',at:"neck"},
- {k:"lentes",n:"Lentes",r:"Domina 10 cosas de tu libreta",ok:()=>(S.m48|0)>=10,svg:'<g fill="rgba(255,255,255,.25)" stroke="#111" stroke-width="4"><circle cx="90" cy="99" r="18"/><circle cx="130" cy="99" r="18"/></g><path d="M108 97q2-4 4 0M72 95l-10-4M148 95l10-4" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/>',at:"head"},
- {k:"audifonos",n:"Audífonos",r:"Juega 20 partidas",ok:()=>(S.gp48|0)>=20,svg:'<path d="M50 104Q50 34 110 34Q170 34 170 104" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round"/><path d="M50 104Q50 34 110 34Q170 34 170 104" fill="none" stroke="#7B61FF" stroke-width="5" stroke-linecap="round"/><rect x="38" y="92" width="22" height="34" rx="10" fill="#7B61FF" stroke="#111" stroke-width="3"/><rect x="160" y="92" width="22" height="34" rx="10" fill="#7B61FF" stroke="#111" stroke-width="3"/>',at:"head"},
- {k:"medalla",n:"Medalla",r:"Aprueba el A1 de un idioma",ok:()=>Object.keys(HARF).some(l=>{const p=prog(l);let d=0;for(let i=0;i<STATIC[l];i++)if(p[i]&&p[i].done)d++;return d>=STATIC[l]||(S.cert&&S.cert[l]&&S.cert[l].A1)}),svg:'<path d="M100 146l10 18 10-18" fill="none" stroke="#E8453C" stroke-width="6"/><circle cx="110" cy="172" r="11" fill="#FFD43B" stroke="#111" stroke-width="3"/><path d="M110 166l2 4 4 .5-3 3 .8 4-3.8-2-3.8 2 .8-4-3-3 4-.5z" fill="#111"/>',at:"bell"},
- {k:"corona",n:"Corona",r:"30 días de racha",ok:()=>(S.streak|0)>=30,svg:'<path d="M78 56L84 26L100 44L110 20L120 44L136 26L142 56Z" fill="#FFD43B" stroke="#111" stroke-width="3" stroke-linejoin="round"/><circle cx="110" cy="44" r="4" fill="#E8453C" stroke="#111" stroke-width="2"/>',at:"head"}];
+ {k:"gorro",n:"Gorro",r:"terminar 5 unidades",ok:()=>tot("done")>=5,at:"head",vb:"30 6 160 150",svg:'<path d="M50 76C48 20 172 20 170 76Z" fill="#F0625A"/><path d="M136 34C160 44 170 60 170 76H152C153 60 148 46 136 34Z" fill="#D9493F"/><ellipse cx="80" cy="46" rx="13" ry="6" fill="#fff" opacity=".35" transform="rotate(-28 80 46)"/><rect x="46" y="62" width="128" height="20" rx="10" fill="#FF8C82"/><path d="M58 65v14M70 64v16M82 64v16M94 64v16M106 64v16M118 64v16M130 64v16M142 64v16M154 64v16M164 65v14" stroke="#F0625A" stroke-width="3" stroke-linecap="round"/><path d="M50 76Q110 88 170 76V72Q110 84 50 72Z" fill="#E5574D" opacity=".6"/><circle cx="110" cy="27" r="13" fill="#FFF"/><circle cx="114" cy="31" r="8.5" fill="#ECE4DC"/><circle cx="105" cy="22" r="3.5" fill="#fff"/>'},
+ {k:"bufanda",n:"Bufanda",r:"llevar 7 días de racha",ok:()=>(S.streak|0)>=7,at:"neck",vb:"40 70 140 140",svg:'<path d="M74 142Q110 160 146 142L148 158Q110 176 72 158Z" fill="#2E9E6A"/><path d="M86 149l-2 15M100 153l-1 15M114 153l1 15M128 150l2 15" stroke="#5CC08E" stroke-width="5"/><path d="M72 154Q110 172 148 154L148 158Q110 176 72 158Z" fill="#23845A"/><path d="M122 158L130 194L114 196L110 162Z" fill="#2E9E6A"/><path d="M124 166L118 168M126 176L117 178" stroke="#5CC08E" stroke-width="4"/><path d="M116 194l1 7M121 193l1 7M126 192l1 7" stroke="#23845A" stroke-width="3" stroke-linecap="round"/>'},
+ {k:"lentes",n:"Lentes",r:"dominar 10 cosas de tu libreta",ok:()=>(S.m48|0)>=10,at:"head",vb:"30 20 160 150",svg:'<g fill="#fff" fill-opacity=".18" stroke="#3B2A20" stroke-width="4.5"><circle cx="90" cy="100" r="19"/><circle cx="130" cy="100" r="19"/></g><path d="M108 97q2-4 4 0M71 96l-14-4M149 96l14-4" stroke="#3B2A20" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M78 92q4-6 10-7M118 92q4-6 10-7" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>'},
+ {k:"audifonos",n:"Audífonos",r:"jugar 20 partidas",ok:()=>(S.gp48|0)>=20,at:"head",vb:"26 14 168 150",svg:'<path d="M50 100Q50 30 110 30Q170 30 170 100" fill="none" stroke="#6A4FF0" stroke-width="10" stroke-linecap="round"/><path d="M58 76Q66 38 110 36" fill="none" stroke="#A694FF" stroke-width="3.5" stroke-linecap="round"/><rect x="36" y="84" width="24" height="38" rx="12" fill="#7B61FF"/><rect x="38" y="90" width="9" height="28" rx="4.5" fill="#5B42D8"/><rect x="160" y="84" width="24" height="38" rx="12" fill="#7B61FF"/><rect x="173" y="90" width="9" height="28" rx="4.5" fill="#5B42D8"/><ellipse cx="46" cy="92" rx="4" ry="2.5" fill="#fff" opacity=".5"/><ellipse cx="170" cy="92" rx="4" ry="2.5" fill="#fff" opacity=".5"/>'},
+ {k:"medalla",n:"Medalla",r:"aprobar el A1 de un idioma",ok:()=>Object.keys(HARF).some(l=>{const p=prog(l);let d=0;for(let i=0;i<STATIC[l];i++)if(p[i]&&p[i].done)d++;return d>=STATIC[l]||(S.cert&&S.cert[l]&&S.cert[l].A1)}),at:"bell",vb:"50 100 120 110",svg:'<path d="M98 146l8 18h8l-8-18Z" fill="#3D7BFF"/><path d="M122 146l-8 18h-8l8-18Z" fill="#E8453C"/><circle cx="110" cy="174" r="13" fill="#FFC83D"/><circle cx="110" cy="174" r="9" fill="#F2A91E"/><path d="M110 168l1.9 3.9 4.3.6-3.1 3 .7 4.3-3.8-2-3.8 2 .7-4.3-3.1-3 4.3-.6z" fill="#FFF3C4"/><ellipse cx="104" cy="168" rx="3" ry="2" fill="#fff" opacity=".6"/>'},
+ {k:"corona",n:"Corona",r:"llevar 30 días de racha",ok:()=>(S.streak|0)>=30,at:"head",vb:"30 0 160 150",svg:'<g transform="rotate(-8 110 44)"><path d="M78 60L82 28L97 44L110 18L123 44L138 28L142 60Z" fill="#FFC83D"/><path d="M123 44L138 28L142 60H128Z" fill="#F2A91E"/><rect x="77" y="52" width="66" height="11" rx="5" fill="#F2A91E"/><circle cx="82" cy="27" r="4.5" fill="#FFC83D"/><circle cx="110" cy="17" r="5" fill="#FFC83D"/><circle cx="138" cy="27" r="4.5" fill="#FFC83D"/><circle cx="110" cy="57" r="4" fill="#E8453C"/><circle cx="92" cy="57" r="3" fill="#3D7BFF"/><circle cx="128" cy="57" r="3" fill="#3D7BFF"/><path d="M88 52L90 36" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".55"/></g>'}];
+function giftCheck(){try{if(lesson||document.querySelector(".m52-gift,.m48-ask,.gm-ov,.ov48")||!S.comp48)return;
+  if(!S.acc48s){S.acc48s=ACC.filter(a=>a.ok()&&eq().includes(a.k)).map(a=>a.k)}
+  const a=ACC.find(x=>x.ok()&&!S.acc48s.includes(x.k));if(!a)return;S.acc48s.push(a.k);save();
+  const m=SP(),d=document.createElement("div");d.className="m52-gift";
+  d.innerHTML=`<div class="m52-gc"><div class="m52-burst"><svg viewBox="0 0 300 70" width="100%"><text x="150" y="52" text-anchor="middle" font-family="BRIC,sans-serif" font-weight="800" font-size="44" fill="#FFD43B" stroke="#111" stroke-width="7" paint-order="stroke">¡Felicidades!</text></svg></div>
+   <div class="m52-gm">${MZ_SPECIES.build(m,"#111",{eq:[a.k]}).replace('<svg class="mz"','<svg class="mz" data-rx="ok" width="100%" height="100%"')}</div>
+   <h3>${esc(m.name)} se ganó: ${a.n}</h3><p>Por ${a.r}. ¿Se lo pones?</p>
+   <div class="row"><button class="btn sec" data-h48="giftno" data-k="${a.k}">Ahora no</button><button class="btn" data-h48="gifton" data-k="${a.k}">Pónselo</button></div></div>`;
+  document.body.appendChild(d);const sv=d.querySelector(".m52-gm svg");if(sv)sv.dataset.rxt=performance.now();try{(window.H50&&H50.play)?H50.play("combo"):sfx("ok")}catch(_){}}catch(e){console.warn("gift",e)}}
 function tot(k){let n=0;for(const l in HARF){const p=prog(l);for(const i in p)if(p[i]&&p[i].done)n++}return n}
 const eq=()=>S.eq48=S.eq48||[];
+function equip(k,force){const on=eq(),i=on.indexOf(k);if(i>=0){if(!force)on.splice(i,1)}else{const at=(ACC.find(x=>x.k===k)||{}).at;ACC.filter(x=>x.at===at&&at!=="head").forEach(x=>{const j=on.indexOf(x.k);if(j>=0)on.splice(j,1)});if(["gorro","corona","audifonos"].includes(k))["gorro","corona","audifonos"].forEach(x=>{const j=on.indexOf(x);if(j>=0)on.splice(j,1)});on.push(k)}save()}
+const GIFT=`<svg viewBox="0 0 64 64" width="100%" height="100%"><rect x="10" y="26" width="44" height="30" rx="5" fill="#FF8FB1"/><rect x="10" y="26" width="44" height="8" fill="#F06A90"/><rect x="7" y="19" width="50" height="12" rx="5" fill="#FFA8C4"/><rect x="28" y="19" width="8" height="37" fill="#FFD43B"/><path d="M32 19C24 6 12 12 20 19ZM32 19C40 6 52 12 44 19Z" fill="#FFD43B"/><path d="M32 19c-6-7-11-6-11-3" stroke="#F2A91E" stroke-width="2" fill="none"/><text x="32" y="50" text-anchor="middle" font-family="BRIC,sans-serif" font-weight="800" font-size="13" fill="#fff">?</text></svg>`;
+function accThumb(a){return MZ_SPECIES.build(SP(),"#111",{eq:[a.k]}).replace(/<svg class="mz"[^>]*viewBox="[^"]*"/,m=>m.replace(/viewBox="[^"]*"/,`viewBox="${a.vb}"`)).replace('<svg class="mz"','<svg class="mz" width="100%" height="100%"')}
 if(MZ_SPECIES&&MZ_SPECIES.build&&!MZ_SPECIES._acc){const _b=MZ_SPECIES.build;MZ_SPECIES._acc=1;MZ_SPECIES.build=function(sp,c,opt){let s=_b.apply(this,arguments);try{
   const on=(opt&&opt.eq)||eq();if(!on.length)return s;const A=ACC.filter(a=>on.includes(a.k)&&a.ok());
   const hd=A.filter(a=>a.at==="head").map(a=>a.svg).join(""),nk=A.filter(a=>a.at==="neck").map(a=>a.svg).join(""),bl=A.filter(a=>a.at==="bell").map(a=>a.svg).join("");
@@ -11600,7 +11626,8 @@ function tasks(l){const t=today(),du=doneUnits(l),U=HARF[l].units,ui=curUnit(l),
   const g=GAMES[(new Date().getDate()+ui)%GAMES.length];
   const T=[];
   if(du.length)T.push({k:"daily",ic:"rep",col:"var(--lime)",t:"Repaso de hoy",s:"Unos 12 ejercicios · 5 min",done:S.daily&&S.daily[l]===t,xp:20});
-  T.push({k:"unit",ic:"book",col:"var(--pop)",t:u.t,s:`Unidad ${ui+1} · ${u.lvl||((typeof lvlOf==="function")?lvlOf(l,ui):"A1")} · 7 min`,done:unitToday,xp:30,u,ui});
+  let ut=u.t;if(unitToday){const k=Object.keys(p).filter(i=>p[i]&&p[i].at&&dayStr(new Date(p[i].at))===t).sort((a,b)=>p[b].at-p[a].at)[0];if(k!=null&&U[k])ut=U[k].t}
+  T.push({k:"unit",ic:"book",col:"var(--pop)",t:ut,s:`Unidad ${ui+1} · ${u.lvl||((typeof lvlOf==="function")?lvlOf(l,ui):"A1")} · 7 min`,done:unitToday,xp:30,u,ui});
   T.push({k:"game",ic:"game",col:"var(--pink)",t:g[1],s:"Con las palabras que ya viste · 3 min",done:S.g48day&&S.g48day[l]===t,xp:10,g:g[0]});
   return T}
 function langCards(){const L=Object.keys(HARF);return `<div class="m48-sec"><h3>Tus 4 idiomas</h3></div><div class="m48-langs">${L.map(l=>{const p=prog(l),A1=STATIC[l],A2=(SYL&&SYL.A2?SYL.A2.length:8),tot=A1+A2;
@@ -11611,9 +11638,9 @@ function homeHTML(old){const l=S.lang,T=tasks(l),ui=curUnit(l),u=HARF[l].units[u
   const nDone=T.filter(x=>x.done).length,cur=T.findIndex(x=>!x.done),allDone=cur<0,gift=S.gift48&&S.gift48[l]===today();
   const lib=libItems(l).length;const lv=lvl();
   const greet=old.greet?old.greet.outerHTML:"";
-  const ck=cur<0?"":T[cur].k;const line=allDone?(gift?`¡Misión cumplida! Mañana seguimos con «${esc(u.t)}».`:"¡Lo lograste! Abre tu regalo."):ck==="daily"?`Primero repasamos lo de ayer y luego vamos por «${esc(u.t)}».`:ck==="unit"?`Ahora sí: «${esc(u.t)}». ${esc(u.goal||"")}`:`Último paso: una partida de ${T[cur].t.toLowerCase()} con lo que aprendiste.`;
+  const ck=cur<0?"":T[cur].k;const line=allDone?(gift?`¡Misión cumplida! Si quieres más, seguimos con «${esc(u.t)}».`:"¡Lo lograste! Abre tu regalo."):ck==="daily"?`Primero repasamos lo de ayer y luego vamos por «${esc(u.t)}».`:ck==="unit"?`Ahora sí: «${esc(u.t)}». ${esc(u.goal||"")}`:`Último paso: una partida de ${T[cur].t.toLowerCase()} con lo que aprendiste.`;
   const words=(u.v||[]).filter(w=>w&&w[0]&&!/\s/.test(w[0])||u.read).slice(0,3);
-  const task=(x,i)=>{const isCur=i===cur;
+  const task=(x,i)=>{const isCur=i===cur||i===-1;
     if(x.done)return `<div class="m48-t done"><span class="m48-ck">${ic("chk",16)}</span><b>${esc(x.t)}</b><small>+${x.xp} XP</small></div>`;
     if(isCur)return `<div class="m48-t now"><div class="m48-th"><span class="m48-ti" style="background:${x.col}">${ic(x.ic,24)}</span><span class="m48-tt"><small>${esc(x.s)}</small><b>${esc(x.t)}</b></span></div>
       ${x.k==="unit"&&words.length?`<div class="m48-w">${words.map(w=>`<button class="m48-wd" data-say="${esc(w[0])}"><b>${W(w[0])}</b><small>${esc(String(w[2]||"").split(/[;(]/)[0])}</small></button>`).join("")}</div>`:""}
@@ -11625,8 +11652,9 @@ function homeHTML(old){const l=S.lang,T=tasks(l),ui=curUnit(l),u=HARF[l].units[u
      ${greet}<h1 class="m48-h1">${allDone?"Misión cumplida":`<small>Hoy aprendes</small>${esc(u.t)}`}</h1>
      <div class="m48-bub"><b>${esc(NM())}</b>${line}</div>
      <button class="m48-mz" data-h48="comp" aria-label="Tu compañero">${body()}<span class="m48-lv">Nv ${lv.n}</span></button></section>
-   <div class="m48-prog"><span><b class="m48-k">${nDone} de ${T.length}${allDone?"":" · faltan "+T.filter(x=>!x.done).reduce((a,x)=>a+(x.k==="unit"?7:x.k==="daily"?5:3),0)+" min"}</b><span class="m48-seg">${T.map(x=>`<i class="${x.done?"ok":""}"></i>`).join("")}</span></span>
+   <div class="m48-prog"><span><b class="m48-k">${allDone?"Misión del día lista":"Misión del día · "+T.filter(x=>!x.done).reduce((a,x)=>a+(x.k==="unit"?7:x.k==="daily"?5:3),0)+" min"}</b><span class="m48-seg">${T.map(x=>`<i class="${x.done?"ok":""}"></i>`).join("")}</span></span>
      <button class="m48-gift ${allDone&&!gift?"ready":""} ${gift?"open":""}" data-h48="gift" aria-label="Regalo">${ic(gift?"star":"gift",26,gift)}</button></div>
+   ${allDone?`<div class="m48-sec"><h3>Sigue aprendiendo</h3></div><div class="m48-ts">${task({k:"unit",ic:"book",col:"var(--pop)",t:u.t,s:`Unidad ${ui+1} · 7 min`,xp:30},-1).replace('class="m48-t next"','class="m48-t now"')}</div>`:""}
    <div class="m48-ts">${T.map(task).join("")}</div>
    ${old.wod?`<div class="m48-sec"><h3>Palabra del día</h3></div>${old.wod}`:""}
    ${old.more?`<details class="m48-more"><summary>Más estadísticas</summary>${old.more}</details>`:""}
@@ -11731,7 +11759,7 @@ function compScreen(){const lv=lvl(),on=eq();
   overlay(head(esc(NM()))+`<div class="gm-b"><div class="m48-cg"><span class="m48-cbig">${body()}</span></div>
    <div class="m48-xp"><span><b>Nivel ${lv.n}</b><small>${lv.cur} / ${lv.need} XP para el nivel ${lv.n+1}</small></span><i class="m48-bar"><i style="width:${Math.round(lv.cur/lv.need*100)}%;background:var(--yel)"></i></i></div>
    <div class="m48-sec"><h3>Lo que te ganaste aprendiendo</h3></div>
-   <div class="m48-acc">${ACC.map(a=>{const ok=a.ok(),w=on.includes(a.k);return `<button class="m48-ac ${ok?"ok":""} ${w?"on":""}" ${ok?`data-h48="eq" data-k="${a.k}"`:"disabled"}><span class="m48-acs"><svg viewBox="30 10 160 190" width="100%" height="100%">${a.svg}</svg></span><b>${a.n}</b><small>${ok?(w?"Puesto · toca para quitar":"Toca para ponérselo"):esc(a.r)}</small></button>`}).join("")}</div>
+   <div class="m48-acc">${ACC.map(a=>{const ok=a.ok(),w=on.includes(a.k);return ok?`<button class="m48-ac ok ${w?"on":""}" data-h48="eq" data-k="${a.k}"><span class="m48-acs">${accThumb(a)}</span><b>${a.n}</b><small>${w?"Puesto · toca para quitar":"Toca para ponérselo"}</small></button>`:`<div class="m48-ac lock"><span class="m48-acs gift">${GIFT}</span><b>Sorpresa</b><small>Sigue aprendiendo</small></div>`}).join("")}</div>
    <div class="m48-sec"><h3>Cambiar de compañero</h3></div>
    <div class="m48-pg sm">${MZ_SPECIES.list.map((m,i)=>`<button class="m48-po ${i===av()?"on":""}" data-h48="pick" data-i="${i}"><span class="m48-pb">${MZ_SPECIES.build(m,"#111",{eq:[]}).replace('<svg class="mz"','<svg class="mz" width="100%" height="100%"')}</span><b>${m.name}</b></button>`).join("")}</div></div>`)}
 
@@ -11765,14 +11793,15 @@ function pracCards(){if(tab!=="lib"||typeof libTab!=="function"||libTab()!=="pra
   h.insertAdjacentHTML("afterbegin",`<div class="m48-pc">${[["story","Historia de la unidad",`${NM()} vive la conversación de tu unidad`,"#C9B6FF","story"],["chat","Charla con "+NM(),"Contesta como en una conversación real","var(--pink)","chat"],["note","Tu libreta",`${libItems(S.lang).length} cosas por dominar`,"var(--yel)","lib"]].map(([i,t,d,c,a])=>`<button class="m48-c" data-h48="${a}" style="--c:${c}">${ic(i,20)}<span><b>${esc(t)}</b><small>${esc(d)}</small></span></button>`).join("")}</div>`)}
 
 /* ---------- pintar ---------- */
-const _r=render;render=function(){_r.apply(this,arguments);try{if(tab==="path"&&!lesson&&!(window.HM&&HM.map)){home();setTimeout(askPlace,300)}coach();between();decorProfile();mapBtn();pracCards()}catch(e){console.warn("v48",e)}};
+const _r=render;render=function(){_r.apply(this,arguments);try{if(tab==="path"&&!lesson&&!(window.HM&&HM.map)){home();setTimeout(askPlace,300)}coach();between();decorProfile();mapBtn();pracCards();setTimeout(giftCheck,700)}catch(e){console.warn("v48",e)}};
 document.addEventListener("click",e=>{const b=e.target.closest("[data-h48]");if(!b)return;e.preventDefault();e.stopPropagation();const a=b.dataset.h48;
   if(a==="x")return closeOv();if(a==="pick"){setPick(+b.dataset.i);if(ov)compScreen();return}
   if(a==="pl0"){S.place48=S.place48||{};S.place48[S.lang]="no";save();return closeOv()}
   if(a==="pl1"){S.place48=S.place48||{};S.place48[S.lang]="exam";save();closeOv();try{H41.startPlacement()}catch(_){}return}
   if(a==="map"){goTab("path");if(window.HM){HM.map=true;render();window.scrollTo(0,0)}return}
   if(a==="gift")return gift();if(a==="comp")return compScreen();
-  if(a==="eq"){const on=eq(),k=b.dataset.k,i=on.indexOf(k);if(i>=0)on.splice(i,1);else{const at=(ACC.find(x=>x.k===k)||{}).at;ACC.filter(x=>x.at===at&&at!=="head").forEach(x=>{const j=on.indexOf(x.k);if(j>=0)on.splice(j,1)});if(k==="gorro"||k==="corona"||k==="audifonos")["gorro","corona","audifonos"].forEach(x=>{const j=on.indexOf(x);if(j>=0)on.splice(j,1)});on.push(k)}save();try{sfx("tap")}catch(_){}return compScreen()}
+  if(a==="eq"){equip(b.dataset.k);try{sfx("tap")}catch(_){}return compScreen()}
+  if(a==="gifton"||a==="giftno"){const k=b.dataset.k;if(a==="gifton")equip(k,true);const g=document.querySelector(".m52-gift");if(g)g.remove();render();return}
   if(a==="lib")return libScreen();if(a==="libgo")return libGo();
   if(a==="chat")return chatStart();if(a==="chop"&&H.ch)return chatPick(+b.dataset.k);if(a==="chmic"&&H.ch)return chatMic();
   if(a==="story")return stStart(b.dataset.u!=null?+b.dataset.u:(H.st&&H.st.ui));if(a==="stnext"&&H.st){H.st.p++;H.st.show=!S.lf;return stPage()}if(a==="strev"&&H.st){H.st.show=true;return stPage()}
@@ -11789,8 +11818,6 @@ body.rx48on #mzpeek{display:none!important}
 .m48-mz svg{animation:none!important}
 .m48-co .m48-cf{overflow:visible}.m48-co .m48-cf svg{overflow:visible}
 
-svg.mz .mz-all :is(path,ellipse,rect,circle):not([fill="none"]):not(.sh):not(.hl):not(.in):not(.mz-eyesHappy):not(.mz-eyesShut):not(.mz-sweat),svg.chr .mz-all :is(path,ellipse,rect,circle):not([fill="none"]):not(.sh):not(.hl):not(.in):not(.mz-eyesHappy):not(.mz-eyesShut):not(.mz-sweat){stroke:#111;stroke-width:5px;paint-order:stroke;stroke-linejoin:round}
-svg.mz .mz-all :is(.mz-eyes,.mz-mouth,.mz-blush,.mz-anger) *,svg.chr .mz-all :is(.mz-eyes,.mz-mouth,.mz-blush,.mz-anger) *{stroke:none}
 
 svg.mz{overflow:visible}.rx48 svg.mz{overflow:visible}
 </style>
@@ -11819,7 +11846,7 @@ function mouth(c,k){if(c.mouth===k)return;c.mouth=k;for(const n in c.m)c.m[n].se
 function frame(now){
   const L=document.querySelectorAll("svg.mz, svg.chr");
   const tk=talking();
-  L.forEach(svg=>{if(svg.closest(".mzhost")||svg.closest(".m48-po")||svg.closest(".m48-acs"))return;if(!svg.isConnected||svg.getClientRects().length===0)return;
+  L.forEach(svg=>{if(svg.closest(".mzhost")||svg.closest(".m48-po"))return;if(!svg.isConnected||svg.getClientRects().length===0)return;
     const c=prep(svg);if(!c.head)return;const t=now/1000+c.ph,rx=svg.dataset.rx,r0=+svg.dataset.rxt||0,age=now-r0;
     let all="",head="",body="",armR="",armL="",eyes="",earR="",bL="",bR="",fx="",aura="",m="smile",happy=false;
     /* respira y se mece */
