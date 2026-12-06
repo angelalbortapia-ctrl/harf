@@ -11597,7 +11597,6 @@ function tasks(l){const t=today(),du=doneUnits(l),U=HARF[l].units,ui=curUnit(l),
   const g=GAMES[(new Date().getDate()+ui)%GAMES.length];
   const T=[];
   if(du.length)T.push({k:"daily",ic:"rep",col:"var(--lime)",t:"Repaso de hoy",s:"Unos 12 ejercicios · 5 min",done:S.daily&&S.daily[l]===t,xp:20});
-  else T.push({k:"ear",ic:"ear",col:"var(--lime)",t:"Entrena el oído",s:"Sonidos nuevos del idioma · 3 min",done:S.e48day&&S.e48day[l]===t,xp:10});
   T.push({k:"unit",ic:"book",col:"var(--pop)",t:u.t,s:`Unidad ${ui+1} · ${u.lvl||((typeof lvlOf==="function")?lvlOf(l,ui):"A1")} · 7 min`,done:unitToday,xp:30,u,ui});
   T.push({k:"game",ic:"game",col:"var(--pink)",t:g[1],s:"Con las palabras que ya viste · 3 min",done:S.g48day&&S.g48day[l]===t,xp:10,g:g[0]});
   return T}
@@ -11609,7 +11608,7 @@ function homeHTML(old){const l=S.lang,T=tasks(l),ui=curUnit(l),u=HARF[l].units[u
   const nDone=T.filter(x=>x.done).length,cur=T.findIndex(x=>!x.done),allDone=cur<0,gift=S.gift48&&S.gift48[l]===today();
   const lib=libItems(l).length;const lv=lvl();
   const greet=old.greet?old.greet.outerHTML:"";
-  const line=allDone?(gift?`¡Misión cumplida! Mañana seguimos con «${esc(u.t)}».`:"¡Lo lograste! Abre tu regalo."):cur===0&&T[0].k==="daily"?`Primero repasamos lo de ayer y luego vamos por «${esc(u.t)}».`:cur===1?`Ahora sí: «${esc(u.t)}». ${esc(u.goal||"")}`:`Último paso: una partida de ${T[2].t.toLowerCase()} con lo que aprendiste.`;
+  const ck=cur<0?"":T[cur].k;const line=allDone?(gift?`¡Misión cumplida! Mañana seguimos con «${esc(u.t)}».`:"¡Lo lograste! Abre tu regalo."):ck==="daily"?`Primero repasamos lo de ayer y luego vamos por «${esc(u.t)}».`:ck==="unit"?`Ahora sí: «${esc(u.t)}». ${esc(u.goal||"")}`:`Último paso: una partida de ${T[cur].t.toLowerCase()} con lo que aprendiste.`;
   const words=(u.v||[]).filter(w=>w&&w[0]&&!/\s/.test(w[0])||u.read).slice(0,3);
   const task=(x,i)=>{const isCur=i===cur;
     if(x.done)return `<div class="m48-t done"><span class="m48-ck">${ic("chk",16)}</span><b>${esc(x.t)}</b><small>+${x.xp} XP</small></div>`;
@@ -11623,10 +11622,9 @@ function homeHTML(old){const l=S.lang,T=tasks(l),ui=curUnit(l),u=HARF[l].units[u
      ${greet}<h1 class="m48-h1">${allDone?"Misión cumplida":`<small>Hoy aprendes</small>${esc(u.t)}`}</h1>
      <div class="m48-bub"><b>${esc(NM())}</b>${line}</div>
      <button class="m48-mz" data-h48="comp" aria-label="Tu compañero">${body()}<span class="m48-lv">Nv ${lv.n}</span></button></section>
-   <div class="m48-prog"><span><b class="m48-k">${nDone} de 3${allDone?"":" · faltan "+T.filter(x=>!x.done).reduce((a,x)=>a+(x.k==="unit"?7:x.k==="daily"?5:3),0)+" min"}</b><span class="m48-seg">${T.map(x=>`<i class="${x.done?"ok":""}"></i>`).join("")}</span></span>
+   <div class="m48-prog"><span><b class="m48-k">${nDone} de ${T.length}${allDone?"":" · faltan "+T.filter(x=>!x.done).reduce((a,x)=>a+(x.k==="unit"?7:x.k==="daily"?5:3),0)+" min"}</b><span class="m48-seg">${T.map(x=>`<i class="${x.done?"ok":""}"></i>`).join("")}</span></span>
      <button class="m48-gift ${allDone&&!gift?"ready":""} ${gift?"open":""}" data-h48="gift" aria-label="Regalo">${ic(gift?"star":"gift",26,gift)}</button></div>
    <div class="m48-ts">${T.map(task).join("")}</div>
-   ${langCards()}
    ${old.wod?`<div class="m48-sec"><h3>Palabra del día</h3></div>${old.wod}`:""}
    ${old.more?`<details class="m48-more"><summary>Más estadísticas</summary>${old.more}</details>`:""}
    <button class="h46-rem" data-h46="rem">${S.remind?`Recordatorio diario: ${esc(S.remind.t)} · cambiar`:"Ponte un recordatorio diario ›"}</button>
@@ -11735,7 +11733,7 @@ function compScreen(){const lv=lvl(),on=eq();
    <div class="m48-pg sm">${MZ_SPECIES.list.map((m,i)=>`<button class="m48-po ${i===av()?"on":""}" data-h48="pick" data-i="${i}"><span class="m48-pb">${MZ_SPECIES.build(m,"#111",{eq:[]}).replace('<svg class="mz"','<svg class="mz" width="100%" height="100%"')}</span><b>${m.name}</b></button>`).join("")}</div></div>`)}
 
 /* ---------- regalo del día ---------- */
-function gift(){const l=S.lang,T=tasks(l);if(T.some(x=>!x.done)){toast(`${NM()}: termina las 3 misiones y se abre el regalo.`);return}if(S.gift48&&S.gift48[l]===today()){toast("Ya abriste el regalo de hoy.");return}
+function gift(){const l=S.lang,T=tasks(l);if(T.some(x=>!x.done)){toast(`${NM()}: termina las misiones de hoy y se abre el regalo.`);return}if(S.gift48&&S.gift48[l]===today()){toast("Ya abriste el regalo de hoy.");return}
   S.gift48=S.gift48||{};S.gift48[l]=today();try{addXP(30);sfx("win");party()}catch(e){}save();render();toast("+30 XP · ¡misión cumplida!")}
 
 /* ---------- registro de actividad para la misión ---------- */
@@ -11862,6 +11860,32 @@ function rxShow(kind,combo){const av=(((S.profile&&S.profile.av)|0)%4+4)%4;
 function rxHide(){if(!rxEl)return;rxEl.classList.add("out");document.body.classList.remove("rx48on");setTimeout(()=>{if(rxEl&&rxEl.classList.contains("out")){rxEl.remove();rxEl=null}},250)}
 if(typeof answer==="function"){const _a=answer;answer=function(ok){const r=_a.apply(this,arguments);try{if(lesson&&!lesson.exam&&tab==="path"){lesson._c49=ok?(lesson._c49|0)+1:0;const c=lesson._c49;if(ok)setTimeout(()=>rxShow(c>=3&&c%3===0?"fire":"ok",c),60);else rxHide()}}catch(e){}return r}}
 const _r=render;render=function(){_r.apply(this,arguments);try{if(rxEl&&(!lesson||!lesson.ans||tab!=="path"))rxHide();const f=document.querySelector('.m48-co svg');if(f&&!f.dataset.rx){f.dataset.rx='no';f.dataset.rxt=performance.now()}}catch(e){}};
+})();
+</script>
+<script>/* ===== v50 · sonidos de acierto y error (suenan aunque el iPhone esté en silencio), cambiar de idioma lleva al inicio ===== */
+(function(){
+/* sonidos: se generan una vez como WAV y se reproducen con <audio>, que no respeta el botón de silencio */
+function wav(notes,dur,shape){const sr=22050,n=Math.floor(sr*dur),b=new ArrayBuffer(44+n*2),v=new DataView(b);
+  const w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};w(0,"RIFF");v.setUint32(4,36+n*2,true);w(8,"WAVEfmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,"data");v.setUint32(40,n*2,true);
+  for(let i=0;i<n;i++){const t=i/sr;let x=0;notes.forEach(([f,t0,d,a,f2])=>{if(t<t0||t>t0+d)return;const k=(t-t0)/d,env=Math.min(1,(t-t0)/.008)*Math.pow(1-k,shape==="no"?1.2:2.2),fr=f2?f+(f2-f)*k:f;
+    const ph=2*Math.PI*fr*(t-t0);x+=a*env*(shape==="no"?(Math.sin(ph)*.7+Math.sign(Math.sin(ph))*.18):(Math.sin(ph)+.25*Math.sin(2*ph)+.08*Math.sin(3*ph)))});
+    v.setInt16(44+i*2,Math.max(-1,Math.min(1,x))*30000,true)}
+  return URL.createObjectURL(new Blob([b],{type:"audio/wav"}))}
+const SND={};
+try{SND.ok=wav([[880,0,.16,.32],[1318.5,.09,.32,.34]],.45,"ok");
+  SND.no=wav([[220,0,.2,.34,180],[164.8,.14,.3,.34,130]],.46,"no");
+  SND.combo=wav([[784,0,.12,.28],[1046.5,.08,.14,.3],[1318.5,.16,.3,.32]],.5,"ok")}catch(e){}
+const pool={};
+function play(k){if(S.snd===false||!SND[k])return;try{let a=pool[k];if(!a){a=pool[k]=new Audio(SND[k]);a.preload="auto"}a.currentTime=0;a.volume=1;const p=a.play();if(p&&p.catch)p.catch(()=>{});if(typeof FX==="object")FX.last=Date.now()}catch(e){}}
+window.H50={play};
+/* desbloqueo en iPhone: el primer toque prepara los sonidos */
+let un=false;addEventListener("touchend",()=>{if(un)return;un=true;for(const k in SND){try{const a=pool[k]=pool[k]||new Audio(SND[k]);a.muted=true;const p=a.play();if(p&&p.then)p.then(()=>{a.pause();a.currentTime=0;a.muted=false}).catch(()=>{a.muted=false})}catch(e){}}},{capture:true,passive:true});
+if(typeof blip==="function"){blip=function(ok){const c=ok?((lesson&&lesson._c49)|0)+1:0;play(ok?(c>=3&&c%3===0?"combo":"ok"):"no");try{buzz(ok?12:[12,50,12])}catch(e){}}}
+/* cambiar de idioma: siempre al inicio (la clase pendiente queda guardada en «Seguir») */
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("button[data-lang]");if(!b||!HARF[b.dataset.lang])return;
+  setTimeout(()=>{try{if(typeof stopAuto==="function")stopAuto();lesson=null;review=null;tab="path";if(window.HM)HM.map=false;render();window.scrollTo(0,0)}catch(x){}},0)});
+/* hoja de idiomas: también las palabras aprendidas */
+if(typeof renderSheet==="function"){const _rs=renderSheet;renderSheet=function(){_rs.apply(this,arguments);try{if(sheet!=="lang")return;document.querySelectorAll('#sheet .lrow[data-lang]').forEach(b=>{const l=b.dataset.lang;if(b.querySelector(".l50"))return;const w=Object.keys(srs(l)).filter(k=>!/^[sgd]:/.test(k)).length;const sm=b.querySelector(".grow small");if(sm)sm.insertAdjacentHTML("beforeend",`<span class="l50"> · ${w} palabras</span>`)})}catch(e){}}}
 })();
 </script>
 <script>/* versión instalable (GitHub Pages): service worker y «guardar para usar sin internet» */
