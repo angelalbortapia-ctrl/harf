@@ -10163,7 +10163,7 @@ html.th-brut .mapl .lvb{background:var(--pink)!important;color:#111!important;bo
     if(tile&&du.length){const d=dailyInfo();tile.removeAttribute("data-tab");tile.dataset.lr="daily";tile.classList.toggle("lr-done",d.done);
       const n=tile.querySelector(".hm-di");if(n){n.classList.toggle("zero",d.done);n.innerHTML=d.done?CHK:String(d.n)}
       const sp=tile.querySelector("span");if(sp)sp.textContent=d.done?"Repaso listo":"Repaso de hoy"}
-    if(!cert&&du.length<2){h+=`<button class="lr-card alt" data-lr="place"><span class="lr-ic">A1</span><span class="lr-t"><b>¿Ya sabes algo de ${HARF[l].name.toLowerCase()}?</b><small>Examen de ubicación: si sacas 80&nbsp;% saltas al nivel A2</small></span><span class="lr-go">›</span></button>`}
+    if(false&&!cert&&du.length<2){h+=`<button class="lr-card alt" data-lr="place"><span class="lr-ic">A1</span><span class="lr-t"><b>¿Ya sabes algo de ${HARF[l].name.toLowerCase()}?</b><small>Examen de ubicación: si sacas 80&nbsp;% saltas al nivel A2</small></span><span class="lr-go">›</span></button>`}
     if(h)hero.insertAdjacentHTML("afterend",`<div class="lr-cards">${h}</div>`)}
   function coverBtn(){
     try{if(tab!=="path"||!lesson||lesson.syn)return;const s=lesson.steps[lesson.i];if(!s||s.k!=="intro")return;
@@ -11531,6 +11531,13 @@ if(typeof u3dName==="function"){const _u=u3dName;u3dName=function(lang,i,u){cons
 .m48root .hm-link{border:0;background:none;font-weight:800;color:#111;text-decoration:underline}
 
 body.m48-coaching #mzpeek{display:none!important}
+
+.m48-next{margin-top:14px;background:#fff;border:3px solid #111;border-radius:20px;box-shadow:5px 5px 0 #111;padding:14px;display:flex;flex-direction:column;gap:10px;text-align:left}
+.m48-nx{display:flex;align-items:center;gap:12px}.m48-nx .m48-cf{width:56px;height:56px}
+.m48-ask1{align-items:center;text-align:center}.m48-ask1 h2{font:800 26px/1.1 var(--fh);margin:6px 0 0}.m48-ask1 p{margin:0}
+.m48-map{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#fff;border:2.5px solid #111;border-radius:16px;box-shadow:3px 3px 0 #111;padding:10px 12px;margin:0 0 12px;color:#111}
+.m48-map span{flex:1}.m48-map b{display:block;font:800 15px var(--fh)}.m48-map small{font-size:12px;color:#5E5850}
+.m48-pc{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
 </style>
 <script>/* ===== v48 · tu compañero en todo: inicio «Misión del día», 4 idiomas, explica errores, libreta, charla, historia y crece contigo ===== */
 (function(){
@@ -11594,7 +11601,7 @@ function tasks(l){const t=today(),du=doneUnits(l),U=HARF[l].units,ui=curUnit(l),
   T.push({k:"unit",ic:"book",col:"var(--pop)",t:u.t,s:`Unidad ${ui+1} · ${u.lvl||((typeof lvlOf==="function")?lvlOf(l,ui):"A1")} · 7 min`,done:unitToday,xp:30,u,ui});
   T.push({k:"game",ic:"game",col:"var(--pink)",t:g[1],s:"Con las palabras que ya viste · 3 min",done:S.g48day&&S.g48day[l]===t,xp:10,g:g[0]});
   return T}
-function langCards(){const L=Object.keys(HARF);return `<div class="m48-sec"><h3>Tus 4 idiomas</h3><button class="hm-link" data-hm="map">Mapa del nivel</button></div><div class="m48-langs">${L.map(l=>{const p=prog(l),A1=STATIC[l],A2=(SYL&&SYL.A2?SYL.A2.length:8),tot=A1+A2;
+function langCards(){const L=Object.keys(HARF);return `<div class="m48-sec"><h3>Tus 4 idiomas</h3></div><div class="m48-langs">${L.map(l=>{const p=prog(l),A1=STATIC[l],A2=(SYL&&SYL.A2?SYL.A2.length:8),tot=A1+A2;
    let d=0;for(const i in p)if(p[i]&&p[i].done)d++;const words=Object.keys(srs(l)).filter(k=>!/^[sgd]:/.test(k)).length;const lv=typeof lvlNow==="function"?lvlNow(l):"A1";const pct=Math.min(100,Math.round(d/tot*100));
    return `<button class="m48-lang ${l===S.lang?"on":""}" ${l===S.lang?"":`data-lang="${l}"`}><span class="m48-lf">${typeof STAMP==="function"?STAMP((typeof GL!=="undefined"&&GL[l])||l,{sc:l,c:LCOL[l]}):""}</span>
     <span class="m48-li"><b>${esc(HARF[l].name)}</b><small>${lv} · ${d} de ${tot} unidades · ${words} palabras</small><i class="m48-bar"><i style="width:${pct}%;background:${LCOL[l]}"></i></i></span><em>${pct}%</em></button>`}).join("")}</div>`}
@@ -11611,7 +11618,6 @@ function homeHTML(old){const l=S.lang,T=tasks(l),ui=curUnit(l),u=HARF[l].units[u
       ${x.k==="unit"&&old.btn?old.btn.replace(/class="btn[^"]*"/,'class="btn wide m48-go"'):`<button class="btn wide m48-go" ${x.k==="daily"?'data-lr="daily"':x.k==="ear"?'data-mp="start"':`data-gm="play" data-g="${x.g}"`}>${x.k==="daily"?"Empezar el repaso":x.k==="ear"?"Entrenar":"Jugar"}</button>`}</div>`;
     return `<button class="m48-t next" ${x.k==="game"?`data-gm="play" data-g="${x.g}"`:x.k==="daily"?'data-lr="daily"':""}><span class="m48-ti sm" style="background:${x.col}">${ic(x.ic,20)}</span><span class="m48-tt"><b>${esc(x.t)}</b><small>${i>cur?"Después de lo anterior":esc(x.s)}</small></span>${ic("lock",18)}</button>`};
   return `<div class="m48">
-   ${old.place||""}
    ${!S.comp48?pickCard():""}
    <section class="m48-hero" style="--hc:${LCOL[l]}"><div class="m48-pat" aria-hidden="true">${esc(((HARF[l].units[0].v||[]).map(w=>w[0]).join("")+"").replace(/\s/g,"").slice(0,80).repeat(3))}</div>
      ${greet}<h1 class="m48-h1">${allDone?"Misión cumplida":`<small>Hoy aprendes</small>${esc(u.t)}`}</h1>
@@ -11620,15 +11626,6 @@ function homeHTML(old){const l=S.lang,T=tasks(l),ui=curUnit(l),u=HARF[l].units[u
    <div class="m48-prog"><span><b class="m48-k">${nDone} de 3${allDone?"":" · faltan "+T.filter(x=>!x.done).reduce((a,x)=>a+(x.k==="unit"?7:x.k==="daily"?5:3),0)+" min"}</b><span class="m48-seg">${T.map(x=>`<i class="${x.done?"ok":""}"></i>`).join("")}</span></span>
      <button class="m48-gift ${allDone&&!gift?"ready":""} ${gift?"open":""}" data-h48="gift" aria-label="Regalo">${ic(gift?"star":"gift",26,gift)}</button></div>
    <div class="m48-ts">${T.map(task).join("")}</div>
-   <div class="m48-sec"><h3>Practica a tu ritmo</h3></div>
-   <div class="m48-chips">
-    <button class="m48-c" data-h48="story" style="--c:#C9B6FF">${ic("story",20)}<span><b>Historia</b><small>de la unidad</small></span></button>
-    <button class="m48-c" data-h48="chat" style="--c:var(--pink)">${ic("chat",20)}<span><b>Charla</b><small>con ${esc(NM())}</small></span></button>
-    <button class="m48-c" data-h48="lib" style="--c:var(--yel)">${ic("note",20)}<span><b>Libreta</b><small>${lib?lib+" por dominar":"Sin pendientes"}</small></span></button>
-    <button class="m48-c" data-gm="open" style="--c:#FFC2DD">${ic("game",20)}<span><b>Juegos</b><small>5 juegos</small></span></button>
-    <button class="m48-c" data-h46="rp" style="--c:#B9F26B">${ic("mic",20)}<span><b>Juego de rol</b><small>Habla</small></span></button>
-    <button class="m48-c" data-mp="start" style="--c:#BDE3FF">${ic("ear",20)}<span><b>Oído</b><small>Pares de sonidos</small></span></button>
-   </div>
    ${langCards()}
    ${old.wod?`<div class="m48-sec"><h3>Palabra del día</h3></div>${old.wod}`:""}
    ${old.more?`<details class="m48-more"><summary>Más estadísticas</summary>${old.more}</details>`:""}
@@ -11637,7 +11634,7 @@ function homeHTML(old){const l=S.lang,T=tasks(l),ui=curUnit(l),u=HARF[l].units[u
 function home(){const root=document.querySelector("#view .hm");if(!root||root.dataset.m48)return;
   const q=s=>root.querySelector(s);const hb=q(".hm-hero button.btn")||q(".hm-hero button");
   const old={greet:q(".hm-greet"),btn:hb?hb.outerHTML:"",wod:q(".wod")?q(".wod").outerHTML:"",place:(document.querySelector('.lr-cards [data-lr="place"]')||{}).outerHTML||"",
-    more:[q(".hm-grid"),q(".hm-lvl")].filter(Boolean).map(e=>e.outerHTML).join("")};
+    more:[q(".hm-grid")].filter(Boolean).map(e=>e.outerHTML).join("")};
   const slot=q(".hm-mzslot");
   root.innerHTML=homeHTML(old);root.dataset.m48=1;root.classList.add("m48root");
   document.querySelectorAll(".lr-cards,.gm-entry").forEach(e=>{if(!root.contains(e))e.remove()});
@@ -11707,7 +11704,7 @@ function chatMic(){const C=H.ch,z=C.L[C.i];const b=ov.querySelector(".m48-mic");
     else{if(b)b.textContent=ev.err?"No te oí. Intenta otra vez.":"Casi. Intenta otra vez o toca la respuesta."}})}
 
 /* ---------- 6 · historia de la unidad: tu compañero es el protagonista ---------- */
-function stStart(){const l=S.lang,U=HARF[l].units,ui=curUnit(l);let i=ui;if(!(U[i].d&&U[i].d.l&&U[i].d.l.length>=4)){const du=doneUnits(l).filter(k=>U[k].d&&U[k].d.l&&U[k].d.l.length>=4);i=du.length?du[du.length-1]:U.findIndex(u=>u.d&&u.d.l&&u.d.l.length>=4)}
+function stStart(want){const l=S.lang,U=HARF[l].units,ui=want!=null&&U[want]?want:curUnit(l);let i=ui;if(!(U[i].d&&U[i].d.l&&U[i].d.l.length>=4)){const du=doneUnits(l).filter(k=>U[k].d&&U[k].d.l&&U[k].d.l.length>=4);i=du.length?du[du.length-1]:U.findIndex(u=>u.d&&u.d.l&&u.d.l.length>=4)}
   const u=U[i];if(!u){toast("Aún no hay historia.");return}const L=u.d.l;const hero=L[1]?L[1][0]:L[0][0];
   H.st={u,ui:i,L,hero,p:0,show:!S.lf,q:null,qs:null};stPage()}
 const nmOf=w=>w===H.st.hero?NM():w;
@@ -11745,15 +11742,39 @@ function gift(){const l=S.lang,T=tasks(l);if(T.some(x=>!x.done)){toast(`${NM()}:
 window.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest('[data-gm="play"],[data-mp="start"]');if(!b)return;
   if(b.dataset.gm){S.g48day=S.g48day||{};S.g48day[S.lang]=today();S.gp48=(S.gp48|0)+1}else{S.e48day=S.e48day||{};S.e48day[S.lang]=today()}save()},true);
 
+/* ---------- entre clases: la práctica llega sola al terminar cada parte ---------- */
+function between(){if(tab!=="path"||!lesson||lesson.syn||lesson.exam||lesson.review||lesson.warm||lesson.place)return;const s=lesson.steps[lesson.i];if(!s||s.k!=="wrap"||document.querySelector(".m48-next")||(lesson.verdict&&lesson.verdict.pass===false))return;
+  document.querySelectorAll(".gm-after").forEach(e=>e.remove());
+  const ui=lesson.u,pt=lesson.part|0,u=HARF[S.lang].units[ui],nl=libItems(S.lang).length;const g=GAMES[(ui+pt)%GAMES.length];
+  const A={game:{ic:"game",c:"var(--pink)",t:g[1],s:"Juega con las palabras que acabas de ver",a:`data-gm="play" data-g="${g[0]}"`},
+   story:{ic:"story",c:"#C9B6FF",t:"Historia de la unidad",s:`${NM()} vive la conversación que acabas de aprender`,a:`data-h48="story" data-u="${ui}"`},
+   chat:{ic:"chat",c:"var(--pink)",t:"Charla con "+NM(),s:"Contesta como en una conversación real",a:'data-h48="chat"'},
+   rol:{ic:"mic",c:"var(--lime)",t:"Juego de rol",s:"Di en voz alta las frases de un personaje",a:'data-h46="rp"'},
+   ear:{ic:"ear",c:"#BDE3FF",t:"Entrena el oído",s:"Sonidos que el español no tiene",a:'data-mp="start"'},
+   lib:{ic:"note",c:"var(--yel)",t:"Tu libreta",s:`${nl} cosas que te han costado`,a:'data-h48="lib"'}};
+  const seq=u&&u.read?["ear","game","story"]:["game","story",ui%2?"rol":"chat"];let k=seq[Math.min(pt,seq.length-1)];if(nl>=4&&pt===1)k="lib";
+  if(k==="story"&&!(u&&u.d&&u.d.l&&u.d.l.length>=4))k="game";const x=A[k];
+  const box=document.querySelector(".lr-can")||document.querySelector(".stage");if(!box)return;
+  box.insertAdjacentHTML(box.classList.contains("lr-can")?"afterend":"beforeend",`<div class="m48-next"><span class="m48-k">Entre clases · 3 min</span><div class="m48-nx"><span class="m48-cf">${charSVG(av())}</span><span class="m48-tt"><b>${esc(x.t)}</b><small>${esc(x.s)}</small></span></div><button class="btn wide m48-go" ${x.a}>Seguir con ${esc(x.t.toLowerCase())}</button></div>`)}
+function askPlace(){const l=S.lang;S.place48=S.place48||{};if(S.place48[l])return;if(doneUnits(l).length||Object.keys(prog(l)).length){S.place48[l]="auto";save();return}if(ov||document.getElementById("profov"))return;
+  overlay(`<div class="gm-b m48-ask1"><span class="m48-rb" style="width:150px;margin:20px auto 0">${body()}</span><h2>¿Ya sabes algo de ${esc(HARF[l].name.toLowerCase())}?</h2><p>${esc(NM())} quiere saber desde dónde empezar.</p>
+   <button class="btn wide" data-h48="pl0">No, empiezo desde cero</button><button class="btn sec wide" data-h48="pl1">Sí, quiero hacer el examen de ubicación</button><p class="gm-tip">Solo te lo pregunto una vez.</p></div>`)}
+function mapBtn(){if(tab!=="lib"||document.querySelector(".m48-map"))return;const seg=document.querySelector("#view .seg");if(seg)seg.insertAdjacentHTML("beforebegin",`<button class="m48-map" data-h48="map">${ic("book",18)}<span><b>Mapa del curso</b><small>Todas las unidades de tu nivel</small></span>${ic("chev",18)}</button>`)}
+function pracCards(){if(tab!=="lib"||typeof libTab!=="function"||libTab()!=="prac")return;const h=document.querySelector(".phome");if(!h||h.querySelector(".m48-pc"))return;
+  h.insertAdjacentHTML("afterbegin",`<div class="m48-pc">${[["story","Historia de la unidad",`${NM()} vive la conversación de tu unidad`,"#C9B6FF","story"],["chat","Charla con "+NM(),"Contesta como en una conversación real","var(--pink)","chat"],["note","Tu libreta",`${libItems(S.lang).length} cosas por dominar`,"var(--yel)","lib"]].map(([i,t,d,c,a])=>`<button class="m48-c" data-h48="${a}" style="--c:${c}">${ic(i,20)}<span><b>${esc(t)}</b><small>${esc(d)}</small></span></button>`).join("")}</div>`)}
+
 /* ---------- pintar ---------- */
-const _r=render;render=function(){_r.apply(this,arguments);try{if(tab==="path"&&!lesson&&!(window.HM&&HM.map))home();coach();decorProfile()}catch(e){console.warn("v48",e)}};
+const _r=render;render=function(){_r.apply(this,arguments);try{if(tab==="path"&&!lesson&&!(window.HM&&HM.map)){home();setTimeout(askPlace,300)}coach();between();decorProfile();mapBtn();pracCards()}catch(e){console.warn("v48",e)}};
 document.addEventListener("click",e=>{const b=e.target.closest("[data-h48]");if(!b)return;e.preventDefault();e.stopPropagation();const a=b.dataset.h48;
   if(a==="x")return closeOv();if(a==="pick"){setPick(+b.dataset.i);if(ov)compScreen();return}
+  if(a==="pl0"){S.place48=S.place48||{};S.place48[S.lang]="no";save();return closeOv()}
+  if(a==="pl1"){S.place48=S.place48||{};S.place48[S.lang]="exam";save();closeOv();try{H41.startPlacement()}catch(_){}return}
+  if(a==="map"){goTab("path");if(window.HM){HM.map=true;render();window.scrollTo(0,0)}return}
   if(a==="gift")return gift();if(a==="comp")return compScreen();
   if(a==="eq"){const on=eq(),k=b.dataset.k,i=on.indexOf(k);if(i>=0)on.splice(i,1);else{const at=(ACC.find(x=>x.k===k)||{}).at;ACC.filter(x=>x.at===at&&at!=="head").forEach(x=>{const j=on.indexOf(x.k);if(j>=0)on.splice(j,1)});if(k==="gorro"||k==="corona"||k==="audifonos")["gorro","corona","audifonos"].forEach(x=>{const j=on.indexOf(x);if(j>=0)on.splice(j,1)});on.push(k)}save();try{sfx("tap")}catch(_){}return compScreen()}
   if(a==="lib")return libScreen();if(a==="libgo")return libGo();
   if(a==="chat")return chatStart();if(a==="chop"&&H.ch)return chatPick(+b.dataset.k);if(a==="chmic"&&H.ch)return chatMic();
-  if(a==="story")return stStart();if(a==="stnext"&&H.st){H.st.p++;H.st.show=!S.lf;return stPage()}if(a==="strev"&&H.st){H.st.show=true;return stPage()}
+  if(a==="story")return stStart(b.dataset.u!=null?+b.dataset.u:(H.st&&H.st.ui));if(a==="stnext"&&H.st){H.st.p++;H.st.show=!S.lf;return stPage()}if(a==="strev"&&H.st){H.st.show=true;return stPage()}
   if(a==="stq"&&H.st){const T=H.st,q=T.qs[T.qi];if(q.o[+b.dataset.k]===q.z){T.ok+=T.bad==null?1:0;T.qi++;T.bad=null;try{sfx("ok")}catch(_){}}else{T.bad=+b.dataset.k;try{sfx("no")}catch(_){}}return stPage()}
 },true);
 document.addEventListener("click",e=>{const b=e.target.closest(".m48 [data-say],.h48 [data-say]");if(!b)return;e.preventDefault();e.stopPropagation();speak(b.dataset.say)},true);
