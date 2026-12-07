@@ -13789,6 +13789,21 @@ try{const _cm=courseMapHtml;courseMapHtml=function(){let h=_cm.apply(this,argume
 if(typeof u3dName==="function"){const _u=u3dName;u3dName=function(lang,i,u){if(u&&u.ic77)return u.ic77;return _u.apply(this,arguments)}}
 })();
 </script>
+<script>/* v78 · si sales de una lección a medias, al volver a entrar (¡Vamos!, Lo de hoy, el mapa o la tarjeta del día) sigues justo donde te quedaste */
+(function(){
+if(typeof startLesson!=="function")return;
+const _sl=startLesson;
+startLesson=function(ui){
+  try{const c=S.cur&&S.cur[S.lang];
+    if(typeof ui==="number"&&c&&c.u===ui&&Array.isArray(c.steps)&&c.i>0&&c.i<c.steps.length-1&&!c.exam&&!c.review&&!c.warm&&!c.syn){
+      try{if(typeof audPreload==="function")audPreload(S.lang,ui)}catch(_){}
+      tab="path";lesson=c;render();window.scrollTo(0,0);try{if(typeof autoAudio==="function")autoAudio()}catch(_){}
+      try{toast("Sigues donde te quedaste.")}catch(_){}
+      return}
+  }catch(e){}
+  return _sl.apply(this,arguments)};
+})();
+</script>
 <script>/* versión instalable (GitHub Pages): service worker y «guardar para usar sin internet» */
 (()=>{
   if(!("serviceWorker" in navigator)||(location.protocol!=="https:"&&location.hostname!=="localhost"))return;
