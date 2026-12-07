@@ -4172,7 +4172,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
 {const _hv=hasVoice;hasVoice=function(code){const l=String(code||"").slice(0,2);if(AUD.idx[l]&&Object.keys(AUD.idx[l]).length)return true;return _hv(code)};}
 /* Ajustes: explicar qué voz suena dónde */
 {const _vs=voiceSection;voiceSection=function(){const l=S.lang,n=AUD.idx[l]?Object.keys(AUD.idx[l]).length:0;
-  const top=n?`<p class="sgh">Voz grabada</p><div class="sbox"><div class="field"><div class="qual good">Incluida: ${n} audios de ${esc(L().name.toLowerCase())}</div></div><div class="field"><p class="muted" style="margin:0;font-size:14px;line-height:1.45">Las palabras, frases y diálogos del curso suenan con la misma voz en cualquier celular, sin instalar nada. La voz del dispositivo de abajo solo se usa en las unidades A2 en adelante y en el tutor.</p></div><div class="field"><p class="muted" style="margin:0;font-size:12px">Voces: Supertonic (Supertone) y MeloTTS (MyShell), licencia MIT. Íconos: Lucide (ISC). Repaso: ts-fsrs (MIT). Confeti: canvas-confetti (ISC). Sonidos de interfaz: websfx (MIT). Trazos: Hanzi Writer (MIT) con datos de Make Me a Hanzi (Arphic Public License). Cuentos: African Storybook y Global Storybooks (CC BY y CC BY-NC), con los créditos de cada uno al final del cuento. Lista HSK: complete-hsk-vocabulary (MIT). Pinyin de los cuentos: pinyin-pro (MIT). Voz de las palabras en chino: audio-cmn (grabaciones de Chen Wang y Yue Tan, CC BY-SA). Dibujos: Fluent Emoji (Microsoft, MIT) y banderas de Twemoji (CC BY 4.0). Efectos de sonido: Kenney (CC0). Voces de diálogos en chino: Kokoro (Apache 2.0). Animación: GSAP. Maullidos: grabaciones de dominio público (ESC-50 / Freesound).</p></div></div>`:"";
+  const top=n?`<p class="sgh">Voz grabada</p><div class="sbox"><div class="field"><div class="qual good">Incluida: ${n} audios de ${esc(L().name.toLowerCase())}</div></div><div class="field"><p class="muted" style="margin:0;font-size:14px;line-height:1.45">Las palabras, frases y diálogos del curso suenan con la misma voz en cualquier celular, sin instalar nada. La voz del dispositivo de abajo solo se usa en las unidades A2 en adelante y en el tutor.</p></div><div class="field"><p class="muted" style="margin:0;font-size:12px">Voces: Supertonic (Supertone) y MeloTTS (MyShell), licencia MIT. Íconos: Lucide (ISC). Repaso: ts-fsrs (MIT). Confeti: canvas-confetti (ISC). Sonidos de interfaz: websfx (MIT). Letra árabe de respaldo: Vazirmatn (OFL). Trazos: Hanzi Writer (MIT) con datos de Make Me a Hanzi (Arphic Public License). Cuentos: African Storybook y Global Storybooks (CC BY y CC BY-NC), con los créditos de cada uno al final del cuento. Lista HSK: complete-hsk-vocabulary (MIT). Pinyin de los cuentos: pinyin-pro (MIT). Voz de las palabras en chino: audio-cmn (grabaciones de Chen Wang y Yue Tan, CC BY-SA). Dibujos: Fluent Emoji (Microsoft, MIT) y banderas de Twemoji (CC BY 4.0). Efectos de sonido: Kenney (CC0). Voces de diálogos en chino: Kokoro (Apache 2.0). Animación: GSAP. Maullidos: grabaciones de dominio público (ESC-50 / Freesound).</p></div></div>`:"";
   let h=_vs.apply(this,arguments);if(n)h=h.replace('>Voz de ','>Voz del dispositivo · ').replace('Sin voz para este idioma en tu dispositivo','Tu dispositivo no tiene voz de este idioma (solo afecta A2+ y tutor)');return top+h}}
 </script>
 <div class="asst" id="asst" hidden></div>
@@ -11170,8 +11170,8 @@ function tf(){const P=pool();const st=G.st={g:"tf",P,score:0,combo:0,n:0,t:60,mi
     const c=$(".gm-tfc");c.classList.remove("in");void c.offsetWidth;c.classList.add("in");
     $(".gm-tfw").innerHTML=`${W(w)}${romOn()&&w.r?`<small>${esc(w.r)}</small>`:""}`;$(".gm-tfe").textContent=e.es}
   st.ans=v=>{const q=st.q;if(!q)return;const right=(v===1)===q.ok,c=$(".gm-tfc"),[x,y]=center(c);
-    if(right){st.n++;st.combo++;const pts=5+Math.min(st.combo,10);st.score+=pts;SND.hit(st.combo);floatTxt(x,y-40,"+"+pts);c.classList.add("good");setTimeout(()=>c.classList.remove("good"),200)}
-    else{st.combo=0;st.missed.push(q.w);SND.miss();st.end-=3000;floatTxt(x,y-40,"−3 s","bad");c.classList.add("bad");setTimeout(()=>c.classList.remove("bad"),300)}
+    if(right){st.n++;st.combo++;const pts=5+Math.min(st.combo,10);st.score+=pts;SND.hit(st.combo);{const [hx,hy]=center($(".gm-sc")||c);floatTxt(hx+34,hy+4,"+"+pts)}c.classList.add("good");setTimeout(()=>c.classList.remove("good"),200)}
+    else{st.combo=0;st.missed.push(q.w);SND.miss();st.end-=3000;{const [hx,hy]=center($(".gm-tm")||c);floatTxt(hx-30,hy+4,"−3 s","bad")}c.classList.add("bad");setTimeout(()=>c.classList.remove("bad"),300)}
     $(".gm-sc").textContent=st.score;$(".gm-cb").textContent=st.combo>=3?`Racha ×${st.combo}`:"";next()};
   next();
 }
@@ -11232,7 +11232,7 @@ function cw(){const l=S.lang;let lay=null,ws_=[];
   const st=G.st={g:"cw",words,cellMap,R,C,sel:0,hints:0,t0:Date.now(),miss:new Set()};
   const lab={across:l==="ar"?"←":"→",down:"↓"};
   shell("Crucigrama",`<div class="gm-hud"><span>Resueltas <b class="gm-fd">0</b>/${words.length}</span><span class="gm-tm">0:00</span></div>
-    <div class="gm-cw ${l}" style="grid-template-columns:repeat(${C},1fr);max-width:${Math.min(100,C*11)}%">${Array.from({length:R*C},(_,i)=>{const c=cellMap[i];return c?`<button class="gm-cc" data-gm="cwc" data-i="${i}">${starts[i]?`<sup>${starts[i]}</sup>`:""}<b lang="${l}"></b></button>`:`<span class="gm-ce"></span>`}).join("")}</div>
+    <div class="gm-cw ${l}" style="grid-template-columns:repeat(${C},1fr);max-width:min(${Math.min(100,C*11)}%,calc(36vh * ${C} / ${R}),calc(36dvh * ${C} / ${R}))">${Array.from({length:R*C},(_,i)=>{const c=cellMap[i];return c?`<button class="gm-cc" data-gm="cwc" data-i="${i}">${starts[i]?`<sup>${starts[i]}</sup>`:""}<b lang="${l}"></b></button>`:`<span class="gm-ce"></span>`}).join("")}</div>
     <div class="gm-cq"></div><div class="gm-bank"></div>
     <div class="gm-clues sm">${words.map(w=>`<button class="gm-cl" data-gm="cwq" data-k="${w.k}"><b>${w.num}${lab[w.dir]}</b> ${esc(w.w.es)} <small>(${w.a.length})</small></button>`).join("")}</div>`,true);
   st.iv=setInterval(()=>{const s=(Date.now()-st.t0)/1000|0,e=$(".gm-tm");if(e)e.textContent=`${s/60|0}:${String(s%60).padStart(2,"0")}`},500);
@@ -13028,6 +13028,59 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
   hasVoice((ok,none)=>{if(ok)return;const nm=HARF[S.lang].name.toLowerCase();
     let p=b.parentElement.querySelector(".v70-vmsg");if(!p){p=document.createElement("p");p.className="sfoot v70-vmsg";b.after(p)}
     p.innerHTML=none?`Este navegador no tiene voz del sistema. Las lecciones usan audio grabado, así que igual oyes todo.`:`Tu dispositivo no tiene voz de <b>${nm}</b> instalada. Las lecciones usan audio grabado, así que igual oyes todo. Para instalarla en iPhone: Ajustes → Accesibilidad → Contenido leído → Voces → ${HARF[S.lang].name}.`})},true);
+})();
+</script>
+<style>/* ===== v71 · árabe en etiquetas y tablas, crucigrama compacto, reiniciar avance ===== */
+/* Vazirmatn (OFL) solo para caracteres árabes: las fuentes de la app la usan de respaldo automático */
+@font-face{font-family:Vazirmatn;src:url(fonts/vazirmatn-arabic-400-normal.woff2) format("woff2");font-weight:300 500;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}
+@font-face{font-family:Vazirmatn;src:url(fonts/vazirmatn-arabic-700-normal.woff2) format("woff2");font-weight:600 900;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}
+@font-face{font-family:SG;src:url(fonts/vazirmatn-arabic-400-normal.woff2) format("woff2");font-weight:300 500;unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:SG;src:url(fonts/vazirmatn-arabic-700-normal.woff2) format("woff2");font-weight:600 900;unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:BRIC;src:url(fonts/vazirmatn-arabic-700-normal.woff2) format("woff2");font-weight:600 900;unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+FB50-FDFF,U+FE70-FEFF}
+:root{--f-ar:"Noto Naskh Arabic","Geeza Pro","Noto Sans Arabic","Vazirmatn","Arabic Typesetting",serif}
+/* etiquetas amarillas, «La regla», «Así se arma» y «Para tenerlo a la mano» */
+:is(.gxr,.gxl,.gxli,.gxeq,.gxf,.gxex,.gxbb,.b53-tb,.b53-tip,.b53-c,.gpoint,.gxc,.tbl,.gtb,table) :is(b,strong,mark,em,i,span,td,th,p,div,small,button):not(.ar):not([lang="ar"]):not(.arin){font-family:SG,-apple-system,"Segoe UI",Roboto,"Noto Sans Arabic","Vazirmatn",sans-serif}
+:is(.gxr,.gxl,.gxli,.gxeq,.gxf,.gxex,.gxbb,.b53-tb,.b53-tip,.b53-c,.gpoint,.gxc,.tbl,.gtb,table) h2,:is(.gxr,.gxc) .gxrh{font-family:BRIC,SG,-apple-system,"Noto Sans Arabic","Vazirmatn",sans-serif}
+/* crucigrama: pistas en una fila deslizable para que todo quepa sin scroll */
+.gm-clues.sm{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.gm-clues.sm .gm-cl{flex:none}
+@media (max-height:760px){.gm-cq{padding:7px 10px;font-size:15px}.gm-cc b{font-size:clamp(12px,3.2vh,20px)}}
+/* contrarreloj: los puntos salen junto al marcador, no encima de la palabra */
+.gm-ft{z-index:5}
+/* reiniciar avance */
+.v71-reset{display:block;margin:14px auto 0;background:none;border:0;color:#B3261E;font:600 14px var(--f,inherit);text-decoration:underline;text-underline-offset:3px;padding:6px}
+.v71-box .warn{background:#FFE1DC;border:2.5px solid #111;border-radius:14px;padding:10px 12px;margin:0 0 14px;font-size:14px;line-height:20px}
+.v71-box input{width:100%;box-sizing:border-box;border:3px solid #111;border-radius:14px;padding:12px;font:700 17px var(--f,inherit);margin:0 0 12px;text-transform:uppercase}
+html body .v67-ov .v71-box button.opt.danger{background:#E5484D!important;color:#fff!important;justify-content:center}
+html body .v67-ov .v71-box button.opt.danger:disabled{opacity:.45}
+</style><script>/* ===== v71 · reiniciar avance con doble confirmación ===== */
+(function(){
+const KEEP=/^(profile|comp48|onboarded|lang|rom|snd|sv|uisfx|fs55|mzt|theme|th|goal|curV|mig\w*|bk58|inst58|frz70|rate|voice\w*)$/;
+function close(){document.querySelectorAll(".v71-ov").forEach(n=>n.remove())}
+function box(html){close();const o=document.createElement("div");o.className="v67-ov v71-ov";o.innerHTML=`<div class="v67-box v71-box" role="alertdialog" aria-modal="true">${html}</div>`;o.addEventListener("click",e=>{if(e.target===o)close()});document.body.appendChild(o);return o}
+function step1(){const u=Object.values(S.prog||{}).reduce((a,p)=>a+Object.values(p||{}).filter(x=>x&&x.done).length,0);
+  box(`<h3>¿Reiniciar tu avance?</h3><p>Se borran tus unidades terminadas (${u}), tus ${S.xp|0} XP, la racha, tu libreta y los repasos de todos los idiomas. Tu nombre, tu compañero y tus ajustes se quedan.</p>
+   <div class="warn">No se puede deshacer. Si crees que lo vas a querer de vuelta, guarda antes un respaldo.</div>
+   <button class="opt" data-v71="bk"><span><b>Guardar respaldo primero</b><small>Lo puedes restaurar cuando quieras</small></span></button>
+   <button class="opt danger" data-v71="s2"><span><b>Sí, quiero empezar de cero</b></span></button>
+   <button class="close" data-v71="x">Cancelar</button>`)}
+function step2(){const o=box(`<h3>Última confirmación</h3><p>Escribe <b>BORRAR</b> para confirmar que quieres eliminar todo tu avance.</p>
+   <input type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="BORRAR" aria-label="Escribe BORRAR">
+   <button class="opt danger" data-v71="go" disabled><span><b>Borrar mi avance</b></span></button>
+   <button class="close" data-v71="x">Cancelar</button>`);
+  const i=o.querySelector("input"),g=o.querySelector('[data-v71="go"]');i.addEventListener("input",()=>{g.disabled=i.value.trim().toUpperCase()!=="BORRAR"});setTimeout(()=>i.focus(),50)}
+function wipe(){const n={};for(const k in S)if(KEEP.test(k))n[k]=S[k];
+  Object.assign(n,{xp:0,streak:0,last:null,today:{d:null,xp:0},prog:{},srs:{},cur:{},frz:1,frz70:1,onboarded:true});
+  const raw=JSON.stringify(n);try{localStorage.setItem("harf-v2",raw)}catch(_){}
+  /* la copia de seguridad interna también, para que no «recupere» lo borrado */
+  const done=()=>location.reload();
+  try{const r=indexedDB.open("harf-bk",1);r.onupgradeneeded=()=>r.result.createObjectStore("s");r.onsuccess=()=>{try{const tx=r.result.transaction("s","readwrite");tx.objectStore("s").put(raw,"state");tx.oncomplete=done;tx.onerror=done}catch(_){done()}};r.onerror=done}catch(_){done()}
+  setTimeout(done,1500)}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-v71]");if(!b)return;e.preventDefault();e.stopPropagation();const a=b.dataset.v71;
+  if(a==="open")step1();else if(a==="x")close();else if(a==="s2")step2();else if(a==="go"&&!b.disabled)wipe();
+  else if(a==="bk"){close();const k=document.querySelector('#sheet [data-v58="bk"]');if(k)k.click()}},true);
+if(typeof renderSheet==="function"){const _rs=renderSheet;renderSheet=function(){const r=_rs.apply(this,arguments);try{if(sheet!=="settings")return r;const box=document.querySelector("#sheet .v58-set .sbox");
+  if(box&&!box.querySelector(".v71-reset"))box.insertAdjacentHTML("beforeend",`<button class="v71-reset" data-v71="open">Reiniciar avance</button>`)}catch(_){}return r}}
 })();
 </script>
 <script>/* versión instalable (GitHub Pages): service worker y «guardar para usar sin internet» */
