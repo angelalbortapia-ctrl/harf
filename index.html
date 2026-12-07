@@ -10294,7 +10294,58 @@ const L=[
  {k:"pug",name:"Moncho",word:"¡Guau!",col:{fur:"#EBCB9C",dk:"#D2AC76",lt:"#F8E4C3",belly:"#F8EAD3",mask:"#3B2D27",maskL:"#57453B",inner:"#3B2D27",nose:"#1B1310",ink:"#1A120F",brow:"#3B2D27",collar:"#A78BFA",tag:"#FACC15"}}
 ];
 const st=(d,c,w)=>`<path d="${d}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+
+/* Moncho (pug) con proporciones chibi: cabeza grande, cuerpo regordete, patitas cortas, ojos oscuros brillantes */
+function buildPug(sp){const c={fur:"#F3DEC0",dk:"#E5C79F",lt:"#FFF1DC",belly:"#FFF6E8",ear:"#3E3129",earL:"#57473C",muz:"#4A3B32",nose:"#1F1A17",eye:"#1F1A17",ln:"#292320",blush:"#F9A8D4",col:"#A78BFA",tag:"#FACC15"};
+  const O=`stroke="${c.ln}" stroke-width="1.5" stroke-linejoin="round"`,ey=106,ex=[88,132];
+  const tail=`<path d="M146 214c14-2 22-10 21-20c-1-8-9-10-13-5c-4 5 0 11 6 9" fill="none" stroke="${c.ln}" stroke-width="12" stroke-linecap="round"/><path d="M146 214c14-2 22-10 21-20c-1-8-9-10-13-5c-4 5 0 11 6 9" fill="none" stroke="${c.fur}" stroke-width="9" stroke-linecap="round"/>`;
+  const leg=x=>`<ellipse cx="${x}" cy="246" rx="16" ry="11.5" fill="${c.fur}" ${O}/><path d="M${x-7} 250q7 4 14 0" stroke="${c.dk}" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+  const arm=s=>{const x=110-s*30;return `<path d="M${x+s*2} 176c${-s*12} 6 ${-s*16} 18 ${-s*12} 28c3 6 10 6 13 0c2-6 2-14 ${s*3}-24z" fill="${c.fur}" ${O}/>`};
+  const body=`<path d="M64 212C64 178 84 160 110 160C136 160 156 178 156 212C156 238 136 250 110 250C84 250 64 238 64 212Z" fill="${c.fur}" ${O}/><path d="M156 212C156 238 136 250 110 250C132 244 146 230 147 206C148 190 143 176 135 166C148 176 156 192 156 212Z" fill="${c.dk}" opacity=".55"/><ellipse cx="110" cy="214" rx="26" ry="27" fill="${c.belly}"/>`;
+  const ear=s=>{const X=v=>110-s*v;return `<path d="M${X(30)} 58C${X(52)} 50 ${X(70)} 56 ${X(74)} 72C${X(76)} 86 ${X(68)} 96 ${X(60)} 94C${X(54)} 92 ${X(52)} 82 ${X(46)} 76C${X(40)} 70 ${X(34)} 66 ${X(30)} 58Z" fill="${c.ear}" ${O}/><path d="M${X(44)} 62C${X(56)} 60 ${X(64)} 66 ${X(66)} 76" stroke="${c.earL}" stroke-width="3" fill="none" stroke-linecap="round" class="in"/>`};
+  const head=`<ellipse cx="110" cy="104" rx="66" ry="58" fill="${c.fur}" ${O}/><path d="M176 104A66 58 0 0 1 110 162C146 152 166 132 168 100C169 86 165 72 158 62C170 72 176 88 176 104Z" fill="${c.dk}" opacity=".5" class="sh"/><ellipse cx="80" cy="64" rx="18" ry="7" transform="rotate(-18 80 64)" fill="${c.lt}" class="hl"/>
+    <path d="M100 68q10-4 20 0" stroke="${c.dk}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
+  const muz=`<ellipse cx="110" cy="128" rx="23" ry="16" fill="${c.muz}"/><ellipse cx="104" cy="122" rx="8" ry="3" fill="#fff" opacity=".08"/>`;
+  const nose=`<ellipse cx="110" cy="120" rx="6.5" ry="4.6" fill="${c.nose}"/><ellipse cx="108" cy="118.6" rx="2.2" ry="1.2" fill="#fff" opacity=".55"/>`;
+  const eye=x=>`<ellipse cx="${x}" cy="${ey}" rx="11.5" ry="13.5" fill="${c.eye}"/><circle cx="${x-4}" cy="${ey-5.5}" r="4.6" fill="#fff"/><circle cx="${x+4.2}" cy="${ey+5.2}" r="1.9" fill="#fff"/>`;
+  const arcs=f=>ex.map(f).join("");
+  const eyes=`<g class="mz-eyes ceye"><g class="mz-eyesO"><g class="mz-eyeL">${eye(ex[0])}</g><g class="mz-eyeR">${eye(ex[1])}</g></g>
+    <path class="mz-eyesHappy" d="${arcs(x=>`M${x-10} ${ey+4}q10-13 20 0`)}" stroke="${c.eye}" stroke-width="4.4" fill="none" stroke-linecap="round" opacity="0"/>
+    <path class="mz-eyesShut" d="${arcs(x=>`M${x-10} ${ey}q10 8 20 0`)}" stroke="${c.eye}" stroke-width="4" fill="none" stroke-linecap="round" opacity="0"/>
+    <g class="mz-eyesX" opacity="0" stroke="${c.eye}" stroke-width="4" stroke-linecap="round"><path d="${arcs(x=>`M${x-6} ${ey-6}l12 12M${x+6} ${ey-6}l-12 12`)}"/></g></g>`;
+  const brows=`<g class="mz-brows" stroke="${c.dk}" stroke-width="3" stroke-linecap="round" fill="none" opacity=".0"><path class="mz-browL" d="M82 86l12-2"/><path class="mz-browR" d="M138 86l-12-2"/></g>`;
+  const my=129,W="#FFF1DE",MD="#5A1F2B",TG="#FF8FA0";
+  const mouth=`<path class="mz-m-smile" d="M102 ${my}q4 4.6 8 0q4 4.6 8 0" fill="none" stroke="${W}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <g class="mz-m-open" opacity="0"><path d="M103 ${my-1}q7 11 14 0z" fill="${MD}"/><path d="M106 ${my+4}q4 3 8 0" fill="${TG}"/></g>
+    <g class="mz-m-big" opacity="0"><path d="M100 ${my-2}q10 17 20 0z" fill="${MD}"/><path d="M104 ${my+6}q6 5 12 0" fill="${TG}"/></g>
+    <path class="mz-m-sad" d="M103 ${my+5}q7-6 14 0" fill="none" stroke="${W}" stroke-width="2.4" stroke-linecap="round" opacity="0"/>
+    <ellipse class="mz-m-o" cx="110" cy="${my+2}" rx="3.6" ry="4.6" fill="${MD}" opacity="0"/>
+    <path class="mz-m-flat" d="M104 ${my+2}h12" stroke="${W}" stroke-width="2.4" stroke-linecap="round" opacity="0"/>`;
+  const collar=`<path d="M80 158Q110 174 140 158" stroke="${c.col}" stroke-width="8.5" fill="none" stroke-linecap="round"/><path d="M80 158Q110 174 140 158" stroke="${c.ln}" stroke-width="1.2" fill="none" opacity=".35"/><g class="mz-bell"><circle cx="110" cy="171" r="6.4" fill="${c.tag}" stroke="${c.ln}" stroke-width="1.5"/><path d="M107.6 171h4.8" stroke="${c.ln}" stroke-width="1.3" stroke-linecap="round"/></g>`;
+  return `<svg class="mz" viewBox="0 0 220 280" aria-hidden="true" overflow="visible">
+  <ellipse class="mz-shadow" cx="110" cy="262" rx="52" ry="8" fill="rgba(40,20,0,.12)"/>
+  <g class="mz-all">
+   <g class="mz-t1">${tail}<g class="mz-t2"><g class="mz-t3"></g></g></g>
+   <g class="mz-legL">${leg(88)}</g><g class="mz-legR">${leg(132)}</g>
+   <g class="mz-body">${body}</g>
+   <g class="mz-armL">${arm(1)}</g>
+   <g class="mz-collar">${collar}</g>
+   <g class="mz-head">
+     <g class="mz-earL">${ear(1)}</g><g class="mz-earR">${ear(-1)}</g>
+     ${head}${muz}
+     <g class="mz-blush" fill="${c.blush}" opacity=".55"><ellipse cx="72" cy="126" rx="10" ry="6"/><ellipse cx="148" cy="126" rx="10" ry="6"/></g>
+     ${brows}${eyes}${nose}
+     <g class="mz-mouth">${mouth}</g>
+     <g class="mz-whisk"></g>
+     <path class="mz-sweat" d="M166 64c3 4.6 5 7.6 5 10.2a5 5 0 0 1-10 0c0-2.6 2-5.6 5-10.2z" fill="#8FD2F7" opacity="0"/>
+     <g class="mz-anger" opacity="0" stroke="#E5483D" stroke-width="3" stroke-linecap="round"><path d="M152 52q4 4 0 8M160 50q-4 4 0 8"/></g>
+   </g>
+   <g class="mz-armR">${arm(-1)}</g>
+  </g>
+  <g class="mz-fx"></g>
+  </svg>`}
 function build(sp){
+  if(sp&&sp.k==="pug")return buildPug(sp);
   const c=sp.col,k=sp.k,owl=k==="buho",cam=k==="camello",pan=k==="panda",cat=k==="gato",bear=k==="oso",bun=k==="conejo",pug=k==="pug";
   const H=cam?{rx:52,ry:48,cy:94}:{rx:62,ry:54,cy:100};
   const ex=owl?[88,132]:[90,130],ey=cam?90:owl?98:100,er=owl?[17,18]:pan?[11,12.5]:pug?[15.5,17.5]:[14,16];
@@ -13385,6 +13436,71 @@ window.addEventListener("click",e=>{const t=e.target;if(!t.closest)return;
   const bk=t.closest(".h60-shelf .b1,.h60-shelf .b2,.h60-shelf .b3");if(bk){e.preventDefault();e.stopPropagation();try{window.H70&&H70.ui("open")}catch(_){}S.libTab="read";try{save()}catch(_){}goTab("lib");S.libTab="read";render();window.scrollTo(0,0);return}
   const lp=t.closest(".v73-lamp");if(lp){e.preventDefault();e.stopPropagation();const r=lp.closest(".h60-room");r.classList.toggle("v73-lampoff");try{window.H70&&H70.ui(r.classList.contains("v73-lampoff")?"deselect":"select")}catch(_){}}},true);
 if(typeof render==="function"){const _r=render;render=function(){const r=_r.apply(this,arguments);try{room()}catch(_){}return r}}
+setInterval(()=>{try{room()}catch(_){}},60000);
+})();
+</script>
+<style>/* ===== v74 · cuarto estilo cozy: formas redondas, sin líneas negras en el fondo, luz según la hora ===== */
+html body .h60-room{background:linear-gradient(#DDEFE5 0,#E6F4EC 61%,#F2DDBF 61%,#EED3AE 100%)!important;border:1.5px solid #111!important;border-radius:22px!important;box-shadow:3px 3px 0 #111!important;overflow:hidden}
+html body .h60-room.m-sad{background:linear-gradient(#D6E2E3 0,#DFEAEA 61%,#E8D7BF 61%,#E2CCAE 100%)!important}
+/* zócalo suave y sombra del piso */
+.v74-base{position:absolute;left:0;right:0;top:61%;height:10px;background:#F7E8D2;box-shadow:0 3px 0 rgba(160,110,60,.12);z-index:0}
+.v74-floor{position:absolute;left:0;right:0;bottom:0;height:39%;background:repeating-linear-gradient(90deg,transparent 0 58px,rgba(150,100,55,.07) 58px 60px);z-index:0;pointer-events:none}
+/* ventana circular grande con marco blanco */
+html body .h60-room .h60-win{left:22px!important;top:88px!important;width:92px!important;height:92px!important;border:7px solid #fff!important;border-radius:50%!important;box-shadow:0 3px 0 rgba(90,120,100,.18),inset 0 0 0 1px rgba(0,0,0,.04)!important;z-index:1}
+html body .h60-room .h60-win:before{width:4px!important;margin-left:-2px!important;background:#fff!important}
+html body .h60-room .h60-win:after{height:4px!important;margin-top:-2px!important;background:#fff!important}
+html body .h60-room .h60-win i{border:0!important;width:20px!important;height:20px!important;right:12px!important;top:12px!important;box-shadow:0 0 0 5px rgba(255,214,90,.35)}
+html body .h60-room.v73-night .h60-win i{box-shadow:inset -6px -2px 0 0 #D8D1AE,0 0 0 6px rgba(255,246,214,.12)!important}
+.v74-sill{position:absolute;left:16px;top:176px;width:104px;height:9px;border-radius:9px;background:#fff;box-shadow:0 2px 0 rgba(90,120,100,.15);z-index:1}
+/* puerta arqueada */
+.v74-door{position:absolute;right:16px;top:84px;width:64px;height:138px;border-radius:32px 32px 8px 8px;background:#F2B190;box-shadow:inset -6px 0 0 rgba(170,90,60,.18),0 3px 0 rgba(150,80,50,.15);z-index:1}
+.v74-door:before{content:"";position:absolute;left:10px;right:10px;top:12px;height:54px;border-radius:22px 22px 6px 6px;background:#F7C7AC}
+.v74-door:after{content:"";position:absolute;left:10px;right:10px;bottom:14px;height:44px;border-radius:6px;background:#F7C7AC}
+.v74-knob{position:absolute;right:23px;top:158px;width:9px;height:9px;border-radius:50%;background:#FFE08A;box-shadow:0 1px 0 rgba(140,90,20,.35);z-index:2}
+/* camita mullida en la esquina */
+.v74-bed{position:absolute;left:10px;bottom:10px;width:116px;height:50px;z-index:1;pointer-events:none}
+.v74-bed:before{content:"";position:absolute;inset:0;border-radius:28px;background:#C7B6F3;box-shadow:inset 0 -8px 0 rgba(90,60,170,.14),0 3px 0 rgba(90,60,170,.12)}
+.v74-bed:after{content:"";position:absolute;left:12px;right:12px;top:7px;height:24px;border-radius:16px;background:#E4DAFB}
+.v74-pillow{position:absolute;left:18px;bottom:44px;width:44px;height:22px;border-radius:14px;background:#FFF6E8;box-shadow:0 2px 0 rgba(150,110,60,.15);z-index:1;transform:rotate(-6deg)}
+/* tapete redondo suave */
+html body .h60-room .h60-rug{border:0!important;background:radial-gradient(ellipse at center,#FFC9D9 0 55%,#FFB5CB 56% 100%)!important;opacity:.9;width:200px!important;margin-left:-100px!important;height:34px!important;bottom:16px!important;box-shadow:none!important}
+/* mueble bajo redondeado con libros y taza (siguen siendo tocables) */
+html body .h60-room .h60-shelf{right:auto!important;left:14px!important;top:206px!important;bottom:auto!important;width:96px!important;height:34px!important;border:0!important;border-radius:14px!important;background:#E7C29A!important;box-shadow:inset 0 -6px 0 rgba(150,90,40,.16),0 3px 0 rgba(150,90,40,.15)!important;z-index:2}
+html body .h60-room .h60-shelf span{border:0!important;bottom:calc(100% - 1px)!important;box-shadow:inset -3px 0 0 rgba(0,0,0,.08)}
+html body .h60-room .h60-shelf .b1{left:8px!important;width:13px!important;height:30px!important;border-radius:4px!important;background:#F08DA6!important}
+html body .h60-room .h60-shelf .b2{left:22px!important;width:13px!important;height:25px!important;border-radius:4px!important;background:#8CB8F5!important}
+html body .h60-room .h60-shelf .b3{left:36px!important;width:11px!important;height:33px!important;border-radius:4px!important;background:#A8DB8A!important;transform:rotate(6deg);transform-origin:bottom left}
+html body .h60-room .h60-shelf .cup{left:60px!important;width:24px!important;height:19px!important;border-radius:4px 4px 11px 11px!important;background:#fff!important;box-shadow:inset 0 -4px 0 rgba(0,0,0,.06)!important}
+html body .h60-room .h60-shelf .cup:after{content:"";position:absolute;right:-7px;top:4px;width:7px;height:9px;border:2.5px solid #fff;border-left:0;border-radius:0 6px 6px 0}
+/* lámpara colgante (es la misma lámpara: se toca para prender o apagar) */
+html body .h60-room .v73-lamp.v74-pend{display:block!important;left:auto!important;right:92px!important;top:30px!important;width:44px!important;height:118px!important;z-index:3}
+.v74-pend svg{width:100%;height:100%;overflow:visible}
+html body .h60-room .v73-glow{display:none;right:4px!important;left:auto!important;top:24px!important;z-index:3!important;width:220px!important;height:220px!important;background:radial-gradient(circle,rgba(255,214,130,.85),rgba(255,196,100,.32) 38%,transparent 70%)!important;mix-blend-mode:screen}
+html body .h60-room.v73-night .v73-glow,html body .h60-room.v73-dusk .v73-glow{display:block}
+html body .h60-room.v73-dusk .v73-glow{opacity:.55}
+html body .h60-room.v73-lampoff .v73-glow{display:none!important}
+.v74-pend .bulb{transition:fill .3s}
+html body .h60-room.v73-night .v74-pend .bulb,html body .h60-room.v73-dusk .v74-pend .bulb{fill:#FFE7A0}
+html body .h60-room.v73-lampoff .v74-pend .bulb{fill:#F1EDE4!important}
+/* luz por hora: día claro, atardecer cálido, noche azul profundo */
+html body .h60-room:after{z-index:2!important}
+html body .h60-room.v73-dusk:after{background:linear-gradient(rgba(255,170,90,.16),rgba(255,120,80,.10))!important}
+html body .h60-room.v73-night:after{background:rgba(28,36,92,.40)!important}
+html body .h60-room.v73-night.v73-lampoff:after{background:rgba(18,24,70,.55)!important}
+html body .h60-room .h60-mz,html body .h60-room .h60-bub{z-index:5!important}
+html body .h60-room .v72-objs{z-index:4}
+</style><script>/* ===== v74 · cuarto cozy: puerta, camita, lámpara colgante y objetos reacomodados (sin tocar la lógica) ===== */
+(function(){
+const PEND='<svg viewBox="0 0 44 118" aria-hidden="true"><path d="M22 0v80" stroke="#8A7C70" stroke-width="2"/><path d="M6 100a16 16 0 0 1 32 0z" fill="#F6E7D2"/><path d="M6 100a16 16 0 0 1 32 0" fill="none" stroke="rgba(0,0,0,.12)" stroke-width="1"/><rect x="18" y="78" width="8" height="8" rx="2" fill="#C9B6A0"/><ellipse class="bulb" cx="22" cy="104" rx="7" ry="6" fill="#F1EDE4"/></svg>';
+const SPOT=[[66,86],[76,80],[86,86],[94,80],[71,92],[90,92],[58,80],[81,92]];
+function room(){const r=document.querySelector(".h60-room");if(!r)return;
+  if(!r.querySelector(".v74-base"))r.insertAdjacentHTML("afterbegin",'<span class="v74-base"></span><span class="v74-floor"></span><span class="v74-sill"></span><span class="v74-door"></span><span class="v74-knob"></span><span class="v74-bed"></span><span class="v74-pillow"></span>');
+  /* la lámpara de mesa pasa a ser colgante (misma clase, mismo toque para prender/apagar) */
+  const old=r.querySelector(".v73-lamp:not(.v74-pend)");if(old)old.remove();
+  if(!r.querySelector(".v74-pend"))r.insertAdjacentHTML("beforeend",`<button class="v73-lamp v74-pend" aria-label="Lámpara: prender o apagar">${PEND}</button>`);
+  /* objetos culturales: al piso de la derecha, lejos de la camita */
+  r.querySelectorAll(".v72-obj").forEach((o,i)=>{const p=SPOT[i%SPOT.length];if(o.dataset.s74==="1")return;o.dataset.s74="1";o.style.left=p[0]+"%";o.style.top=p[1]+"%"})}
+if(typeof render==="function"){const _r=render;render=function(){const x=_r.apply(this,arguments);try{room()}catch(_){}return x}}
 setInterval(()=>{try{room()}catch(_){}},60000);
 })();
 </script>
