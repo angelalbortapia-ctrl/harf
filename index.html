@@ -10291,18 +10291,19 @@ const L=[
  {k:"gato",name:"Pamuk",word:"¡Miau!",col:{fur:"#F7A24A",dk:"#DD7F2C",lt:"#FFC27A",belly:"#FFF0D8",inner:"#FF9EAD",nose:"#F2607A",ink:"#2A1A12",brow:"#B9611C"},tj:[[138,228],[160,224],[176,204]]},
  {k:"oso",name:"Moka",word:"¡Grrr!",col:{fur:"#A86B3C",dk:"#83512B",lt:"#C98C58",belly:"#F4DDBB",inner:"#E9B98C",nose:"#2A1A12",ink:"#2A1A12",brow:"#6A3F1F"}},
  {k:"panda",name:"Bao",word:"¡Mmm!",col:{fur:"#FFFFFF",dk:"#E1E4EB",lt:"#FFFFFF",belly:"#FFFFFF",blk:"#2D2F37",blkL:"#474A55",nose:"#2D2F37",ink:"#1A1B20",brow:"#2D2F37"}},
- {k:"conejo",name:"Mochi",word:"¡Hop!",col:{fur:"#EFE6DE",dk:"#D8C8BA",lt:"#FFFFFF",belly:"#FFFFFF",inner:"#FF9DB8",nose:"#F06A90",ink:"#2A1A12",brow:"#B48E7C"}}
+ {k:"pug",name:"Moncho",word:"¡Guau!",col:{fur:"#EBCB9C",dk:"#D2AC76",lt:"#F8E4C3",belly:"#F8EAD3",mask:"#3B2D27",maskL:"#57453B",inner:"#3B2D27",nose:"#1B1310",ink:"#1A120F",brow:"#3B2D27",collar:"#A78BFA",tag:"#FACC15"}}
 ];
 const st=(d,c,w)=>`<path d="${d}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
 function build(sp){
-  const c=sp.col,k=sp.k,owl=k==="buho",cam=k==="camello",pan=k==="panda",cat=k==="gato",bear=k==="oso",bun=k==="conejo";
+  const c=sp.col,k=sp.k,owl=k==="buho",cam=k==="camello",pan=k==="panda",cat=k==="gato",bear=k==="oso",bun=k==="conejo",pug=k==="pug";
   const H=cam?{rx:52,ry:48,cy:94}:{rx:62,ry:54,cy:100};
-  const ex=owl?[88,132]:[90,130],ey=cam?90:owl?98:100,er=owl?[17,18]:pan?[11,12.5]:[14,16];
+  const ex=owl?[88,132]:[90,130],ey=cam?90:owl?98:100,er=owl?[17,18]:pan?[11,12.5]:pug?[15.5,17.5]:[14,16];
   /* cola */
   let t1="",t2="",t3="";
   if(cat){t1=st("M138 228L160 224",c.fur,15);t2=st("M160 224L176 204",c.fur,14);t3=st("M176 204L174 180",c.fur,13)+st("M175 190L174 180",c.dk,13)}
   else if(cam){t1=st("M140 226L146 240",c.fur,7);t2=st("M146 240L150 252",c.fur,6);t3=`<ellipse cx="151" cy="256" rx="6" ry="8" fill="${c.dk}"/>`}
   else if(bun){t1=`<circle cx="148" cy="232" r="12" fill="#fff"/>`}
+  else if(pug){t1=st("M138 222q20-4 20-20q0-11-10-10q-8 1-6 9q2 5 7 3",c.fur,9)+st("M150 194q6 1 6 7",c.dk,4)}
   else if(bear){t1=`<circle cx="146" cy="232" r="10" fill="${c.dk}"/>`}
   else if(pan){t1=`<circle cx="146" cy="232" r="10" fill="${c.blk}"/>`}
   else{t1=`<path d="M134 230q14-4 26 2q-4 6-2 12q-12-2-24-14z" fill="${c.dk}"/>`}
@@ -10328,6 +10329,7 @@ function build(sp){
   /* orejas */
   let eL="",eR="";
   if(bun){const e=s=>{const x=110-s*26;return `<g transform="rotate(${-s*10} ${x} 60)"><ellipse cx="${x}" cy="22" rx="15" ry="40" fill="${c.fur}"/><ellipse class="in" cx="${x}" cy="26" rx="7.5" ry="30" fill="${c.inner}"/></g>`};eL=e(1);eR=e(-1)}
+  else if(pug){const e=s=>{const X=v=>110-s*v;return `<path d="M${X(22)} 52Q${X(60)} 40 ${X(70)} 60L${X(62)} 96Q${X(54)} 98 ${X(50)} 88Q${X(46)} 70 ${X(36)} 66Z" fill="${c.mask}"/><path d="M${X(32)} 56Q${X(56)} 50 ${X(62)} 64" stroke="${c.maskL}" stroke-width="3" fill="none" stroke-linecap="round" class="in"/>`};eL=e(1);eR=e(-1)}
   else if(bear){eL=`<circle cx="66" cy="60" r="19" fill="${c.fur}"/><circle class="in" cx="66" cy="60" r="10" fill="${c.inner}"/>`;eR=`<circle cx="154" cy="60" r="19" fill="${c.fur}"/><circle class="in" cx="154" cy="60" r="10" fill="${c.inner}"/>`}
   else if(cat){const e=s=>{const x=110-s*44;return `<path d="M${x-s*4} 82Q${x-s*10} 42 ${x+s*0} 34Q${x+s*16} 40 ${x+s*34} 60Z" fill="${c.fur}"/><path d="M${x+s*2} 70Q${x-s*2} 50 ${x+s*5} 45Q${x+s*14} 50 ${x+s*24} 61Z" fill="${c.inner}" class="in"/>`};eL=e(1);eR=e(-1)}
   else if(cam){eL=`<g transform="rotate(-28 64 70)"><ellipse cx="64" cy="70" rx="15" ry="8.5" fill="${c.fur}"/><ellipse cx="62" cy="70" rx="9" ry="4.5" fill="${c.dk}"/></g>`;eR=`<g transform="rotate(28 156 70)"><ellipse cx="156" cy="70" rx="15" ry="8.5" fill="${c.fur}"/><ellipse cx="158" cy="70" rx="9" ry="4.5" fill="${c.dk}"/></g>`}
@@ -10344,6 +10346,8 @@ function build(sp){
   else if(cam){face=`<path d="M96 52q2-16 12-12q6-12 14 0q12-4 8 12q-16-6-34 0z" fill="${c.dk}"/><ellipse cx="110" cy="126" rx="34" ry="25" fill="${c.belly}"/><path d="M80 120A34 25 0 0 0 140 136C126 146 98 146 82 132Z" fill="${c.lt}" opacity=".7"/>`;
     nose=st("M97 117q3 4 7 3M123 117q-3 4-7 3",c.nose,3.4)}
   else if(bun){face=`<ellipse cx="100" cy="123" rx="12" ry="9.5" fill="${c.belly}"/><ellipse cx="120" cy="123" rx="12" ry="9.5" fill="${c.belly}"/>`;nose=`<path d="M105 114.5q5-3 10 0q-2 5-5 6q-3-1-5-6z" fill="${c.nose}"/>`;whisk=st("M72 118h-14M73 125l-13 4M148 118h14M147 125l13 4",c.dk,2.2)}
+  else if(pug){face=st("M96 66q14-7 28 0M100 74q10-5 20 0",c.dk,3.4)+st("M104 82q6-3 12 0",c.dk,3)+`<path d="M80 118C80 100 94 94 110 94C126 94 140 100 140 118C140 136 126 142 110 142C94 142 80 136 80 118Z" fill="${c.mask}"/><path d="M90 104q20-10 40 0" stroke="${c.maskL}" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="96" cy="124" r="1.6" fill="${c.maskL}"/><circle cx="101" cy="129" r="1.6" fill="${c.maskL}"/><circle cx="124" cy="124" r="1.6" fill="${c.maskL}"/><circle cx="119" cy="129" r="1.6" fill="${c.maskL}"/>`;
+    nose=`<path d="M101 107q9-6 18 0q-2 8-9 9q-7-1-9-9z" fill="${c.nose}"/><ellipse cx="106.5" cy="108.5" rx="1.8" ry="1.2" fill="${c.maskL}"/><ellipse cx="113.5" cy="108.5" rx="1.8" ry="1.2" fill="${c.maskL}"/><ellipse cx="108" cy="105.6" rx="3" ry="1.2" fill="#fff" opacity=".35"/>`}
   else if(bear){face=`<ellipse cx="110" cy="123" rx="24" ry="17" fill="${c.belly}"/>`;nose=`<ellipse cx="110" cy="114" rx="8" ry="5.6" fill="${c.nose}"/><ellipse cx="107.6" cy="112.4" rx="2.4" ry="1.3" fill="#fff" opacity=".6"/>`}
   else if(pan){face=`<ellipse cx="90" cy="101" rx="17" ry="21" transform="rotate(28 90 101)" fill="${c.blk}"/><ellipse cx="130" cy="101" rx="17" ry="21" transform="rotate(-28 130 101)" fill="${c.blk}"/><ellipse cx="110" cy="124" rx="20" ry="14" fill="#F6F7FA"/>`;
     nose=`<ellipse cx="110" cy="117" rx="7.5" ry="5.2" fill="${c.nose}"/><ellipse cx="108" cy="115.6" rx="2.4" ry="1.3" fill="#fff" opacity=".5"/>`}
@@ -10369,7 +10373,7 @@ function build(sp){
     <path class="mz-m-sad" d="M100 ${my-8}Q110 ${my-11} 120 ${my-8}Q115 ${my+5} 110 ${my+6}Q105 ${my+5} 100 ${my-8}Z" fill="${d}" opacity="0"/>
     <g class="mz-m-o" opacity="0"><path d="M100 ${my-11}Q110 ${my-15} 120 ${my-11}L110 ${my-1}Z" fill="${b}"/><path d="M104 ${my+1}H116L110 ${my+7}Z" fill="${d}"/></g>
     <path class="mz-m-flat" d="M99 ${my-10}Q110 ${my-13} 121 ${my-10}L110 ${my+4}Z" fill="${b}" opacity="0"/>`}
-  else{const w=cam?1.35:1,x0=110-9.5*w,sc=cam?c.nose:c.ink;
+  else{const w=cam?1.35:1,x0=110-9.5*w,sc=cam?c.nose:pug?"#F4DFC0":c.ink;
     mouth=`<path class="mz-m-smile" d="M${x0} ${my}q${4.8*w} 6 ${9.5*w} 0q${4.8*w} 6 ${9.5*w} 0" fill="none" stroke="${sc}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
     <g class="mz-m-open" opacity="0"><path d="M101 ${my-1}q9 14 18 0z" fill="${MD}"/><path d="M105 ${my+5}q5 4 10 0" fill="${TG}"/></g>
     <g class="mz-m-big" opacity="0"><path d="M96 ${my-2}q14 22 28 0z" fill="${MD}"/><path d="M101 ${my+8}q9 7 18 0" fill="${TG}"/>${cat?`<path d="M100 ${my-2}l2.4 5l2.4-5zM115 ${my-2}l2.4 5l2.4-5z" fill="#fff"/>`:""}</g>
@@ -10384,7 +10388,7 @@ function build(sp){
    <g class="mz-legL">${leg(91)}</g><g class="mz-legR">${leg(129)}</g>
    <g class="mz-body">${body}</g>
    <g class="mz-armL">${aL}</g>
-   <g class="mz-collar"><g class="mz-bell"></g></g>
+   <g class="mz-collar">${pug?`<path d="M82 151Q110 167 138 151" stroke="${c.collar}" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M82 151Q110 167 138 151" stroke="#111" stroke-width="1.6" fill="none" opacity=".35"/><g class="mz-bell"><circle cx="110" cy="164" r="6.5" fill="${c.tag}" stroke="#111" stroke-width="1.6"/><path d="M107.5 164h5" stroke="#111" stroke-width="1.4" stroke-linecap="round"/></g>`:`<g class="mz-bell"></g>`}</g>
    <g class="mz-head">
      <g class="mz-earL">${eL}</g><g class="mz-earR">${eR}</g>
      ${head}${face}
@@ -11620,7 +11624,7 @@ const today=()=>dayStr();
 const av=()=>(((S.profile&&S.profile.av)|0)%4+4)%4;
 const SP=()=>MZ_SPECIES.list[av()]||MZ_SPECIES.list[0];
 const NM=()=>SP().name;
-const PERS=["Curioso y juguetón. Te reta con juegos.","Tranquilo y paciente. Nunca te apura.","Dulce y constante. Celebra cada racha.","Alegre y cariñosa. Siempre te echa porras."];
+const PERS=["Curioso y juguetón. Te reta con juegos.","Tranquilo y paciente. Nunca te apura.","Dulce y constante. Celebra cada racha.","Bromista y leal. Te echa porras y nunca se rinde."];
 const LCOL={tr:"#6EA8FF",ar:"#FFB347",zh:"#FF8A7A",en:"#5ED6B4",fr:"#9DB0FF"};
 const XIc='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 const IC={book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',rep:'<path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 21v-5h5"/>',game:'<rect x="2" y="7" width="20" height="11" rx="4"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="16" cy="11.5" r="1"/><circle cx="18" cy="14" r="1"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',ear:'<path d="M6 9a6 6 0 1 1 12 0c0 4-4 5-4 9a3 3 0 0 1-6 0"/><path d="M9 9a3 3 0 0 1 6 0"/>',read:'<path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2z"/><path d="M22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/>',chk:'<path d="M5 12l5 5 9-10"/>',lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',spk:'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6"/>',gift:'<rect x="3" y="8" width="18" height="13" rx="2"/><path d="M3 12h18M12 8v13M12 8S10 3 7.5 4 9 8 12 8zM12 8s2-5 4.5-4S15 8 12 8z"/>',note:'<path d="M5 3h11l3 3v15H5z"/><path d="M9 8h6M9 12h6M9 16h4"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>',star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',story:'<path d="M5 4h10l4 4v12H5z"/><path d="M8 13l2.5-3 2.5 3 1.5-1.5L17 15H8z"/>',chev:'<path d="M9 6l6 6-6 6"/>'};
@@ -11888,7 +11892,8 @@ const NS="http://www.w3.org/2000/svg";
 let ptr={x:-1,y:-1,t:0};
 addEventListener("pointermove",e=>{ptr={x:e.clientX,y:e.clientY,t:performance.now()}},{passive:true});
 addEventListener("pointerdown",e=>{ptr={x:e.clientX,y:e.clientY,t:performance.now()}},{passive:true});
-const talking=()=>{try{const e=typeof AUD==="object"&&AUD.el;if(e&&!e.paused&&!e.ended&&e.currentTime>0)return true;if(typeof speechSynthesis!=="undefined"&&speechSynthesis.speaking)return true}catch(x){}return false};
+addEventListener("touchmove",e=>{const t=e.touches&&e.touches[0];if(t)ptr={x:t.clientX,y:t.clientY,t:performance.now()}},{passive:true});
+const talking=()=>{try{if(window.H73&&H73.active())return true;const e=typeof AUD==="object"&&AUD.el;if(e&&!e.paused&&!e.ended&&e.currentTime>0)return true;if(typeof speechSynthesis!=="undefined"&&speechSynthesis.speaking)return true}catch(x){}return false};
 H.talking=talking;
 const sc=(cx,cy,sx,sy)=>`translate(${cx} ${cy}) scale(${sx} ${sy}) translate(${-cx} ${-cy})`;
 function star(x,y,r,o){let d="";for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,rr=i%2?r*.45:r;d+=(i?"L":"M")+(x+Math.cos(a)*rr).toFixed(1)+" "+(y+Math.sin(a)*rr).toFixed(1)}return `<path d="${d}Z" fill="#FFD43B" stroke="#111" stroke-width="2" opacity="${o.toFixed(2)}"/>`}
@@ -11912,8 +11917,10 @@ function frame(now){
     if(!RM){body=sc(110,243,1,1+.022*Math.sin(t*3.1));head=`translate(0 ${(1.6*Math.sin(t*3.1)).toFixed(2)})`}
     /* te sigue con la mirada */
     let dx=0,dy=0;const rc=svg.getBoundingClientRect();
-    if(now-ptr.t<4000&&ptr.x>=0){const cx=rc.left+rc.width/2,cy=rc.top+rc.height*.36;dx=Math.max(-3.5,Math.min(3.5,(ptr.x-cx)/40));dy=Math.max(-2.5,Math.min(2.5,(ptr.y-cy)/50))}
+    if(now-ptr.t<4000&&ptr.x>=0){const cx=rc.left+rc.width/2,cy=rc.top+rc.height*.36;dx=Math.max(-3,Math.min(3,(ptr.x-cx)/40));dy=Math.max(-2.5,Math.min(2.5,(ptr.y-cy)/50))}
     else if(!RM){dx=2.2*Math.sin(t*.7);dy=.8*Math.sin(t*1.1)}
+    /* suavizado: las pupilas se acercan poco a poco al objetivo */
+    c.ex=(c.ex||0)+(dx-(c.ex||0))*.18;c.ey=(c.ey||0)+(dy-(c.ey||0))*.18;dx=c.ex;dy=c.ey;
     eyes=`translate(${dx.toFixed(2)} ${dy.toFixed(2)})`;
     /* parpadeo */
     if(now>c.blink){if(now>c.blink+140){c.blink=now+2200+Math.random()*3200}else eyes=sc(110,100,1,.12)}
@@ -11922,7 +11929,7 @@ function frame(now){
     /* saludo de vez en cuando (solo en el inicio) */
     if(!RM&&!rx&&!tk&&svg.closest(".m48-mz")&&now>c.wave){const k=(now-c.wave)/1300;if(k>1)c.wave=now+12000+Math.random()*10000;else{armR=`rotate(${(-140+18*Math.sin(k*Math.PI*6)).toFixed(1)} 138 172)`;m="big";happy=true}}
     /* habla: boca al ritmo del audio y señala */
-    if(tk&&!rx&&(svg.closest(".m48-hero,.h48,.m48-co,.m48-nx,.rx48,.gm-hero,.rp-chat,.m48-msg")||svg.classList.contains("chr"))){const f=Math.floor(now/105)%4;m=["open","smile","o","big"][f];head=`rotate(${(4*Math.sin(now/260)).toFixed(1)} 110 150)`;if(svg.classList.contains("mz"))armR=`rotate(${(-95+8*Math.sin(now/140)).toFixed(1)} 138 172)`}
+    if(tk&&!rx&&(svg.closest(".m48-hero,.h48,.m48-co,.m48-nx,.rx48,.gm-hero,.rp-chat,.m48-msg,.h60-mz,.h60-amz,.b53-mm,.b53-mz,.gxh,.m48-rb,.v73-talk")||svg.classList.contains("chr"))){const lv=window.H73?H73.level():-1;if(lv>=0)m=lv>.62?"big":lv>.38?"open":lv>.16?"o":"smile";else{const f=Math.floor(now/105)%4;m=["open","smile","o","big"][f]}head=`rotate(${(4*Math.sin(now/260)).toFixed(1)} 110 150)`;if(svg.classList.contains("mz"))armR=`rotate(${(-95+8*Math.sin(now/140)).toFixed(1)} 138 172)`}
     /* caminar (mapa): piernas y brazos alternados, sin brincar */
     let lgL="",lgR="";
     if(svg.dataset.walk==="1"){const t=(now-(+svg.dataset.wt||0))/1000,p=t*Math.PI*2*1.6,s1=Math.sin(p),a1=Math.abs(s1),wd=+svg.dataset.wdir||0;
@@ -13271,6 +13278,114 @@ function deEmoji(){document.querySelectorAll(".hm-fl").forEach(e=>{if(/🔥/.tes
 
 if(typeof render==="function"){const _r=render;render=function(){const r=_r.apply(this,arguments);try{brand();home();bar();deEmoji()}catch(_){}return r}}
 brand();
+})();
+</script>
+<style>/* ===== v73 · toque elástico, frase, cuarto con día/noche, vapor y lámpara ===== */
+@keyframes v73sq{0%{transform:scale(1,1)}14%{transform:scale(1.18,.8)}32%{transform:scale(.88,1.14)}48%{transform:scale(1.07,.94)}64%{transform:scale(.97,1.03)}80%{transform:scale(1.01,.99)}100%{transform:scale(1,1)}}
+.h60-mz{transform-origin:50% 100%;-webkit-tap-highlight-color:transparent}
+.h60-mz.v73-sq{animation:v73sq .7s cubic-bezier(.28,.84,.42,1)}
+@keyframes v73pop{0%{transform:scale(.94)}60%{transform:scale(1.03)}100%{transform:scale(1)}}
+.h60-bub.v73-pop{animation:v73pop .32s ease-out}
+/* ventana según la hora */
+.h60-room .h60-win{transition:background .6s}
+.h60-room.v73-day .h60-win{background:linear-gradient(#7CC8FF,#BDE6FF)!important}
+.h60-room.v73-dawn .h60-win{background:linear-gradient(#9DB4F0,#FFD1A8)!important}
+.h60-room.v73-dusk .h60-win{background:linear-gradient(#FF9A62,#FFD27A 70%,#FFE9B0)!important}
+.h60-room.v73-dusk .h60-win i{top:auto!important;bottom:6px;background:#FF7A3D!important}
+.h60-room.v73-night .h60-win{background:linear-gradient(#141B3D,#2C3770)!important}
+.h60-room.v73-night .h60-win i{background:#FFF6D6!important;box-shadow:inset -6px -2px 0 0 #C9C29E}
+.v73-stars{position:absolute;inset:0;opacity:0;transition:opacity .6s;background:radial-gradient(1.5px 1.5px at 18% 30%,#fff 99%,transparent),radial-gradient(1.2px 1.2px at 40% 70%,#fff 99%,transparent),radial-gradient(1.6px 1.6px at 64% 22%,#fff 99%,transparent),radial-gradient(1px 1px at 30% 52%,#fff 99%,transparent),radial-gradient(1.3px 1.3px at 82% 66%,#fff 99%,transparent),radial-gradient(1px 1px at 12% 80%,#fff 99%,transparent)}
+.h60-room.v73-night .v73-stars{opacity:1;animation:v73tw 3s ease-in-out infinite}
+@keyframes v73tw{50%{opacity:.6}}
+/* noche: el cuarto se oscurece y la lamparita da luz cálida */
+.h60-room:after{content:"";position:absolute;inset:0;pointer-events:none;background:transparent;transition:background .6s;z-index:0}
+.h60-room.v73-night:after{background:rgba(22,26,64,.30)}
+.h60-room.v73-dusk:after{background:rgba(255,140,60,.10)}
+.v73-lamp{position:absolute;right:3px;top:119px;width:22px;height:31px;padding:0;border:0;background:none;z-index:3;cursor:pointer;display:none}
+.v73-lamp svg{width:100%;height:100%}
+.v73-glow{position:absolute;right:-70px;top:40px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,rgba(255,214,120,.55),rgba(255,200,90,.18) 45%,transparent 70%);pointer-events:none;z-index:1;display:none;mix-blend-mode:screen}
+.h60-room.v73-night .v73-lamp,.h60-room.v73-dusk .v73-lamp{display:block}
+.h60-room.v73-night .v73-glow{display:block}
+.h60-room.v73-lampoff .v73-glow{display:none}
+.h60-room.v73-lampoff .v73-lamp path:first-child{fill:#E5E7EB}
+.h60-room .h60-mz,.h60-room .h60-bub{z-index:4}
+/* objetos que se tocan */
+.h60-shelf{z-index:3}
+.h60-shelf .b1,.h60-shelf .b2,.h60-shelf .b3,.h60-shelf .cup{cursor:pointer;pointer-events:auto;transition:transform .15s}
+.h60-shelf .b1:active,.h60-shelf .b2:active,.h60-shelf .b3:active{transform:translateY(-4px) rotate(-6deg)}
+.h60-shelf .cup:active{transform:scale(.92)}
+.v73-steam{position:absolute;left:50%;bottom:100%;width:30px;height:34px;margin-left:-15px;pointer-events:none}
+.v73-steam i{position:absolute;bottom:0;width:6px;height:16px;border-radius:6px;background:rgba(255,255,255,.95);border:1.5px solid rgba(17,17,17,.35);animation:v73st 1.6s ease-out forwards}
+.v73-steam i:nth-child(1){left:3px}.v73-steam i:nth-child(2){left:12px;animation-delay:.18s}.v73-steam i:nth-child(3){left:21px;animation-delay:.36s}
+@keyframes v73st{0%{opacity:0;transform:translateY(4px) scaleY(.6)}25%{opacity:1}100%{opacity:0;transform:translateY(-26px) scaleY(1.2) translateX(3px)}}
+@media (prefers-reduced-motion:reduce){.h60-mz.v73-sq,.v73-steam i,.h60-room.v73-night .v73-stars{animation:none}}
+</style><script>/* ===== v73 · personajes vivos: lip-sync con los audios grabados, toque elástico, cuarto con día y noche ===== */
+(function(){
+const RM=()=>window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- 1 · lip-sync ----------
+   Se decodifica el mp3 que va a sonar (sin tocar el <audio>) y se saca su envolvente de volumen: 60 muestras por segundo.
+   Mientras suena, la boca sigue esa envolvente con el tiempo real del audio. Así el audio nunca se desvía por Web Audio
+   (en iPhone eso puede dejarlo mudo); si la decodificación falla, la boca usa la animación de habla de siempre. */
+const FPS=60,ENV=new Map(),MAX=60;let actx=null,cur=null;
+function ctx(){if(!actx){const C=window.AudioContext||window.webkitAudioContext;if(C)actx=new C()}return actx}
+function b64(u){const i=u.indexOf(",");const bin=atob(u.slice(i+1));const a=new Uint8Array(bin.length);for(let k=0;k<bin.length;k++)a[k]=bin.charCodeAt(k);return a.buffer}
+function key(src){return src.length+":"+src.slice(-48)}
+function envelope(src){const k=key(src);if(ENV.has(k))return ENV.get(k);
+  const p=(async()=>{const c=ctx();if(!c)throw 0;let buf;
+    if(src.startsWith("data:"))buf=b64(src);else{const r=await fetch(src);buf=await r.arrayBuffer()}
+    const ab=await new Promise((res,rej)=>{try{const q=c.decodeAudioData(buf,res,rej);if(q&&q.then)q.then(res,rej)}catch(e){rej(e)}});
+    const d=ab.getChannelData(0),step=Math.max(1,Math.floor(ab.sampleRate/FPS)),n=Math.ceil(d.length/step),out=new Float32Array(n);let mx=1e-4;
+    for(let i=0;i<n;i++){let s=0;const a=i*step,b=Math.min(d.length,a+step);for(let j=a;j<b;j+=2)s+=d[j]*d[j];const v=Math.sqrt(s/Math.max(1,(b-a)/2));out[i]=v;if(v>mx)mx=v}
+    for(let i=0;i<n;i++)out[i]=Math.min(1,out[i]/(mx*.85));return out})();
+  p.catch(()=>{});ENV.set(k,p);if(ENV.size>MAX)ENV.delete(ENV.keys().next().value);return p}
+const voice=el=>{const s=el&&(el.currentSrc||el.src)||"";return /^data:audio\/(mpeg|mp3)/.test(s)||/\.mp3(\?|$)/.test(s)};
+const _play=HTMLMediaElement.prototype.play;
+HTMLMediaElement.prototype.play=function(){try{if(voice(this)&&!this._u){const el=this,src=el.currentSrc||el.src;cur={el,env:null};envelope(src).then(e=>{if(cur&&cur.el===el)cur.env=e}).catch(()=>{})}}catch(_){}return _play.apply(this,arguments)};
+function active(){if(cur&&cur.el&&!cur.el.paused&&!cur.el.ended)return true;try{return !!(window.speechSynthesis&&speechSynthesis.speaking)}catch(_){return false}}
+let sm=0;
+function level(){if(!(cur&&cur.el&&!cur.el.paused&&!cur.el.ended))return -1;if(!cur.env)return -1;const i=Math.floor(cur.el.currentTime*FPS);const v=cur.env[Math.min(cur.env.length-1,Math.max(0,i))]||0;sm=sm+(v-sm)*.55;return sm}
+window.H73={active,level};
+/* sin animador (mascota animada apagada): la boca cambia directo */
+const MO=["smile","o","open","big"];
+function staticLips(){if(S.mzt!==false&&window.H49)return;const on=active(),lv=level();
+  document.querySelectorAll(".h60-mz svg.mz,.h60-amz svg.mz").forEach(svg=>{const k=!on?"smile":lv<0?MO[(Math.floor(performance.now()/110)%4)]:lv>.62?"big":lv>.38?"open":lv>.16?"o":"smile";
+    if(svg._m73===k)return;svg._m73=k;svg.querySelectorAll(".mz-mouth > [class^='mz-m-']").forEach(e=>e.setAttribute("opacity",e.getAttribute("class")==="mz-m-"+k?1:0))})}
+(function loop(){try{staticLips()}catch(_){}requestAnimationFrame(loop)})();
+
+/* ---------- 2 · tocar al compañero: rebote elástico, guiño, sonido y frase ---------- */
+const FACTS={
+ tr:["El turco se escribe con letras latinas desde 1928.","«Çay» (té) es la palabra más dicha en una casa turca. ¿Un vasito?","En turco la ı sin punto y la i con punto son letras distintas.","Estambul está en dos continentes a la vez: Europa y Asia."],
+ ar:["El árabe se lee de derecha a izquierda, pero los números van de izquierda a derecha.","Casi todas las palabras árabes salen de una raíz de 3 letras.","«Álgebra», «azúcar» y «almohada» vienen del árabe.","El árabe tiene 28 letras y casi nunca escribe las vocales cortas."],
+ en:["En inglés, «I» (yo) siempre va con mayúscula.","«Set» es una de las palabras con más significados del inglés.","El inglés no tiene academia que lo regule.","«Goodbye» viene de «God be with you»."],
+ zh:["En chino, «mā», «má», «mǎ» y «mà» son palabras distintas por el tono.","Con unos 1000 caracteres entiendes casi todo un periódico chino.","El chino no conjuga verbos: el tiempo lo dicen otras palabras.","«你好» (nǐ hǎo) significa literalmente «tú bien»."],
+ fr:["En francés muchas letras finales no suenan: «petit» se dice pe-tí.","El francés y el español comparten miles de palabras.","«Rendez-vous» y «menú» llegaron al español desde el francés.","En Quebec dicen «bonjour» también para despedirse."]};
+const HI=["¡Jajaja, me haces cosquillas!","¡Otra vez, otra vez!","¿Seguimos aprendiendo?","¡Eso me gustó!"];
+let fi=0;
+function say(text){const b=document.querySelector(".h60-bub");if(!b)return;const nm=b.querySelector("b");b.innerHTML=(nm?nm.outerHTML:"")+esc(text);b.classList.remove("v73-pop");void b.offsetWidth;b.classList.add("v73-pop")}
+function wink(svg){if(!svg)return;const g=svg.querySelector(".mz-eyeR");if(!g)return;const NS="http://www.w3.org/2000/svg";const p=document.createElementNS(NS,"path");p.setAttribute("d","M119 101q11 9 22 0");p.setAttribute("stroke","#1A120F");p.setAttribute("stroke-width","4.4");p.setAttribute("fill","none");p.setAttribute("stroke-linecap","round");p.setAttribute("class","v73-wink");
+  const eyes=svg.querySelector(".mz-eyes");(eyes||svg).appendChild(p);g.style.opacity="0";setTimeout(()=>{g.style.opacity="";p.remove()},520)}
+function poke(host){const svg=host.querySelector("svg.mz");if(!RM()){host.classList.remove("v73-sq");void host.offsetWidth;host.classList.add("v73-sq")}
+  wink(svg);try{window.H70&&H70.ui("reaction",{pitch:1.1+Math.random()*.25})}catch(_){}
+  if(svg){svg.dataset.rx="ok";svg.dataset.rxt=performance.now()}
+  const L=FACTS[S.lang]||FACTS.en,n=fi++;say(n%2?L[(n>>1)%L.length]:HI[(n>>1)%HI.length])}
+window.addEventListener("click",e=>{const h=e.target.closest&&e.target.closest(".h60-mz");if(!h)return;e.preventDefault();e.stopPropagation();poke(h)},true);
+
+/* ---------- 3 · cuarto: día, atardecer y noche + objetos que se tocan ---------- */
+function tod(){const h=new Date().getHours();return h>=7&&h<17?"day":h>=17&&h<20?"dusk":h>=5&&h<7?"dawn":"night"}
+function room(){const r=document.querySelector(".h60-room");if(!r)return;const t=tod();
+  if(r.dataset.t73!==t){["day","dusk","dawn","night"].forEach(x=>r.classList.toggle("v73-"+x,x===t));r.dataset.t73=t}
+  const w=r.querySelector(".h60-win");if(w&&!w.querySelector(".v73-stars"))w.insertAdjacentHTML("beforeend",'<span class="v73-stars"></span>');
+  if(!r.querySelector(".v73-lamp"))r.insertAdjacentHTML("beforeend",'<span class="v73-glow"></span><button class="v73-lamp" aria-label="Lámpara"><svg viewBox="0 0 40 56"><path d="M8 22L14 4h12l6 18z" fill="#FDE68A" stroke="#111" stroke-width="2" stroke-linejoin="round"/><path d="M20 22v24" stroke="#111" stroke-width="3"/><path d="M10 50h20l-3-5H13z" fill="#C98A52" stroke="#111" stroke-width="2" stroke-linejoin="round"/></svg></button>');
+  const sh=r.querySelector(".h60-shelf");if(sh&&!sh.dataset.t73){sh.dataset.t73=1;sh.querySelectorAll(".b1,.b2,.b3").forEach(b=>{b.setAttribute("role","button");b.setAttribute("aria-label","Ir a Lecturas")});const c=sh.querySelector(".cup");if(c){c.setAttribute("role","button");c.setAttribute("aria-label","Taza")}}}
+const CUP={tr:"Un çay recién hecho. Afiyet olsun!",ar:"Un té con hierbabuena. ¡Bil hana!",en:"A nice cup of tea. Cheers!",zh:"Un té verde calientito. 请喝茶!",fr:"Un café crème. Bon appétit !"};
+function steam(cup){const s=document.createElement("span");s.className="v73-steam";s.innerHTML="<i></i><i></i><i></i>";cup.appendChild(s);setTimeout(()=>s.remove(),1700)}
+window.addEventListener("click",e=>{const t=e.target;if(!t.closest)return;
+  const cup=t.closest(".h60-shelf .cup");if(cup){e.preventDefault();e.stopPropagation();steam(cup);try{window.H70&&H70.ui("pop")}catch(_){}say(CUP[S.lang]||CUP.en);return}
+  const bk=t.closest(".h60-shelf .b1,.h60-shelf .b2,.h60-shelf .b3");if(bk){e.preventDefault();e.stopPropagation();try{window.H70&&H70.ui("open")}catch(_){}S.libTab="read";try{save()}catch(_){}goTab("lib");S.libTab="read";render();window.scrollTo(0,0);return}
+  const lp=t.closest(".v73-lamp");if(lp){e.preventDefault();e.stopPropagation();const r=lp.closest(".h60-room");r.classList.toggle("v73-lampoff");try{window.H70&&H70.ui(r.classList.contains("v73-lampoff")?"deselect":"select")}catch(_){}}},true);
+if(typeof render==="function"){const _r=render;render=function(){const r=_r.apply(this,arguments);try{room()}catch(_){}return r}}
+setInterval(()=>{try{room()}catch(_){}},60000);
 })();
 </script>
 <script>/* versión instalable (GitHub Pages): service worker y «guardar para usar sin internet» */
