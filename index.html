@@ -4172,7 +4172,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
 {const _hv=hasVoice;hasVoice=function(code){const l=String(code||"").slice(0,2);if(AUD.idx[l]&&Object.keys(AUD.idx[l]).length)return true;return _hv(code)};}
 /* Ajustes: explicar qué voz suena dónde */
 {const _vs=voiceSection;voiceSection=function(){const l=S.lang,n=AUD.idx[l]?Object.keys(AUD.idx[l]).length:0;
-  const top=n?`<p class="sgh">Voz grabada</p><div class="sbox"><div class="field"><div class="qual good">Incluida: ${n} audios de ${esc(L().name.toLowerCase())}</div></div><div class="field"><p class="muted" style="margin:0;font-size:14px;line-height:1.45">Las palabras, frases y diálogos del curso suenan con la misma voz en cualquier celular, sin instalar nada. La voz del dispositivo de abajo solo se usa en las unidades A2 en adelante y en el tutor.</p></div><div class="field"><p class="muted" style="margin:0;font-size:12px">Voces: Supertonic (Supertone) y MeloTTS (MyShell), licencia MIT. Íconos: Lucide (ISC). Repaso: ts-fsrs (MIT). Confeti: canvas-confetti (ISC). Sonidos de interfaz: websfx (MIT). Letra árabe de respaldo: Vazirmatn (OFL). Trazos: Hanzi Writer (MIT) con datos de Make Me a Hanzi (Arphic Public License). Cuentos: African Storybook y Global Storybooks (CC BY y CC BY-NC), con los créditos de cada uno al final del cuento. Lista HSK: complete-hsk-vocabulary (MIT). Pinyin de los cuentos: pinyin-pro (MIT). Voz de las palabras en chino: audio-cmn (grabaciones de Chen Wang y Yue Tan, CC BY-SA). Dibujos: Fluent Emoji (Microsoft, MIT) y banderas de Twemoji (CC BY 4.0). Efectos de sonido: Kenney (CC0). Voces de diálogos en chino: Kokoro (Apache 2.0). Animación: GSAP. Maullidos: grabaciones de dominio público (ESC-50 / Freesound).</p></div></div>`:"";
+  const top=n?`<p class="sgh">Voz grabada</p><div class="sbox"><div class="field"><div class="qual good">Incluida: ${n} audios de ${esc(L().name.toLowerCase())}</div></div><div class="field"><p class="muted" style="margin:0;font-size:14px;line-height:1.45">Las palabras, frases y diálogos del curso suenan con la misma voz en cualquier celular, sin instalar nada. La voz del dispositivo de abajo solo se usa en las unidades A2 en adelante y en el tutor.</p></div><div class="field"><p class="muted" style="margin:0;font-size:12px">Voces: Supertonic (Supertone) y MeloTTS (MyShell), licencia MIT. Íconos: Lucide (ISC). Repaso: ts-fsrs (MIT). Confeti: canvas-confetti (ISC). Sonidos de interfaz: websfx (MIT). Letra árabe de respaldo: Vazirmatn (OFL). Tipografías: Plus Jakarta Sans e Inter (OFL). Trazos: Hanzi Writer (MIT) con datos de Make Me a Hanzi (Arphic Public License). Cuentos: African Storybook y Global Storybooks (CC BY y CC BY-NC), con los créditos de cada uno al final del cuento. Lista HSK: complete-hsk-vocabulary (MIT). Pinyin de los cuentos: pinyin-pro (MIT). Voz de las palabras en chino: audio-cmn (grabaciones de Chen Wang y Yue Tan, CC BY-SA). Dibujos: Fluent Emoji (Microsoft, MIT) y banderas de Twemoji (CC BY 4.0). Efectos de sonido: Kenney (CC0). Voces de diálogos en chino: Kokoro (Apache 2.0). Animación: GSAP. Maullidos: grabaciones de dominio público (ESC-50 / Freesound).</p></div></div>`:"";
   let h=_vs.apply(this,arguments);if(n)h=h.replace('>Voz de ','>Voz del dispositivo · ').replace('Sin voz para este idioma en tu dispositivo','Tu dispositivo no tiene voz de este idioma (solo afecta A2+ y tutor)');return top+h}}
 </script>
 <div class="asst" id="asst" hidden></div>
@@ -11945,6 +11945,11 @@ function frame(now){
       let lines="";for(let i=0;i<12;i++){const an=i*Math.PI/6;lines+=`<path d="M${(110+Math.cos(an)*95*k).toFixed(1)} ${(120+Math.sin(an)*105*k).toFixed(1)}L${(110+Math.cos(an)*(118*k+8)).toFixed(1)} ${(120+Math.sin(an)*(128*k+8)).toFixed(1)}" stroke="#111" stroke-width="3.5" stroke-linecap="round"/>`}
       let stars="";for(let i=0;i<5;i++){const an=-2.5+i*.5,d=40+tt*190;stars+=star(110+Math.cos(an)*d,96+Math.sin(an)*d,9,1).replace('stroke-width="2"','stroke-width="2.5"').replace('opacity="1.00"',`transform="rotate(${(tt*240+i*40).toFixed(0)} ${(110+Math.cos(an)*d).toFixed(1)} ${(96+Math.sin(an)*d).toFixed(1)})"`)}
       fx=`<g opacity="${op.toFixed(2)}">${lines}${stars}${burst(22,64,46*k,10,"#FFD43B",tt*.5,"¡BIEN!",21*k)}</g>`}
+    else if(rx==="cheer"&&age<2400){const tt=age/1000;
+      if(tt<.45){const k=Math.min(1,tt/.2);head=`translate(${(6*Math.sin(tt*22)*(1-tt/.45)).toFixed(1)} ${(4*k).toFixed(1)})`;m="sad";bL="rotate(-14 90 77)";bR="rotate(14 130 77)"}
+      else{const k=eob(Math.min(1,(tt-.45)/.3)),b=Math.sin((tt-.45)*9);happy=true;m="big";armR=`rotate(${(-100*k+8*b).toFixed(1)} 138 172)`;armL=`rotate(${(14).toFixed(0)} 82 172)`;
+        head=`translate(0 ${(3*b).toFixed(1)}) rotate(${(-4*k).toFixed(1)} 110 150)`;all=`translate(0 ${(-4*Math.abs(b)*k).toFixed(1)})`;bL="rotate(-6 90 77)";bR="rotate(6 130 77)";
+        const kk=eob(Math.min(1,(tt-.45)/.3)),op=Math.max(0,1-Math.max(0,tt-1.9)*2);fx=`<g opacity="${op.toFixed(2)}">${burst(26,64,48*kk,10,"#BBF7D0",tt*.4,"¡TÚ PUEDES!",15*kk)}</g>`}}
     else if(rx==="no"){const tt=age/1000,k=Math.min(1,tt/.35);head=`translate(${(7*Math.sin(tt*18)*Math.exp(-tt*2.4)).toFixed(1)} ${(7*k).toFixed(1)}) rotate(${(6*k).toFixed(1)} 110 150)`;all=sc(110,258,(1+.04*k).toFixed(3),(1-.05*k).toFixed(3));m="sad";bL="rotate(-18 90 77)";bR="rotate(18 130 77)";
       earR=`rotate(${(26*k).toFixed(1)} 154 70)`;
       const kk=eob(Math.min(1,tt/.3));fx=`${burst(24,66,42*kk,9,"#D5D9E0",-tt*.3,"¡UPS!",20*kk)}<path d="M168 70q8 8 0 16M178 64q10 12 0 24" stroke="#111" stroke-width="3.5" fill="none" stroke-linecap="round" opacity="${Math.min(1,tt*3).toFixed(2)}"/>`;
@@ -12621,7 +12626,7 @@ function asks(){if(!lesson||tab!=="path")return;const s=lesson.steps[lesson.i];i
   const op=st.querySelector(".opts");if(op){op.classList.add("h60-list");op.querySelectorAll(".opt").forEach((o,i)=>{if(!o.querySelector(".h60-n"))o.insertAdjacentHTML("afterbegin",`<span class="h60-n">${i+1}</span>`)})}}
 /* reacciones de Pamuk en la pregunta: feliz al acertar, triste al fallar, molesto si fallas dos seguidas */
 let wrongs=0;
-if(typeof answer==="function"){const _a=answer;answer=function(){const r=_a.apply(this,arguments);try{setTimeout(()=>{const sv=document.querySelector(".h60-amz svg");const ok=!!(lesson&&lesson._c49>0);if(ok)wrongs=0;else wrongs++;if(sv){sv.dataset.rx=ok?"ok":wrongs>=2?"angry":"no";sv.dataset.rxt=performance.now()}},30)}catch(e){}return r}}
+if(typeof answer==="function"){const _a=answer;answer=function(){const r=_a.apply(this,arguments);try{setTimeout(()=>{const sv=document.querySelector(".h60-amz svg");const ok=!!(lesson&&lesson._c49>0);if(ok)wrongs=0;else wrongs++;if(sv){sv.dataset.rx=ok?((typeof FX!=="undefined"&&FX.combo>=3)?"fire":"ok"):"cheer";sv.dataset.rxt=performance.now()}},30)}catch(e){}return r}}
 const _r=render;render=function(){_r.apply(this,arguments);try{if(tab==="path"&&!lesson&&!review){const hm=document.querySelector("#view .hm");if(hm)build(hm)}asks()}catch(e){console.warn("v60",e)}};
 window.H60={state};
 })();
@@ -13081,6 +13086,191 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
   else if(a==="bk"){close();const k=document.querySelector('#sheet [data-v58="bk"]');if(k)k.click()}},true);
 if(typeof renderSheet==="function"){const _rs=renderSheet;renderSheet=function(){const r=_rs.apply(this,arguments);try{if(sheet!=="settings")return r;const box=document.querySelector("#sheet .v58-set .sbox");
   if(box&&!box.querySelector(".v71-reset"))box.insertAdjacentHTML("beforeend",`<button class="v71-reset" data-v71="open">Reiniciar avance</button>`)}catch(_){}return r}}
+})();
+</script>
+<style>/* ===== v72 · Riddle UI + sticky notes + stickers (solo estilos) ===== */
+/* tipografías: Plus Jakarta Sans (títulos) e Inter (texto). El árabe cae siempre en Vazirmatn / Noto Sans Arabic */
+@font-face{font-family:"Plus Jakarta Sans";src:url(fonts/pjs-latin-600.woff2) format("woff2");font-weight:500 650;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Plus Jakarta Sans";src:url(fonts/pjs-latin-ext-600.woff2) format("woff2");font-weight:500 650;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Plus Jakarta Sans";src:url(fonts/pjs-latin-700.woff2) format("woff2");font-weight:651 750;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Plus Jakarta Sans";src:url(fonts/pjs-latin-ext-700.woff2) format("woff2");font-weight:651 750;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Plus Jakarta Sans";src:url(fonts/pjs-latin-800.woff2) format("woff2");font-weight:751 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Plus Jakarta Sans";src:url(fonts/pjs-latin-ext-800.woff2) format("woff2");font-weight:751 900;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Inter;src:url(fonts/inter-latin-400.woff2) format("woff2");font-weight:300 450;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Inter;src:url(fonts/inter-latin-ext-400.woff2) format("woff2");font-weight:300 450;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Inter;src:url(fonts/inter-latin-500.woff2) format("woff2");font-weight:451 550;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Inter;src:url(fonts/inter-latin-ext-500.woff2) format("woff2");font-weight:451 550;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Inter;src:url(fonts/inter-latin-600.woff2) format("woff2");font-weight:551 650;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Inter;src:url(fonts/inter-latin-ext-600.woff2) format("woff2");font-weight:551 650;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Inter;src:url(fonts/inter-latin-700.woff2) format("woff2");font-weight:651 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Inter;src:url(fonts/inter-latin-ext-700.woff2) format("woff2");font-weight:651 900;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+/* letras árabes dentro de textos con estas fuentes: Vazirmatn */
+@font-face{font-family:Inter;src:url(fonts/vazirmatn-arabic-400-normal.woff2) format("woff2");font-weight:300 550;unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Inter;src:url(fonts/vazirmatn-arabic-700-normal.woff2) format("woff2");font-weight:551 900;unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Plus Jakarta Sans";src:url(fonts/vazirmatn-arabic-700-normal.woff2) format("woff2");font-weight:500 900;unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+FB50-FDFF,U+FE70-FEFF}
+
+html.th-brut body[data-lang],html.th-brut body{
+  --page:#FFFFFF;--surface:#FFFFFF;--sunk:#F6F5FB;--hair:rgba(17,17,17,.12);
+  --f:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Arabic","Vazirmatn","Geeza Pro","PingFang SC","Noto Sans SC",sans-serif;
+  --fh:"Plus Jakarta Sans",Inter,-apple-system,"Noto Sans Arabic","Vazirmatn","Geeza Pro","PingFang SC","Noto Sans SC",sans-serif;
+  --bw:1.5px;--sh-card:3px 3px 0 #111;--sh-raised:4px 4px 0 #111;
+  --r-xs:8px;--r-sm:8px;--r-md:10px;--r-lg:10px;--r-xl:12px;--btnr:8px;
+  --violet:#A78BFA;--yel:#FDE047;
+}
+html.th-brut{background:#FFFFFF}
+html.th-brut body h1,html.th-brut body h2,html.th-brut body h3,html.th-brut .phead h1,html.th-brut .onb h1{font-family:var(--fh);letter-spacing:-.025em}
+/* texto en árabe: siempre con fuente árabe real */
+[lang="ar"],.ar,.arin,.gl.ar{font-family:"Noto Naskh Arabic","Noto Sans Arabic","Vazirmatn","Geeza Pro",serif}
+
+/* normalizador: bordes gruesos → 1.5px, esquinas → 10px (botones 8px), sombras → 3px */
+html.th-brut body .b72{border-width:1.5px!important}
+html.th-brut body .r72{border-radius:10px!important}
+html.th-brut body button.r72,html.th-brut body .btn.r72{border-radius:8px!important}
+html.th-brut body .s72{box-shadow:3px 3px 0 #111!important}
+
+/* botones: física Riddle */
+html.th-brut body .tact.tact{transition:transform 90ms ease-out,box-shadow 90ms ease-out!important;box-shadow:3px 3px 0 #111!important}
+@media (hover:hover) and (pointer:fine){html.th-brut body .tact.tact:not(:disabled):hover{transform:translate(-1px,-1px)}}
+html.th-brut body .tact.tact:not(:disabled):active,html.th-brut body .tact.tact.pressed{transform:translate(2px,2px)!important;box-shadow:1px 1px 0 #111!important}
+
+/* inputs: halo morado */
+html.th-brut input:not([type=range]):not([type=checkbox]):not([type=radio]),html.th-brut textarea,html.th-brut select{border:1.5px solid #111!important;border-radius:10px!important}
+html.th-brut input:focus,html.th-brut textarea:focus,html.th-brut select:focus{outline:none!important;box-shadow:0 0 0 3px rgba(167,139,250,.35)!important;border-color:#111!important}
+html.th-brut :focus-visible{outline:2px solid #A78BFA;outline-offset:2px}
+/* sliders nativos */
+html.th-brut input[type=range]{accent-color:#A78BFA}
+html.th-brut input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#fff;border:1.5px solid #111;margin-top:-6px}
+html.th-brut input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:99px;background:#EDE9FE;border:1.5px solid #111}
+
+/* barras de avance estilo slider */
+html.th-brut .segbar span{position:relative;overflow:visible!important;background:#F1EEFB!important;border:1.5px solid #111!important;border-radius:99px!important;height:10px!important}
+html.th-brut .segbar i{background:#A78BFA!important;border-radius:99px!important;position:relative;display:block;height:100%}
+html.th-brut .segbar i.v72-cur:after{content:"";position:absolute;right:-8px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:#fff;border:1.5px solid #111;box-shadow:1px 1px 0 #111}
+html.th-brut .v58-week .v58-bar,html.th-brut .v58-mb{background:#F1EEFB!important;border:1.5px solid #111!important;border-radius:99px!important;overflow:visible!important;position:relative}
+html.th-brut .v58-week .v58-bar i,html.th-brut .v58-mb i{background:#A78BFA!important;border-radius:99px!important;position:relative}
+html.th-brut .gm-bar i,html.th-brut .pqbar i{background:#A78BFA!important}
+
+/* encabezado de marca: «harf» en recuadro morado con tiradores de selección de Figma */
+.v72-brand{position:relative;display:inline-flex;align-items:center;height:28px;padding:0 9px;margin:0 10px 0 4px;background:#A78BFA;border:2px solid #111;font:800 17px/1 var(--fh);letter-spacing:-.03em;color:#111;flex:none;user-select:none}
+.v72-brand i{position:absolute;width:7px;height:7px;background:#fff;border:1.5px solid #111;box-sizing:border-box}
+.v72-brand i:nth-child(1){left:-4.5px;top:-4.5px}.v72-brand i:nth-child(2){right:-4.5px;top:-4.5px}.v72-brand i:nth-child(3){left:-4.5px;bottom:-4.5px}.v72-brand i:nth-child(4){right:-4.5px;bottom:-4.5px}
+html.th-brut header.top{background:#fff!important;box-shadow:0 1.5px 0 #111!important}
+html.th-brut body.onpath .top.solid{background:#fff!important}
+@media (max-width:400px){html.th-brut #lchip .lname,html.th-brut #lchip>span:not(.stamp){font-size:14px}}
+
+/* sticky notes */
+.v72-note{position:relative!important;border:1.5px solid #111!important;border-radius:10px!important;box-shadow:4px 4px 0 #111!important;overflow:visible!important;transition:transform .18s ease}
+.v72-note:before{content:"";position:absolute;left:50%;top:-11px;width:86px;height:22px;margin-left:-43px;background:rgba(255,255,255,.62);border:1px solid rgba(17,17,17,.18);transform:rotate(-2deg);box-shadow:0 1px 0 rgba(0,0,0,.05);z-index:2;pointer-events:none;
+  -webkit-mask:linear-gradient(90deg,transparent 0 3px,#000 3px calc(100% - 3px),transparent calc(100% - 3px)),repeating-linear-gradient(0deg,#000 0 3px,transparent 3px 5px);mask:linear-gradient(90deg,#000,#000)}
+.v72-note.n1{background:#FDE047!important;transform:rotate(-1deg)}
+.v72-note.n2{background:#67E8F9!important;transform:rotate(1deg)}
+.v72-note.n3{background:#BBF7D0!important;transform:rotate(-.8deg)}
+.v72-note.n4{background:#F3E8FF!important;transform:rotate(.9deg)}
+.v72-note .v58-day:not(.on) i,.v72-note .v58-day i{background:rgba(255,255,255,.75)}
+.v72-note .v58-frzbox,.v72-note .v58-frz{background:rgba(255,255,255,.7)!important}
+@media (hover:hover){.v72-note:hover{transform:rotate(0) translate(-1px,-1px)}}
+@media (prefers-reduced-motion:reduce){.v72-note{transform:none!important}}
+
+/* stickers troquelados */
+.v72-stks{display:flex;flex-wrap:wrap;gap:12px 10px;justify-content:center;margin:18px 0 6px}
+.v72-stk{display:inline-flex;align-items:center;gap:7px;padding:7px 13px 7px 9px;border:2px solid #111;border-radius:999px;box-shadow:0 0 0 2.5px #FFFFFF,3px 3px 0 1.5px #111;font:800 14px/1 var(--fh);letter-spacing:-.01em;color:#111;transition:transform .22s cubic-bezier(.34,1.56,.64,1);cursor:default}
+.v72-stk svg{width:18px;height:18px;flex:none}
+.v72-stk.c{background:#67E8F9;transform:rotate(-3deg)}
+.v72-stk.s{background:#FDBA74;transform:rotate(2deg)}
+.v72-stk.l{background:#C4B5FD;transform:rotate(-1.5deg)}
+.v72-stk.x{background:#BBF7D0;transform:rotate(2.5deg)}
+@media (hover:hover){.v72-stk:hover{transform:scale(1.08) rotate(3deg)}}
+.v72-stk:active{transform:scale(1.08) rotate(3deg)}
+
+/* barra sticky inferior */
+.v72-next{position:sticky;bottom:calc(var(--tabh,92px) + 14px);z-index:30;display:flex;align-items:center;gap:12px;margin:22px 0 4px;padding:10px 10px 10px 16px;background:#111;color:#fff;border-radius:12px;box-shadow:0 0 0 2.5px #fff,4px 4px 0 1.5px #111}
+.v72-next span{flex:1;min-width:0}
+.v72-next small{display:block;font:600 11px/1.3 var(--f);letter-spacing:.06em;text-transform:uppercase;color:#C4B5FD}
+.v72-next b{display:block;font:700 15px/1.3 var(--fh);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v72-next button{flex:none;display:inline-flex;align-items:center;gap:6px;background:#FACC15;color:#111;border:1.5px solid #fff;border-radius:8px;padding:10px 14px;font:800 15px/1 var(--fh);box-shadow:2px 2px 0 #fff;transition:transform 90ms,box-shadow 90ms}
+.v72-next button svg{width:16px;height:16px}
+.v72-next button:active{transform:translate(2px,2px);box-shadow:0 0 0 #fff}
+
+/* personajes: respiración suave (además del parpadeo y el idle animado) */
+@keyframes v72br{0%,100%{transform:scale(1,1)}50%{transform:scale(1.012,1.022)}}
+.h60-mz>svg,.h60-amz>svg,.m48-rb>svg,.b53-mm>svg{transform-origin:50% 96%;animation:v72br 3.6s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.h60-mz>svg,.h60-amz>svg,.m48-rb>svg,.b53-mm>svg{animation:none}}
+
+/* objetos culturales en el cuarto */
+.v72-objs{position:absolute;inset:0;pointer-events:none;z-index:1}
+.v72-obj{position:absolute;width:34px;height:34px;filter:drop-shadow(1.5px 1.5px 0 rgba(17,17,17,.25));animation:v72pop .5s cubic-bezier(.34,1.56,.64,1) both}
+.v72-obj svg{width:100%;height:100%}
+.v72-more{position:absolute;right:12px;bottom:12px;background:#fff;border:1.5px solid #111;border-radius:999px;padding:3px 8px;font:800 12px/1 var(--fh);box-shadow:2px 2px 0 #111;z-index:2}
+@keyframes v72pop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+
+.v72-next{transition:opacity .2s,transform .2s}.v72-next.off{opacity:0;transform:translateY(16px);pointer-events:none}
+</style><script>/* ===== v72 · Riddle UI: marca, normalizador de estilos, sticky notes, stickers, barra inferior, objetos del cuarto ===== */
+(function(){
+const IC={
+ pin:'<svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" fill="#fff"/><circle cx="12" cy="9.5" r="2.6"/></svg>',
+ fire:'<svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.2 1.2-3.6 2.3-4.6.2 1.6 1 2.6 2 2.9C10.8 8.6 11.2 5.6 12 3z" fill="#fff"/></svg>',
+ star:'<svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6-4.5-4.2 6.1-.7z" fill="#fff"/></svg>',
+ bolt:'<svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="#fff"/></svg>',
+ go:'<svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'};
+
+/* ---------- 1 · normalizador: lleva al sistema nuevo lo que traía bordes gruesos, esquinas muy redondas o sombras grandes ---------- */
+const DARK=c=>/rgb\(17, 17, 17\)|rgb\(0, 0, 0\)/.test(c);
+function norm(el){if(!(el instanceof HTMLElement)||el.dataset.n72||el.closest("svg"))return;el.dataset.n72=1;
+  const cs=getComputedStyle(el);const bw=parseFloat(cs.borderTopWidth)||0;
+  if(bw>=2.4&&bw<=4&&DARK(cs.borderTopColor)&&cs.borderTopStyle!=="dashed")el.classList.add("b72");
+  const r=parseFloat(cs.borderTopLeftRadius)||0;if(r>=12.5&&r<=30&&el.offsetHeight>34)el.classList.add("r72");
+  const bs=cs.boxShadow;if(bs&&/(?:^|, )rgb\(17, 17, 17\) ([4-6])px \1px 0px/.test(bs)&&!el.classList.contains("v72-note"))el.classList.add("s72")}
+function normAll(root){const r=root||document.getElementById("app")||document.body;if(r.nodeType!==1)return;norm(r);r.querySelectorAll("div,section,button,a,span,label,li,article,header,nav,p").forEach(norm)}
+let pend=new Set(),nq=0;
+new MutationObserver(ms=>{for(const m of ms)m.addedNodes.forEach(n=>{if(n.nodeType===1)pend.add(n)});if(!nq)nq=requestAnimationFrame(()=>{nq=0;const p=[...pend];pend.clear();try{p.forEach(n=>{if(n.isConnected)normAll(n)})}catch(_){}})}).observe(document.documentElement,{childList:true,subtree:true});
+
+/* ---------- 2 · marca en el encabezado ---------- */
+function brand(){const h=document.querySelector("header.top");if(!h||h.querySelector(".v72-brand"))return;const b=document.createElement("span");b.className="v72-brand";b.setAttribute("aria-label","Harf");b.innerHTML="harf<i></i><i></i><i></i><i></i>";h.insertBefore(b,h.firstChild)}
+
+/* ---------- 3 · inicio: notas, stickers, barra «siguiente» y objetos del cuarto ---------- */
+const NOTE=[[".v58-week","n1"],[".wod","n2"],[".v58-story","n4"],[".h46-rem","n3"],[".v58-tip","n3"]];
+function done(l){const p=prog(l);let n=0;for(const k in p)if(p[k]&&p[k].done)n++;return n}
+function city(l){try{const LM=(window.H54&&H54.LM&&H54.LM[l])||[];if(!LM.length)return (window.TOWN&&TOWN[l])||HARF[l].name;const U=HARF[l].units.length,d=done(l);return LM[Math.min(LM.length-1,Math.floor(d/Math.max(1,U)*LM.length))][0]}catch(_){return HARF[l].name}}
+function level(l){try{return typeof lvlNow==="function"?lvlNow(l):"A1"}catch(_){return "A1"}}
+function stickers(hm){if(hm.querySelector(".v72-stks"))return;const room=hm.querySelector(".h60-room");if(!room)return;const l=S.lang,st=S.streak|0;
+  const el=document.createElement("div");el.className="v72-stks";el.setAttribute("aria-label","Tus hitos");
+  el.innerHTML=`<span class="v72-stk c">${IC.pin}${esc(city(l))}</span><span class="v72-stk s">${IC.fire}${st} ${st===1?"día":"días"}</span><span class="v72-stk l">${IC.star}Nivel ${esc(level(l))}</span>`;
+  const note=hm.querySelector(".h60-note");(note||room).after(el)}
+function nextBar(hm){if(hm.querySelector(".v72-next"))return;let T=[];try{T=window.H48T?H48T(S.lang):[]}catch(_){}
+  const U=HARF[S.lang].units,p=prog(S.lang);let c=U.findIndex((u,k)=>!(p[k]&&p[k].done));if(c<0)c=U.length-1;const k=Math.min(2,((p[c]&&p[c].parts)||[]).filter(Boolean).length);
+  const now=T.find(t=>!t.done);let lab,txt,a;
+  if(now&&now.k==="daily"){lab="Repaso pendiente";txt="Repaso de hoy · 5 min";a='data-h60="daily"'}
+  else if(now&&now.k==="game"){lab="Te falta";txt="Una partida de "+String(now.t||"").toLowerCase();a=`data-gm="play" data-g="${now.g}"`}
+  else{lab=now?"Siguiente lección":"Sigue aprendiendo";txt=`${U[c].t} · parte ${k+1}`;a='data-h60="unit"'}
+  const el=document.createElement("div");el.className="v72-next";el.innerHTML=`<span><small>${lab}</small><b>${esc(txt)}</b></span><button ${a}>Ir ${IC.go}</button>`;hm.appendChild(el);
+  /* aparece cuando el botón principal ya no se ve, para no duplicarlo */
+  const go=hm.querySelector(".h60-go");if(go&&"IntersectionObserver" in window){el.classList.add("off");const io=new IntersectionObserver(es=>{es.forEach(x=>el.classList.toggle("off",x.isIntersecting||x.boundingClientRect.top>innerHeight))});io.observe(go)}}
+const OBJ={
+ tr:'<svg viewBox="0 0 40 40"><ellipse cx="20" cy="35" rx="13" ry="3.2" fill="#C9A227" stroke="#111" stroke-width="1.5"/><path d="M13 8h14c0 6-3 8-3 13s3 7 3 11H13c0-4 3-6 3-11s-3-7-3-13z" fill="#fff" stroke="#111" stroke-width="1.5" opacity=".9"/><path d="M14.5 14h11c-.6 2.5-1.8 4-1.8 7s1.6 5 2.3 9.5H14c.7-4.5 2.3-6.5 2.3-9.5s-1.2-4.5-1.8-7z" fill="#B3261E"/></svg>',
+ ar:'<svg viewBox="0 0 40 40"><path d="M20 2v4" stroke="#111" stroke-width="1.5"/><path d="M15 9l5-4 5 4z" fill="#C9A227" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 12h16l-2 16H14z" fill="#FDE68A" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/><path d="M20 12v16M16 12l1 16M24 12l-1 16" stroke="#B45309" stroke-width="1.2"/><path d="M13 28h14l-2 5H15z" fill="#C9A227" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/><circle cx="20" cy="20" r="3" fill="#FB923C" opacity=".8"/></svg>',
+ fr:'<svg viewBox="0 0 40 40"><path d="M5 26c2-9 8-14 15-14s13 5 15 14c-4 2-7 1-9-1-2 2-4 3-6 3s-4-1-6-3c-2 2-5 3-9 1z" fill="#F4B860" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/><path d="M14 15c1 4 1 7 0 11M20 13v14M26 15c-1 4-1 7 0 11" stroke="#B4691F" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>',
+ zh:'<svg viewBox="0 0 40 40"><path d="M20 2v5" stroke="#111" stroke-width="1.5"/><rect x="15" y="6" width="10" height="3" fill="#C9A227" stroke="#111" stroke-width="1.5"/><ellipse cx="20" cy="20" rx="12" ry="11" fill="#E0312A" stroke="#111" stroke-width="1.5"/><path d="M20 9v22M14 10.5c-2.5 5-2.5 14 0 19M26 10.5c2.5 5 2.5 14 0 19" stroke="#8F1D17" stroke-width="1.2" fill="none"/><rect x="15" y="30" width="10" height="3" fill="#C9A227" stroke="#111" stroke-width="1.5"/><path d="M18 33v4M20 33v5M22 33v4" stroke="#C9A227" stroke-width="1.5"/></svg>',
+ en:'<svg viewBox="0 0 40 40"><ellipse cx="19" cy="33" rx="15" ry="3.5" fill="#fff" stroke="#111" stroke-width="1.5"/><path d="M7 14h24v6a12 12 0 0 1-24 0z" fill="#fff" stroke="#111" stroke-width="1.5"/><path d="M31 16h2a4 4 0 0 1 0 8h-3" fill="none" stroke="#111" stroke-width="1.5"/><path d="M9 16h20" stroke="#8B5A2B" stroke-width="3"/><path d="M13 22q2 2 4 0t4 0" stroke="#4B3FB0" stroke-width="1.5" fill="none"/><path d="M15 8c-1 2 1 3 0 5M20 7c-1 2 1 3 0 5" stroke="#999" stroke-width="1.2" fill="none" stroke-linecap="round"/></svg>'};
+const SPOT=[[4,74],[16,82],[80,74],[90,82],[28,88],[66,88],[6,90],[86,90]];
+function objects(hm){const room=hm.querySelector(".h60-room");if(!room)return;const l=S.lang,n=done(l),key=l+":"+n;let box=room.querySelector(".v72-objs");
+  if(box&&box.dataset.k===key)return;if(box)box.remove();if(!n)return;
+  box=document.createElement("div");box.className="v72-objs";box.dataset.k=key;const svg=OBJ[l]||OBJ.en,show=Math.min(n,SPOT.length);
+  let h="";for(let i=0;i<show;i++){const [x,y]=SPOT[i];h+=`<span class="v72-obj" style="left:${x}%;top:${y}%;transform:translate(-50%,-100%) rotate(${(i%2?4:-4)}deg);animation-delay:${i*60}ms">${svg}</span>`}
+  if(n>show)h+=`<span class="v72-more" title="Objetos ganados">×${n}</span>`;
+  box.innerHTML=h;box.setAttribute("aria-label",`${n} ${n===1?"objeto ganado":"objetos ganados"} por unidades terminadas`);room.appendChild(box)}
+function home(){const hm=document.querySelector(".hm");if(!hm||lesson||tab!=="path")return;
+  for(const [sel,c] of NOTE){const e=hm.querySelector(sel);if(e&&!e.classList.contains("v72-note"))e.classList.add("v72-note",c)}
+  stickers(hm);objects(hm);nextBar(hm)}
+
+/* ---------- 4 · indicador del slider en la barra de la lección ---------- */
+function bar(){const is=[...document.querySelectorAll(".lhead .segbar i")];if(!is.length)return;let cur=null;is.forEach(i=>{i.classList.remove("v72-cur");const w=parseFloat(i.style.width)||0;if(w>0)cur=i});
+  if(!cur)cur=is[0];if(cur)cur.classList.add("v72-cur")}
+
+/* ---------- 5 · emojis de la interfaz → íconos ---------- */
+function deEmoji(){document.querySelectorAll(".hm-fl").forEach(e=>{if(/🔥/.test(e.textContent))e.innerHTML=IC.fire});document.querySelectorAll(".murow .n").forEach(e=>{if(e.textContent.trim()==="★")e.innerHTML=IC.star})}
+
+if(typeof render==="function"){const _r=render;render=function(){const r=_r.apply(this,arguments);try{brand();home();bar();deEmoji()}catch(_){}return r}}
+brand();
 })();
 </script>
 <script>/* versión instalable (GitHub Pages): service worker y «guardar para usar sin internet» */
