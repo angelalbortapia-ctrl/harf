@@ -4243,7 +4243,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v178",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v179",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -11959,7 +11959,7 @@ function cover(u,ui,stg){
 }
 /* ---------- Aprende ---------- */
 function tip(g){const t=String(g.b||"").replace(/<br\s*\/?>/g," ").replace(/<[^>]+>/g,"").replace(/\s+/g," ");
-  const ss=t.split(/(?<=[.!?])\s+/);const re=/(se usa|en la conversación|en la vida diaria|informal|formal|educad|ojo|cuidado|más común|normalmente|casi siempre|también puedes|se omite|se dice)/i;
+  const ss=t.replace(/([.!?])\s+/g,"$1\n").split("\n");const re=/(se usa|en la conversación|en la vida diaria|informal|formal|educad|ojo|cuidado|más común|normalmente|casi siempre|también puedes|se omite|se dice)/i;
   const hit=ss.find(x=>re.test(x));return hit&&hit.length<240?hit:null}
 function teach(s,u,g,x,stg){const H=window.H34,n=u.g.length;
   const t=tip(g);
