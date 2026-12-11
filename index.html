@@ -4243,7 +4243,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v192",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v193",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -17706,6 +17706,21 @@ let q=0;const go=()=>{if(q)return;q=1;requestAnimationFrame(()=>{q=0;run()})};
 const v=document.getElementById("view");new MutationObserver(go).observe(v||document.body,{childList:true,subtree:true});go();
 document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("[data-v192say]");if(!b)return;e.preventDefault();e.stopPropagation();
   try{speak(b.dataset.v192say)}catch(_){}document.querySelectorAll(".v192w.play").forEach(x=>x.classList.remove("play"));b.classList.add("play");setTimeout(()=>b.classList.remove("play"),1200)},true);
+})();
+</script>
+<style>
+/* v193 · fin de parte: íconos parejos en las tres tarjetas */
+html.th-brut body .wrapv .wstats>div+div::before{position:static!important;border-left:0!important;left:auto!important;top:auto!important;bottom:auto!important}
+html.th-brut body .wrapv .wstats>div{justify-content:flex-start!important}
+html.th-brut body .wrapv>.lr-can{margin-top:2px!important}
+
+</style>
+<script>/* v193 · fin de parte: «Ya puedes…» va debajo de la mascota */
+(function(){
+function fix(){var w=document.querySelector(".wrapv");if(!w)return;var h=w.querySelector(":scope>.v192h"),c=w.querySelector(":scope>.lr-can");
+  if(h&&c&&(h.compareDocumentPosition(c)&Node.DOCUMENT_POSITION_PRECEDING))h.after(c)}
+var q=0,go=function(){if(q)return;q=1;requestAnimationFrame(function(){q=0;try{fix()}catch(e){}})};
+new MutationObserver(go).observe(document.getElementById("view")||document.body,{childList:true,subtree:true});go();
 })();
 </script>
 <script>/* arranque: valida el estado guardado contra los datos ya cargados y pinta una sola vez */
