@@ -4349,7 +4349,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v122",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v123",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -16339,6 +16339,32 @@ function tick(){
 function watch(){tick();if(!tk&&document.querySelector("#sheet .v117-q"))tk=setInterval(tick,2600)}
 if(typeof renderSheet==="function"){const _rs=renderSheet;renderSheet=function(){const r=_rs.apply(this,arguments);try{setTimeout(watch,60)}catch(e){}return r}}
 })();
+</script>
+<style>
+/* práctica · tarjetas de práctica en lista suave, juegos con su mascota, botones de práctica sin gritar */
+html.th-brut body .m48-pc{gap:0!important;background:var(--surface,#fff);border-radius:20px;box-shadow:var(--e1,0 1px 2px rgba(31,41,55,.06),0 6px 18px rgba(31,41,55,.06));overflow:hidden;margin-bottom:16px!important}
+html.th-brut body .m48-c{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:13px 14px!important;gap:12px!important;position:relative;transition:background .15s}
+html.th-brut body .m48-c+.m48-c::before{content:"";position:absolute;left:62px;right:0;top:0;height:1px;background:rgba(31,41,55,.08)}
+html.th-brut body .m48-c:active{background:var(--tint,#EEF3FF)!important}
+html.th-brut body .m48-c::after{content:"›";margin-left:auto;font:700 22px/1 var(--fh,inherit);color:#B8BCC6;padding-left:6px}
+html.th-brut body .m48-c svg{width:38px!important;height:38px!important;padding:8px!important;border:0!important;border-radius:12px!important;background:color-mix(in srgb,var(--c) 38%,#fff)!important;stroke:var(--ink,#1F2937)}
+html.th-brut body .m48-c b{font-size:16px!important}
+html.th-brut body .m48-c small{font-size:13px!important;color:var(--ink2,#5B6170);margin-top:2px}
+html.th-brut body .gm-entry{background:linear-gradient(120deg,#FFF3D1,#FFE3A6 70%,#FFD98A)!important;border:0!important;border-radius:22px!important;box-shadow:0 1px 2px rgba(120,80,0,.08),0 10px 24px -8px rgba(240,150,0,.35)!important;padding:14px 16px!important;color:#3A2A08!important;position:relative;overflow:hidden}
+html.th-brut body .gm-entry::before{content:"";position:absolute;right:-30px;top:-40px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.65),transparent 70%);pointer-events:none}
+html.th-brut body .gm-entry .gm-ei{width:60px!important;height:60px!important;border-radius:50%;background:#fff;box-shadow:0 4px 10px -4px rgba(150,90,0,.35);display:grid;place-items:center;overflow:hidden;flex:none}
+html.th-brut body .gm-entry .gm-ei svg{width:88%;height:88%}
+html.th-brut body .gm-entry small{color:#6A5320!important}
+html.th-brut body .gm-entry i{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.75);display:grid!important;place-items:center;font-size:22px!important;color:#9A6700;flex:none}
+html.th-brut body .gm-entry:active{transform:scale(.985)}
+html.th-brut body .phome .phc{gap:6px!important;padding:16px 16px 14px!important;border:0!important;box-shadow:var(--e1,0 1px 2px rgba(31,41,55,.06),0 6px 18px rgba(31,41,55,.06))!important}
+html.th-brut body .phome .phc>span{font-size:14.5px!important;line-height:1.45!important}
+html.th-brut body .phome .phc .btn:not(.sec){background:var(--tint,#EEF3FF)!important;color:var(--accd,#1E3FA6)!important;box-shadow:none!important;border:0!important;min-height:46px!important;font-size:16px!important;margin-top:8px!important}
+html.th-brut body .phome .phc .btn:not(.sec):active{background:var(--tint2,#DCE6FF)!important}
+body:has(#v90up) #toast{translate:0 -60px}
+
+</style>
+<script>/* práctica · solo estilos */(function(){})();
 </script>
 <script>/* arranque: valida el estado guardado contra los datos ya cargados y pinta una sola vez */
 try{sanitizeState()}catch(e){}
