@@ -4243,7 +4243,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v186",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v187",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -17457,6 +17457,18 @@ function prefetch(ui){const my=++PF;setTimeout(async()=>{try{
 if(typeof startLesson==="function"){const _sl=startLesson;startLesson=function(ui){try{prefetch(ui)}catch(_){}return _sl.apply(this,arguments)}}
 window.H182={clear,natOK,Q};
 }catch(e){}})();
+</script>
+<style>
+/* v187 */
+
+</style>
+<script>/* v187 · la mascota habla también al reabrir una lección ya revisada */
+(function(){if(window.__v187)return;window.__v187=1;
+function go(){try{if(typeof lesson==="undefined"||!lesson||!lesson.ans)return;const dk=document.querySelector(".dock.fb .dockin");if(!dk||dk.querySelector(".v184"))return;
+ const ok=!!lesson.ans.ok,t=ok?"¡Eso!":"Casi. La repasamos al final.";const src=[...document.querySelectorAll(".lesson svg")].find(v=>{const r=v.getBoundingClientRect();return r.width>60&&r.height>60});
+ const w=document.createElement("div");w.className="v184 "+(ok?"ok":"no");if(src){const c=src.cloneNode(true);c.removeAttribute("id");c.querySelectorAll("[id]").forEach(n=>n.removeAttribute("id"));c.setAttribute("aria-hidden","true");w.appendChild(c)}
+ const p=document.createElement("span");p.textContent=t;w.appendChild(p);const h=dk.firstElementChild;h?h.after(w):dk.prepend(w)}catch(e){}}
+[400,1200,2500].forEach(ms=>setTimeout(go,ms));})();
 </script>
 <script>/* arranque: valida el estado guardado contra los datos ya cargados y pinta una sola vez */
 try{sanitizeState()}catch(e){}
