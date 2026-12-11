@@ -4347,7 +4347,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v84",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v87",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -14014,12 +14014,20 @@ document.addEventListener("click",async e=>{const t=e.target&&e.target.closest&&
   if(keep){const i=document.getElementById("sbcode");if(i){i.focus();try{i.setSelectionRange(pos,pos)}catch(_){}}}}}
 const _note=profSaveNote;profSaveNote=function(){if(PROF.cloud&&HSB.ready)return "Tu avance se guarda en este celular y en la nube. Para abrirlo en otro celular, usa tu código.";
   return HSB.on?"Tu avance se guarda en este celular y se sube a la nube cuando hay internet.":_note.apply(this,arguments)};
-const _sh=sheetHtml;sheetHtml=function(){const h=_sh.apply(this,arguments);if(sheet!=="profile"||S._pfEdit||!(S.profile&&S.profile.name))return h;
-  const code=HSB.code();if(!code)return h;
-  const block=`<p class="sgh">Tu código</p><div class="sbox sbkbox"><div class="sbkrow"><code class="sbk">${esc(code)}</code><button class="btn sec" data-sb="copy">Copiar</button></div>
-    <p class="sfoot">Con este código abres tu mismo avance en otro celular o si se borra Safari. Guárdalo y no lo compartas.${HSB.ready?"":" Se activa la primera vez que haya internet."}</p>
-    <p class="sfoot">Para mejorar Harf se anota, sin tu nombre, qué lecciones haces, dónde te equivocas y si algo falla.</p></div>`;
-  return h.replace('<button class="btn sec wide" data-act="pfedit"',block+'<button class="btn sec wide" data-act="pfedit"')};
+/* «Tu código»: arriba en Tu perfil y arriba en Ajustes, para que se encuentre a la primera */
+function sbBlock(){const code=HSB.code();if(!code)return "";
+  return `<p class="sgh">Tu código para otro celular</p><div class="sbox sbkbox"><div class="sbkrow"><code class="sbk">${esc(code)}</code><button class="btn sec" data-sb="copy">Copiar</button></div>
+    <p class="sfoot">Con este código abres tu mismo avance en otro celular o si se borra Safari. En el otro celular toca «¿Ya usas Harf en otro celular? Usa tu código». Guárdalo y no lo compartas.${HSB.ready?"":" Se activa la primera vez que haya internet."}</p>
+    <p class="sfoot">Para mejorar Harf se anota, sin tu nombre, qué lecciones haces, dónde te equivocas y si algo falla.</p></div>`}
+const _sh=sheetHtml;sheetHtml=function(){const h=_sh.apply(this,arguments);
+  if(sheet==="profile"&&!S._pfEdit&&S.profile&&S.profile.name){const b=sbBlock();if(!b)return h;
+    const k=h.indexOf('<div class="pstats"');return k>=0?h.slice(0,k)+b+h.slice(k):h.replace('<button class="btn sec wide" data-act="pfedit"',b+'<button class="btn sec wide" data-act="pfedit"')}
+  if(sheet==="settings"){const b=sbBlock();if(!b)return h;const k=h.indexOf('<div class="shb">');return k>=0?h.slice(0,k+17)+b+h.slice(k+17):h}
+  return h};
+/* aviso una sola vez cuando el código ya funciona */
+{const _or=HSB.onReady;HSB.onReady=function(){try{if(_or)_or.apply(this,arguments)}catch(_){}
+  try{if(!localStorage.getItem("harf-sb-aviso")&&S.profile&&S.profile.name){localStorage.setItem("harf-sb-aviso","1");
+    setTimeout(()=>{try{toast("Tu código para abrir tu avance en otro celular está en Ajustes (el engrane, arriba a la derecha).")}catch(_){}},1500)}}catch(_){}}}
 })();
 </script>
 <script>/* v82 · registro anónimo de uso (versión de GitHub Pages → Supabase) y botón para reportar un ejercicio.
@@ -14045,7 +14053,7 @@ async function flush(){if(!HSB.ready||U.busy||!loc.q.length)return;U.busy=true;
     const sent=new Set(batch.map(x=>x.cid));loc.q=loc.q.filter(x=>!sent.has(x.cid));keep();U.fail=0}
   catch(e){U.fail++}
   U.busy=false;if(loc.q.length)sched(U.fail?Math.min(300000,15000*Math.pow(2,Math.min(U.fail,4))):1000)}
-HSB.onReady=()=>sched(2000);
+{const _o=HSB.onReady;HSB.onReady=function(){try{if(_o)_o.apply(this,arguments)}catch(_){}sched(2000)}}
 window.addEventListener("online",()=>sched(1500));
 
 /* resumen del día (tiempo estudiando, xp, avance), como mucho cada 20 minutos */
