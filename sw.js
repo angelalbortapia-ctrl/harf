@@ -1,6 +1,6 @@
 /* Harf: funciona sin internet. index.html se pide primero a la red (para recibir cambios); lo demás sale de la caché. */
-const V="v194-7cc9f48a63",CORE="harf-core-"+V,ASSETS="harf-assets",META="harf-meta";
-const CORE_FILES=["./","index.html","manifest.webmanifest","icons/icon-192.png","icons/apple-touch-icon.png","audio/sfx.json","audio/mz.json","fonts/dmserif.woff2","stories/covers.json","content/ar.js","content/tr.js"];
+const V="v195-e6a58af2f8",CORE="harf-core-"+V,ASSETS="harf-assets",META="harf-meta";
+const CORE_FILES=["./","index.html","manifest.webmanifest","icons/icon-192.png","icons/apple-touch-icon.png","audio/sfx.json","audio/mz.json","fonts/dmserif.woff2","stories/covers.json","content/ar.js","content/tr.js","content/clase-tr.js","content/clase-ar.js"];
 self.addEventListener("install",e=>{e.waitUntil((async()=>{
   const c=await caches.open(CORE);await Promise.all(CORE_FILES.map(u=>c.add(new Request(u,{cache:"reload"})).catch(()=>{})));
   /* archivos que cambiaron desde la versión anterior: se sacan de la caché para que se bajen nuevos */
@@ -14,7 +14,7 @@ self.addEventListener("fetch",e=>{const r=e.request;if(r.method!=="GET")return;c
   /* página y contenido del curso: primero la red (versión nueva), con tope de 6 s; sin internet sale de la caché */
   const net=(url,key)=>Promise.race([fetch(url,{cache:"no-cache",credentials:"same-origin"}).then(res=>{if(!res.ok)throw 0;const cp=res.clone();caches.open(CORE).then(c=>c.put(key,cp));return res}),new Promise((_,no)=>setTimeout(no,6000))]).catch(()=>caches.match(key,{ignoreSearch:true}).then(h=>h||fetch(url)));
   if(isPage){e.respondWith(net(r.url,"index.html"));return}
-  if(/\/content\/[a-z]{2}\.js$/.test(u.pathname)){e.respondWith(net(u.href,"content/"+u.pathname.split("/").pop()));return}
+  if(/\/content\/[a-z-]+\.js$/.test(u.pathname)){e.respondWith(net(u.href,"content/"+u.pathname.split("/").pop()));return}
   if(u.pathname.endsWith("files.json")||u.pathname.endsWith("sw.js"))return;
   e.respondWith((async()=>{const hit=await caches.match(r,{ignoreSearch:true});if(hit)return hit;
     const res=await fetch(r);if(res.ok){const cp=res.clone();caches.open(ASSETS).then(c=>c.put(r,cp))}return res})())});
