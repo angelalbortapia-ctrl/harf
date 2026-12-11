@@ -4297,7 +4297,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v150",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v151",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -16611,6 +16611,18 @@ html.th-brut body .match .opt.hit::after{content:"";position:absolute;right:11px
 
 </style>
 <script>/* v150 · parejas: la recién unida en verde (solo estilos) */
+</script>
+<style>
+/* v151 · sin estilos nuevos */
+
+</style>
+<script>/* v151 · la racha que muestra la mascota coincide con la de la barra */
+(function(){let q=0;
+new MutationObserver(()=>{if(q)return;q=1;requestAnimationFrame(()=>{q=0;
+  const b=document.querySelector(".rx48 .rx48-c");if(!b)return;let n=0;try{n=FX.combo|0}catch(_){return}
+  if(n<2){if(b.style.display!=="none")b.style.display="none";return}
+  const t=n+" seguidas";if(b.textContent!==t)b.textContent=t})}).observe(document.body,{childList:true,subtree:true});
+})();
 </script>
 <script>/* arranque: valida el estado guardado contra los datos ya cargados y pinta una sola vez */
 try{sanitizeState()}catch(e){}
