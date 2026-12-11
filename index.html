@@ -4340,6 +4340,81 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
 document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.target.closest("button[data-mode]");if(!t)return;
   S.mode=t.dataset.mode;save();if(typeof renderSheet==="function")renderSheet();toast("Modo "+(MODES.find(m=>m[0]===S.mode)||[])[1]+". Se aplica desde la siguiente lección.")});
 
+/* ---------- v84 · Supabase: perfil, avance y uso guardados en la nube (versión de GitHub Pages) ----------
+   Solo se usa fuera de Claude (sin window.claude). Todo sigue funcionando sin internet: el avance vive en el
+   celular como siempre y se sincroniza cuando hay conexión. Cada aparato tiene un id y una clave propios
+   (localStorage "harf-sb"); con esa clave, que se muestra como «código» en Tu perfil, se abre el mismo avance
+   en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
+   leer desde fuera. Esquema y consultas: tracking.md. */
+const HSB=(function(){
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v84",LSK="harf-sb";
+  const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
+  const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
+  const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
+  const uuid=()=>{if(crypto.randomUUID)return crypto.randomUUID();const b=rnd(16);b[6]=b[6]&15|64;b[8]=b[8]&63|128;const h=[...b].map(x=>x.toString(16).padStart(2,"0")).join("");
+    return h.slice(0,8)+"-"+h.slice(8,12)+"-"+h.slice(12,16)+"-"+h.slice(16,20)+"-"+h.slice(20)};
+  const newKey=()=>{let s="";for(const x of rnd(16))s+=ALPH[x%ALPH.length];return s};
+  const norm=k=>String(k||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+  const fmtKey=k=>norm(k).replace(/(.{4})(?=.)/g,"$1-");
+  let me=null;try{me=JSON.parse(localStorage.getItem(LSK)||"null")}catch(_){me=null}
+  function ident(){if(!me||!me.id||norm(me.key).length<12){me={id:uuid(),key:newKey(),dev:(me&&me.dev)||Math.random().toString(36).slice(2,8)};keepMe()}
+    if(!me.dev){me.dev=Math.random().toString(36).slice(2,8);keepMe()}return me}
+  function keepMe(){try{localStorage.setItem(LSK,JSON.stringify(me))}catch(_){}}
+  async function rpc(fn,args,ms){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms||15000);
+    try{const r=await fetch(SB_URL+"/rest/v1/rpc/"+fn,{method:"POST",signal:c.signal,headers:{apikey:SB_KEY,"Content-Type":"application/json"},body:JSON.stringify(args)});
+      const txt=await r.text();let j=null;try{j=txt?JSON.parse(txt):null}catch(_){}
+      if(!r.ok){const e=new Error((j&&j.message)||("http "+r.status));e.code=(j&&j.code)||("http"+r.status);e.status=r.status;throw e}
+      return j}finally{clearTimeout(t)}}
+  const H={on:true,ready:false,busy:false,pending:false,tries:0,timer:0,plat,VER,rpc,fmtKey,norm,
+    me:()=>me,code:()=>me&&me.key?fmtKey(me.key):""};
+  /* lo que el resto de la app ve como PROF.db (misma forma que la base de Claude) */
+  const db={collection(path){return {
+      async get(){return {docs:[]}},
+      doc(id){return {async set(o){const m=ident();
+        try{
+          if(id==="state"){let s=o&&o.s;if(typeof s==="string")s=JSON.parse(s);await rpc("harf_guardar",{p_id:m.id,p_key:m.key,p_snap:s,p_ver:VER,p_plat:plat},30000)}
+          else if(/^gen-/.test(id))await rpc("harf_guardar_gen",{p_id:m.id,p_key:m.key,p_l:o.l,p_k:o.k|0,p_u:o.u},30000);
+          H.pending=false;H.tries=0}
+        catch(e){H.pending=true;retry();throw e}}}}}}};
+  H.db=db;
+  function retry(){clearTimeout(H.timer);const ms=Math.min(300000,30000*Math.pow(2,Math.min(H.tries,4)));H.timer=setTimeout(()=>{H.tries++;if(!H.ready)connect();else if(H.pending&&typeof schedCloud==="function")schedCloud(200)},ms)}
+  /* trae el avance guardado y lo junta con el de este celular (nadie pierde nada: se queda lo mejor de los dos) */
+  async function pull(m){const d=await rpc("harf_cargar",{p_id:m.id,p_key:m.key});if(!d||!d.snap)return false;
+    const r=d.snap;const gen={};
+    for(const l in (d.gen||{})){if(!HARF[l])continue;const g=d.gen[l]||{};for(const k in g){try{(gen[l]=gen[l]||[])[+k]=JSON.parse(g[k]);PROF.genSent[l+"-"+k]=1}catch(_){}}}
+    if(r&&r.app==="harf"){for(const l in gen)gen[l]=gen[l].filter(Boolean);r.data=r.data||{};r.data.gen=gen;
+      const inLesson=!!lesson;
+      try{mergeRemote(r)}catch(e){}
+      if(r.profile&&r.profile.name&&!(S.profile&&S.profile.name))S.profile=r.profile;
+      if(r.mode&&!S._modeSet)S.mode=r.mode;
+      try{sanitizeState()}catch(e){}
+      if(!inLesson)lesson=S.cur[S.lang]||null;
+      return true}
+    return false}
+  async function connect(){if(H.busy||H.ready)return;if(navigator.onLine===false){retry();return}
+    H.busy=true;const m=ident();
+    try{const h=await rpc("harf_hola",{p_id:m.id,p_key:m.key,p_ver:VER,p_plat:plat},10000);
+      if(h&&h.tiene_estado)await pull(m);
+      PROF.uid=m.id;PROF.db=db;PROF.cloud=true;PROF.local=false;PROF.err="";H.ready=true;H.tries=0;
+      try{localStorage.setItem(KEY,JSON.stringify(S))}catch(_){}
+      if(PROF.state==="setup"&&S.profile&&S.profile.name)PROF.state="ready";
+      if(PROF.state==="ready")schedCloud(400);/* sube lo que ya había en el celular */
+      try{render()}catch(_){}
+      if(H.onReady)try{H.onReady()}catch(_){}
+    }catch(e){retry()}
+    H.busy=false}
+  /* arranca: la app se abre al instante con lo del celular y se conecta por detrás */
+  H.start=function(){ident();PROF.local=true;profBegin();connect()};
+  /* usar el avance de otro celular con su código */
+  H.useCode=async function(code){const k=norm(code);if(k.length<12)return "corto";if(navigator.onLine===false)return "red";
+    let id=null;try{id=await rpc("harf_buscar",{p_key:k},10000)}catch(e){return "red"}
+    if(!id)return "no";
+    const old=me;me={id,key:k,dev:(old&&old.dev)||Math.random().toString(36).slice(2,8)};keepMe();
+    H.ready=false;PROF.cloud=false;await connect();return H.ready?"ok":"red"};
+  window.addEventListener("online",()=>{H.tries=0;if(!H.ready)connect();else if(H.pending&&typeof schedCloud==="function")schedCloud(200)});
+  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&!H.ready&&!H.busy)connect()});
+  return H})();
+
 /* ---------- perfiles: cada persona entra con su cuenta y su avance vive en ella ---------- */
 const AVATARS=[["ع","#A2601C"],["中","#C4322E"],["Ç","#2F6CC4"],["A","#1A7F6E"],["ب","#7B4FB8"],["好","#D9822B"],["Ş","#1F5F8B"],["Z","#B84A34"],["ح","#2E7D4F"],["山","#5B6B7A"],["Ü","#C2185B"],["Ñ","#8A6D1F"]];
 const PROF={state:"wait",uid:null,db:null,cloud:false,writing:false,dirty:false,timer:null,genSent:{},err:""};
@@ -4367,7 +4442,7 @@ function profBegin(){PROF.state=S.profile&&S.profile.name?"ready":"setup";if(PRO
   const CLx=window.claude;let user=null,db=null;
   if(CLx&&CLx.use){try{[user,db]=await Promise.all([CLx.use("user"),CLx.use("db")])}catch(e){}}
   let id=null;if(user&&db){try{id=await user.id()}catch(e){}}
-  if(!id){PROF.local=true;return profBegin()}
+  if(!id){if(typeof HSB!=="undefined"&&HSB.on)return HSB.start();PROF.local=true;return profBegin()}
   PROF.uid=id;PROF.db=db;
   try{
     const qs=await withTO(db.collection("data/users/"+id).get(),10000);
@@ -13903,49 +13978,87 @@ window.H80={fmt,ST};
 .v82-why button{min-height:44px;padding:8px 10px;border-radius:12px;border:1.5px solid rgba(0,0,0,.12);background:rgba(255,255,255,.75);color:var(--ink2);font:inherit;font-size:14px;font-weight:600;line-height:1.2;text-align:center;cursor:pointer}
 .v82-why button:active{transform:scale(.97)}
 .v82-thx{margin:4px 0 10px;text-align:center;color:var(--ink2);font-size:14px;font-weight:600}
-</style><script>/* v82 · registro anónimo de uso (para mejorar Harf) y botón para reportar un ejercicio.
-   Qué se guarda y dónde (lo lee una revisión diaria; esquema completo en tracking.md):
-   - uso/{uid}                 resumen de la persona: último día, idioma, avance, versión. Sin nombre ni correo.
-   - uso/{uid}/dias/{día}_{ap} eventos de ese día en ese aparato: lecciones, respuestas, abandonos, errores, reportes.
-   uid es el id anónimo que da la plataforma. Cada quien solo escribe lo suyo; solo la dueña o el dueño de la app lo lee. */
-(function(){
-const VER="v82",MAXEV=260,MAXERR=25,LSK="harf-uso82";
+/* v82 · código para otro celular */
+.sblink{display:block;margin:14px auto 0;min-height:44px;padding:0 10px;background:none;border:0;color:var(--ink2);font:inherit;font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.sbuse{margin-top:18px;padding-top:14px;border-top:1.5px solid rgba(0,0,0,.08)}
+.sbuse input{width:100%;box-sizing:border-box;min-height:52px;font-size:18px;padding:0 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface,#fff);color:var(--ink);margin-bottom:10px;font-family:ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase}
+.sbmsg{margin:0 0 10px;color:#B42318;font-size:14px;font-weight:600}
+.sbnote{margin:8px 0 0;color:var(--ink3);font-size:13px;text-align:center}
+.sbkrow{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.sbk{font:700 17px ui-monospace,Menlo,monospace;letter-spacing:.06em;color:var(--ink,#1D1A17);user-select:all;-webkit-user-select:all}
+.sbkbox .sfoot{margin-top:8px}
+.sbuse input:focus{outline:none;border-color:var(--acc)}
+html.th-brut .sbuse input{border:var(--bw) solid #111!important;border-radius:14px!important;background:#fff!important;box-shadow:3px 3px 0 #111!important;color:#111}
+</style><script>/* v82 · Supabase en el perfil: código para otro celular y aviso de qué se guarda */
+(function(){if(typeof HSB==="undefined")return;
+let sbOpen=false,sbVal="",sbBusy=false,sbMsg="";
+const _pf=profFormHtml;profFormHtml=function(first){const h=_pf.apply(this,arguments);if(!first)return h;
+  const box=sbOpen?`<div class="sbuse"><label class="pfl" for="sbcode">Tu código de Harf</label>
+      <input id="sbcode" maxlength="24" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX" value="${esc(sbVal)}">
+      ${sbMsg?`<p class="sbmsg" role="alert">${esc(sbMsg)}</p>`:""}
+      <button class="btn sec wide" data-sb="use"${sbBusy?" disabled":""}>${sbBusy?"Buscando…":"Usar mi código"}</button>
+      <p class="sbnote">Lo ves en Tu perfil, en el celular donde ya estudias.</p></div>`
+    :`<button class="sblink" data-sb="have">¿Ya usas Harf en otro celular? Usa tu código</button>`;
+  return h.replace(/<\/div>\s*$/,box+"</div>")};
+document.addEventListener("input",e=>{if(e.target&&e.target.id==="sbcode"){sbVal=e.target.value}});
+document.addEventListener("click",async e=>{const t=e.target&&e.target.closest&&e.target.closest("[data-sb]");if(!t)return;const a=t.dataset.sb;
+  if(a==="have"){sbOpen=true;sbMsg="";render();setTimeout(()=>{const i=document.getElementById("sbcode");if(i)i.focus()},50);return}
+  if(a==="use"){if(sbBusy)return;const i=document.getElementById("sbcode");if(i)sbVal=i.value;sbBusy=true;sbMsg="";render();
+    const r=await HSB.useCode(sbVal);sbBusy=false;
+    if(r==="ok"){sbOpen=false;sbVal="";if(S.profile&&S.profile.name){PROF.state="ready";save()}render();toast(S.profile&&S.profile.name?"Listo, "+S.profile.name+". Ya tienes tu avance aquí.":"Listo. Ya tienes tu avance aquí.");return}
+    sbMsg=r==="no"?"Ese código no existe. Revisa que esté completo.":r==="corto"?"El código tiene 16 letras y números.":"Necesitas internet para usar tu código. Inténtalo otra vez.";render();return}
+  if(a==="copy"){const c=HSB.code();try{await navigator.clipboard.writeText(c);toast("Código copiado.")}catch(x){toast(c)}return}
+});
+/* conservar foco y texto del campo del código cuando se vuelve a pintar la capa del perfil */
+{const _po=profOverlay;profOverlay=function(){const a=document.activeElement,keep=a&&a.id==="sbcode",pos=keep?a.selectionStart:0;_po.apply(this,arguments);
+  if(keep){const i=document.getElementById("sbcode");if(i){i.focus();try{i.setSelectionRange(pos,pos)}catch(_){}}}}}
+const _note=profSaveNote;profSaveNote=function(){if(PROF.cloud&&HSB.ready)return "Tu avance se guarda en este celular y en la nube. Para abrirlo en otro celular, usa tu código.";
+  return HSB.on?"Tu avance se guarda en este celular y se sube a la nube cuando hay internet.":_note.apply(this,arguments)};
+const _sh=sheetHtml;sheetHtml=function(){const h=_sh.apply(this,arguments);if(sheet!=="profile"||S._pfEdit||!(S.profile&&S.profile.name))return h;
+  const code=HSB.code();if(!code)return h;
+  const block=`<p class="sgh">Tu código</p><div class="sbox sbkbox"><div class="sbkrow"><code class="sbk">${esc(code)}</code><button class="btn sec" data-sb="copy">Copiar</button></div>
+    <p class="sfoot">Con este código abres tu mismo avance en otro celular o si se borra Safari. Guárdalo y no lo compartas.${HSB.ready?"":" Se activa la primera vez que haya internet."}</p>
+    <p class="sfoot">Para mejorar Harf se anota, sin tu nombre, qué lecciones haces, dónde te equivocas y si algo falla.</p></div>`;
+  return h.replace('<button class="btn sec wide" data-act="pfedit"',block+'<button class="btn sec wide" data-act="pfedit"')};
+})();
+</script>
+<script>/* v82 · registro anónimo de uso (versión de GitHub Pages → Supabase) y botón para reportar un ejercicio.
+   Los eventos se guardan primero en el celular (localStorage "harf-uso-sb") y se mandan en lotes a
+   public.harf_eventos cuando hay internet. Sin nombre ni correo: solo el id del perfil. Esquema en tracking.md. */
+(function(){if(typeof HSB==="undefined"||!HSB.on)return;
+const VER=HSB.VER,MAXQ=1500,MAXERR=25,LSK="harf-uso-sb",plat=HSB.plat;
 const pad=n=>String(n).padStart(2,"0");
 const day=()=>{const d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())};
 const cut=(s,n)=>{s=s==null?"":String(s);return s.length>n?s.slice(0,n-1)+"…":s};
-const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
 let loc={};try{loc=JSON.parse(localStorage.getItem(LSK)||"{}")||{}}catch(_){loc={}}
-if(!loc.dev){loc.dev=Math.random().toString(36).slice(2,8)}
-const U={doc:null,dirty:false,timer:0,busy:false,ready:false,lastSum:""};
-function today(){const k=day();if(!loc.cur||loc.cur.day!==k){loc.cur={v:1,app:"harf",ver:VER,day:k,dev:loc.dev,plat,at0:Date.now(),at:Date.now(),n:0,drop:0,nerr:0,ev:[]};}return loc.cur}
-function keep(){try{localStorage.setItem(LSK,JSON.stringify(loc))}catch(_){}}
-function log(e,o){try{const D=today();const ev=Object.assign({t:Date.now(),e},o||{});D.n++;D.at=ev.t;
-    if(D.ev.length<MAXEV)D.ev.push(ev);else D.drop++;
-    keep();U.dirty=true;sched(e==="err"||e==="lec_fin"||e==="lec_sal"?4000:20000)}catch(_){}}
-function sched(ms){if(!U.ready)return;clearTimeout(U.timer);U.timer=setTimeout(flush,ms)}
-function summary(){const p={},S0=typeof S!=="undefined"?S:{};
-  try{for(const l in (S0.prog||{})){const q=S0.prog[l]||{};let d=0,s=0;for(const k in q){if(q[k]&&q[k].done)d++;else if(q[k])s++}if(d||s)p[l]={hechas:d,empezadas:s}}}catch(_){}
-  let secs=0;try{const o=S0.st80;const k=day();secs=Math.round((o&&o.d&&o.d[k]&&o.d[k].s)||0)}catch(_){}
-  return {v:1,app:"harf",ver:VER,last:day(),lastAt:Date.now(),plat,lang:S0.lang||"",xp:S0.xp|0,racha:S0.streak|0,modo:S0.mode||"",avance:p,segHoy:secs,
-    first:loc.first||(loc.first=day())}}
-async function flush(){if(!U.ready||U.busy)return;if(!U.dirty)return;U.busy=true;U.dirty=false;
-  const D=today(),db=PROF.db,id=PROF.uid;
-  try{D.segHoy=summary().segHoy;
-    await db.doc("uso/"+id+"/dias/"+D.day+"_"+D.dev).set(JSON.parse(JSON.stringify(D)));
-    const s=summary(),js=JSON.stringify(Object.assign({},s,{lastAt:0}));
-    if(js!==U.lastSum||Date.now()-(U.sumAt||0)>3600000){await db.doc("uso/"+id).set(s);U.lastSum=js;U.sumAt=Date.now()}
-  }catch(e){U.fail=(U.fail|0)+1;if(U.fail<4)U.dirty=true}
-  U.busy=false;if(U.dirty)sched(U.fail>=4?120000:15000)}
-/* espera a que el perfil con cuenta esté listo; sin cuenta (por ejemplo fuera de Claude) no se manda nada */
-(function wait(n){try{if(typeof PROF!=="undefined"&&PROF.db&&PROF.uid&&PROF.cloud){U.ready=true;U.dirty=true;sched(3000);return}
-  if(typeof PROF!=="undefined"&&PROF.local)return}catch(_){}
-  if(n<40)setTimeout(()=>wait(n+1),1000)})(0);
-document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"){if(lesson)pauseEv();clearTimeout(U.timer);flush()}});
+if(!Array.isArray(loc.q))loc.q=[];loc.seq=loc.seq|0;
+const dev=()=>{const m=HSB.me();return (m&&m.dev)||"x"};
+const U={timer:0,busy:false,fail:0,lastRes:0};
+function keep(){try{localStorage.setItem(LSK,JSON.stringify(loc))}catch(_){/* sin espacio: se recorta la cola */loc.q=loc.q.slice(-300);try{localStorage.setItem(LSK,JSON.stringify(loc))}catch(__){}}}
+function log(e,o){try{const ev=Object.assign({cid:dev()+"-"+(++loc.seq),t:Date.now(),d:day(),e},o||{});
+    loc.q.push(ev);if(loc.q.length>MAXQ){loc.drop=(loc.drop|0)+(loc.q.length-MAXQ);loc.q=loc.q.slice(-MAXQ)}
+    keep();sched(e==="err"||e==="lec_fin"||e==="lec_sal"||e==="rep"?4000:20000)}catch(_){}}
+function sched(ms){clearTimeout(U.timer);U.timer=setTimeout(flush,ms)}
+async function flush(){if(!HSB.ready||U.busy||!loc.q.length)return;U.busy=true;
+  const batch=loc.q.slice(0,200),m=HSB.me();
+  try{await HSB.rpc("harf_eventos",{p_id:m.id,p_key:m.key,p_dev:dev(),p_ver:VER,p_plat:plat,p_ev:batch},20000);
+    const sent=new Set(batch.map(x=>x.cid));loc.q=loc.q.filter(x=>!sent.has(x.cid));keep();U.fail=0}
+  catch(e){U.fail++}
+  U.busy=false;if(loc.q.length)sched(U.fail?Math.min(300000,15000*Math.pow(2,Math.min(U.fail,4))):1000)}
+HSB.onReady=()=>sched(2000);
+window.addEventListener("online",()=>sched(1500));
+
+/* resumen del día (tiempo estudiando, xp, avance), como mucho cada 20 minutos */
+function resumen(force){if(!force&&Date.now()-U.lastRes<1200000)return;U.lastRes=Date.now();
+  const p={};try{for(const l in (S.prog||{})){const q=S.prog[l]||{};let d=0,s=0;for(const k in q){if(q[k]&&q[k].done)d++;else if(q[k])s++}if(d||s)p[l]={hechas:d,empezadas:s}}}catch(_){}
+  let secs=0;try{const o=S.st80;const k=day();secs=Math.round((o&&o.d&&o.d[k]&&o.d[k].s)||0)}catch(_){}
+  log("resumen",{l:S.lang||"",segHoy:secs,xp:S.xp|0,racha:S.streak|0,modo:S.mode||"",avance:p,drop:loc.drop|0})}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"){if(lesson)pauseEv();resumen(false);clearTimeout(U.timer);flush()}});
 window.addEventListener("pagehide",()=>{if(lesson)pauseEv();flush()});
 
 /* ---------- errores de la app ---------- */
 const seenErr={};
-function errEv(m,src,ln){m=cut(m,220);const k=m+"|"+ln;const D=today();if(seenErr[k]||D.nerr>=MAXERR)return;seenErr[k]=1;D.nerr++;
+function errEv(m,src,ln){m=cut(m,220);const k=m+"|"+ln;const d=day();if(!loc.err||loc.err.d!==d)loc.err={d,n:0};if(seenErr[k]||loc.err.n>=MAXERR)return;seenErr[k]=1;loc.err.n++;
   log("err",{m,src:cut(String(src||"").split("/").pop(),60),ln:ln|0,scr:where()})}
 window.addEventListener("error",e=>{try{errEv(e.message||(e.error&&e.error.message)||"error",e.filename,e.lineno)}catch(_){}});
 window.addEventListener("unhandledrejection",e=>{try{const r=e.reason;errEv("promesa: "+(r&&(r.message||r.code)||String(r)),"",0)}catch(_){}});
@@ -13973,9 +14086,8 @@ function leaveEv(L){if(T.fin)return;const s=L.steps[L.i]||{};const r=graded(L);
   log("lec_sal",Object.assign(base(L),{tipo:tipo(L),i:L.i,k:s.k||"",n:L.steps.length,ok:r.ok,g:r.g,it:item(L,s),ms:Date.now()-T.at0}))}
 function pauseEv(){const L=lesson;if(!L||T.fin)return;const s=L.steps[L.i]||{};log("lec_pausa",Object.assign(base(L),{i:L.i,k:s.k||"",n:L.steps.length}))}
 function watch(){const L=(typeof lesson!=="undefined")?lesson:null;
-  if(T.L&&T.L!==L&&L&&L._t82&&L._t82===T.L._t82){T.L=L}/* misma lección, copia nueva del objeto */
-  if(T.L&&T.L!==L){
-    const P=T.L,ps=P.steps&&P.steps[P.i];if(P.result||(ps&&ps.k==="wrap"))finEv(P);else leaveEv(P);T.L=null}
+  if(T.L&&T.L!==L&&L&&L._t82&&L._t82===T.L._t82){T.L=L}
+  if(T.L&&T.L!==L){const P=T.L,ps=P.steps&&P.steps[P.i];if(P.result||(ps&&ps.k==="wrap"))finEv(P);else leaveEv(P);T.L=null}
   if(!L||!Array.isArray(L.steps))return;
   if(T.L!==L){const seen=!!L._t82;const id=lid(L);T.L=L;T.i=-1;T.ansSeen=L.ans||null;T.fin=false;T.at0=Date.now();
     const done=loc.lec&&loc.lec[id];
@@ -13993,7 +14105,7 @@ log("abrir",{scr:where(),plat});
 
 /* ---------- reportar un ejercicio ---------- */
 const WHY=[["mal","Mi respuesta estaba bien"],["audio","El audio no se oye bien"],["confuso","No entendí la pregunta"],["otro","Otro problema"]];
-function repBtn(){if(!lesson)return;const dk=document.querySelector(".dock.fb .dockin");if(!dk||dk.querySelector(".v82-rep"))return;
+function repBtn(){if(!lesson)return;const dk=document.querySelector(".dock.fb .dockin");if(!dk||dk.querySelector(".v82-rep,.v82-why,.v82-thx"))return;
   const b=document.createElement("button");b.type="button";b.className="v82-rep";b.textContent="Reportar un problema";b.setAttribute("data-v82","rep");
   const c=dk.querySelector('[data-act="cont"]');if(c)dk.insertBefore(b,c);else dk.appendChild(b)}
 function repMenu(btn){const dk=btn.parentNode;if(dk.querySelector(".v82-why"))return;
@@ -14005,13 +14117,8 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
   if(t.dataset.v82==="rep")return repMenu(t);
   const L=lesson;if(!L)return;const s=L.steps[L.i]||{};
   log("rep",Object.assign(base(L),{i:L.i,k:s.k||"",it:item(L,s),r:L.ans?said(L,L.ans):"",ok:L.ans?!!L.ans.ok:null,why:t.dataset.v82why}));
-  const w=t.parentNode;const p=document.createElement("p");p.className="v82-thx";p.textContent="Gracias. Queda anotado para corregirlo.";w.replaceWith(p);
-  U.dirty=true;sched(1500)},true);
-
-/* aviso en Ajustes */
-if(typeof profSaveNote==="function"){const _n=profSaveNote;profSaveNote=function(){const a=_n.apply(this,arguments);
-  return (a?a+" ":"")+(U.ready?"Para mejorar Harf se anota sin tu nombre qué lecciones haces, dónde te equivocas y si algo falla.":"")}}
-window.H82={log,flush,U,T,loc:()=>loc};
+  const w=t.parentNode;const p=document.createElement("p");p.className="v82-thx";p.textContent="Gracias. Queda anotado para corregirlo.";w.replaceWith(p)},true);
+window.H82={log,flush,T,loc:()=>loc};
 })();
 </script>
 <style>
