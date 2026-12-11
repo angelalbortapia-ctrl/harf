@@ -4297,7 +4297,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v153",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v154",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -16649,6 +16649,29 @@ function fix(){
 }
 let q=0;new MutationObserver(()=>{if(q)return;q=1;requestAnimationFrame(()=>{q=0;fix()})}).observe(document.body,{childList:true,subtree:true});
 })();
+</script>
+<style>
+/* v154 · tarjeta de reto/juego dentro de la lección: héroe con icono grande y fondo suave */
+html.th-brut body .stage.x55 .x55-c{position:relative;overflow:hidden;align-items:center;gap:18px;padding:26px 16px 16px!important;border:1px solid rgba(28,32,51,.08)!important;border-radius:26px!important;
+ background:radial-gradient(120% 70% at 50% 0%,color-mix(in srgb,var(--xc) 70%,#fff) 0%,color-mix(in srgb,var(--xc) 28%,#fff) 55%,#fff 100%)!important;box-shadow:0 14px 34px -14px rgba(28,32,51,.22),0 2px 6px rgba(28,32,51,.06)!important}
+html.th-brut body .stage.x55 .x55-c::before,html.th-brut body .stage.x55 .x55-c::after{content:"";position:absolute;border-radius:50%;pointer-events:none;background:rgba(255,255,255,.55)}
+html.th-brut body .stage.x55 .x55-c::before{width:150px;height:150px;left:-50px;top:-60px}
+html.th-brut body .stage.x55 .x55-c::after{width:90px;height:90px;right:-24px;top:40px;background:rgba(255,255,255,.4)}
+html.th-brut body .stage.x55 .x55-i{position:relative;z-index:1;width:92px!important;height:92px!important;border-radius:28px!important;border:0!important;background:#fff!important;
+ box-shadow:0 12px 26px -8px rgba(28,32,51,.28),inset 0 -4px 0 rgba(28,32,51,.06)!important;animation:v154float 3.2s ease-in-out infinite}
+html.th-brut body .stage.x55 .x55-i svg{width:46px!important;height:46px!important;stroke:var(--acc,#2457D6)}
+html.th-brut body .stage.x55 .x55-i::before,html.th-brut body .stage.x55 .x55-i::after{content:"";position:absolute;width:12px;height:12px;background:#FFC53D;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:v154tw 2.4s ease-in-out infinite}
+html.th-brut body .stage.x55 .x55-i::before{right:-14px;top:-6px}
+html.th-brut body .stage.x55 .x55-i::after{left:-12px;bottom:4px;width:9px;height:9px;animation-delay:1.2s}
+html.th-brut body .stage.x55 .x55-b{position:relative;z-index:1;width:100%}
+html.th-brut body .stage.x55 .x55-b p{border:0!important;box-shadow:0 4px 14px -6px rgba(28,32,51,.18)!important;border-radius:18px 18px 18px 6px!important}
+html.th-brut body .stage.x55 .x55-ok{text-align:center}
+@keyframes v154float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-6px) rotate(2deg)}}
+@keyframes v154tw{0%,100%{transform:scale(.6);opacity:.5}50%{transform:scale(1.15);opacity:1}}
+@media (prefers-reduced-motion:reduce){html.th-brut body .stage.x55 .x55-i,html.th-brut body .stage.x55 .x55-i::before,html.th-brut body .stage.x55 .x55-i::after{animation:none}}
+
+</style>
+<script>/* v154 · tarjeta de reto/juego (solo estilos) */
 </script>
 <script>/* arranque: valida el estado guardado contra los datos ya cargados y pinta una sola vez */
 try{sanitizeState()}catch(e){}
