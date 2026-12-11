@@ -4309,7 +4309,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v135",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v136",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -16419,6 +16419,33 @@ html.th-brut body .gm-o{text-align:center!important;justify-content:center}
   new MutationObserver(()=>{const s=document.querySelector(".gm-drop small:not([data-v134])");if(!s)return;s.dataset.v134=1;
     const c=s.parentNode.cloneNode(true);const cs=c.querySelector("small");if(cs)cs.remove();if(norm(c.textContent)===norm(s.textContent))s.style.display="none"})
   .observe(document.body,{childList:true,subtree:true});})();
+</script>
+<style>
+/* v136 · la mascota celebra al terminar un juego */
+.gm-res .v136-mz{width:120px;height:132px;position:relative;margin:0 auto -4px;flex:none}
+.gm-res .v136-mz .mzbub{display:none!important}
+.gm-res .v136-mz .mzwrap{position:absolute;inset:0}
+.gm-res .v136-mz svg.mz{width:100%;height:100%}
+.gm-res:has(.v136-mz){padding-top:1vh}
+html.th-brut body .gm-res>span:not(.gm-big){color:var(--ink2,#4B5167)}
+html.th-brut body .gm-miss p{color:var(--ink,#1C2033)}
+
+</style>
+<script>/* v136 · la mascota celebra al terminar un juego */
+(function(){if(window.__v136)return;window.__v136=1;let mz=null;
+function go(){
+  if(mz&&(!mz.host||!document.body.contains(mz.host))){try{mz.destroy()}catch(e){}mz=null}
+  const r=document.querySelector(".gm .gm-res:not([data-v136])");if(!r)return;r.dataset.v136=1;
+  if(r.querySelector(".m48-rb,.v136-mz")||typeof HarfMascot!=="function")return;
+  const big=r.querySelector(".gm-big");if(!big)return;
+  const host=document.createElement("div");host.className="v136-mz";host.setAttribute("aria-hidden","true");r.insertBefore(host,big);
+  let av=0;try{av=(((S.profile&&S.profile.av)|0)%4+4)%4}catch(e){}
+  let name="";try{name=window.HMZ&&HMZ.room&&HMZ.room.sp?HMZ.room.sp.name:""}catch(e){}
+  try{mz=new HarfMascot(host,{species:av,collar:"#2E2430",quiet:true,name:name||undefined});mz=host.__mz||mz}catch(e){host.remove();return}
+  const n=parseInt(big.textContent,10)||0,rec=/récord|perfect|toda/i.test(r.textContent);
+  setTimeout(()=>{try{if(rec&&mz.spinBig){mz.spinBig();setTimeout(()=>mz.love&&mz.love(),1400)}else if(n>0){mz.happy&&mz.happy()}else{mz.curious&&mz.curious()}}catch(e){}},350);
+}
+new MutationObserver(go).observe(document.body,{childList:true,subtree:true});})();
 </script>
 <script>/* arranque: valida el estado guardado contra los datos ya cargados y pinta una sola vez */
 try{sanitizeState()}catch(e){}
