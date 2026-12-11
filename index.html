@@ -2637,11 +2637,7 @@ document.addEventListener("visibilitychange",()=>{if(document.visibilityState===
 if(window.addEventListener)window.addEventListener("pagehide",flushPush);
 /* respalda en Drive las unidades terminadas que todavía no tienen documento */
 let backfilling=false;
-async function backfillDocs(){
-  if(backfilling||!MCP||!S.drive.linked)return;backfilling=true;
-  for(const lang of Object.keys(HARF)){const P=prog(lang);for(const ui of Object.keys(P)){if(P[ui].done&&!S.drive.docs[lang+ui]){await saveUnitDoc(lang,+ui,{score:P[ui].best,ok:null,graded:null,missed:[]},true);if(!S.drive.linked)break}}}
-  backfilling=false;
-}
+
 function ago(t){if(!t)return "";const m=Math.round((Date.now()-t)/6e4);return m<1?"hace un momento":m<60?`hace ${m} min`:m<1440?`hace ${Math.round(m/60)} h`:`hace ${Math.round(m/1440)} d`}
 
 /* ---- documentos de lección ---- */
@@ -2660,22 +2656,7 @@ function unitMarkdown(lang,ui,res){
   return m;
 }
 const joinFor=(lang,s)=>lang==="zh"?s.split(" ").join(""):s;
-async function saveUnitDoc(lang,ui,res,quiet){
-  if(!MCP){toast("Drive solo funciona con la página abierta en claude.ai.");return}
-  const key=lang+ui;S.drive.docBusy=key;render();
-  try{
-    const fid=await ensureFolder();
-    const title=`Harf · ${HARF[lang].name} · U${ui+1} · ${HARF[lang].units[ui].t}`;
-    const md=unitMarkdown(lang,ui,res);let c;
-    try{c=await dcall("create_file",{title,parentId:fid,textContent:md,contentMimeType:"text/markdown"})}
-    catch(e1){if(e1&&e1.code==="tool_error")c=await dcall("create_file",{title,parentId:fid,textContent:md,contentMimeType:"text/plain"});else throw e1}
-    const id=pickId(c),old=S.drive.docs[key];
-    if(old&&old.id&&old.id!==id)dcall("trash_file",{fileId:old.id}).catch(()=>{});
-    S.drive.docs[key]={id,url:pickUrl(c)||(id?`https://docs.google.com/document/d/${id}/edit`:S.drive.folderUrl),at:Date.now()};
-    S.drive.linked=true;driveMsg="";save();if(!quiet)toast("Lección guardada en tu Drive.");schedulePush(true);
-  }catch(e){driveMsg=driveErr(e);if(!quiet)toast(driveMsg)}
-  S.drive.docBusy=null;render();
-}
+
 /* sin tarjetas de Drive en pantalla: un aviso breve una sola vez por sesión */
 let driveToasted=false;
 function driveAlert(){if(driveMsg&&typeof MCP!=="undefined"&&MCP&&!driveToasted){driveToasted=true;setTimeout(()=>toast(driveMsg),0)}return ""}
@@ -2717,26 +2698,7 @@ async function tutorTurn(){
 const PEN='<svg class="pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>';
 const RESETI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>';
 const CHATI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.1-4.6A8 8 0 1 1 21 12z"/></svg>';
-function renderTutor(){
-  const l=L(),t=tState(),un=unlockedUnits(),noAI=SAMPLE===null||SAMPLE===undefined&&!CL;
-  const head=(sub,btn)=>`<div class="phead"><div class="row"><h1>Tutor</h1>${btn||""}</div><p>${sub}</p></div>`;
-  if(noAI)return head(`Conversa por escrito en ${l.name.toLowerCase()}.`)+`<div class="empty"><span class="eico">${CHATI}</span><b>El tutor funciona dentro de claude.ai</b>Abre Harf desde la app de Claude para conversar.</div>`;
-  const firstConv=l.units.findIndex(u=>!u.read);
-  if(!un.length)return head(`Conversa por escrito en ${l.name.toLowerCase()}.`)+`<div class="empty"><span class="eico">${CHATI}</span><b>Primero aprende a leer</b>El tutor se abre al llegar a «${esc(l.units[firstConv].t)}».<button class="btn" data-start="0">Ir a la unidad 1</button></div>`;
-  const chips=`<div class="chiprow" role="group" aria-label="Escenario">${un.map(i=>`<button class="chip" data-tunit="${i}" aria-pressed="${!!(t&&t.u===i)}">U${i+1} ${esc(l.units[i].t)}</button>`).join("")}</div>`;
-  const sub=`Conversa en ${l.name.toLowerCase()}. Te corrijo al vuelo.`;
-  if(!t)return head(sub)+chips+`<div class="empty"><span class="eico">${CHATI}</span><b>Elige un escenario</b>El tutor abre la conversación y tú contestas como puedas, incluso en español.</div>`;
-  const u=l.units[t.u];
-  const msgs=t.msgs.map(m=>m.who==="me"
-    ?`<div class="bub me"><div class="t">${esc(m.text)}</div></div>${m.fix||m.better?`<div class="fixr">${PEN}<div class="grow">${m.better?`Mejor así: ${T(m.better)}`:""}${m.fix?`<small>${esc(m.fix)}</small>`:""}</div>${m.better?say(m.better):""}</div>`:""}`
-    :`<div class="bub"><div class="who"><i class="av" aria-hidden="true">T</i>Tutor</div>${say(m.reply)}${T(m.reply)}${S.rom&&m.rom?`<div class="r">${esc(m.rom)}</div>`:""}<div class="e">${esc(m.es)}</div></div>`).join("");
-  const lastT=[...t.msgs].reverse().find(m=>m.who==="t");
-  const ideas=lastT&&lastT.ideas&&lastT.ideas.length&&!tutorBusy?`<div class="ideas" aria-label="Puedes responder">${lastT.ideas.slice(0,3).map((x,k)=>`<button class="idea" data-idea="${k}">${T(x.t||"")}<small>${esc(x.es||"")}</small></button>`).join("")}</div>`:"";
-  return head(sub,`<button class="ib" data-act="treset" aria-label="Reiniciar conversación" title="Reiniciar conversación">${RESETI}</button>`)+chips+`<p class="tsit">${esc(u.d.set)}</p>
-    <div class="chat lines">${msgs}${tutorBusy?`<div class="bub typing" aria-label="El tutor está escribiendo"><span></span><span></span><span></span></div>`:""}
-    ${tutorErr?`<div class="terr"><span>${esc(tutorErr)}</span><button class="btn text" data-act="tretry" style="color:var(--badd)">Reintentar</button></div>`:""}<div id="chatend"></div></div>
-    <div class="chatbar"><div class="in">${ideas}<form class="chatin" data-form="chat"><input id="chatbox" autocomplete="off" enterkeyhint="send" placeholder="Escribe tu respuesta" aria-label="Tu respuesta" ${tutorBusy?"disabled":""}><button class="send" type="submit" ${tutorBusy?"disabled":""} aria-label="Enviar">${typeof SENDI!=="undefined"?SENDI:"↑"}</button></form></div></div>`;
-}
+
 
 /* ================= EXPLICAR ERRORES ================= */
 async function explainWhy(){
@@ -4297,7 +4259,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v154",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v155",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
