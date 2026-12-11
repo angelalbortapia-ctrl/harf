@@ -4243,7 +4243,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v171",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v172",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -15109,7 +15109,7 @@ Words from this unit you can use: ${vv}.
 How to talk:
 - Sound like a real person chatting by text: warm, relaxed, a little playful. Never robotic, never like a textbook.
 - First react briefly to what the student just said (agree, comment, joke), then ALWAYS end "reply" with ONE new question about their own life or opinion, related to the topic. Every "reply" ends with a question mark, so the student always has something to answer.
-- Keep the chat moving: each new question opens something new (name, where they live, family, likes, plans...). Do not praise or state things about the student that they did not say.
+- Keep the chat moving: each new question opens something new (name, where they live, family, likes, plans...). Never ask about something the student already told you. Do not praise or state things about the student that they did not say.
 - Never repeat a question that was already asked. Never greet again after the first message. Do not translate yourself inside "reply".
 - Language level ${lv}: ${LVL_HOW[lv]}.
 - If the student writes in Spanish or mixes languages, keep answering in ${LN} and show them how to say it in "better".
@@ -15118,7 +15118,7 @@ Output, as one JSON object:
 - "reply": ONLY in ${LN}${l==="ar"?" with full vowel marks (harakat)":l==="zh"?" in simplified characters":""}. Short (see level).
 - "es": natural Mexican Spanish translation of "reply".
 - "better": if the student's last typed message has a real mistake (grammar, wrong word, word order, wrong suffix, or it was in Spanish), the corrected message in ${LN}; otherwise "". Ignore capital letters, punctuation and missing accent marks.
-- "fix": when "better" is not empty, ONE friendly sentence in Mexican Spanish (max 20 words) talking to the student ("tú"), saying what changes and why. Otherwise "".
+- "fix": when "better" is not empty, ONE friendly sentence about THIS last message only (never about older messages) in Mexican Spanish (max 20 words) talking to the student ("tú"), saying what changes and why. Otherwise "".
 - "opts": 3 short things the student could answer next, in ${LN}, first person, true to what the student has said about themself${nk?` (name: ${nk})`:""}. All 3 must answer your new question. Make them different: one very easy, one a bit richer with one more detail, and one that answers briefly and then asks you the same back (like "And you?"). Never repeat something the student already said and never copy your own question.
 - "opts_es": the Mexican Spanish translations of "opts".`;
 }
@@ -15141,7 +15141,8 @@ async function turn(){
     const reply=String(r.reply||"").trim();if(!reply)throw new Error("vacía");
     const last=t.msgs[t.msgs.length-1];
     if(last&&last.who==="me"&&!last.pick){const b=String(r.better||"").trim(),f=String(r.fix||"").trim();
-      if(b&&b.replace(/[\s.!?]/g,"").toLowerCase()!==String(last.text).replace(/[\s.!?]/g,"").toLowerCase()){last.better=b;last.fix=f}}
+      const nz=x=>String(x).normalize("NFD").replace(/[\u0300-\u036f\u064B-\u0652]/g,"").replace(/[\s\p{P}\p{S}]/gu,"").toLocaleLowerCase(S.lang==="tr"?"tr":undefined).replace(/ı/g,"i");
+      if(b&&nz(b)!==nz(last.text)){last.better=b;last.fix=f}}
     const o=Array.isArray(r.opts)?r.opts:[],oe=Array.isArray(r.opts_es)?r.opts_es:[];
     let ideas=o.map((x,i)=>({t:String(x||"").trim(),es:String(oe[i]||"").trim()})).filter(x=>x.t&&x.t.length<120&&x.t!==reply);
     ideas=ideas.filter((x,i)=>ideas.findIndex(y=>y.t===x.t)===i).slice(0,3);
