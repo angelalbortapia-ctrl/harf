@@ -4347,7 +4347,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v111",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v112",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -14129,7 +14129,8 @@ function item(L,s){try{const u=unitOf(L);if(!u||!s)return "";
   if(s.li!=null&&u.d&&u.d.l&&u.d.l[s.li])return cut(u.d.l[s.li][1],70);
   if(s.gi!=null)return "gramática "+s.gi;return ""}catch(_){return ""}}
 function said(L,a){try{const o={};for(const k in a){if(k==="ok")continue;const v=a[k];if(v==null||typeof v==="function")continue;o[k]=typeof v==="object"?cut(JSON.stringify(v),60):cut(v,60)}
-  const s=L.steps[L.i];if(o.pick!=null&&s&&Array.isArray(s.opts)){const op=s.opts[+o.pick];const u=unitOf(L);
+  const s=L.steps[L.i];if(o.pick!=null&&s&&s.k==="mc"){const u=unitOf(L),vv=u&&u.v&&u.v[+o.pick];if(vv)o.pick=cut(vv[0],40)}
+  else if(o.pick!=null&&s&&Array.isArray(s.opts)){const op=s.opts[+o.pick];const u=unitOf(L);
     if(typeof op==="number"&&u&&u.v&&u.v[op])o.pick=cut(u.v[op][0],40);else if(op!=null&&typeof op!=="object")o.pick=cut(op,40)}
   if(L.x&&typeof L.x.val==="string")o.txt=cut(L.x.val,60);
   const j=JSON.stringify(o);return j==="{}"?"":cut(j,120)}catch(_){return ""}}
