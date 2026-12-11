@@ -4350,7 +4350,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v128",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v129",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -16396,6 +16396,39 @@ body:has(#v90up) #toast{translate:0 -60px}
 
 </style>
 <script>/* memorama · solo estilos */(function(){})();
+</script>
+<style>
+/* cuentos · por nivel, con chip de color y barra de leídos */
+#v90up::after{content:"Actualizar Harf"/""}
+.v126-lv{display:flex;align-items:baseline;gap:8px;margin:18px 4px 8px}
+.v126-lv:first-child{margin-top:4px}
+.v126-lv b{font:800 18px/1.2 var(--fh,inherit);color:var(--ink,#1F2937)}
+.v126-lv span{font-size:14px;color:var(--ink2,#5B6170)}
+.v126-lv i{margin-left:auto;font-style:normal;font-size:13px;font-weight:700;color:var(--ink2,#5B6170)}
+.rdcard small em.v126-c{font-style:normal;font-weight:800;font-size:11.5px;letter-spacing:.02em;padding:2px 7px;border-radius:99px;margin-right:2px}
+.v126-c.a1{background:#DDF6E8;color:#17794A}.v126-c.a2{background:#E3ECFF;color:#1E4FC2}.v126-c.b1{background:#EFE6FF;color:#6A3FC4}.v126-c.b2,.v126-c.c1{background:#FFEBD6;color:#A65A00}
+.v126-bar{height:8px;border-radius:99px;background:rgba(30,63,166,.12);margin-top:8px;overflow:hidden}
+.v126-bar i{display:block;height:100%;min-width:8px;border-radius:99px;background:linear-gradient(90deg,#4C7DF0,#2A55D6);transition:width .6s cubic-bezier(.2,.9,.3,1)}
+.rdcard.done .rdimg img{filter:saturate(.75)}
+
+</style>
+<script>/* cuentos · agrupa la lista de cuentos por nivel */
+(function(){
+if(window.__v126)return;window.__v126=1;
+const NAME={A1:"Para empezar",A2:"Ya te defiendes",B1:"Historias más largas",B2:"Para leer con calma",C1:"Para expertos"};
+function go(){
+  const L=document.querySelector(".rdlist");if(!L||L.__v126)return;L.__v126=1;
+  const cards=[...L.querySelectorAll(".rdcard")];const by={};
+  cards.forEach(c=>{const sm=c.querySelector(".rdtx small");if(!sm)return;const m=/^(A1|A2|B1|B2|C1)\b/.exec(sm.textContent.trim());if(!m)return;const lv=m[1];
+    (by[lv]=by[lv]||{n:0,d:0,first:null});by[lv].n++;if(c.classList.contains("done"))by[lv].d++;if(!by[lv].first)by[lv].first=c;
+    const t=sm.firstChild;if(t&&t.nodeType===3&&t.textContent.startsWith(lv)){t.textContent=t.textContent.slice(lv.length);const e=document.createElement("em");e.className="v126-c "+lv.toLowerCase();e.textContent=lv;sm.insertBefore(e,t)}});
+  const lvls=Object.keys(by);
+  if(lvls.length>1)lvls.forEach(lv=>{const h=document.createElement("div");h.className="v126-lv";h.innerHTML=`<b>${lv}</b><span>${NAME[lv]||""}</span><i>${by[lv].d} de ${by[lv].n}</i>`;by[lv].first.before(h)});
+  const it=document.querySelector(".rdintro");
+  if(it&&!it.querySelector(".v126-bar")){const m=/(\d+)\s+de\s+(\d+)/.exec((it.querySelector("small")||{}).textContent||"");if(m){const p=+m[2]?Math.round(+m[1]/+m[2]*100):0;const b=document.createElement("div");b.className="v126-bar";b.setAttribute("role","img");b.setAttribute("aria-label",`${p} % leído`);b.innerHTML=`<i style="width:${p}%"></i>`;it.appendChild(b)}}
+}
+if(typeof render==="function"){const _r=render;render=function(){const r=_r.apply(this,arguments);try{go()}catch(e){console.warn("v126",e)}return r}}
+})();
 </script>
 <script>/* arranque: valida el estado guardado contra los datos ya cargados y pinta una sola vez */
 try{sanitizeState()}catch(e){}
