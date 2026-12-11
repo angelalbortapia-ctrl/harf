@@ -4243,7 +4243,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v157",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v158",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -16683,6 +16683,52 @@ html.th-brut body .hk-play>svg{background:rgba(255,255,255,.2)!important;border-
 
 </style>
 <script>/* v155 · lección con cara nueva (solo estilos) */
+</script>
+<style>
+/* v157 · Inicio con cara nueva + ajuste de colores de las opciones de la lección */
+/* lección: colores de las opciones sin rojo ni verde (esos son de bien/mal); al elegir, todas en azul */
+html.th-brut body .opts.h60-list>.opt:nth-child(4n+2){--oc:#8B5CF6;--ocl:#EDE5FF}
+html.th-brut body .opts.h60-list>.opt:nth-child(4n+3){--oc:#F2A019;--ocl:#FFEFCF}
+html.th-brut body .opts.h60-list>.opt:nth-child(4n+4){--oc:#E8579B;--ocl:#FFE3F0}
+html.th-brut body .opts.h60-list>.opt.sel{background:color-mix(in srgb,var(--acc) 12%,#fff)!important;border-color:var(--acc)!important;box-shadow:0 5px 0 color-mix(in srgb,var(--acc) 75%,#000)!important}
+html.th-brut body .opts.h60-list>.opt.sel .h60-n{background:var(--acc)!important;color:#fff!important}
+html.th-brut body .h60-abub .lh h2{width:-webkit-fit-content!important;width:fit-content!important;display:block!important}
+/* Inicio: cuarto con cielo de mañana, piso de duela y marco blanco */
+html.th-brut body .h60-room{border-radius:30px!important;box-shadow:0 0 0 5px #fff,0 0 0 6.5px rgba(28,32,51,.07),0 22px 40px -22px rgba(28,32,51,.45)!important;margin:6px 6px 0!important;
+ background:repeating-linear-gradient(90deg,rgba(140,90,40,.10) 0 2px,rgba(0,0,0,0) 2px 52px) 0 100%/100% 39% no-repeat,linear-gradient(180deg,#FFE7D6 0%,#EEF4FF 36%,#E6F3EC 61%,#F3D7B0 61%,#E9C493 100%)!important}
+html.th-brut body .h60-bub{box-shadow:0 12px 28px -14px rgba(28,32,51,.5),0 0 0 1.5px rgba(28,32,51,.05)!important;border-radius:22px!important}
+/* botón principal: grande, con canto y destello */
+html.th-brut body .h60-go{position:relative;overflow:hidden;min-height:64px!important;border-radius:22px!important;font:900 21px var(--fh)!important;letter-spacing:.01em;background:linear-gradient(180deg,#5B86F7 0%,#2A5BE0 100%)!important;box-shadow:0 6px 0 #1B3FA8,0 18px 26px -14px rgba(42,91,224,.75)!important;margin-top:8px!important;transition:transform .1s,box-shadow .1s}
+html.th-brut body .h60-go:active{transform:translateY(5px)!important;box-shadow:0 1px 0 #1B3FA8!important}
+html.th-brut body .h60-go[data-h48="gift"]{background:linear-gradient(180deg,#FFD25E 0%,#F5A20B 100%)!important;color:#4A2A00!important;box-shadow:0 6px 0 #C27400,0 18px 26px -14px rgba(245,162,11,.8)!important}
+html.th-brut body .h60-go::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:28%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.45),rgba(255,255,255,0));transform:skewX(-18deg);pointer-events:none}
+@media (prefers-reduced-motion:no-preference){html.th-brut body .h60-go::after{animation:v157shine 3.6s ease-in-out infinite}html.th-brut body .h60-go[data-h48="gift"]{animation:v157bob 2.4s ease-in-out infinite}}
+@keyframes v157shine{0%,55%{left:-40%}85%,100%{left:120%}}
+@keyframes v157bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+/* «Lo de hoy»: libreta cálida con icono */
+html.th-brut body .h60-note{background:linear-gradient(135deg,#FFF6DF 0%,#FFFFFF 75%)!important;border:1.5px solid #F4E1B0!important;box-shadow:0 10px 24px -16px rgba(180,120,20,.5)!important;border-radius:24px!important}
+html.th-brut body .h60-note>h3{display:flex!important;align-items:center;gap:10px;font:900 19px var(--fh)!important;color:#5A3B00!important}
+html.th-brut body .h60-note>h3::before{content:"";width:34px;height:34px;flex:none;border-radius:11px;background:#FFC53D url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235A3B00' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6h11M9 12h11M9 18h11'/%3E%3Cpath d='M3.5 6l1.5 1.5L7.5 4.5M3.5 12l1.5 1.5 2.5-3M3.5 18l1.5 1.5 2.5-3'/%3E%3C/svg%3E") center/20px no-repeat;box-shadow:inset 0 -3px 0 rgba(0,0,0,.12)}
+html.th-brut body .h60-li.ok i{background:#1F9D63!important;border-color:#1F9D63!important}
+html.th-brut body .h60-li small{background:#FFE9A8!important;color:#7A4E00!important;border:0!important;border-radius:99px!important;padding:3px 9px!important}
+/* hitos: pastillas de colores */
+html.th-brut body .v72-stks>span{border:0!important;box-shadow:none!important;font-weight:800!important}
+html.th-brut body .v72-stks>span:nth-child(3n+1){background:#E3EDFF!important;color:#2A5BE0!important}
+html.th-brut body .v72-stks>span:nth-child(3n+2){background:#FFE8DA!important;color:#C2410C!important}
+html.th-brut body .v72-stks>span:nth-child(3n+3){background:#EFE6FF!important;color:#6D3FD8!important}
+html.th-brut body .v72-stks>span svg{stroke:currentColor!important;color:inherit!important}
+/* títulos de sección con subrayado de marcador */
+html.th-brut body :is(.h60-sec b,h2.secth,.v58-wh>b){display:inline!important;font:900 22px var(--fh)!important;color:var(--ink,#1C2033)!important;background:linear-gradient(180deg,rgba(0,0,0,0) 60%,#FFE08A 60%,#FFE08A 90%,rgba(0,0,0,0) 90%)!important;padding:0 3px!important;border-radius:2px}
+/* tarjetas de abajo con color */
+html.th-brut body .v80{background:linear-gradient(180deg,#EEF2FF 0%,#FFFFFF 42%)!important;border:1.5px solid #DDE5FF!important;border-radius:24px!important}
+html.th-brut body .v58-week{background:linear-gradient(160deg,#FFF1E3 0%,#FFFAF2 60%)!important;border:1.5px solid #FBDDBE!important;border-radius:24px!important}
+html.th-brut body .v58-story{background:linear-gradient(120deg,#FCE7F3 0%,#EFE9FF 100%)!important;border:1.5px solid #EED6F5!important;border-radius:24px!important}
+html.th-brut body .v58-story>span:first-child{background:#fff!important;border-radius:14px!important;box-shadow:0 4px 10px -6px rgba(120,60,160,.5)}
+html.th-brut body .v89h{background:linear-gradient(120deg,#6D5BF5 0%,#2A5BE0 100%)!important;border-radius:24px!important;box-shadow:0 14px 26px -16px rgba(60,70,220,.8)!important}
+html.th-brut body .h46-rem{border-radius:99px!important}
+
+</style>
+<script>/* v157 · Inicio con cara nueva (solo estilos) */
 </script>
 <script>/* arranque: valida el estado guardado contra los datos ya cargados y pinta una sola vez */
 try{sanitizeState()}catch(e){}
