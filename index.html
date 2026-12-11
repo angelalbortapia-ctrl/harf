@@ -4243,7 +4243,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v165",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v166",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -14931,6 +14931,23 @@ try{if(typeof HARF==="object")for(const l in D){const U=HARF[l]&&HARF[l].units;i
 @media (prefers-reduced-motion:reduce){.v89h-box{animation:none}}
 
 .v89 .v89-alt{display:block;width:100%;margin-top:8px;font-size:14px;color:var(--ink2,#5A4E58);text-decoration:underline;text-underline-offset:3px}
+/* v159 · tutor más limpio: héroe compacto al platicar, selector de tema, opciones a la vista */
+.v89 .v89-hero{transition:padding .2s}
+.v89 .v89-hero.sm{padding:4px 12px 4px 4px;gap:8px}
+.v89 .v89-hero.sm .v89-mz{flex:0 0 64px;width:64px;height:70px}
+.v89 .v89-hero.sm .v89-hi p{display:none}
+.v89 .v89-hero.sm .v89-hi h2{font-size:18px;margin:0}
+.v89 .v89-hero.sm .eyebrow{font-size:11.5px}
+.v89 .v89-topic{display:flex;align-items:center;gap:8px;background:var(--surface,#fff);box-shadow:var(--e0);border-radius:14px;padding:4px 6px 4px 12px}
+.v89 .v89-topic span{font:700 12px var(--f);color:var(--ink3);text-transform:uppercase;letter-spacing:.04em}
+.v89 .v89-topic select{flex:1;min-width:0;appearance:none;-webkit-appearance:none;border:0;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%235b6070' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 8px center;padding:8px 28px 8px 0;font:700 15px var(--f);color:var(--ink);text-overflow:ellipsis}
+.v89 .v89-topic select:focus{outline:none}
+.v89 .v89-ask{margin:6px 0 0;font:700 12.5px var(--f);color:var(--ink3);text-transform:uppercase;letter-spacing:.04em}
+.v89 .v89-opts+#v89end{height:6px;scroll-margin-bottom:150px}
+.v89 #v89end{scroll-margin-bottom:150px}
+.v89 .v89-fix b{color:#8A5A00}
+.v89 .v89-terr{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--warnbg,#FFF3D1);border-radius:14px;padding:10px 12px;font-size:14px;color:var(--ink)}
+.v89 .v89-foot{margin-bottom:8px}
 </style>
 <script>/* ===== v89 · tu mascota con IA propia: platica, corrige y pone retos de opción múltiple.
    La IA corre dentro del celular (WebLLM + Gemma 3 1B de Google; Qwen2.5 0.5B si el teléfono no tiene f16).
@@ -14982,10 +14999,15 @@ async function cloudPing(force){
   catch(e){C.st="off";C.pf++}
   C.at=Date.now();if(C.st!==prev)log("ia_nube",{st:C.st});draw();
   if(C.st!=="on"&&A.st==="cached"&&!A.crashed&&tab==="tutor")load()}
-async function cloudAsk(prompt,max){const m=meId();if(!m)throw new Error("sin perfil");
-  const r=await fetch(FN,{method:"POST",headers:{"Content-Type":"application/json",apikey:FNK},body:JSON.stringify({id:m.id,key:m.key,prompt,max:max||400}),signal:TO(30000)});
-  const d=await r.json().catch(()=>({}));
-  if(!r.ok||!d.ok){if(d&&d.why==="sin_clave")C.st="nokey";const e=new Error("nube:"+((d&&d.why)||r.status));e.why=d&&d.why;throw e}
+async function cloudAsk(prompt,max,sys,tries){const m=meId();if(!m)throw new Error("sin perfil");
+  let r,d;
+  try{r=await fetch(FN,{method:"POST",headers:{"Content-Type":"application/json",apikey:FNK},body:JSON.stringify({id:m.id,key:m.key,prompt,sys:sys||"",max:max||400}),signal:TO(32000)});
+    d=await r.json().catch(()=>({}))}
+  catch(e){if((tries|0)<1&&navigator.onLine!==false){await new Promise(ok=>setTimeout(ok,900));return cloudAsk(prompt,max,sys,1)}throw e}
+  if(!r.ok||!d.ok){const why=d&&d.why;if(why==="sin_clave")C.st="nokey";
+    /* Google saturado o dos pedidos seguidos: un reintento callado antes de rendirse */
+    if((tries|0)<1&&(why==="google"||why==="rapido"||r.status>=500)){await new Promise(ok=>setTimeout(ok,why==="rapido"?1600:1200));return cloudAsk(prompt,max,sys,1)}
+    const e=new Error("nube:"+(why||r.status));e.why=why;throw e}
   C.fails=0;return d.text}
 const brain=()=>C.st==="on"||A.st==="ready";
 const src=()=>C.st==="on"?"nube":"cel";
@@ -15041,13 +15063,13 @@ async function forget(){
 function pj(t){t=String(t||"").replace(/```(?:json)?/gi,"");const a=t.indexOf("{"),b=t.lastIndexOf("}");
   if(a>=0&&b>a){const x=t.slice(a,b+1);try{return JSON.parse(x)}catch(e){try{return JSON.parse(x.replace(/,\s*([}\]])/g,"$1").replace(/[“”]/g,'"'))}catch(_){}}}
   return {_raw:t.trim()}}
-async function ask(prompt,keys,max){
+async function ask(prompt,keys,max,sys){
   const full=prompt+`\nAnswer with ONLY one JSON object with the keys: ${keys}. No other text.`;
-  if(C.st==="on"){try{return pj(await cloudAsk(full,Math.max(400,(max||260)*2)))}
+  if(C.st==="on"){try{return pj(await cloudAsk(full,Math.max(500,(max||260)*2),sys))}
     catch(e){C.fails++;if(e.why==="cupo")toast("Llegaste al límite de hoy de la IA en la nube.");if(C.fails>=3&&e.why!=="cupo")C.st="off";if(A.st!=="ready")throw e}}
   if(!A.eng)throw new Error("sin motor");
   let to;setLs({gen:Date.now(),cm:A.m.id});
-  const run=A.eng.chat.completions.create({messages:[{role:"user",content:prompt+`\nAnswer with ONLY one JSON object with the keys: ${keys}. No other text.`}],temperature:.6,top_p:.9,max_tokens:max||260});
+  const run=A.eng.chat.completions.create({messages:[{role:"user",content:(sys?sys+"\n\n":"")+prompt+`\nAnswer with ONLY one JSON object with the keys: ${keys}. No other text.`}],temperature:.6,top_p:.9,max_tokens:max||260});
   const lim=new Promise((_,rej)=>{to=setTimeout(()=>{try{A.eng.interruptGenerate()}catch(_){}rej(new Error("timeout"))},70000)});
   try{const r=await Promise.race([run,lim]);const t=r&&r.choices&&r.choices[0]&&r.choices[0].message&&r.choices[0].message.content||"";
     return pj(t)}finally{clearTimeout(to);setLs({gen:0})}
@@ -15069,23 +15091,43 @@ function face(name){try{if(name&&window.V84&&V84.person)return V84.person(name)}
 /* ---------- 3 · platicar ---------- */
 const st=()=>{const t=S.tutor&&S.tutor[S.lang];return t&&Number.isInteger(t.u)&&U()[t.u]&&Array.isArray(t.msgs)?t:null};
 let mode=null,draft="",tErr="";
-function convPrompt(t){
-  const l=S.lang,u=U()[t.u],me=NAME(),who=t.p||"";
-  const vv=(u.v||[]).slice(0,14).map(w=>`${w[0]} (${cleanEs(w[2])})`).join("; ");
-  const set=String(u.d&&u.d.set||"").replace(/[.\s]+$/,"");
-  const role=who?`You play ${who} in this scene: ${set||u.t}. Stay in character.`:`You are ${me}, a friendly ${SPEC_EN[SPc().k]||"pet"} who is the student's language tutor. Personality: ${PERS_EN[av()]}. Topic: ${String(u.t).replace(/[.\s]+$/,"")}${set?". Situation: "+set:""}.`;
-  const hist=t.msgs.slice(C.st==="on"?-14:-8).map(m=>m.who==="me"?`Student: ${m.text}`:`${who||me}: ${m.reply}`).join("\n");
-  const last=t.msgs[t.msgs.length-1];
-  const fixRule=last&&last.who==="me"&&!last.pick?`- "fix": if the student's last message has a mistake, explain it in ONE short sentence in Spanish; if it is fine, "". "better": the corrected student message in ${LANG_EN[l]}, or "".`:`- "fix" and "better": always "".`;
+const LVL_HOW={A1:"very simple: at most 8 words per sentence, present tense, only the most common words",A2:"simple: at most 12 words per sentence; simple past and future are fine",B1:"everyday language: one or two natural sentences",B2:"natural everyday language with some idioms: up to two sentences",C1:"rich, natural language: up to three sentences",C2:"fully native style: up to three sentences"};
+function lvlU(i){try{if(typeof lvlOf==="function"){const x=lvlOf(S.lang,i);if(LVL_HOW[x])return x}}catch(e){}try{const x=LV();if(LVL_HOW[x])return x}catch(e){}return "A1"}
+const nick=()=>{try{return String(S.profile&&S.profile.name||"").trim().slice(0,24)}catch(e){return ""}};
+/* lo fijo de la plática (va como instrucción del sistema) */
+function convSys(t){
+  const l=S.lang,u=U()[t.u],me=NAME(),who=t.p||"",lv=lvlU(t.u),nk=nick(),LN=LANG_EN[l];
+  const set=String(u.d&&u.d.set||"").replace(/[.\s]+$/,""),topic=String(u.t).replace(/[.\s]+$/,"");
+  const vv=(u.v||[]).slice(0,18).map(w=>`${w[0]} (${cleanEs(w[2])})`).join("; ");
+  const role=who
+    ?`You are ${who}, a character in this situation: ${set||topic}. The student talks to you as themself${nk?` (their name is ${nk})`:""}; never ask the student to play another character and never assume they are someone from the scene.`
+    :`You are ${me}, a friendly ${SPEC_EN[SPc().k]||"pet"} and the student's ${LN} tutor in the app Harf. Personality: ${PERS_EN[av()]}.`;
   return `${role}
-The student speaks Spanish (Mexico) and is learning ${LANG_EN[l]} at level ${LV()} (beginner).
-Words the student knows: ${vv}.
-Rules:
-- "reply": ONLY in ${LANG_EN[l]}${l==="ar"?" with full vowel marks":l==="zh"?" with simplified characters":""}. One or two very short, simple sentences, using those words. End with an easy question.
-- "es": the Spanish translation of "reply".
-${fixRule}
-- "opts": 3 different short answers the student could say now, in ${LANG_EN[l]}. "opts_es": their Spanish translations.
-${hist?"Conversation so far:\n"+hist:`Start the conversation: greet the student${who?"":" as "+me} and ask a first easy question.`}`;
+The student${nk?`, ${nk},`:""} speaks Spanish (Mexico) and is learning ${LN}. Their level: ${lv}. Today's topic: "${topic}"${set&&!who?` (situation: ${set})`:""}.
+Words from this unit you can use: ${vv}.
+
+How to talk:
+- Sound like a real person chatting by text: warm, relaxed, a little playful. Never robotic, never like a textbook.
+- First react briefly to what the student just said (agree, comment, joke), then ask ONE new question about their own life or opinion, related to the topic.
+- Never repeat a question that was already asked. Never greet again after the first message. Do not translate yourself inside "reply".
+- Language level ${lv}: ${LVL_HOW[lv]}.
+- If the student writes in Spanish or mixes languages, keep answering in ${LN} and show them how to say it in "better".
+
+Output, as one JSON object:
+- "reply": ONLY in ${LN}${l==="ar"?" with full vowel marks (harakat)":l==="zh"?" in simplified characters":""}. Short (see level).
+- "es": natural Mexican Spanish translation of "reply".
+- "better": if the student's last typed message has a real mistake (grammar, wrong word, word order, wrong suffix, or it was in Spanish), the corrected message in ${LN}; otherwise "". Ignore capital letters, punctuation and missing accent marks.
+- "fix": when "better" is not empty, ONE friendly sentence in Mexican Spanish (max 20 words) talking to the student ("tú"), saying what changes and why. Otherwise "".
+- "opts": 3 short things the student could answer next, in ${LN}, first person, true to what the student has said about themself${nk?` (name: ${nk})`:""}. Make them different: one very easy, one a bit richer, one that asks something back.
+- "opts_es": the Mexican Spanish translations of "opts".`;
+}
+function convPrompt(t){
+  const me=NAME(),who=t.p||"";
+  const hist=t.msgs.slice(C.st==="on"?-16:-8).map(m=>m.who==="me"?`Student${m.pick?" (tapped an option)":""}: ${m.text}`:`${who||me}: ${m.reply}`).join("\n");
+  const last=t.msgs[t.msgs.length-1],typed=last&&last.who==="me"&&!last.pick;
+  return hist
+    ?`Conversation so far:\n${hist}\n\n${typed?"The student's last message was typed by them: check it for mistakes.":"The student's last message was a tapped option: \"better\" and \"fix\" must be \"\"."} Now write your next message.`
+    :`Start the conversation${who?` as ${who} would in this situation`:""}: a natural hello, one short line about yourself, and one easy question to the student about the topic. "better" and "fix" must be "".`;
 }
 const CONV_SCHEMA_OLD={type:"object",properties:{reply:{type:"string"},es:{type:"string"},fix:{type:"string"},better:{type:"string"},opts:{type:"array",items:{type:"string"}},opts_es:{type:"array",items:{type:"string"}}},required:["reply","es","fix","better","opts","opts_es"]};
 function fallbackOpts(u,reply){const pool=[];(u.s||[]).forEach(s=>{if(s&&s[0]){let t=s[0];try{if(typeof jt==="function")t=jt(S.lang,s[0])}catch(e){}pool.push({t,es:s[2]||""})}});
@@ -15093,7 +15135,7 @@ function fallbackOpts(u,reply){const pool=[];(u.s||[]).forEach(s=>{if(s&&s[0]){l
 async function turn(){
   const t=st(),l0=S.lang;if(!t||A.busy||!brain())return;A.busy=true;tErr="";draw();think(true);const t0=Date.now();
   try{
-    const r=await ask(convPrompt(t),'"reply", "es", "fix", "better", "opts" (array of 3 strings), "opts_es" (array of 3 strings)',300);
+    const r=await ask(convPrompt(t),'"reply", "es", "better", "fix", "opts" (array of 3 strings), "opts_es" (array of 3 strings)',320,convSys(t));
     if(r._raw!=null&&!r.reply){r.reply=r._raw.replace(/[{}"\[\]]/g,"").split("\n")[0].slice(0,200)}
     const reply=String(r.reply||"").trim();if(!reply)throw new Error("vacía");
     const last=t.msgs[t.msgs.length-1];
@@ -15104,15 +15146,30 @@ async function turn(){
     ideas=ideas.filter((x,i)=>ideas.findIndex(y=>y.t===x.t)===i).slice(0,3);
     if(ideas.length<2)ideas=ideas.concat(fallbackOpts(U()[t.u],reply)).slice(0,3);
     t.msgs.push({who:"t",reply,es:String(r.es||"").trim(),ideas,p:t.p||""});if(t.msgs.length>40)t.msgs=t.msgs.slice(-40);
-    save();if(S.lang===l0&&tab==="tutor"){try{speak(reply)}catch(e){}}
+    save();if(S.lang===l0&&tab==="tutor")sayReply(reply);
     log("ia_msg",{l:l0,u:String(t.u),ms:Date.now()-t0,n:t.msgs.length,s:src()});
     if(last&&last.who==="me"){if(last.better)mz("sad");else mz("happy")}
-  }catch(e){tErr=String(e&&e.message)==="timeout"?"Me tardé demasiado pensando. ¿Lo intentamos otra vez?":"No me salió la respuesta. Toca Reintentar.";log("ia_msg",{l:l0,ok:false,ms:Date.now()-t0})}
+  }catch(e){tErr=String(e&&e.message)==="timeout"?"Me tardé demasiado pensando. ¿Lo intentamos otra vez?":"No me llegó la respuesta (Google está muy ocupado). Toca Reintentar.";log("ia_msg",{l:l0,ok:false,ms:Date.now()-t0})}
   A.busy=false;think(false);draw();scrollEnd();
 }
+/* la mascota dice su respuesta con la voz natural de Google (función harf-voz, la misma que usa el resto de la app);
+   si no hay internet, cupo o tarda más de 8 s, suena la voz del celular como antes */
+let saySeq=0;
+async function sayReply(text){
+  const my=++saySeq,H=window.H118,l=S.lang;
+  try{if(H&&H.getAudio&&H.V&&meId()&&S.vozNube!==false&&navigator.onLine!==false&&Date.now()>(H.V.off||0)){
+    const url=await Promise.race([H.getAudio(l,text),new Promise(r=>setTimeout(()=>r(null),8000))]);
+    if(my!==saySeq||tab!=="tutor"||S.lang!==l)return;
+    if(url){try{speechSynthesis.cancel()}catch(_){}
+      const e=H.V.el||(H.V.el=new Audio());e.onended=null;e.onerror=null;e.muted=false;e.src=url;
+      try{e.preservesPitch=true;e.webkitPreservesPitch=true}catch(_){}
+      const R=typeof RATE==="function"?RATE():1;e.playbackRate=Math.max(.6,Math.min(1.4,R||1));
+      try{MZI&&!MZI.dead&&MZI.talkFor&&MZI.talkFor(Math.max(1200,Math.min(6000,text.length*70)))}catch(_){}
+      await e.play();return}}}catch(e){if(e&&e.name==="AbortError")return}
+  if(my===saySeq&&tab==="tutor")try{speak(text)}catch(e){}}
 function startConv(i,p){S.tutor=S.tutor||{};S.tutor[S.lang]={u:i,msgs:[],p:p||""};save();draw();turn()}
 function send(text,isPick){const t=st();text=String(text||"").trim();if(!t||!text||A.busy)return;
-  t.msgs.push({who:"me",text,pick:!!isPick});draft="";save();try{sfx("tap")}catch(e){}draw();scrollEnd();turn()}
+  t.msgs.push({who:"me",text,pick:!!isPick});draft="";{const b=document.getElementById("v89box");if(b)b.value=""}save();try{sfx("tap")}catch(e){}draw();scrollEnd();turn()}
 
 /* ---------- 4 · reto de opción múltiple (funciona con y sin IA) ---------- */
 let Q=null;
@@ -15187,19 +15244,21 @@ function chatView(){
   const t=st(),un=units(),nm=E(NAME()),l=S.lang;
   if(!un.length){const f=U().findIndex(u=>!u.read);return `<div class="v89-card v89-soft"><b>Primero aprende a leer</b><p>La plática con ${nm} se abre al llegar a «${E(f>=0?U()[f].t:"")}».</p></div>`}
   const cur=t?t.u:null;
-  const chips=`<div class="v89-chips" role="group" aria-label="Tema">${un.map(i=>`<button class="v89-chip" data-v89="unit" data-i="${i}" aria-pressed="${cur===i}">U${i+1} · ${E(U()[i].t)}</button>`).join("")}</div>`;
-  if(!t)return chips+`<div class="v89-card v89-soft"><b>Elige un tema</b><p>${nm} empieza la plática. Tú contestas tocando una opción o escribiendo, incluso en español.</p></div>`;
+  const sel=cur!=null?cur:un[un.length-1];
+  const chips=`<label class="v89-topic"><span>Tema</span><select id="v89unit" aria-label="Tema de la plática">${un.slice().reverse().map(i=>`<option value="${i}"${sel===i?" selected":""}>Unidad ${i+1} · ${E(U()[i].t)}</option>`).join("")}</select></label>`;
+  if(!t){if(!A.busy)setTimeout(()=>{if(!st()&&tab==="tutor"&&mode==null&&brain()&&!A.busy)startConv(sel,"")},0);
+    return chips+`<div class="v89-chat"><div class="v89-row"><span class="v89-av">${face("")}</span><div class="v89-b v89-typing" aria-label="Escribiendo"><span></span><span></span><span></span></div></div></div>`}
   const u=U()[t.u],ps=people(u);
   const who=`<div class="v89-who"><span>Platicas con:</span><button class="v89-chip sm" data-v89="who" data-p="" aria-pressed="${!t.p}">${nm}</button>${ps.map(p=>`<button class="v89-chip sm" data-v89="who" data-p="${E(p)}" aria-pressed="${t.p===p}">${E(p)}</button>`).join("")}<button class="v89-ib" data-v89="reset" aria-label="Empezar de nuevo" title="Empezar de nuevo"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button></div>`;
   const msgs=t.msgs.map(m=>m.who==="me"
-    ?`<div class="v89-row me"><div class="v89-b me">${TL(m.text,!m.pick&&/[ñ¿¡]|\b(que|como|hola|yo|tengo|quiero|gracias)\b/i.test(m.text)?"es":l)}</div></div>${m.better?`<div class="v89-fix"><b>${nm} te corrige:</b> ${TL(m.better)} ${sp(m.better)}${m.fix?`<small>${E(m.fix)}</small>`:""}</div>`:""}`
+    ?`<div class="v89-row me"><div class="v89-b me">${TL(m.text,!m.pick&&/[ñ¿¡]|\b(que|como|hola|yo|tengo|quiero|gracias)\b/i.test(m.text)?"es":l)}</div></div>${m.better?`<div class="v89-fix"><b>Mejor así:</b> ${TL(m.better)} ${sp(m.better)}${m.fix?`<small>${E(m.fix)}</small>`:""}</div>`:""}`
     :`<div class="v89-row"><span class="v89-av ${m.p?"pp":""}">${face(m.p)}</span><div class="v89-b"><div class="v89-n">${E(m.p||NAME())}</div>${TL(m.reply)} ${sp(m.reply)}${m.es?`<em>${E(m.es)}</em>`:""}</div></div>`).join("");
   const lastT=[...t.msgs].reverse().find(m=>m.who==="t");const lastIsT=t.msgs.length&&t.msgs[t.msgs.length-1].who==="t";
   const opts=lastT&&lastIsT&&!A.busy&&lastT.ideas&&lastT.ideas.length?`<p class="v89-ask">Elige tu respuesta:</p><div class="v89-opts">${lastT.ideas.map((x,k)=>`<button class="v89-op" data-v89="idea" data-k="${k}">${TL(x.t)}${x.es?`<small>${E(x.es)}</small>`:""}</button>`).join("")}</div>`:"";
   return chips+`${u.d&&u.d.set?`<p class="v89-set">${E(u.d.set)}</p>`:""}${who}
    <div class="v89-chat">${msgs}${A.busy?`<div class="v89-row"><span class="v89-av ${t.p?"pp":""}">${face(t.p)}</span><div class="v89-b v89-typing" aria-label="Escribiendo"><span></span><span></span><span></span></div></div>`:""}
-   ${tErr?`<div class="v89-terr"><span>${E(tErr)}</span><button class="btn text" data-v89="retry">Reintentar</button></div>`:""}<div id="v89end"></div></div>
-   ${opts}
+   ${tErr?`<div class="v89-terr"><span>${E(tErr)}</span><button class="btn text" data-v89="retry">Reintentar</button></div>`:""}</div>
+   ${opts}<div id="v89end"></div>
    <form class="v89-in" data-v89f="1"><input id="v89box" autocomplete="off" enterkeyhint="send" placeholder="O escribe tu respuesta" aria-label="Tu respuesta" value="${E(draft)}" ${A.busy?"disabled":""}><button class="v89-send" type="submit" aria-label="Enviar" ${A.busy?"disabled":""}><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></form>`;
 }
 function quizView(){
@@ -15225,7 +15284,8 @@ function view(){
   else if(mode==="guide")body=guided();
   else body=ready?chatView():(C.st==="checking"&&A.st!=="loading"?`<div class="v89-card v89-soft"><p>Despertando a ${nm}…</p></div>`:aiCard())+`<p class="v89-sub">Mientras tanto:</p><button class="v89-cta" data-v89="mode" data-m="quiz"><b>Reto de opción múltiple</b><small>Funciona sin IA y sin internet</small></button>`+guided();
   const foot=!ready||mode==="quiz"||mode==="guide"?"":C.st==="on"?`<p class="v89-foot">IA en la nube (Google Gemini). Lo que escribes aquí se manda a Google para contestarte.${ls().dl?` <button class="btn text" data-v89="forget">Borrar la IA del celular</button>`:""}</p>`:`<p class="v89-foot">IA en tu celular · ${E(A.m.name)} (${E(A.m.short)}) · funciona sin internet. <button class="btn text" data-v89="forget">Borrar la IA</button>${A.f16?` · <button class="btn text" data-v89="model" data-k="${A.m.k==="g"?"l":"g"}">Cambiar a ${A.m.k==="g"?"la ligera":"la grande"}</button>`:""}</p>`;
-  return `<div class="v58-tu v89"><div class="v89-hero"><div class="v89-mz" id="v89mz" aria-hidden="true"></div><div class="v89-hi"><span class="eyebrow">Tutor · ${ln}</span><h2>${nm}, tu tutor</h2><p>${line}</p>${ready?`<span class="v89-on">${C.st==="on"?"IA en la nube":"IA lista"}</span>`:""}</div></div>${tabs}${body}${foot}</div>`;
+  const sm=ready&&mode!=="quiz"&&mode!=="guide"&&!!st();
+  return `<div class="v58-tu v89"><div class="v89-hero${sm?" sm":""}"><div class="v89-mz" id="v89mz" aria-hidden="true"></div><div class="v89-hi"><span class="eyebrow">Tutor · ${ln}</span><h2>${nm}, tu tutor</h2><p>${line}</p>${ready?`<span class="v89-on">${C.st==="on"?"IA en la nube":"IA lista"}</span>`:""}</div></div>${tabs}${body}${foot}</div>`;
 }
 let drawing=false;
 function draw(){if(tab!=="tutor"||drawing)return;const v=document.getElementById("view");if(!v)return;
@@ -15250,7 +15310,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
   else if(k==="unit"){const i=+b.dataset.i,t=st();if(t&&t.u===i)return;startConv(i,"")}
   else if(k==="who"){const t=st();if(!t)return;const p=b.dataset.p||"";if((t.p||"")===p)return;startConv(t.u,p)}
   else if(k==="reset"){const t=st();if(t)startConv(t.u,t.p||"")}
-  else if(k==="idea"){const t=st();const lt=t&&[...t.msgs].reverse().find(m=>m.who==="t");const x=lt&&lt.ideas&&lt.ideas[+b.dataset.k];if(x){try{speak(x.t)}catch(_){}send(x.t,true)}}
+  else if(k==="idea"){const t=st();const lt=t&&[...t.msgs].reverse().find(m=>m.who==="t");const x=lt&&lt.ideas&&lt.ideas[+b.dataset.k];if(x)send(x.t,true)}
   else if(k==="retry"){tErr="";turn()}
   else if(k==="quiz")quizStart();
   else if(k==="qa")quizPick(+b.dataset.k);
@@ -15258,6 +15318,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 },true);
 document.addEventListener("submit",e=>{const f=e.target;if(!f||!f.dataset||!f.dataset.v89f)return;e.preventDefault();e.stopPropagation();const i=document.getElementById("v89box");send(i&&i.value)},true);
 document.addEventListener("input",e=>{if(e.target&&e.target.id==="v89box")draft=e.target.value},true);
+document.addEventListener("change",e=>{if(!e.target||e.target.id!=="v89unit")return;const i=+e.target.value,t=st();if(A.busy||(t&&t.u===i))return;startConv(i,"")},true);
 
 /* ---------- 8 · que se vea desde Inicio ---------- */
 let openFrom="";
