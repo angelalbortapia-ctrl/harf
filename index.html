@@ -4297,7 +4297,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v140",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v141",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -16482,6 +16482,15 @@ html.th-brut body .gm-res>b.v139-rec{display:inline-block;background:linear-grad
   document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-story]");if(!b)return;
     setTimeout(()=>{try{document.scrollingElement.scrollTo({top:0});const v=document.getElementById("view");if(v)v.scrollTop=0}catch(err){}},60)},true);
 })();
+</script>
+<style>
+/* v141 · en lecciones, «Actualizar» es un botón redondo bajo las estaciones: ya no tapa la barra de avance */
+body:has(.lesson):not(.sheetopen):not(:has(.gm)) #v90up{top:calc(env(safe-area-inset-top,0px) + 112px)!important;bottom:auto!important;left:auto!important;right:14px!important;transform:none!important;width:38px!important;height:38px!important;max-width:none!important;min-width:0!important;padding:0!important;border-radius:50%!important;animation:none;box-shadow:0 2px 6px rgba(36,89,214,.25),0 6px 16px rgba(36,89,214,.18)!important}
+body:has(.lesson):not(.sheetopen):not(:has(.gm)) #v90up::before{left:50%!important;margin-left:-9px!important}
+body:has(.lesson):not(.sheetopen):not(:has(.gm)) #v90up::after{content:none!important}
+
+</style>
+<script>/* v141 · sin JS */
 </script>
 <script>/* arranque: valida el estado guardado contra los datos ya cargados y pinta una sola vez */
 try{sanitizeState()}catch(e){}
