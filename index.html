@@ -4297,7 +4297,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v148",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v149",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -16587,6 +16587,19 @@ function fix(){const box=document.querySelector(".lesson .stn");if(!box)return;
   box.querySelectorAll(".stn-l").forEach((l,n)=>{const f=n<ci;if(l.classList.contains("v147f")!==f)l.classList.toggle("v147f",f)})}
 let q=0;new MutationObserver(()=>{if(q)return;q=1;requestAnimationFrame(()=>{q=0;fix()})}).observe(document.body,{childList:true,subtree:true});
 })();
+</script>
+<style>
+/* v149 · tarjeta de palabra nueva con más vida */
+html.th-brut body .lesson .stage .wcard{position:relative;overflow:hidden;padding-top:40px!important;padding-bottom:28px!important;background:linear-gradient(180deg,#EEF3FF 0,#FFFFFF 140px)!important;animation:v149in .42s cubic-bezier(.2,.9,.3,1.15) both}
+html.th-brut body .lesson .stage .wcard::before{content:"";position:absolute;left:-4px;right:-4px;top:0;height:16px;background:radial-gradient(circle at 11px 0,rgba(36,87,214,.16) 8px,transparent 8.5px) 0 0/22px 16px repeat-x;pointer-events:none}
+html.th-brut body .lesson .stage .wcard::after{content:"";position:absolute;right:-26px;bottom:-26px;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle,rgba(255,200,0,.16),transparent 70%);pointer-events:none}
+html.th-brut body .lesson .stage .wcard .word{font-size:clamp(42px,12vw,58px)!important;line-height:1.08;letter-spacing:-.01em}
+html.th-brut body .lesson .stage .wcard .mean{display:inline-block;background:#FFF4D9;color:#6B4300!important;border-radius:99px;padding:5px 16px;margin:10px auto 4px!important;font-weight:700}
+@keyframes v149in{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){html.th-brut body .lesson .stage .wcard{animation:none}}
+
+</style>
+<script>/* v149 · tarjeta de palabra nueva (solo estilos) */
 </script>
 <script>/* arranque: valida el estado guardado contra los datos ya cargados y pinta una sola vez */
 try{sanitizeState()}catch(e){}
