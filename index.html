@@ -1933,7 +1933,7 @@ let lesson=null; const warned={};
 const hasTTS="speechSynthesis" in window;
 /* Solo hay ejercicios de escuchar si el dispositivo tiene una voz para ese idioma (no basta con que exista speechSynthesis) */
 function hasVoice(code){if(!hasTTS)return false;try{return !!voiceFor(code)}catch(e){return false}}
-function voiceFor(code){try{const p=code.slice(0,2);return speechSynthesis.getVoices().find(v=>v.lang.replace("_","-").toLowerCase().startsWith(p))}catch(e){return null}}
+
 function voiceMissing(code){try{const vs=speechSynthesis.getVoices();return vs.length>0&&!voiceFor(code)}catch(e){return false}}
 function speak(text,slow,queue){
   if(!hasTTS){toast("Este navegador no tiene audio de voz.");return}
@@ -2015,7 +2015,7 @@ function addXP(n){const d=dayStr();if(S.today.d!==d)S.today={d,xp:0};S.today.xp+
   if(S.last!==d){S.streak=S.last===yday()?S.streak+1:1;S.last=d}save()}
 function dueList(l){const now=Date.now();return Object.entries(srs(l)).filter(([,c])=>c.due<=now).map(([k])=>k)}
 function findWord(l,key){for(const u of HARF[l].units)for(const w of u.v)if(w[0]===key)return w}
-function unitPct(l){const p=prog(l);return Object.values(p).filter(x=>x.done).length/HARF[l].units.length}
+
 function table(tb){if(!tb)return "";return `<div class="tblw"><table><thead><tr>${tb[0].map(c=>`<th>${cellH(c)}</th>`).join("")}</tr></thead><tbody>${tb.slice(1).map(r=>`<tr>${r.map(c=>`<td>${cellH(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`}
 function cellH(c){c=String(c);const cl=scr(c);return cl?`<span class="${cl}" ${cl==="ar"?'dir="rtl"':""}>${esc(c)}</span>`:esc(c)}
 function fmt(h){return String(h).replace(/([\u0600-\u06FF][\u0600-\u06FF\u064B-\u065F\u0670ـ،؟\s]*[\u0600-\u06FF\u064B-\u065F\u0670؟])/g,'<span class="ar" dir="rtl">$1</span>').replace(/([\u3400-\u9FFF][\u3400-\u9FFF，。？！]*)/g,'<span class="zh">$1</span>')}
@@ -2059,15 +2059,9 @@ function properSet(u){const P=new Set(["I",...(L().proper||[])]);const texts=[..
   texts.forEach(tx=>capsMid(tx,/^[A-ZÇĞİÖŞÜ]/).forEach(w=>P.add(w)));
   const esMid=new Set([...u.s.map(x=>x[2]),...u.d.l.map(x=>x[3])].flatMap(t=>capsMid(t,/^[A-ZÁÉÍÓÚÑ]/)));
   u.v.forEach(w=>{if(/^[A-ZÇĞİÖŞÜ]/.test(w[0])&&!/\s/.test(w[0])&&esMid.has(String(w[2]).split(/[ ·/]/)[0]))P.add(w[0])});return P}
-function tokCase(w,P){return P.has(w)||P.has(w.split("'")[0])?w:lowL(w)}
+
 /* Turco: distractor que comparte raíz con una ficha correcta (adım/adın, oteldeyim/otelde…) */
-function trNeighbors(t,u){const pool=new Set();[...u.s.map(s=>s[0]),...u.d.l.map(x=>x[1]),...u.g.flatMap(g=>(g.ex||[]).map(e=>e[0])),...u.v.map(w=>w[0])].forEach(tx=>String(tx).split(/[\s,.!?¿¡]+/).forEach(w=>w&&pool.add(lowL(w))));
-  const T=t.map(lowL),out=[];
-  T.forEach(a=>{if(a.length<3)return;const n=Math.max(3,a.length-3);for(const b of pool)if(b!==a&&!T.includes(b)&&b.slice(0,n)===a.slice(0,n)&&!out.includes(b))out.push(b)});
-  if(!out.length){const a=T.slice().sort((x,y)=>y.length-x.length)[0]||"";const v=(a.match(/[aıoueiöü](?=[^aıoueiöü]*$)/)||["e"])[0],back=/[aıou]/.test(v);
-    const syn=/m$/.test(a)?a.slice(0,-1)+"n":/n$/.test(a)?a.slice(0,-1)+"m":/(d|t)(a|e)$/.test(a)?a.slice(0,-2)+a.slice(-1):a+(back?"lar":"ler");
-    if(syn&&!T.includes(syn))out.push(syn)}
-  return shuffle(out)}
+
 function mkOrder(u,si,k){
   const P=properSet(u),t=toks(u.s[si][0]).map(w=>tokCase(w,P)),low=t.map(lowL),others=[];
   const add=w=>{w=tokCase(w,P);if(!low.includes(lowL(w))&&!others.some(o=>lowL(o)===lowL(w)))others.push(w)};
@@ -2352,14 +2346,7 @@ function renderWrap(l,u,AI){
   return `<div class="stage result wrapv">${post}<div class="lh"><h1>${title}</h1><p class="sub">${sub}</p>${need}</div>${stats}${pass?cando+miss:miss}${cult}<div style="height:${aiB?150:90}px" aria-hidden="true"></div></div>
     ${dock(`${aiB}${acts}`)}`;
 }
-function lessonMissed(){const u=LU(),missed=[];Object.entries(lesson.res).forEach(([k,v])=>{if(!v){const st=lesson.steps[k];
-      if(st.k==="mc"||st.k==="type"||st.k==="spell")missed.push([u.v[st.vi][0],u.v[st.vi][2]]);
-      else if(st.k==="order"||st.k==="listen"||st.k==="typeS")missed.push([withPunct(joinT(toks(u.s[st.si][0])),u.s[st.si][2]),u.s[st.si][2]]);
-      else if(st.k==="tone")missed.push([u.v[st.vi][0],u.v[st.vi][1]+" · "+u.v[st.vi][2]]);
-      else if(st.k==="check"){const q=u.g[st.gi].q[st.qi];missed.push([q.o[q.a],q.q.replace(/[\s:…]+$/,"")])}
-      else if(st.k==="sceneq")missed.push([u.d.l[st.li][1],u.d.l[st.li][3]]);
-      else if(st.k==="match")(st.miss||[]).forEach(i=>missed.push([u.v[i][0],u.v[i][2]]));}});
-  return missed.filter((m,i)=>missed.findIndex(x=>x[0]===m[0])===i)}
+
 function commit(score,ok){
   if(lesson.committed)return;lesson.committed=true;
   if(lesson.syn){lesson.xp=ok*6;addXP(lesson.xp);lesson.result={score,ok,graded:Object.keys(lesson.res).length,missed:lessonMissed()};save();return}
@@ -3994,10 +3981,7 @@ renderReview=function(){
 
 /* ---------- sonidos cortos al responder (se pueden apagar en Ajustes) ---------- */
 let actx=null,lastAns=null;
-function blip(ok){if(S.snd===false)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const t=actx.currentTime,o=actx.createOscillator(),g=actx.createGain();
-  o.type="sine";o.frequency.setValueAtTime(ok?660:220,t);if(ok)o.frequency.setValueAtTime(880,t+.07);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.12,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+(ok?.16:.2));
-  o.connect(g);g.connect(actx.destination);o.start(t);o.stop(t+.22)}catch(e){}
-  try{navigator.vibrate&&navigator.vibrate(ok?12:[10,40,10])}catch(e){}}
+
 
 /* ---------- después de pintar ---------- */
 const _rTheme=render;
@@ -4259,7 +4243,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v156",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v157",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -4537,7 +4521,7 @@ function sfx(name){const c=fxCtx();if(!c)return;const t=c.currentTime+.005;FX.la
     case "lose":[392,349,294].forEach((f,k)=>tone(c,f,t+k*.13,.26,{type:"triangle",vol:.05}));break;
     case "open":tone(c,600,t,.09,{vol:.035,to:900});break;
   }}catch(e){}}
-function buzz(p){if(S.snd===false)return;try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
+
 /* la respuesta suena primero y la voz entra justo después */
 blip=function(ok){sfx(ok?"ok":"no");buzz(ok?12:[12,50,12])};
 {const _sp=speak;speak=function(){const a=arguments;if(Date.now()-FX.last<140&&S.snd!==false){setTimeout(()=>_sp.apply(this,a),260);return}return _sp.apply(this,a)}}
