@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
 <title>Harf</title>
-<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Harf"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" href="icons/icon-192.png"><meta name="theme-color" content="#F8F6F1"><script>document.documentElement.classList.add("th-brut")</script><script>(function(){function fit(){try{var d=document.documentElement,sw=Math.min(screen.width||0,screen.height||0)||screen.width,iw=window.innerWidth,phone=sw>0&&sw<=600&&(matchMedia("(pointer:coarse)").matches||"ontouchstart" in window);if(phone&&iw>sw*1.25){d.style.zoom=(iw/sw).toFixed(3);d.classList.add("pfit")}else{d.style.zoom="";d.classList.remove("pfit")}}catch(e){}}fit();addEventListener("resize",fit);addEventListener("orientationchange",function(){setTimeout(fit,200)})})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Harf"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" href="icons/icon-192.png"><meta name="theme-color" content="#F8F6F1"><script>document.documentElement.classList.add("th-brut")</script><style id="hboot">html.hboot body{visibility:hidden!important}html.hboot{background:#F8F6F1}html.hboot::after{content:"";position:fixed;left:50%;top:46%;width:88px;height:88px;margin:-44px 0 0 -44px;border-radius:22px;background:url(icons/apple-touch-icon.png) center/cover no-repeat;box-shadow:0 8px 24px rgba(40,30,20,.12);visibility:visible}</style><script>/* v191 · tapa de arranque: la app arma su pantalla en varias capas; se tapa hasta la última para no mostrar el diseño viejo */document.documentElement.classList.add("hboot");setTimeout(function(){document.documentElement.classList.remove("hboot")},8000)</script><script>(function(){function fit(){try{var d=document.documentElement,sw=Math.min(screen.width||0,screen.height||0)||screen.width,iw=window.innerWidth,phone=sw>0&&sw<=600&&(matchMedia("(pointer:coarse)").matches||"ontouchstart" in window);if(phone&&iw>sw*1.25){d.style.zoom=(iw/sw).toFixed(3);d.classList.add("pfit")}else{d.style.zoom="";d.classList.remove("pfit")}}catch(e){}}fit();addEventListener("resize",fit);addEventListener("orientationchange",function(){setTimeout(fit,200)})})();</script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="theme-color" content="#F8F6F1" data-old="#FAF7F2">
 <meta name="color-scheme" content="light">
@@ -4243,7 +4243,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v190",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v191",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -14186,7 +14186,7 @@ render=function(){const out=_r.apply(this,arguments);
   navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!hadSW||upd)return;
     latest().then(n=>{if(upd)return;if(n&&curN&&n<=curN)return;upd=true;
       if(document.visibilityState!=="visible"||!isBusy())goNew();else upBar()})});
-  latest().then(tryNew);
+  window.__hbV=0;latest().then(n=>{if(tryNew(n))return;window.__hbV=1;if(window.__hbS)document.documentElement.classList.remove("hboot")});
   let hidAt=0;
   const back=long=>{if(long&&!isBusy())cover(true);latest().then(n=>{if(!tryNew(n))cover(false)})};
   document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"){hidAt=Date.now();return}
@@ -17551,3 +17551,4 @@ void 0;
 <script>/* arranque: valida el estado guardado contra los datos ya cargados y pinta una sola vez */
 try{sanitizeState()}catch(e){}
 render();</script>
+<script>/* v191 · quita la tapa del arranque (si ya se sabe que esta es la versión más nueva) */window.__hbS=1;if(window.__hbV!==0)document.documentElement.classList.remove("hboot")</script>
