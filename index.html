@@ -4243,7 +4243,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v164",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v165",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -16800,6 +16800,23 @@ html.th-brut body .match:has(.sel,.hit,.gone,.no) .colm .opt.hit{animation:v76pu
 
 </style>
 <script>/* v163 · parejas sin repetir la entrada (solo estilos) */
+</script>
+<style>
+/* v165 · ordena la frase con fichas de color */
+html.th-brut body .lesson .answer{position:relative;min-height:132px!important;padding:14px 12px!important;border:0!important;border-radius:22px!important;background:#fff repeating-linear-gradient(180deg,transparent 0 61px,#E6ECF7 61px 63px)!important;box-shadow:0 1px 0 rgba(28,32,51,.04),0 10px 26px -14px rgba(37,60,120,.35),inset 0 0 0 1.5px #E3E8F2!important;gap:10px!important;align-content:flex-start}
+html.th-brut body .lesson .answer:empty::before{content:"Toca las palabras en orden";position:absolute;inset:0;display:grid;place-items:center;font:700 15px/1 var(--fh,inherit);color:#A7B0C4;letter-spacing:.01em}
+html.th-brut body .lesson .bank{border:0!important;background:transparent!important;padding:8px 2px!important;gap:10px!important;justify-content:center}
+html.th-brut body .lesson :is(.answer,.bank) .tok{min-height:50px;padding:10px 16px!important;font-size:18px!important;font-weight:800!important;border-radius:16px!important;background:#fff!important;border:2px solid #D3E1FB!important;box-shadow:0 4px 0 #AFC8F7!important;color:#1C2a4a!important;transition:transform .12s ease,box-shadow .12s ease}
+html.th-brut body .lesson :is(.answer,.bank) .tok:active{transform:translateY(3px)!important;box-shadow:0 1px 0 #AFC8F7!important}
+html.th-brut body .lesson .answer .tok{background:linear-gradient(180deg,#EEF4FF,#DCE8FF)!important;border-color:#9DBEF5!important;box-shadow:0 4px 0 #7FA8EE!important;color:#1E3A8A!important}
+html.th-brut body .lesson .answer .tok:last-child:not([disabled]){animation:v165drop .28s cubic-bezier(.3,1.5,.6,1)}
+html.th-brut body .lesson .bank .tok.used{background:#EEF1F6!important;border:2px dashed #D5DBE6!important;box-shadow:none!important;color:transparent!important}
+html.th-brut body .lesson.v76-good .answer .tok,html.th-brut body .v76-good .answer .tok{background:linear-gradient(180deg,#E8FAEF,#CFF3DD)!important;border-color:#86D9A6!important;box-shadow:0 4px 0 #4FBF7C!important;color:#14532D!important}
+@keyframes v165drop{0%{transform:translateY(-14px) scale(.85);opacity:.4}100%{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){html.th-brut body .lesson .answer .tok{animation:none!important}}
+
+</style>
+<script>/* v165 · ordena la frase (solo estilo) */
 </script>
 <script>/* arranque: valida el estado guardado contra los datos ya cargados y pinta una sola vez */
 try{sanitizeState()}catch(e){}
