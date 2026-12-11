@@ -4297,7 +4297,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v146",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v147",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -11840,7 +11840,7 @@ function frame(now){
   const L=document.querySelectorAll("svg.mz, svg.chr");
   const tk=talking();
   L.forEach(svg=>{if(svg.closest(".mzhost")||svg.closest(".m48-po"))return;if(!svg.isConnected||svg.getClientRects().length===0)return;
-    const c=prep(svg);if(!c.head)return;const t=now/1000+c.ph,rx=svg.dataset.rx,r0=+svg.dataset.rxt||0,age=now-r0;
+    const c=prep(svg);if(!c.head)return;const t=now/1000+c.ph,rx=svg.dataset.rx,r0=+svg.dataset.rxt||0,age=Math.max(0,now-r0);
     let all="",head="",body="",armR="",armL="",eyes="",earR="",earL="",bL="",bR="",fx="",aura="",m="smile",happy=false,shut=false,ang=false;
     /* respira y se mece */
     if(!RM){body=sc(110,243,1,1+.022*Math.sin(t*3.1));head=`translate(0 ${(1.6*Math.sin(t*3.1)).toFixed(2)})`}
@@ -16541,6 +16541,32 @@ html.th-brut body .v89-hero{margin-top:10px}
     if(ok&&big&&/^0\b/.test(big.textContent.trim())&&/Sin errores/.test(ok.textContent)){ok.classList.add("v145-zero");ok.textContent="Se acabó el tiempo. ¡Va otra, que ya sabes más de lo que crees!"}
   }
   let t=0;new MutationObserver(()=>{if(t)return;t=setTimeout(()=>{t=0;run()},60)}).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
+<style>
+/* v147 · parejas terminadas con palomita */
+html.th-brut body .match .opt.gone{opacity:1!important;background:#EAF7EF!important;border-color:rgba(31,157,99,.18)!important;box-shadow:none!important;color:#6A8F7A!important;position:relative;padding-right:38px!important}
+html.th-brut body .match .opt.gone span{color:inherit!important}
+html.th-brut body .match .opt.gone::after{content:"";position:absolute;right:11px;top:50%;width:20px;height:20px;margin-top:-10px;border-radius:50%;background:#1F9D63 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/13px no-repeat;animation:v147ok .35s cubic-bezier(.3,1.6,.6,1) both}
+@keyframes v147ok{from{transform:scale(0)}to{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){html.th-brut body .match .opt.gone::after{animation:none}}
+html.th-brut body .stn-s.v147s b{background:#DDF1E5!important;color:#1F9D63!important}
+html.th-brut body .stn-s.v147s span{color:#1F9D63}
+html.th-brut body .stn-l.v147f{background:linear-gradient(90deg,var(--good,#1F9D63),#7CCB9E)!important}
+
+</style>
+<script>/* v147 · estaciones de la lección: las ya visitadas se ven avanzadas */
+(function(){
+if(typeof stations!=="function"||typeof stOf!=="function"||typeof STN==="undefined")return;
+const _st=stations;
+stations=function(){try{
+  const st=lesson.steps,cur=st[lesson.i],ck=stOf(cur);if(!ck)return "";
+  const have=STN.filter(([k])=>st.some(s=>!s.retry&&stOf(s)===k));if(have.length<2)return "";
+  const before=k=>st.slice(0,lesson.i).some(s=>stOf(s)===k),rest=k=>st.slice(lesson.i+1).some(s=>stOf(s)===k);
+  const ci=have.findIndex(([k])=>k===ck);
+  return `<div class="stn" aria-label="Estaciones de esta parte">${have.map(([k,t],n)=>{const on=k===ck,done=!on&&!rest(k)&&before(k),seen=!on&&!done&&before(k);
+    return `${n?`<i class="stn-l${n<=ci?" v147f":""}"></i>`:""}<div class="stn-s ${on?"on":done?"done":seen?"v147s":""}"><b>${done?CHK:n+1}</b><span>${t}</span></div>`}).join("")}</div>`;
+}catch(_){return _st.apply(this,arguments)}};
 })();
 </script>
 <script>/* arranque: valida el estado guardado contra los datos ya cargados y pinta una sola vez */
