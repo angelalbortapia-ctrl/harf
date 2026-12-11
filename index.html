@@ -3931,6 +3931,8 @@ properSet=function(u){const P=_psP(u),low=new Map(),pre=[];
   const lang=S.lang,corpus=pedCorpusRaw(lang);
   /* palabra que en algún texto del idioma aparece con mayúscula a media frase = nombre propio */
   corpus.mid.forEach(w=>P.add(w));
+  /* una palabra que a media frase sale más veces en minúscula que con mayúscula no es nombre propio (sen, ben, il, pas, is) */
+  if(corpus.lowC){const keep=new Set(["I","May","Day","Dead",...(L().proper||[])]);[...P].forEach(w=>{if(keep.has(w)||corpus.pair.has(w))return;const k=lowL(String(w).split("'")[0]),lo=corpus.lowC.get(k)||0,ca=corpus.capC.get(k)||0;if(lo>ca)P.delete(w)})}
   P.forEach(w=>{low.set(lowL(w),w);const r=w.split("'")[0];if(r!==w)low.set(lowL(r),r)});
   if(lang==="tr")(L().proper||[]).forEach(w=>{if(w.length>=4)pre.push([lowL(w),w])});
   pre.sort((a,b)=>b[0].length-a[0].length);P.low=low;P.pre=pre;return P};
@@ -3942,12 +3944,12 @@ tokCase=function(w,P){const lw=lowL(w),low=P.low||new Map();
 /* textos de un idioma: fichas (en minúscula) y palabras con mayúscula a media frase */
 const PED_CORP={};
 function pedCorpusRaw(lang){if(PED_CORP[lang])return PED_CORP[lang];
-  const tok=new Set(),mid=new Set(),lw=x=>x.toLocaleLowerCase(lang==="tr"?"tr":"en");
-  const add=tx=>String(tx||"").split(/[.!?¿¡;:]+/).forEach(se=>se.split(/[\s,«»"()·]+/).filter(Boolean).forEach((w,i)=>{w=w.replace(/[.,!?]+$/,"");if(!w)return;tok.add(lw(w));if(i>0&&/^[A-ZÇĞİÖŞÜ]/.test(w))mid.add(w)}));
+  const tok=new Set(),mid=new Set(),lowC=new Map(),capC=new Map(),pair=new Set(),lw=x=>x.toLocaleLowerCase(lang==="tr"?"tr":"en");
+  const add=tx=>String(tx||"").split(/[.!?¿¡;:]+/).forEach(se=>{let prev="";se.split(/[\s,«»"()·]+/).filter(Boolean).forEach((w,i)=>{w=w.replace(/[.,!?]+$/,"");if(!w)return;tok.add(lw(w));const up=/^[A-ZÇĞİÖŞÜ]/.test(w);if(i>0){const k=lw(w.split("'")[0]),C=up?capC:lowC;C.set(k,(C.get(k)||0)+1);if(up)mid.add(w);if(up&&prev){pair.add(w);pair.add(prev)}}prev=i>0&&up?w:""})});
   HARF[lang].units.forEach(u=>{u.v.forEach(w=>add(w[0]));(u._ns!=null?u.s.slice(0,u._ns):u.s).forEach(s=>add(s[0]));u.d.l.forEach(x=>add(x[1]));
     u.g.forEach(g=>{(g.ex||[]).forEach(e=>add(e[0]));/* las tablas mezclan español (encabezados, traducciones): no entran */
       String(g.b||"").replace(/<b>(.*?)<\/b>/g,(m,x)=>{x.split(/[\s,]+/).forEach(w=>{w=w.replace(/[.,!?¿¡«»"]/g,"");if(w&&!/[A-ZÁÉÍÓÚ]{2}/.test(w))tok.add(lw(w))});return m})})});
-  return PED_CORP[lang]={tok,mid}}
+  return PED_CORP[lang]={tok,mid,lowC,capC,pair}}
 
 /* ---------- 16. fichas trampa de turco: solo palabras reales o un cambio de persona válido ---------- */
 function trUnitsTok(upto){const tok=new Set(),lw=x=>x.toLocaleLowerCase("tr");
@@ -4347,7 +4349,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v119",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v120",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
