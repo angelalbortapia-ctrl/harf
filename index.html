@@ -4243,7 +4243,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v161",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v162",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -16776,6 +16776,22 @@ html.th-brut body .tabs .tab[aria-current="page"]{background:linear-gradient(180
 
 </style>
 <script>/* v160 · bolita de avance, títulos y pestañas (solo estilos) */
+</script>
+<style>
+/* v162 · Parejas: dos columnas con color y canto en 3D, misma letra en las dos */
+html.th-brut body .match{gap:12px!important}
+html.th-brut body .match .colm{gap:12px!important}
+html.th-brut body .match .colm .opt{min-height:60px!important;border-radius:18px!important;font-size:17px!important;font-weight:700!important;transition:transform .1s,box-shadow .1s!important}
+html.th-brut body .match .colm .opt span{font-size:17px!important;font-weight:700!important}
+html.th-brut body .match .colm:not(.es) .opt:not(.gone):not(.hit):not(.no):not(.sel){background:#fff!important;border:2px solid #CFE0FF!important;box-shadow:0 5px 0 #AFC8F7!important;color:#1C2B55!important}
+html.th-brut body .match .colm.es .opt:not(.gone):not(.hit):not(.no):not(.sel){background:#FFFBF2!important;border:2px solid #F6E2B8!important;box-shadow:0 5px 0 #EFCF8E!important;color:#5A3B00!important}
+html.th-brut body .match .colm .opt.sel{background:#E3ECFF!important;border:2px solid #2A5BE0!important;box-shadow:0 5px 0 #1B3FA8!important;transform:translateY(-2px)!important;color:#1B3FA8!important}
+html.th-brut body .match .colm .opt:active:not([disabled]){transform:translateY(4px)!important;box-shadow:0 1px 0 rgba(28,32,51,.15)!important}
+@media (prefers-reduced-motion:no-preference){html.th-brut body .match .colm .opt:not(.gone):not(.hit):not(.no):not(.sel){animation:v162in .35s cubic-bezier(.2,.9,.3,1.25) both}html.th-brut body .match .colm.es .opt{animation-delay:.08s!important}}
+@keyframes v162in{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+
+</style>
+<script>/* v162 · parejas con color (solo estilos) */
 </script>
 <script>/* arranque: valida el estado guardado contra los datos ya cargados y pinta una sola vez */
 try{sanitizeState()}catch(e){}
