@@ -4243,7 +4243,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v179",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v180",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -17192,6 +17192,61 @@ html.th-brut body #sheet .sgh{font-size:13px!important;font-weight:700!important
 </style>
 <script>/* v179 · biblioteca y ajustes con un solo estilo */
 void 0;
+</script>
+<script>/* ===== v178 · audio a prueba de iPhone: si una frase se atora pasa a la siguiente, la voz del celular no se pierde, y se anota qué falla ===== */
+(function(){try{
+if(typeof AUD!=="object")return;
+const log=(o)=>{try{window.H82&&H82.log("aud",o)}catch(_){}};
+const C={n:0,k:{}};
+function note(o){try{const id=o.k+"|"+(o.why||"");C.k[id]=(C.k[id]||0)+1;if(C.k[id]>4||C.n>=40)return;C.n++;o.v=1;log(o)}catch(_){}}
+const tx=t=>String(t||"").replace(/\s+/g," ").trim().slice(0,40);
+/* 1 · lo que dice el aparato, una vez por sesión */
+function env(){try{const u=navigator.userAgent||"",m=u.match(/OS (\d+)_(\d+)/),l=(typeof S!=="undefined"&&S.lang)||"";
+  let vl=-1;try{vl=speechSynthesis.getVoices().filter(v=>String(v.lang||"").toLowerCase().startsWith(l)).length}catch(_){}
+  note({k:"env",ios:m?m[1]+"."+m[2]:"",pwa:!!(navigator.standalone||matchMedia("(display-mode: standalone)").matches),l,
+    vl,ni:AUD.idx[l]?Object.keys(AUD.idx[l]).length:0,snd:typeof S!=="undefined"&&S.snd!==false,as:(navigator.audioSession&&navigator.audioSession.type)||""})}catch(_){}}
+setTimeout(env,6000);
+/* 2 · reproducción: errores del reproductor y play() rechazado */
+const _play=HTMLMediaElement.prototype.play;
+HTMLMediaElement.prototype.play=function(){const el=this,p=_play.apply(this,arguments);
+  try{if(el._u!==1&&!el.muted&&p&&p.catch){const s=String(el.src||"").slice(0,22);
+    p.catch(x=>{const n=x&&x.name||"?";if(n!=="AbortError")note({k:"play_no",why:n,s})})}}catch(_){}
+  return p};
+function watchEl(e){if(!e||e._h178)return;e._h178=1;
+  e.addEventListener("error",()=>{try{const s=String(e.src||"");if(!s||s.length<200)return;note({k:"media_err",why:String(e.error&&e.error.code||"?"),s:s.slice(0,22)})}catch(_){}});
+  e.addEventListener("playing",()=>{e._pl=Date.now()});}
+/* 3 · paquetes que no llegan */
+const _ab=audBundle;audBundle=function(l,b){const p=_ab.apply(this,arguments);
+  try{p.then(j=>{if(!j)note({k:"paquete",why:"null",l,b:String(b)})})}catch(_){}return p};
+/* 4 · si una frase grabada no empieza en 4 s o no termina, se pasa a la siguiente (antes la cola se quedaba trabada y ya no sonaba nada) */
+const _an=audNext;let W=0;
+audNext=async function(){const e=audEl();watchEl(e);const job=AUD.q[0],my=++W,tA=Date.now();
+  const r=await _an.apply(this,arguments);
+  if(!job||!e)return r;
+  const src=e.src,t0=Date.now();
+  const tick=()=>{if(my!==W||e.src!==src||!AUD.playing)return;
+    if(!e._pl||e._pl<tA){if(Date.now()-t0<4000)return void setTimeout(tick,500);
+      note({k:"atorado",l:job.l,b:job.b,t:tx(job.text),rs:e.readyState,p:e.paused});W++;try{e.pause()}catch(_){}
+      try{e.onerror&&e.onerror()}catch(_){};return}
+    const d=isFinite(e.duration)&&e.duration>0?e.duration:8,rate=e.playbackRate||1;
+    if(e.ended)return;
+    if(Date.now()-e._pl>(d/rate)*1000+2500){note({k:"sin_fin",l:job.l,t:tx(job.text)});W++;try{e.pause()}catch(_){}try{e.onended&&e.onended()}catch(_){};return}
+    setTimeout(tick,700)};
+  setTimeout(tick,500);return r};
+/* 5 · voz del celular: en iPhone una frase se pierde si nadie la guarda (onend nunca llega) y a veces no arranca; se anota */
+if(typeof speechSynthesis!=="undefined"&&speechSynthesis){const SS=speechSynthesis,_sp=SS.speak.bind(SS),keep=[];
+  SS.speak=function(u){try{if(u&&!u._h178){u._h178=1;keep.push(u);if(keep.length>12)keep.shift();
+      let st=false;u.addEventListener("start",()=>{st=true});
+      u.addEventListener("error",ev=>{const w=ev&&ev.error||"?";if(w!=="interrupted"&&w!=="canceled")note({k:"tts_err",why:w,l:String(u.lang||"").slice(0,5),t:tx(u.text)})});
+      setTimeout(()=>{try{if(!st&&!SS.speaking&&!SS.pending)note({k:"tts_mudo",l:String(u.lang||"").slice(0,5),vo:u.voice?String(u.voice.name).slice(0,20):"",t:tx(u.text)})}catch(_){}},4500)}}catch(_){}
+    return _sp(u)}}
+/* 5b · frases sin audio grabado (para grabarlas) */
+const _s=speak;speak=function(text){try{const l=S.lang,n=audNorm(l,text);
+    if(n&&!audHit(l,text)){let vx=false;const V=AUD.vx&&AUD.vx[l];if(V)for(const k in V)if(k.endsWith("|"+n)){vx=true;break}
+      if(!vx)note({k:"sin_audio",l,t:tx(text)})}}catch(_){}
+  return _s.apply(this,arguments)};
+window.H178={note,env};
+}catch(e){}})();
 </script>
 <script>/* arranque: valida el estado guardado contra los datos ya cargados y pinta una sola vez */
 try{sanitizeState()}catch(e){}
