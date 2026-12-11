@@ -4347,7 +4347,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v113",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v114",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -16124,6 +16124,135 @@ if(typeof sheetHtml==="function"){const _sh=sheetHtml;sheetHtml=function(){
   return h}}
 document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest('[data-gx="cred"]');if(!b)return;e.preventDefault();e.stopPropagation();
   try{sheet="gxcred";renderSheet();if(typeof sfx==="function")sfx("tap")}catch(_){}},true);
+})();
+</script>
+<style>
+/* v112 · pulido de pantallas: ajustes en orden, perfil, repaso vacío, buscador, barra de actualización */
+.top .v70-frz{margin-left:2px!important}
+.top{column-gap:6px}
+body.sheetopen #v90up,body:has(.lesson) #v90up,body:has(.v58-ov) #v90up,body:has(.gm) #v90up{top:calc(env(safe-area-inset-top,0px) + 8px)!important;bottom:auto!important}
+#v90up{left:50%!important;right:auto!important;transform:translateX(-50%);width:min(420px,calc(100% - 24px));animation:v107up .35s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes v107up{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}
+/* buscador: la lupa dentro del campo */
+label.search{position:relative!important;display:block!important}
+label.search>svg{position:absolute!important;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;margin:0!important;pointer-events:none;z-index:1;color:var(--ink2,#6B7280)}
+label.search>input{width:100%!important;padding-left:42px!important;box-sizing:border-box}
+/* estados vacíos más cálidos */
+.empty{background:var(--surface,#fff);border-radius:22px;margin:14px 0;box-shadow:var(--e1,0 2px 10px rgba(30,40,60,.06));padding:28px 20px 24px!important}
+.empty b{font-weight:800!important}
+.v107-ill{width:150px;height:118px;margin:0 auto 4px;display:block}
+.v107-ill .c1{animation:v107f 3.2s ease-in-out infinite}
+.v107-ill .c2{animation:v107f 3.2s ease-in-out .4s infinite}
+.v107-ill .c3{animation:v107f 3.2s ease-in-out .8s infinite}
+.v107-ill .sp{animation:v107tw 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.v107-ill .sp:nth-of-type(2){animation-delay:.8s}.v107-ill .sp:nth-of-type(3){animation-delay:1.6s}
+@keyframes v107f{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes v107tw{0%,100%{opacity:.25;transform:scale(.6)}50%{opacity:1;transform:scale(1)}}
+.v107-how{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;margin:14px 0 2px;text-align:center}
+.v107-how>div{background:var(--page,#F7F5F0);border-radius:14px;padding:10px 6px;font-size:12.5px;line-height:1.3;color:var(--ink2,#555)}
+.v107-how i{display:grid;place-items:center;width:30px;height:30px;margin:0 auto 6px;border-radius:50%;background:var(--tint,#E8F0FF);color:var(--accd,#1D4ED8);font:800 14px var(--fh,inherit);font-style:normal}
+.v107-how b{display:block;font-size:13px!important;line-height:1.25!important;color:var(--ink,#1F2937)!important;margin-bottom:2px}
+@media (prefers-reduced-motion:reduce){.v107-ill *{animation:none!important}}
+/* perfil: números con color y aire */
+.pstats{margin:12px 0 14px!important}
+.pstats>div{border:0!important;box-shadow:var(--e1,0 2px 10px rgba(30,40,60,.06));border-radius:18px!important;padding:14px 6px 12px!important;position:relative}
+.pstats>div::before{content:"";display:block;width:26px;height:26px;margin:0 auto 4px;background:currentColor;-webkit-mask:var(--ico) center/contain no-repeat;mask:var(--ico) center/contain no-repeat}
+.pstats>div:nth-child(1){color:#C98A06;background:linear-gradient(180deg,#FFF7DD,#fff 70%)!important;--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M13 2L4 14h7l-1 8 9-12h-7z'/%3E%3C/svg%3E")}
+.pstats>div:nth-child(2){color:#E8590C;background:linear-gradient(180deg,#FFEDE0,#fff 70%)!important;--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-1-6 1-9z'/%3E%3C/svg%3E")}
+.pstats>div:nth-child(3){color:#2F9E44;background:linear-gradient(180deg,#E6F7EA,#fff 70%)!important;--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z'/%3E%3C/svg%3E")}
+.pstats b{color:var(--ink,#1F2937);font-size:24px!important;font-family:var(--fh,inherit)}
+/* ajustes: grupos con aire y créditos plegados */
+#sheet .v107-g{margin:22px 2px 6px;font:800 13px var(--fh,inherit);letter-spacing:.06em;text-transform:uppercase;color:var(--accd,#1D4ED8)}
+#sheet .v107-g:first-child{margin-top:4px}
+#sheet .v107-husk{display:none!important}
+#sheet details.v107-cred{margin:22px 0 8px;background:var(--surface,#fff);border-radius:16px;padding:12px 14px;box-shadow:var(--e0,0 1px 3px rgba(0,0,0,.05))}
+#sheet details.v107-cred summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--ink2,#555);list-style:none;display:flex;justify-content:space-between;align-items:center}
+#sheet details.v107-cred summary::-webkit-details-marker{display:none}
+#sheet details.v107-cred summary::after{content:"›";font-size:20px;transition:transform .2s}
+#sheet details.v107-cred[open] summary::after{transform:rotate(90deg)}
+#sheet details.v107-cred p{font-size:12px!important;line-height:1.5;color:var(--ink2,#666)!important;margin:10px 0 0!important}
+#sheet .v107-danger{margin:18px 0 6px;text-align:center}
+#sheet .v107-danger .v71-reset{margin:0 auto}
+
+</style>
+<script>/* v112 · pulido de pantallas: ajustes en orden, perfil, repaso vacío */
+(function(){
+if(window.__v107)return;window.__v107=1;
+const txt=e=>(e&&e.textContent||"").trim();
+/* ---- Ajustes: misma información, en un orden que se entiende ---- */
+const ORDER=[
+ ["Cómo practicas",[/^Modo de práctica/,/^Meta diaria/,/^Lección/,/^Tamaño de letra/,/^Recordatorio/]],
+ ["Voz",[/^Voz grabada/,/^Voz del dispositivo/]],
+ ["Tu avance",[/^Tu código/,/^Tu avance/,/^Respaldo/,/^Sin internet/]]
+];
+let busy=false;
+function organize(){
+ const el=document.getElementById("sheet");if(!el||el.hidden)return;
+ const h=el.querySelector(".sgh");if(!h)return;
+ if(!/Ajustes/.test(txt(el.querySelector("h2,.shead h2,header h2"))))return;
+ busy=true;
+ try{
+  const box=h.parentElement;
+  /* envolturas de otras capas: se vacían pero se quedan (así no se vuelven a insertar) */
+  box.querySelectorAll(":scope>.s55,:scope>.v58-set").forEach(w=>{while(w.firstChild)box.insertBefore(w.firstChild,w);w.classList.add("v107-husk")});
+  /* créditos, nota de mapa y reinicio salen de su lugar */
+  const credits=[...box.querySelectorAll("p")].filter(p=>/^(Voces:|Mapa: Kenney)/.test(txt(p)));
+  const reset=box.querySelector(".v71-reset");
+  const note=[...box.children].find(c=>c.tagName==="P"&&!c.classList.contains("sgh")&&/se guarda en este celular/.test(txt(c)));
+  const oldG={};box.querySelectorAll(":scope>.v107-g").forEach(g=>{oldG[txt(g)]=g});
+  const mkG=t=>{let g=oldG[t];if(!g){g=document.createElement("p");g.className="v107-g";g.textContent=t}delete oldG[t];return g};
+  /* trozos: cada título .sgh con lo que le sigue */
+  const kids=[...box.children].filter(c=>!c.classList.contains("v107-g")&&!c.classList.contains("v107-husk")&&!c.classList.contains("v107-cred")&&!c.classList.contains("v107-danger")&&c!==note);
+  const pre=[],chunks=[];let cur=null;
+  for(const c of kids){if(c.classList.contains("sgh")){cur={t:txt(c),n:[c]};chunks.push(cur)}else if(cur)cur.n.push(c);else pre.push(c)}
+  const used=new Set(),seq=[...pre];
+  for(const [g,res] of ORDER){
+   const got=[];for(const re of res)for(const ch of chunks)if(!used.has(ch)&&re.test(ch.t)){used.add(ch);got.push(ch)}
+   if(!got.length)continue;
+   seq.push(mkG(g));
+   got.forEach((ch,i)=>{seq.push(...ch.n);if(g==="Tu avance"&&i===0&&note)seq.push(note)});
+  }
+  const rest=chunks.filter(ch=>!used.has(ch));
+  if(rest.length){rest.forEach(ch=>seq.push(...ch.n))}
+  if(note&&!seq.includes(note))seq.push(note);
+  let cred=box.querySelector(":scope>details.v107-cred");
+  if(credits.some(p=>!cred||p.parentElement!==cred)){if(!cred){cred=document.createElement("details");cred.className="v107-cred";cred.innerHTML="<summary>Créditos y licencias</summary>"}credits.forEach(p=>{p.removeAttribute("style");cred.appendChild(p)})}
+  if(cred)seq.push(cred);
+  if(reset){let d=box.querySelector(":scope>.v107-danger");if(!d){d=document.createElement("div");d.className="v107-danger"}if(reset.parentElement!==d)d.appendChild(reset);seq.push(d)}
+  Object.values(oldG).forEach(g=>g.remove());
+  seq.push(...box.querySelectorAll(":scope>.v107-husk"));
+  const now=[...box.children];
+  if(now.length!==seq.length||seq.some((n,i)=>now[i]!==n))seq.forEach(n=>box.appendChild(n));
+  /* la caja de voz que quedó sin créditos no deja un hueco */
+  box.querySelectorAll(".field").forEach(f=>{if(!txt(f)&&!f.querySelector("button,input,select"))f.remove()});
+ }catch(e){console.warn("v107",e)}
+ setTimeout(()=>busy=false,0);
+}
+/* ---- Perfil: los números primero, con color ---- */
+function profile(){
+ const el=document.getElementById("sheet");if(!el||el.hidden)return;
+ const st=el.querySelector(".pstats"),pc=el.querySelector(".pcard");
+ if(st&&pc&&pc.nextElementSibling!==st&&pc.parentElement===st.parentElement){busy=true;pc.after(st);setTimeout(()=>busy=false,0)}
+}
+/* ---- Repaso vacío: dibujo y cómo funciona ---- */
+const ILL=`<svg class="v107-ill" viewBox="0 0 150 118" aria-hidden="true"><g class="c3"><rect x="40" y="18" width="78" height="56" rx="12" transform="rotate(10 79 46)" fill="#DCEBFF"/></g><g class="c2"><rect x="32" y="26" width="78" height="56" rx="12" transform="rotate(-6 71 54)" fill="#FFE8C7"/></g><g class="c1"><rect x="36" y="38" width="80" height="58" rx="13" fill="#fff" stroke="#E7E2D8" stroke-width="2"/><rect x="50" y="56" width="40" height="7" rx="3.5" fill="#2F6FDB"/><rect x="50" y="70" width="52" height="6" rx="3" fill="#E7E2D8"/><path d="M97 52l3 6 6 1-4.5 4 1 6-5.5-3-5.5 3 1-6-4.5-4 6-1z" fill="#F5B300"/></g><path class="sp" d="M20 34l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#F5B300"/><path class="sp" d="M130 20l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6z" fill="#2F6FDB"/><path class="sp" d="M134 92l1.4 3.4 3.4 1.4-3.4 1.4-1.4 3.4-1.4-3.4-3.4-1.4 3.4-1.4z" fill="#2F9E44"/></svg>`;
+function review(){
+ document.querySelectorAll(".empty:not(.v107)").forEach(e=>{
+  if(!/Aún no hay tarjetas/.test(txt(e)))return;e.classList.add("v107");
+  const ic=e.querySelector(".eico");if(ic)ic.outerHTML=ILL;
+  const b=e.querySelector("b");if(b)b.textContent="Tu repaso se llena solo";
+  const bt=e.querySelector(".btn");
+  const how=document.createElement("div");how.className="v107-how";
+  how.innerHTML=`<div><i>1</i><b>Aprendes</b>una palabra en tu lección</div><div><i>2</i><b>Vuelve</b>mañana para recordarla</div><div><i>3</i><b>Se queda</b>en 3 días, luego en una semana</div>`;
+  if(bt)bt.before(how);else e.appendChild(how);
+ });
+}
+function all(){if(busy)return;try{organize();profile();review()}catch(e){console.warn("v107",e)}}
+if(typeof renderSheet==="function"){const _rs=renderSheet;renderSheet=function(){const r=_rs.apply(this,arguments);all();return r}}
+if(typeof render==="function"){const _r=render;render=function(){const r=_r.apply(this,arguments);try{review()}catch(e){}return r}}
+let q=0;const mo=new MutationObserver(()=>{if(busy||q)return;q=requestAnimationFrame(()=>{q=0;all()})});
+const start=()=>{const s=document.getElementById("sheet");if(s)mo.observe(s,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});const m=document.querySelector("main");if(m)mo.observe(m,{childList:true,subtree:true});all()};
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
 })();
 </script>
 <script>/* arranque: valida el estado guardado contra los datos ya cargados y pinta una sola vez */
