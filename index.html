@@ -4243,7 +4243,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v193",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v194",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -17721,6 +17721,36 @@ function fix(){var w=document.querySelector(".wrapv");if(!w)return;var h=w.query
   if(h&&c&&(h.compareDocumentPosition(c)&Node.DOCUMENT_POSITION_PRECEDING))h.after(c)}
 var q=0,go=function(){if(q)return;q=1;requestAnimationFrame(function(){q=0;try{fix()}catch(e){}})};
 new MutationObserver(go).observe(document.getElementById("view")||document.body,{childList:true,subtree:true});go();
+})();
+</script>
+<style>
+html.th-brut body .m55-map .m54-inl,html body .m55-map .m54-inl{display:none!important}
+
+</style>
+<script>/* v194 · inicio: cambia el mapa viejo guardado por el mapa nuevo */
+(function(){
+/* Inicio guardaba en caché el mapa viejo (islas) que se armaba antes de que cargara el mapa nuevo; aquí se cambia en su lugar */
+const tried=new WeakSet();
+function fix(){
+ try{
+  if(!window.H54||typeof H54.mount!=="function")return;
+  document.querySelectorAll(".m55-map").forEach(sec=>{
+   if(sec.querySelector(".nm-inl"))return;
+   if(tried.has(sec))return;tried.add(sec);
+   try{H54.mount(sec)}catch(e){console.error(e)}
+  });
+  document.querySelectorAll(".m54-ov").forEach(o=>{try{o.remove()}catch(_){}document.body.classList.remove("m54on")});
+ }catch(e){}
+}
+let q=0;
+function soon(){if(q)return;q=requestAnimationFrame(()=>{q=0;fix()})}
+function start(){
+ fix();
+ const v=document.getElementById("view");
+ new MutationObserver(soon).observe(v||document.body,{childList:true,subtree:true});
+ if(v)new MutationObserver(soon).observe(document.body,{childList:true});
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
 })();
 </script>
 <script>/* arranque: valida el estado guardado contra los datos ya cargados y pinta una sola vez */
