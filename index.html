@@ -4347,7 +4347,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v104",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v105",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -15212,6 +15212,27 @@ const cleanEs=s=>String(s||"").replace(/\([^)]*\)/g,"").split(/[;/]/)[0].replace
 
 /* ---------- 1 · el motor de IA ---------- */
 const A={st:"idle",p:0,txt:"",mb:0,err:"",eng:null,m:null,busy:false,crashed:false,cph:"",cn:0,why:"",f16:false};
+/* ---------- 1b · IA en la nube (Google Gemini por la función harf-ia de Supabase) ---------- */
+const FN="https://amloxigjxnyhikfyoqae.supabase.co/functions/v1/harf-ia",FNK="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t";
+const C={st:"unk",at:0,model:"",fails:0};
+const meId=()=>{try{const m=typeof HSB!=="undefined"&&HSB&&HSB.me&&HSB.me();return m&&m.id&&m.key?m:null}catch(e){return null}};
+const TO=ms=>{try{return AbortSignal.timeout(ms)}catch(e){return undefined}};
+async function cloudPing(force){
+  if(C.st==="checking")return;if(!force&&C.at&&Date.now()-C.at<(C.st==="on"?15:2)*60*1000)return;
+  if(!meId()){C.st="off";return}
+  const prev=C.st;C.st="checking";
+  try{const r=await fetch(FN,{method:"POST",headers:{"Content-Type":"application/json",apikey:FNK},body:JSON.stringify({ping:1}),signal:TO(8000)});
+    const d=await r.json().catch(()=>({}));C.st=d&&d.ready?"on":"nokey";C.model=(d&&d.models&&d.models[0])||""}
+  catch(e){C.st="off"}
+  C.at=Date.now();if(C.st!==prev)log("ia_nube",{st:C.st});draw();
+  if(C.st!=="on"&&A.st==="cached"&&!A.crashed&&tab==="tutor")load()}
+async function cloudAsk(prompt,max){const m=meId();if(!m)throw new Error("sin perfil");
+  const r=await fetch(FN,{method:"POST",headers:{"Content-Type":"application/json",apikey:FNK},body:JSON.stringify({id:m.id,key:m.key,prompt,max:max||400}),signal:TO(30000)});
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok||!d.ok){if(d&&d.why==="sin_clave")C.st="nokey";const e=new Error("nube:"+((d&&d.why)||r.status));e.why=d&&d.why;throw e}
+  C.fails=0;return d.text}
+const brain=()=>C.st==="on"||A.st==="ready";
+const src=()=>C.st==="on"?"nube":"cel";
 function stFor(m){return ls().dl===m.id?"cached":"need"}
 function pickModel(){if(!A.f16)return MODELS.q;const k=ls().pick||(IOS?"l":"g");return MODELS[k]||MODELS.l}
 async function detect(){
@@ -15230,7 +15251,7 @@ async function detect(){
       log("ia_cierre",{fase:A.cph,m:cm.slice(0,16),n:A.cn})}
     A.m=pickModel();A.st=stFor(A.m);
   }catch(e){A.st="nogpu"}
-  finally{if(A.st==="checking")A.st="nogpu";log("ia_estado",{st:A.st,why:A.why||"",m:A.m?A.m.id.slice(0,12):"",gpu:!!navigator.gpu,cr:A.crashed?1:0});draw();if(A.st==="cached"&&!A.crashed&&tab==="tutor")load()}
+  finally{if(A.st==="checking")A.st="nogpu";log("ia_estado",{st:A.st,why:A.why||"",m:A.m?A.m.id.slice(0,12):"",gpu:!!navigator.gpu,cr:A.crashed?1:0});draw();if(A.st==="cached"&&!A.crashed&&tab==="tutor"&&C.st!=="on"&&C.st!=="checking"&&C.st!=="unk")load()}
 }
 function friendly(e){const m=String(e&&(e.message||e)||"");
   if(/quota|QuotaExceeded|storage/i.test(m))return "Tu celular no tiene espacio libre para guardar la IA. Libera espacio e inténtalo otra vez.";
@@ -15265,6 +15286,9 @@ function pj(t){t=String(t||"").replace(/```(?:json)?/gi,"");const a=t.indexOf("{
   if(a>=0&&b>a){const x=t.slice(a,b+1);try{return JSON.parse(x)}catch(e){try{return JSON.parse(x.replace(/,\s*([}\]])/g,"$1").replace(/[“”]/g,'"'))}catch(_){}}}
   return {_raw:t.trim()}}
 async function ask(prompt,keys,max){
+  const full=prompt+`\nAnswer with ONLY one JSON object with the keys: ${keys}. No other text.`;
+  if(C.st==="on"){try{return pj(await cloudAsk(full,Math.max(400,(max||260)*2)))}
+    catch(e){C.fails++;if(e.why==="cupo")toast("Llegaste al límite de hoy de la IA en la nube.");if(C.fails>=3&&e.why!=="cupo")C.st="off";if(A.st!=="ready")throw e}}
   if(!A.eng)throw new Error("sin motor");
   let to;setLs({gen:Date.now(),cm:A.m.id});
   const run=A.eng.chat.completions.create({messages:[{role:"user",content:prompt+`\nAnswer with ONLY one JSON object with the keys: ${keys}. No other text.`}],temperature:.6,top_p:.9,max_tokens:max||260});
@@ -15294,7 +15318,7 @@ function convPrompt(t){
   const vv=(u.v||[]).slice(0,14).map(w=>`${w[0]} (${cleanEs(w[2])})`).join("; ");
   const set=String(u.d&&u.d.set||"").replace(/[.\s]+$/,"");
   const role=who?`You play ${who} in this scene: ${set||u.t}. Stay in character.`:`You are ${me}, a friendly ${SPEC_EN[SPc().k]||"pet"} who is the student's language tutor. Personality: ${PERS_EN[av()]}. Topic: ${String(u.t).replace(/[.\s]+$/,"")}${set?". Situation: "+set:""}.`;
-  const hist=t.msgs.slice(-8).map(m=>m.who==="me"?`Student: ${m.text}`:`${who||me}: ${m.reply}`).join("\n");
+  const hist=t.msgs.slice(C.st==="on"?-14:-8).map(m=>m.who==="me"?`Student: ${m.text}`:`${who||me}: ${m.reply}`).join("\n");
   const last=t.msgs[t.msgs.length-1];
   const fixRule=last&&last.who==="me"&&!last.pick?`- "fix": if the student's last message has a mistake, explain it in ONE short sentence in Spanish; if it is fine, "". "better": the corrected student message in ${LANG_EN[l]}, or "".`:`- "fix" and "better": always "".`;
   return `${role}
@@ -15311,7 +15335,7 @@ const CONV_SCHEMA_OLD={type:"object",properties:{reply:{type:"string"},es:{type:
 function fallbackOpts(u,reply){const pool=[];(u.s||[]).forEach(s=>{if(s&&s[0]){let t=s[0];try{if(typeof jt==="function")t=jt(S.lang,s[0])}catch(e){}pool.push({t,es:s[2]||""})}});
   (u.d&&u.d.l||[]).forEach(z=>{if(z&&z[1])pool.push({t:z[1],es:z[3]||""})});return shuf(pool.filter(p=>p.t&&p.t!==reply)).slice(0,3)}
 async function turn(){
-  const t=st(),l0=S.lang;if(!t||A.busy||A.st!=="ready")return;A.busy=true;tErr="";draw();think(true);const t0=Date.now();
+  const t=st(),l0=S.lang;if(!t||A.busy||!brain())return;A.busy=true;tErr="";draw();think(true);const t0=Date.now();
   try{
     const r=await ask(convPrompt(t),'"reply", "es", "fix", "better", "opts" (array of 3 strings), "opts_es" (array of 3 strings)',300);
     if(r._raw!=null&&!r.reply){r.reply=r._raw.replace(/[{}"\[\]]/g,"").split("\n")[0].slice(0,200)}
@@ -15325,7 +15349,7 @@ async function turn(){
     if(ideas.length<2)ideas=ideas.concat(fallbackOpts(U()[t.u],reply)).slice(0,3);
     t.msgs.push({who:"t",reply,es:String(r.es||"").trim(),ideas,p:t.p||""});if(t.msgs.length>40)t.msgs=t.msgs.slice(-40);
     save();if(S.lang===l0&&tab==="tutor"){try{speak(reply)}catch(e){}}
-    log("ia_msg",{l:l0,u:String(t.u),ms:Date.now()-t0,n:t.msgs.length});
+    log("ia_msg",{l:l0,u:String(t.u),ms:Date.now()-t0,n:t.msgs.length,s:src()});
     if(last&&last.who==="me"){if(last.better)mz("sad");else mz("happy")}
   }catch(e){tErr=String(e&&e.message)==="timeout"?"Me tardé demasiado pensando. ¿Lo intentamos otra vez?":"No me salió la respuesta. Toca Reintentar.";log("ia_msg",{l:l0,ok:false,ms:Date.now()-t0})}
   A.busy=false;think(false);draw();scrollEnd();
@@ -15347,7 +15371,7 @@ function sayQ(){if(!Q)return;const q=Q.qs[Q.i];if(q&&q.kind!=="es")setTimeout(()
 function quizPick(k){if(!Q||Q.ans!=null)return;const q=Q.qs[Q.i],o=q.opts[k];Q.ans=k;const ok=o===q.w;
   if(ok){Q.ok++;try{sfx("ok")}catch(e){}mz("happy");Q.tip=pick(CHEER)}
   else{try{sfx("no")}catch(e){}mz("sad");Q.tip=`Era «${q.w.t}»: ${q.w.es}.`;
-    if(A.st==="ready")quizTip(q.w,o)}
+    if(brain())quizTip(q.w,o)}
   try{speak(q.w.t)}catch(e){}draw()}
 async function quizTip(w,o){if(!Q)return;Q.tipBusy=true;draw();const me=Q;
   try{const r=await ask(`You are ${NAME()}, a ${PERS_EN[av()]} language tutor. A Spanish-speaking beginner learning ${LANG_EN[S.lang]} confused "${w.t}" (means "${w.es}") with "${o.t}" (means "${o.es}").
@@ -15358,7 +15382,7 @@ In Spanish (Mexico), give ONE short friendly tip (max 25 words) to remember whic
 function quizNext(){if(!Q)return;Q.i++;Q.ans=null;Q.tip="";Q.tipBusy=false;
   if(Q.i>=Q.qs.length){const n=Q.qs.length,ok=Q.ok;try{addXP(Math.max(2,ok))}catch(e){}try{sfx(ok>=n-1?"win":"part")}catch(e){}
     if(ok===n){mz("dance");try{typeof confetti==="function"&&confetti({particleCount:90,spread:80,origin:{y:.35},disableForReducedMotion:true})}catch(e){}}else mz(ok>=n/2?"happy":"wave");
-    log("ia_reto",{l:S.lang,ok,g:n,ms:Date.now()-Q.t0,ai:A.st==="ready"?1:0})}
+    log("ia_reto",{l:S.lang,ok,g:n,ms:Date.now()-Q.t0,ai:brain()?1:0})}
   draw();if(Q&&Q.i<Q.qs.length)sayQ()}
 
 /* ---------- 5 · la mascota (dibujo animado) ---------- */
@@ -15437,15 +15461,15 @@ function quizView(){
    ${Q.ans!=null?`<div class="v89-tip ${q.opts[Q.ans]===w?"good":"bad"}"><span class="v89-av">${face("")}</span><p><b>${nm}:</b> ${E(Q.tip)}${Q.tipBusy?` <i class="v89-dots"><span></span><span></span><span></span></i>`:""}</p></div><button class="btn wide" data-v89="next">${Q.i+1<n?"Siguiente":"Ver resultado"}</button>`:""}`;
 }
 function view(){
-  const nm=E(NAME()),ln=E(HARF[S.lang].name),ready=A.st==="ready";
+  const nm=E(NAME()),ln=E(HARF[S.lang].name),ready=brain();
   const line=mode==="quiz"?"Te pregunto palabras de tus unidades. Tú eliges.":ready?`Platico contigo en ${ln.toLowerCase()}, te corrijo y te doy opciones para contestar.`:`Practica conmigo en ${ln.toLowerCase()}.`;
   const tabs=`<div class="v89-seg" role="tablist"><button role="tab" data-v89="mode" data-m="" aria-selected="${mode!=="quiz"&&mode!=="guide"}">Platicar</button><button role="tab" data-v89="mode" data-m="quiz" aria-selected="${mode==="quiz"}">Reto</button><button role="tab" data-v89="mode" data-m="guide" aria-selected="${mode==="guide"}">Guiada</button></div>`;
   let body="";
   if(mode==="quiz")body=Q?quizView():`<div class="v89-card v89-soft"><b>Reto de ${nm}</b><p>8 preguntas de opción múltiple con las palabras de tus unidades.${ready?` Si fallas, ${nm} te explica.`:""}</p><button class="btn wide" data-v89="quiz">Empezar reto</button></div>`;
   else if(mode==="guide")body=guided();
-  else body=ready?chatView():aiCard()+`<p class="v89-sub">Mientras tanto:</p><button class="v89-cta" data-v89="mode" data-m="quiz"><b>Reto de opción múltiple</b><small>Funciona sin IA y sin internet</small></button>`+guided();
-  const foot=ready&&mode!=="quiz"&&mode!=="guide"?`<p class="v89-foot">IA en tu celular · ${E(A.m.name)} (${E(A.m.short)}) · funciona sin internet. <button class="btn text" data-v89="forget">Borrar la IA</button>${A.f16?` · <button class="btn text" data-v89="model" data-k="${A.m.k==="g"?"l":"g"}">Cambiar a ${A.m.k==="g"?"la ligera":"la grande"}</button>`:""}</p>`:"";
-  return `<div class="v58-tu v89"><div class="v89-hero"><div class="v89-mz" id="v89mz" aria-hidden="true"></div><div class="v89-hi"><span class="eyebrow">Tutor · ${ln}</span><h2>${nm}, tu tutor</h2><p>${line}</p>${ready?`<span class="v89-on">IA lista</span>`:""}</div></div>${tabs}${body}${foot}</div>`;
+  else body=ready?chatView():(C.st==="checking"&&A.st!=="loading"?`<div class="v89-card v89-soft"><p>Despertando a ${nm}…</p></div>`:aiCard())+`<p class="v89-sub">Mientras tanto:</p><button class="v89-cta" data-v89="mode" data-m="quiz"><b>Reto de opción múltiple</b><small>Funciona sin IA y sin internet</small></button>`+guided();
+  const foot=!ready||mode==="quiz"||mode==="guide"?"":C.st==="on"?`<p class="v89-foot">IA en la nube (Google Gemini). Lo que escribes aquí se manda a Google para contestarte.${ls().dl?` <button class="btn text" data-v89="forget">Borrar la IA del celular</button>`:""}</p>`:`<p class="v89-foot">IA en tu celular · ${E(A.m.name)} (${E(A.m.short)}) · funciona sin internet. <button class="btn text" data-v89="forget">Borrar la IA</button>${A.f16?` · <button class="btn text" data-v89="model" data-k="${A.m.k==="g"?"l":"g"}">Cambiar a ${A.m.k==="g"?"la ligera":"la grande"}</button>`:""}</p>`;
+  return `<div class="v58-tu v89"><div class="v89-hero"><div class="v89-mz" id="v89mz" aria-hidden="true"></div><div class="v89-hi"><span class="eyebrow">Tutor · ${ln}</span><h2>${nm}, tu tutor</h2><p>${line}</p>${ready?`<span class="v89-on">${C.st==="on"?"IA en la nube":"IA lista"}</span>`:""}</div></div>${tabs}${body}${foot}</div>`;
 }
 let drawing=false;
 function draw(){if(tab!=="tutor"||drawing)return;const v=document.getElementById("view");if(!v)return;
@@ -15460,7 +15484,7 @@ function draw(){if(tab!=="tutor"||drawing)return;const v=document.getElementById
 renderTutor=function(){return view()};
 let prevTab="";
 {const _r=render;render=function(){const keep=document.getElementById("v89mz");_r.apply(this,arguments);try{const vis=tab==="tutor"&&!lesson;if(vis&&prevTab!=="tutor"){log("ia_tutor",{st:A.st,de:openFrom||"barra"});openFrom="";setLs({tu:1})}prevTab=vis?"tutor":tab;if(tab==="tutor"){const v=document.getElementById("view");if(v&&!v.querySelector(".v89"))v.innerHTML=view();
-      const nh=document.getElementById("v89mz");if(keep&&nh&&keep!==nh&&MZI&&MZI.host===keep)nh.replaceWith(keep);mountMz();if(A.st==="idle")detect();else if(A.st==="cached"&&!A.crashed)load()}else if(MZI){try{MZI.destroy()}catch(e){}MZI=null}}catch(e){console.warn("v89",e)}}}
+      const nh=document.getElementById("v89mz");if(keep&&nh&&keep!==nh&&MZI&&MZI.host===keep)nh.replaceWith(keep);mountMz();cloudPing();if(A.st==="idle")detect();else if(A.st==="cached"&&!A.crashed&&C.st!=="on"&&C.st!=="checking")load()}else if(MZI){try{MZI.destroy()}catch(e){}MZI=null}}catch(e){console.warn("v89",e)}}}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-v89]");if(!b||!b.closest(".v89"))return;e.preventDefault();e.stopPropagation();
   const k=b.dataset.v89;
   if(k==="dl"){log("ia_dl",{k:A.m&&A.m.id.slice(0,16)});load()}
@@ -15514,7 +15538,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
   if(k==="yes"){closeNotice();openTutor("aviso");return}
   openTutor(k==="pill"?"cuarto":"inicio")},true);
 setTimeout(()=>{try{tabDot();homeCard();notice()}catch(e){}},2500);
-window.V89={A,detect,load,forget,ask,convPrompt,quizStart,draw,MODELS,useModel,pj,openTutor,homeCard,notice};
+window.V89={A,C,cloudPing,brain,detect,load,forget,ask,convPrompt,quizStart,draw,MODELS,useModel,pj,openTutor,homeCard,notice};
 })();
 </script>
 <script src="content/ar.js"></script>
