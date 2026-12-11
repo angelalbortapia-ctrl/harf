@@ -4243,7 +4243,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v182",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v183",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -17317,6 +17317,36 @@ function run(){try{const root=document.querySelector("#view .hm.h60on");if(!root
  const tu=root.querySelector(".v89h"),cu=root.querySelector(".v58-story");if(!tu||!cu)return;
  const d=document.createElement("div");d.className="v180d";cu.parentElement.insertBefore(d,cu);d.append(tu,cu)}catch(e){}}
 let q=0;new MutationObserver(()=>{if(!q){q=1;requestAnimationFrame(()=>{q=0;run()})}}).observe(document.getElementById("view")||document.body,{childList:true,subtree:true});run()})();
+</script>
+<style>
+html.th-brut body .dock.fb .v184{display:flex!important;align-items:center!important;gap:10px!important;margin:6px 0 10px!important;animation:v184in .35s cubic-bezier(.3,1.4,.6,1) both}
+html.th-brut body .dock.fb .v184>svg{width:40px!important;height:40px!important;flex:none!important;overflow:visible}
+html.th-brut body .dock.fb .v184>span{position:relative;background:#fff!important;border-radius:14px!important;padding:8px 12px!important;font-size:15px!important;font-weight:800!important;line-height:1.25;box-shadow:0 1px 2px rgba(20,30,60,.06)}
+html.th-brut body .dock.fb .v184.ok>span{color:#15803D!important}
+html.th-brut body .dock.fb .v184.no>span{color:#B4232F!important}
+html.th-brut body .dock.fb .v184>span::before{content:"";position:absolute;left:-6px;top:50%;width:12px;height:12px;background:#fff;transform:translateY(-50%) rotate(45deg);border-radius:2px}
+@keyframes v184in{from{opacity:0;transform:translateY(6px) scale(.96)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){html.th-brut body .dock.fb .v184{animation:none!important}}
+
+</style>
+<script>/* v184 · la mascota te habla al revisar cada respuesta */
+(function(){if(window.__v184)return;window.__v184=1;
+const OK=["¡Eso!","¡Muy bien!","Vas volando.","¡Así se hace!","Perfecto, sigue así.","¡Lo tienes!"],NO=["Casi. La repasamos al final.","Sin prisa, así se aprende.","No pasa nada, fíjate bien en esta.","Esta cuesta. La volvemos a ver."];
+let run=0,last=null;
+function go(){try{
+ if(typeof lesson==="undefined"||!lesson)return;
+ const dk=document.querySelector(".dock.fb .dockin");if(!dk||dk.querySelector(".v184"))return;
+ const a=lesson.ans;if(!a||a===last)return;last=a;
+ const ok=!!a.ok;run=ok?run+1:0;
+ let t=ok?OK[Math.floor(Math.random()*OK.length)]:NO[Math.floor(Math.random()*NO.length)];
+ if(ok&&run===3)t="¡Tres seguidas!";if(ok&&run===5)t="¡Cinco seguidas, nadie te para!";if(ok&&run>=8&&run%4===0)t=`¡${run} seguidas! Qué nivel.`;
+ const src=[...document.querySelectorAll(".lesson svg")].find(v=>{const r=v.getBoundingClientRect();return r.width>60&&r.height>60});
+ const w=document.createElement("div");w.className="v184 "+(ok?"ok":"no");
+ if(src){const c=src.cloneNode(true);c.removeAttribute("id");c.querySelectorAll("[id]").forEach(n=>n.removeAttribute("id"));c.setAttribute("aria-hidden","true");w.appendChild(c)}
+ const p=document.createElement("span");p.textContent=t;w.appendChild(p);
+ const h=dk.firstElementChild;h?h.after(w):dk.prepend(w);
+}catch(e){}}
+let q=0;new MutationObserver(()=>{if(!q){q=1;requestAnimationFrame(()=>{q=0;go()})}}).observe(document.body,{childList:true,subtree:true});})();
 </script>
 <script>/* arranque: valida el estado guardado contra los datos ya cargados y pinta una sola vez */
 try{sanitizeState()}catch(e){}
