@@ -4297,7 +4297,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v141",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v142",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -16491,6 +16491,18 @@ body:has(.lesson):not(.sheetopen):not(:has(.gm)) #v90up::after{content:none!impo
 
 </style>
 <script>/* v141 · sin JS */
+</script>
+<style>
+/* v142 · memorama: reverso de azulejo suave en lugar de azul intenso */
+html.th-brut body .gm .gm-back{background-color:#E9EFFD!important;background-image:radial-gradient(circle at 50% 50%,rgba(255,255,255,.85) 0 22%,rgba(255,255,255,0) 23%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cg fill='none' stroke='%232457D6' stroke-opacity='.22' stroke-width='1.3'%3E%3Cpath d='M14 2l4 8 8 4-8 4-4 8-4-8-8-4 8-4z'/%3E%3Ccircle cx='14' cy='14' r='3'/%3E%3C/g%3E%3C/svg%3E")!important;background-size:100% 100%,28px 28px!important;box-shadow:inset 0 0 0 5px #fff,inset 0 0 0 6px rgba(36,87,214,.14),0 2px 4px rgba(28,32,51,.05),0 6px 16px rgba(28,32,51,.07)!important}
+html.th-brut body .gm .gm-back svg{fill:var(--acc,#2457D6)!important;opacity:.9!important;width:34%!important;filter:drop-shadow(0 2px 3px rgba(36,87,214,.25))}
+
+</style>
+<script>/* v142 · «Llevamos estudiando» nunca se queda en 0 si la animación no corre */
+(function(){if(window.__v142)return;window.__v142=1;
+  new MutationObserver(()=>{document.querySelectorAll("[data-v80n]:not([data-v142])").forEach(el=>{el.dataset.v142=1;const fin=el.textContent;
+    if(!/[1-9]/.test(fin))return;setTimeout(()=>{if(document.body.contains(el)&&el.textContent!==fin&&!/[1-9]/.test(el.textContent))el.textContent=fin},1600)})})
+  .observe(document.body,{childList:true,subtree:true});})();
 </script>
 <script>/* arranque: valida el estado guardado contra los datos ya cargados y pinta una sola vez */
 try{sanitizeState()}catch(e){}
