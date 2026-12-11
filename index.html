@@ -4347,7 +4347,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v116",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v117",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -8210,88 +8210,13 @@ html[class*="th-"] .opt{border-width:2px;box-shadow:0 3px 0 var(--line)}
 html[class*="th-"] .pnow{border:2px solid var(--line);box-shadow:0 5px 0 var(--line)}
 html[class*="th-"] .ptoday,html[class*="th-"] .rdcard,html[class*="th-"] .rdhome{border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
 html[class*="th-"] .top{background:var(--page)}
-.deco-garland{position:absolute;left:0;right:0;top:0;z-index:2;pointer-events:none;line-height:0}
-.deco-garland svg{width:100%;height:auto;display:block}
 .phero .pht{z-index:3}
 
-/* 2 · TALAVERA — azul cobalto y amarillo sobre azulejo */
-html.th-talavera body[data-lang]{--page:#F5F7FD;--surface:#FFFFFF;--sunk:#EAF0FB;--line:#D3DCF2;--hair:rgba(20,40,110,.10);--ink:#12204A;--ink2:#43507A;--ink3:#6B779C;
- --acc:#1E3FA6;--accd:#132B78;--tint:#E6ECFA;--tint2:#C9D6F5;--good:#1D7F55;--goodbg:#E2F4EA;--goodd:#155F40;--goodl:#9AD3B5;--cityink:#132B78;--fh:"DM Serif Display",Georgia,serif;--btnr:14px}
-html.th-talavera .phero{background:#FFFFFF!important;border:2px solid #D3DCF2}
 
-html.th-talavera .streak:not(.off){background:#FFF2C2;color:#7A5600}
 
 html[class*="th-"] .dock.fb.ok .btn{box-shadow:0 4px 0 var(--goodd)}html[class*="th-"] .dock.fb.no .btn{box-shadow:0 4px 0 var(--badd)}
 
-/* cada idioma con su color de talavera */
-html.th-talavera body[data-lang="tr"]{--acc:#1E3FA6;--accd:#132B78;--tint:#E6ECFA;--tint2:#C9D6F5;--page:#F5F7FD;--sunk:#EAF0FB;--line:#D3DCF2;--ink:#12204A;--ink2:#43507A;--ink3:#6B779C;--tA:#1E3FA6;--tB:#F2B705;--tL:#C9D6F5}
-html.th-talavera body[data-lang="zh"]{--acc:#B3261E;--accd:#7E1913;--tint:#FBE9E7;--tint2:#F4C9C4;--page:#FDF6F4;--sunk:#FAEBE7;--line:#F0D3CD;--ink:#3A1210;--ink2:#6E3D38;--ink3:#946A64;--cityink:#7E1913;--tA:#B3261E;--tB:#F2B705;--tL:#F4C9C4}
-html.th-talavera body[data-lang="ar"]{--acc:#B85C12;--accd:#80400B;--tint:#FBEEDF;--tint2:#F3D3AE;--page:#FDF8F1;--sunk:#F8ECDD;--line:#EED9BF;--ink:#33200D;--ink2:#664B30;--ink3:#8F7458;--cityink:#80400B;--tA:#B85C12;--tB:#1E3FA6;--tL:#F3D3AE}
-html.th-talavera body[data-lang="en"]{--acc:#0B7480;--accd:#06505A;--tint:#E2F3F4;--tint2:#B9E0E3;--page:#F3FAFA;--sunk:#E6F3F3;--line:#CCE6E7;--ink:#0D2B2E;--ink2:#3C5C5F;--ink3:#668487;--cityink:#06505A;--tA:#0B7480;--tB:#F2B705;--tL:#B9E0E3}
-html.th-talavera .phero{border-color:var(--line)}
-html.th-talavera .phero>svg{filter:none;opacity:.9;transform:translateY(28px)}
 </style>
-<script>(()=>{
-const TH=(document.documentElement.className.match(/th-(\w+)/)||[])[1];if(!TH)return;
-function flag(x,y,w,h,c,id,rot){
-  const sc=6,r=w/sc/2;let bot="";for(let i=0;i<sc;i++){const x0=i*w/sc;bot+=`A${r} ${r} 0 0 1 ${x0+2*r} ${h}`}
-  let path=`M0 0 H${w} V${h}`;for(let i=sc-1;i>=0;i--){path+=` A${r} ${r} 0 0 1 ${i*w/sc} ${h}`}path+=" Z";
-  const cx=w/2,cy=h*.48;let petals="";for(let k=0;k<6;k++){const a=k*Math.PI/3;petals+=`<ellipse cx="${cx+Math.cos(a)*w*.13}" cy="${cy+Math.sin(a)*w*.13}" rx="${w*.075}" ry="${w*.045}" transform="rotate(${k*60} ${cx+Math.cos(a)*w*.13} ${cy+Math.sin(a)*w*.13})"/>`}
-  let dia="";for(let k=0;k<4;k++){const dx=w*.17+k*w*.22;dia+=`<path d="M${dx} ${h*.12}l${w*.06} ${h*.06}l-${w*.06} ${h*.06}l-${w*.06}-${h*.06}z"/>`}
-  let dots="";for(let k=0;k<7;k++)dots+=`<circle cx="${w*.1+k*w*.133}" cy="${h*.84}" r="${w*.025}"/>`;
-  return `<g transform="translate(${x} ${y}) rotate(${rot} ${w/2} 0)"><mask id="m${id}"><rect width="${w}" height="${h+r}" fill="#fff"/><g fill="#000">${petals}<circle cx="${cx}" cy="${cy}" r="${w*.05}"/>${dia}${dots}<path d="M${w*.12} ${h*.66}q${w*.38} ${h*.12} ${w*.76} 0" stroke="#000" stroke-width="${w*.04}" fill="none"/></g></mask>
-    <path d="${path}" fill="${c}" mask="url(#m${id})"/></g>`;
-}
-function garland(cols,n){
-  const W=400,fw=W/n*.84,fh=fw*1.12;let s=`<svg viewBox="0 0 ${W} ${fh+26}" aria-hidden="true"><path d="M-4 6 Q${W/2} 22 ${W+4} 6" stroke="rgba(60,20,30,.35)" stroke-width="1.4" fill="none"/>`;
-  for(let i=0;i<n;i++){const t=(i+.5)/n,x=t*W-fw/2,y=6+16*4*t*(1-t)-1;s+=flag(x,y,fw,fh,cols[i%cols.length],i,(t-.5)*-6)}
-  return s+"</svg>";
-}
-function marigolds(){
-  const W=400;let s=`<svg viewBox="0 0 ${W} 60" aria-hidden="true"><path d="M-4 8 Q${W/2} 30 ${W+4} 8" stroke="#3E7A2A" stroke-width="2" fill="none"/>`;
-  const n=11;for(let i=0;i<n;i++){const t=(i+.5)/n,x=t*W,y=8+22*4*t*(1-t);const R=i%2?13:16,c=i%3===1?"#F7B500":"#EF6C00";
-    let p="";for(let k=0;k<12;k++){const a=k*Math.PI/6;p+=`<circle cx="${x+Math.cos(a)*R*.6}" cy="${y+Math.sin(a)*R*.6}" r="${R*.42}" fill="${c}"/>`}
-    for(let k=0;k<8;k++){const a=k*Math.PI/4+.3;p+=`<circle cx="${x+Math.cos(a)*R*.33}" cy="${y+Math.sin(a)*R*.33}" r="${R*.3}" fill="${i%3===1?"#FFD24A":"#FF9A2E"}"/>`}
-    s+=p+`<circle cx="${x}" cy="${y}" r="${R*.18}" fill="#8A3A00"/>`;
-    if(i%2===0)s+=`<path d="M${x-4} ${y+R*.8}q-6 6-12 4q6-6 12-4z" fill="#3E7A2A"/>`}
-  return s+"</svg>";
-}
-function tiles(){
-  const n=10,W=400,tw=W/n;let s=`<svg viewBox="0 0 ${W} ${tw}" aria-hidden="true">`;
-  for(let i=0;i<n;i++){const x=i*tw,c=tw/2;s+=`<g transform="translate(${x} 0)"><rect width="${tw}" height="${tw}" fill="#FFFFFF" style="stroke:var(--tL)" stroke-width=".8"/>
-    <path d="M${c} ${tw*.08}C${tw*.72} ${tw*.3} ${tw*.72} ${tw*.3} ${tw*.92} ${c}C${tw*.72} ${tw*.7} ${tw*.72} ${tw*.7} ${c} ${tw*.92}C${tw*.28} ${tw*.7} ${tw*.28} ${tw*.7} ${tw*.08} ${c}C${tw*.28} ${tw*.3} ${tw*.28} ${tw*.3} ${c} ${tw*.08}Z" style="fill:var(--tA)"/>
-    <circle cx="${c}" cy="${c}" r="${tw*.17}" style="fill:var(--tB)"/><circle cx="${c}" cy="${c}" r="${tw*.07}" style="fill:var(--tA)"/>
-    ${[[0,0],[tw,0],[0,tw],[tw,tw]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="${tw*.16}" style="fill:var(--tA)"/>`).join("")}</g>`}
-  return s+"</svg>";
-}
-function walls(){
-  return `<div style="position:absolute;inset:0;z-index:0"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="width:100%;height:100%;display:block">
-   <rect width="400" height="300" fill="#E4007C"/><rect x="250" y="40" width="150" height="260" fill="#F2A900"/><rect x="250" y="40" width="40" height="260" fill="#C98A00"/>
-   <rect x="300" y="150" width="56" height="150" fill="#6B2D8F"/><rect x="0" y="230" width="400" height="70" fill="#C2006A"/><rect x="0" y="262" width="400" height="38" fill="#1FA7A7"/>
-   <rect x="0" y="262" width="400" height="5" fill="#7FD6D6"/><circle cx="352" cy="118" r="18" fill="#FFF3D6"/></svg></div>`;
-}
-function loteriaFrame(){
-  const name={tr:"EL TURCO",ar:"EL ÁRABE",zh:"EL DRAGÓN",en:"EL INGLÉS",fr:"EL FRANCÉS"}[S.lang]||"LA LOTERÍA";
-  const us=L().units,pi=us.findIndex((u,i)=>!(prog(S.lang)[i]||{}).done);return `<span class="lotn">N.º ${(pi<0?us.length:pi)+1}</span><span class="lotb">${name}</span>`;
-}
-const st=document.createElement("style");st.textContent=`.lotn{position:absolute;right:14px;top:62px;z-index:4;font-family:Rye,serif;font-size:15px;background:#fff;border:2.5px solid #1A1A1A;border-radius:6px;padding:2px 8px}
-.lotb{position:absolute;left:0;right:0;bottom:52px;border-bottom:3px solid #1A1A1A;z-index:4;text-align:center;font-family:Rye,serif;font-size:22px;letter-spacing:2px;background:#fff;border-top:3px solid #1A1A1A;padding:6px 0;color:#1A1A1A}
-html[class*="th-"] .deco-garland{top:52px}html.th-loteria .phero .pht{padding-top:96px}html.th-fiesta .phero .pht{padding-top:122px}html.th-cempa .phero .pht{padding-top:104px}html.th-talavera .phero .pht{padding-top:96px}
-html.th-barragan .phero .pht{position:relative}`;document.head.appendChild(st);
-function decorate(){
-  const h=document.querySelector(".phero");if(!h||h.dataset.deco)return;h.dataset.deco="1";
-  let html="";
-  if(TH==="fiesta")html=`<div class="deco-garland">${garland(["#E0157A","#00A7A0","#F5A400","#7A3FBF","#2E9E48","#FF5A36"],8)}</div>`;
-  if(TH==="cempa")html=`<div class="deco-garland">${marigolds()}</div>`;
-  if(TH==="talavera")html=`<div class="deco-garland">${tiles()}</div>`;
-  if(TH==="loteria")html=loteriaFrame();
-  if(TH==="barragan")html=walls();
-  h.insertAdjacentHTML("afterbegin",html);
-}
-const _r=render;render=function(){_r();try{decorate()}catch(e){console.log(e)}};
-try{decorate()}catch(e){}
-})();
-</script>
 <style>/* mascota */
 .mzwrap svg{width:100%;height:auto;display:block;overflow:visible}
 .mzbub{position:absolute;min-height:52px;background:#fff;border:2.5px solid var(--acc);border-radius:18px;padding:12px 14px 20px;font-size:15.5px;line-height:1.42;color:var(--ink);visibility:hidden;box-shadow:0 4px 0 var(--accd);cursor:pointer;z-index:3}
