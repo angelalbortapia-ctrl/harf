@@ -14367,7 +14367,7 @@ render=function(){const out=_r.apply(this,arguments);
   const LN={tr:"turco",ar:"árabe",en:"inglés",zh:"chino",fr:"francés"};
   async function saveOffline(btn){const l=S.lang;btn.disabled=true;
     try{const F=await (await fetch("files.json",{cache:"no-store"})).json();
-      const want=Object.keys(F).filter(p=>{if(p==="sw.js"||p==="files.json")return false;
+      const want=Object.keys(F).filter(p=>{if(p==="sw.js"||p==="files.json"||p.startsWith("ai/"))return false;
         const m=p.match(/^audio\/([a-z]{2})-/);if(m)return m[1]===l;
         const s=p.match(/^stories\/\d{4}-([a-z]{2})\.json$/);if(s)return s[1]===l;
         if(/^stories\/\d{4}\.json$/.test(p)){return true}
@@ -14985,6 +14985,387 @@ try{if(typeof HARF==="object")for(const l in D){const U=HARF[l]&&HARF[l].units;i
   for(const k in D[l]){const u=U[+k];if(!u||!u.d||!Array.isArray(u.d.l))continue;
     if(u.d.l.length>2||!/^Frases útiles/.test(u.d.set||""))continue;
     u.d={set:D[l][k][0],l:D[l][k][1].map(z=>z.slice())}}}}catch(e){}
+})();
+</script>
+<style>
+/* v89 · tutor: tu mascota con IA (sigue el diseño v83 «Iznik suave») */
+.v89{display:flex;flex-direction:column;gap:12px;padding-bottom:18px}
+.v89 .v89-hero{display:flex;align-items:center;gap:12px;background:var(--surface,#fff);border-radius:var(--r-xl,24px);box-shadow:var(--e1);padding:10px 14px 10px 6px;overflow:hidden}
+.v89 .v89-mz{flex:0 0 112px;width:112px;height:124px;position:relative}
+.v89 .v89-mz .mzbub{display:none!important}
+.v89 .v89-mz .mzwrap,.v89 .v89-mz>svg{width:100%;height:100%}
+.v89 .v89-mz .mzwrap svg{width:100%;height:100%}
+.v89 .v89-mz.v89-thinking::after{content:"";position:absolute;right:2px;top:8px;width:18px;height:18px;border-radius:50%;border:3px solid var(--tint2,#CFDDFF);border-top-color:var(--acc);animation:v89spin .9s linear infinite}
+@keyframes v89spin{to{transform:rotate(360deg)}}
+.v89 .v89-hi{min-width:0}
+.v89 .v89-hi h2{margin:2px 0 4px;font:800 22px/1.15 var(--fh)}
+.v89 .v89-hi p{margin:0;color:var(--ink2);font-size:14.5px;line-height:1.4}
+.v89 .v89-on{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font:700 12px var(--f);color:var(--goodd,#167A4C);background:var(--goodbg,#E3F6EB);border-radius:99px;padding:3px 10px}
+.v89 .v89-on::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--good,#1F9D63)}
+.v89 .v89-seg{display:flex;gap:4px;background:var(--sunk,#F1EEE7);border-radius:14px;padding:4px}
+.v89 .v89-seg button{flex:1;border:0;background:transparent;border-radius:11px;padding:9px 6px;font:700 14.5px var(--f);color:var(--ink2)}
+.v89 .v89-seg button[aria-selected="true"]{background:var(--surface,#fff);color:var(--ink);box-shadow:var(--e0)}
+.v89 .v89-card{background:var(--surface,#fff);border-radius:var(--r-lg,20px);box-shadow:var(--e1);padding:16px}
+.v89 .v89-card b{display:block;font:800 17px/1.25 var(--fh);color:var(--ink)}
+.v89 .v89-card p{margin:6px 0 0;color:var(--ink2);font-size:14.5px;line-height:1.45}
+.v89 .v89-card .btn{margin-top:12px}
+.v89 .v89-soft{background:var(--tint,#E9F0FF);box-shadow:none}
+.v89 .v89-get{border:2px solid var(--tint2,#CFDDFF)}
+.v89 .v89-gh{display:flex;align-items:center;gap:8px}
+.v89 .v89-badge{font:800 11.5px var(--f);letter-spacing:.04em;text-transform:uppercase;color:#fff;background:var(--good,#1F9D63);border-radius:99px;padding:3px 9px}
+.v89 .v89-fine{font-size:13px!important;color:var(--ink3)!important}
+.v89 .v89-warn{font-size:13.5px!important;color:#7A5200!important;background:var(--warnbg,#FFF3D1);border-radius:12px;padding:8px 10px}
+.v89 .v89-err{background:var(--badbg,#FDECEC);box-shadow:none}
+.v89 .v89-bar{height:12px;border-radius:99px;background:var(--sunk,#F1EEE7);overflow:hidden;margin:12px 0 6px}
+.v89 .v89-bar.sm{height:8px;margin:0;flex:1}
+.v89 .v89-bar i{display:block;height:100%;border-radius:99px;background:var(--acc);transition:width .4s ease}
+.v89 .v89-load small{font:700 13px var(--f);color:var(--ink2)}
+.v89 .v89-sub{margin:6px 2px -4px;font:700 13px var(--f);color:var(--ink3);text-transform:uppercase;letter-spacing:.04em}
+.v89 .v89-cta{display:block;width:100%;text-align:left;border:0;background:var(--surface,#fff);border-radius:20px;box-shadow:var(--e1);padding:14px 16px;color:var(--ink)}
+.v89 .v89-cta b{display:block;font:800 16px var(--fh)}.v89 .v89-cta small{display:block;color:var(--ink3);font-size:13px;margin-top:2px}
+.v89 .v89-guide{display:flex;flex-direction:column;gap:10px}
+.v89 .v89-guide .v58-tb{border:0!important;box-shadow:var(--e1)!important}
+.v89 .v89-chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.v89 .v89-chips::-webkit-scrollbar{display:none}
+.v89 .v89-chip{flex:0 0 auto;border:0;background:var(--surface,#fff);box-shadow:var(--e0);border-radius:99px;padding:8px 13px;font:700 13.5px var(--f);color:var(--ink2);white-space:nowrap}
+.v89 .v89-chip.sm{padding:6px 11px;font-size:13px}
+.v89 .v89-chip[aria-pressed="true"]{background:var(--acc);color:#fff}
+.v89 .v89-who{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font:600 13px var(--f);color:var(--ink3)}
+.v89 .v89-ib{margin-left:auto;border:0;background:var(--surface,#fff);box-shadow:var(--e0);border-radius:50%;width:34px;height:34px;display:grid;place-items:center;color:var(--ink2)}
+.v89 .v89-set{margin:0;font-size:13.5px;color:var(--ink3);font-style:italic}
+.v89 .v89-chat{display:flex;flex-direction:column;gap:10px}
+.v89 .v89-row{display:flex;align-items:flex-end;gap:8px}
+.v89 .v89-row.me{justify-content:flex-end}
+.v89 .v89-av{flex:0 0 38px;width:38px;height:38px;border-radius:50%;background:var(--tint,#E9F0FF);overflow:hidden;display:grid;place-items:center}
+.v89 .v89-av svg{width:150%;height:150%;margin-top:22%}
+.v89 .v89-av.pp svg{width:100%;height:100%;margin:0}
+.v89 .v89-b{max-width:82%;background:var(--surface,#fff);border-radius:18px 18px 18px 6px;box-shadow:var(--e1);padding:10px 12px;color:var(--ink)}
+.v89 .v89-b.me{background:var(--acc);color:#fff;border-radius:18px 18px 6px 18px}
+.v89 .v89-b .v89-n{font:800 12px var(--f);color:var(--acc);margin-bottom:2px}
+.v89 .v89-b .v89-t{font:600 17px/1.4 var(--fh)}
+.v89 .v89-b em{display:block;font-style:normal;font-size:13.5px;color:var(--ink3);margin-top:4px}
+.v89 .v89-sp{border:0;background:var(--tint,#E9F0FF);color:var(--acc);border-radius:50%;width:30px;height:30px;display:inline-grid;place-items:center;vertical-align:middle;margin-left:4px}
+.v89 .v89-b.me .v89-sp{background:rgba(255,255,255,.2);color:#fff}
+.v89 .v89-fix{align-self:flex-end;max-width:88%;background:var(--warnbg,#FFF3D1);border-radius:14px;padding:8px 12px;font-size:14px;color:var(--ink)}
+.v89 .v89-fix small{display:block;color:var(--ink2);margin-top:3px;font-size:13px}
+.v89 .v89-typing{display:flex;gap:4px;padding:14px}
+.v89 .v89-typing span,.v89 .v89-dots span{width:7px;height:7px;border-radius:50%;background:var(--ink3);animation:v89dot 1s infinite}
+.v89 .v89-typing span:nth-child(2),.v89 .v89-dots span:nth-child(2){animation-delay:.15s}
+.v89 .v89-typing span:nth-child(3),.v89 .v89-dots span:nth-child(3){animation-delay:.3s}
+.v89 .v89-dots{display:inline-flex;gap:3px;vertical-align:middle}.v89 .v89-dots span{width:5px;height:5px}
+@keyframes v89dot{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+.v89 .v89-terr{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--badbg,#FDECEC);border-radius:14px;padding:8px 12px;font-size:14px}
+.v89 .v89-ask{margin:4px 2px -4px;font:700 13px var(--f);color:var(--ink3)}
+.v89 .v89-opts{display:flex;flex-direction:column;gap:8px}
+.v89 .v89-op{width:100%;text-align:left;border:2px solid var(--line,#E6E1D7);background:var(--surface,#fff);border-radius:16px;padding:12px 14px;color:var(--ink);box-shadow:0 2px 0 var(--line,#E6E1D7);transition:transform .08s}
+.v89 .v89-op:active{transform:translateY(2px);box-shadow:none}
+.v89 .v89-op .v89-t{display:block;font:700 16.5px/1.35 var(--fh)}
+.v89 .v89-op small{display:block;font-size:13px;color:var(--ink3);margin-top:2px}
+.v89 .v89-op .es{font:700 16px var(--f)}
+.v89 .v89-op.ok{border-color:var(--good);background:var(--goodbg);box-shadow:0 2px 0 var(--goodl,#9FDDB9)}
+.v89 .v89-op.bad{border-color:var(--bad);background:var(--badbg);box-shadow:0 2px 0 var(--badl,#F5B8BA)}
+.v89 .v89-op.dim{opacity:.55}
+.v89 .v89-in{display:flex;gap:8px;align-items:center;position:sticky;bottom:calc(env(safe-area-inset-bottom,0px) + 72px);background:var(--page);padding:6px 0}
+.v89 .v89-in input{flex:1;min-width:0;border:2px solid var(--line,#E6E1D7);background:var(--surface,#fff);border-radius:99px;padding:11px 16px;font:500 16px var(--f);color:var(--ink)}
+.v89 .v89-in input:focus{outline:none;border-color:var(--acc)}
+.v89 .v89-send{flex:0 0 44px;width:44px;height:44px;border:0;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center}
+.v89 .v89-send:disabled,.v89 .v89-in input:disabled{opacity:.5}
+.v89 .v89-qhead{display:flex;align-items:center;gap:10px;font:700 13px var(--f);color:var(--ink3)}
+.v89 .v89-q{text-align:center;padding:20px 16px}
+.v89 .v89-qk{margin:0!important;font:700 13px var(--f)!important;text-transform:uppercase;letter-spacing:.05em;color:var(--ink3)!important}
+.v89 .v89-qw{margin-top:8px;font:800 28px/1.3 var(--fh);color:var(--ink)}
+.v89 .v89-qw.es{font-size:24px}
+.v89 .v89-qw .v89-t{font:inherit}
+.v89 .v89-big-sp{margin:12px auto 0;width:72px;height:72px;border:0;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;box-shadow:0 4px 0 var(--accd)}
+.v89 .v89-big-sp svg{width:32px;height:32px}
+.v89 .v89-tip{display:flex;gap:10px;align-items:flex-start;border-radius:16px;padding:10px 12px}
+.v89 .v89-tip.good{background:var(--goodbg)}.v89 .v89-tip.bad{background:var(--badbg)}
+.v89 .v89-tip p{margin:0;font-size:14.5px;line-height:1.45;color:var(--ink)}
+.v89 .v89-res{text-align:center}
+.v89 .v89-big{display:block;font:800 44px var(--fh);color:var(--acc)}
+.v89 .v89-two{display:flex;gap:8px}.v89 .v89-two .btn{flex:1}
+.v89 .v89-foot{margin:4px 0 0;font-size:12.5px;color:var(--ink3);text-align:center}
+.v89 .v89-foot .btn.text{font-size:12.5px;padding:0 4px;color:var(--ink2);text-decoration:underline}
+.v89 [lang="ar"]{font-family:"Noto Naskh Arabic","Geeza Pro",serif!important}
+@media (prefers-reduced-motion:reduce){.v89 .v89-typing span,.v89 .v89-dots span,.v89 .v89-mz.v89-thinking::after{animation:none}}
+</style>
+<script>/* ===== v89 · tu mascota con IA propia: platica, corrige y pone retos de opción múltiple.
+   La IA corre dentro del celular (WebLLM + Gemma 3 1B de Google; Qwen2.5 0.5B si el teléfono no tiene f16).
+   Gratis, sin cuenta ni clave: se baja una vez de Hugging Face y luego funciona sin internet.
+   Lo que escribes no sale del celular: al registro de uso solo van tiempos y conteos.
+   Sin WebGPU (iPhone con iOS anterior a 26, navegadores viejos) la mascota da retos y pláticas guiadas sin IA.
+   Solo en la versión de GitHub Pages: dentro de claude.ai se queda el tutor de Claude. ===== */
+(()=>{
+if(window.claude)return;
+const BASE=new URL("ai/",document.baseURI).href;
+const MODELS={
+  g:{id:"gemma3-1b-it-q4f16_1-MLC",name:"Gemma 3 1B de Google",mb:"unos 700 MB",model:"https://huggingface.co/mlc-ai/gemma3-1b-it-q4f16_1-MLC",lib:"gemma3-1b-it-q4f16_1_cs512-webgpu.wasm",vram:711.07,ov:{context_window_size:4096,sliding_window_size:-1}},
+  q:{id:"Qwen2.5-0.5B-Instruct-q4f32_1-MLC",name:"Qwen2.5 0.5B de Alibaba",mb:"unos 300 a 400 MB",model:"https://huggingface.co/mlc-ai/Qwen2.5-0.5B-Instruct-q4f32_1-MLC",lib:"Qwen2-0.5B-Instruct-q4f32_1_cs1k-webgpu.wasm",vram:1060.2,ov:{context_window_size:4096}}
+};
+const SPEC_EN={gato:"cat",zorro:"fox",conejo:"bunny",oso:"bear",pinguino:"penguin",rana:"frog",koala:"koala",erizo:"hedgehog",ajolote:"axolotl"};
+const LANG_EN={tr:"Turkish",ar:"Modern Standard Arabic",en:"English",fr:"French",zh:"Mandarin Chinese"};
+const PERS_EN=["curious and playful, loves little challenges","calm and patient, never rushes","sweet and steady, celebrates every small win","jokey and loyal, always cheers the student on"];
+const LSK="harf-ai89";
+const ls=()=>{try{return JSON.parse(localStorage.getItem(LSK)||"{}")||{}}catch(e){return {}}};
+const setLs=o=>{try{localStorage.setItem(LSK,JSON.stringify(Object.assign(ls(),o)))}catch(e){}};
+const log=(e,o)=>{try{window.H82&&H82.log(e,o)}catch(_){}};
+const av=()=>(((S.profile&&S.profile.av)|0)%4+4)%4;
+const SPc=()=>MZ_SPECIES.list[av()]||MZ_SPECIES.list[0];
+const NAME=()=>SPc().name;
+const E=s=>esc(String(s==null?"":s));
+const dirA=l=>l==="ar"?' dir="rtl"':"";
+const TL=(s,l)=>`<span class="v89-t ${l||S.lang}" lang="${l||S.lang}"${dirA(l||S.lang)}>${E(s)}</span>`;
+const SPK='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+const sp=s=>`<button class="v89-sp" data-say="${E(s)}" aria-label="Escuchar">${SPK}</button>`;
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const cleanEs=s=>String(s||"").replace(/\([^)]*\)/g,"").split(/[;/]/)[0].replace(/\s+/g," ").trim();
+
+/* ---------- 1 · el motor de IA ---------- */
+const A={st:"idle",p:0,txt:"",mb:0,err:"",eng:null,m:null,busy:false,crashed:false,why:""};
+async function detect(){
+  if(A.st!=="idle")return;A.st="checking";
+  try{
+    if(!navigator.gpu){A.st="nogpu";return}
+    const ad=await navigator.gpu.requestAdapter();
+    if(!ad){A.st="nogpu";return}
+    const lim=(ad.limits&&ad.limits.maxStorageBufferBindingSize)||0;
+    if(lim&&lim<128*1024*1024){A.st="nogpu";A.why="mem";return}
+    A.m=ad.features&&ad.features.has("shader-f16")?MODELS.g:MODELS.q;
+    const L0=ls();
+    if(L0.crash){A.crashed=true;setLs({crash:0,fails:(L0.fails|0)+1})}
+    A.st=L0.dl===A.m.id?"cached":"need";
+  }catch(e){A.st="nogpu"}
+  finally{if(A.st==="checking")A.st="nogpu";draw();if(A.st==="cached"&&!A.crashed&&tab==="tutor")load()}
+}
+function friendly(e){const m=String(e&&(e.message||e)||"");
+  if(/quota|QuotaExceeded|storage/i.test(m))return "Tu celular no tiene espacio libre para guardar la IA. Libera espacio e inténtalo otra vez.";
+  if(/network|fetch|Failed to fetch|NetworkError|load failed/i.test(m))return "Se cortó la descarga. Revisa tu internet (mejor con Wi‑Fi) y vuelve a intentarlo: sigue donde se quedó.";
+  if(/device|lost|memory|OOM|out of memory|buffer/i.test(m))return "Tu celular se quedó sin memoria para la IA. Cierra otras apps e inténtalo de nuevo.";
+  if(/f16|feature/i.test(m))return "Tu celular no tiene una función que esta IA necesita.";
+  return "La IA no pudo arrancar. Inténtalo de nuevo en un momento.";}
+async function load(){
+  if(!A.m||A.st==="loading"||A.st==="ready")return;
+  const wasCached=A.st==="cached";A.st="loading";A.p=0;A.mb=0;A.txt="";A.err="";A.crashed=false;draw();
+  setLs({crash:Date.now()});const t0=Date.now();
+  try{
+    const wl=await import(BASE+"web-llm.js");
+    const worker=new Worker(BASE+"harf-ai-worker.js",{type:"module"});
+    const m=A.m;
+    const appConfig={model_list:[{model:m.model,model_id:m.id,model_lib:BASE+"libs/"+m.lib,vram_required_MB:m.vram,low_resource_required:true,overrides:m.ov}]};
+    A.eng=await wl.CreateWebWorkerMLCEngine(worker,m.id,{appConfig,initProgressCallback:r=>{
+      A.p=Math.max(A.p,+r.progress||0);A.txt=String(r.text||"");const mm=/([\d.]+)\s*MB/i.exec(A.txt);if(mm)A.mb=Math.round(+mm[1]);drawProg()}});
+    A.st="ready";setLs({crash:0,dl:m.id,fails:0});
+    log("ia_carga",{ok:true,k:m.id.slice(0,16),ms:Date.now()-t0,c:wasCached?1:0,mb:A.mb});
+  }catch(e){A.st="error";A.err=friendly(e);setLs({crash:0});try{A.eng&&A.eng.unload&&A.eng.unload()}catch(_){}A.eng=null;
+    log("ia_carga",{ok:false,k:A.m.id.slice(0,16),ms:Date.now()-t0,m:String(e&&e.message||e).slice(0,120)})}
+  draw();
+}
+async function forget(){
+  try{const wl=await import(BASE+"web-llm.js");try{A.eng&&await A.eng.unload()}catch(_){}A.eng=null;
+    const m=A.m;await wl.deleteModelAllInfoInCache(m.id,{model_list:[{model:m.model,model_id:m.id,model_lib:BASE+"libs/"+m.lib}]})}catch(e){}
+  setLs({dl:"",crash:0});A.st="need";A.p=0;draw();toast("Listo: borré la IA de tu celular.")}
+/* pide un objeto JSON con forma fija (la gramática JSON de WebLLM evita respuestas rotas) */
+async function ask(prompt,schema,max){
+  if(!A.eng)throw new Error("sin motor");
+  let to;const run=A.eng.chat.completions.create({messages:[{role:"user",content:prompt}],temperature:.6,top_p:.9,max_tokens:max||260,
+    response_format:{type:"json_object",schema:JSON.stringify(schema)}});
+  const lim=new Promise((_,rej)=>{to=setTimeout(()=>{try{A.eng.interruptGenerate()}catch(_){}rej(new Error("timeout"))},70000)});
+  try{const r=await Promise.race([run,lim]);const t=r&&r.choices&&r.choices[0]&&r.choices[0].message&&r.choices[0].message.content||"";
+    return JSON.parse(t)}finally{clearTimeout(to)}
+}
+
+/* ---------- 2 · datos de la unidad ---------- */
+const U=()=>HARF[S.lang].units;
+function units(){let a=[];try{a=unlockedUnits()}catch(e){}return a.filter(i=>U()[i]&&!U()[i].read)}
+function vocab(ix){const out=[];ix.forEach(i=>{const u=U()[i];(u.v||[]).forEach(w=>{if(w&&w[0]&&w[2])out.push({t:w[0],es:cleanEs(w[2]),u:i})})});
+  const seen=new Set();return out.filter(w=>{const k=w.t+"|"+w.es;if(seen.has(k)||!w.es)return false;seen.add(k);return true})}
+const people=u=>u&&u.d&&Array.isArray(u.d.l)?[...new Set(u.d.l.map(z=>z[0]).filter(Boolean))].slice(0,3):[];
+function face(name){try{if(name&&window.V84&&V84.person)return V84.person(name)}catch(e){}
+  try{return MZ_SPECIES.build(SPc(),"#2E2430").replace('<svg class="mz"','<svg class="mz" width="100%" height="100%"')}catch(e){return ""}}
+
+/* ---------- 3 · platicar ---------- */
+const st=()=>{const t=S.tutor&&S.tutor[S.lang];return t&&Number.isInteger(t.u)&&U()[t.u]&&Array.isArray(t.msgs)?t:null};
+let mode=null,draft="",tErr="";
+function convPrompt(t){
+  const l=S.lang,u=U()[t.u],me=NAME(),who=t.p||"";
+  const vv=(u.v||[]).slice(0,14).map(w=>`${w[0]} (${cleanEs(w[2])})`).join("; ");
+  const set=String(u.d&&u.d.set||"").replace(/[.\s]+$/,"");
+  const role=who?`You play ${who} in this scene: ${set||u.t}. Stay in character.`:`You are ${me}, a friendly ${SPEC_EN[SPc().k]||"pet"} who is the student's language tutor. Personality: ${PERS_EN[av()]}. Topic: ${String(u.t).replace(/[.\s]+$/,"")}${set?". Situation: "+set:""}.`;
+  const hist=t.msgs.slice(-8).map(m=>m.who==="me"?`Student: ${m.text}`:`${who||me}: ${m.reply}`).join("\n");
+  const last=t.msgs[t.msgs.length-1];
+  const fixRule=last&&last.who==="me"&&!last.pick?`- "fix": if the student's last message has a mistake, explain it in ONE short sentence in Spanish; if it is fine, "". "better": the corrected student message in ${LANG_EN[l]}, or "".`:`- "fix" and "better": always "".`;
+  return `${role}
+The student speaks Spanish (Mexico) and is learning ${LANG_EN[l]} at level ${LV()} (beginner).
+Words the student knows: ${vv}.
+Rules:
+- "reply": ONLY in ${LANG_EN[l]}${l==="ar"?" with full vowel marks":l==="zh"?" with simplified characters":""}. One or two very short, simple sentences, using those words. End with an easy question.
+- "es": the Spanish translation of "reply".
+${fixRule}
+- "opts": 3 different short answers the student could say now, in ${LANG_EN[l]}. "opts_es": their Spanish translations.
+${hist?"Conversation so far:\n"+hist:`Start the conversation: greet the student${who?"":" as "+me} and ask a first easy question.`}`;
+}
+const CONV_SCHEMA={type:"object",properties:{reply:{type:"string"},es:{type:"string"},fix:{type:"string"},better:{type:"string"},opts:{type:"array",items:{type:"string"}},opts_es:{type:"array",items:{type:"string"}}},required:["reply","es","fix","better","opts","opts_es"]};
+function fallbackOpts(u,reply){const pool=[];(u.s||[]).forEach(s=>{if(s&&s[0]){let t=s[0];try{if(typeof jt==="function")t=jt(S.lang,s[0])}catch(e){}pool.push({t,es:s[2]||""})}});
+  (u.d&&u.d.l||[]).forEach(z=>{if(z&&z[1])pool.push({t:z[1],es:z[3]||""})});return shuf(pool.filter(p=>p.t&&p.t!==reply)).slice(0,3)}
+async function turn(){
+  const t=st(),l0=S.lang;if(!t||A.busy||A.st!=="ready")return;A.busy=true;tErr="";draw();think(true);const t0=Date.now();
+  try{
+    const r=await ask(convPrompt(t),CONV_SCHEMA,300);
+    const reply=String(r.reply||"").trim();if(!reply)throw new Error("vacía");
+    const last=t.msgs[t.msgs.length-1];
+    if(last&&last.who==="me"&&!last.pick){const b=String(r.better||"").trim(),f=String(r.fix||"").trim();
+      if(b&&b.replace(/[\s.!?]/g,"").toLowerCase()!==String(last.text).replace(/[\s.!?]/g,"").toLowerCase()){last.better=b;last.fix=f}}
+    const o=Array.isArray(r.opts)?r.opts:[],oe=Array.isArray(r.opts_es)?r.opts_es:[];
+    let ideas=o.map((x,i)=>({t:String(x||"").trim(),es:String(oe[i]||"").trim()})).filter(x=>x.t&&x.t.length<120&&x.t!==reply);
+    ideas=ideas.filter((x,i)=>ideas.findIndex(y=>y.t===x.t)===i).slice(0,3);
+    if(ideas.length<2)ideas=ideas.concat(fallbackOpts(U()[t.u],reply)).slice(0,3);
+    t.msgs.push({who:"t",reply,es:String(r.es||"").trim(),ideas,p:t.p||""});if(t.msgs.length>40)t.msgs=t.msgs.slice(-40);
+    save();if(S.lang===l0&&tab==="tutor"){try{speak(reply)}catch(e){}}
+    log("ia_msg",{l:l0,u:String(t.u),ms:Date.now()-t0,n:t.msgs.length});
+    if(last&&last.who==="me"){if(last.better)mz("sad");else mz("happy")}
+  }catch(e){tErr=String(e&&e.message)==="timeout"?"Me tardé demasiado pensando. ¿Lo intentamos otra vez?":"No me salió la respuesta. Toca Reintentar.";log("ia_msg",{l:l0,ok:false,ms:Date.now()-t0})}
+  A.busy=false;think(false);draw();scrollEnd();
+}
+function startConv(i,p){S.tutor=S.tutor||{};S.tutor[S.lang]={u:i,msgs:[],p:p||""};save();draw();turn()}
+function send(text,isPick){const t=st();text=String(text||"").trim();if(!t||!text||A.busy)return;
+  t.msgs.push({who:"me",text,pick:!!isPick});draft="";save();try{sfx("tap")}catch(e){}draw();scrollEnd();turn()}
+
+/* ---------- 4 · reto de opción múltiple (funciona con y sin IA) ---------- */
+let Q=null;
+const CHEER=["¡Eso!","¡Muy bien!","¡Exacto!","¡Bravo!","¡Le atinaste!","¡Así se hace!"];
+function quizStart(){const ix=units();let pool=vocab(ix.length?ix:[]);
+  if(pool.length<4){toast("Primero avanza una unidad para tener palabras de reto.");return}
+  const qs=shuf(pool).slice(0,8).map(w=>{const kind=pick(hasTTSok()?["es","t","oir"]:["es","t"]);
+    const others=shuf(pool.filter(x=>x.t!==w.t&&x.es!==w.es)).slice(0,3);return {w,kind,opts:shuf([w,...others])}});
+  Q={qs,i:0,ok:0,ans:null,tip:"",tipBusy:false,t0:Date.now()};mode="quiz";draw();sayQ()}
+function hasTTSok(){try{return "speechSynthesis" in window}catch(e){return false}}
+function sayQ(){if(!Q)return;const q=Q.qs[Q.i];if(q&&q.kind!=="es")setTimeout(()=>{try{speak(q.w.t)}catch(e){}},300)}
+function quizPick(k){if(!Q||Q.ans!=null)return;const q=Q.qs[Q.i],o=q.opts[k];Q.ans=k;const ok=o===q.w;
+  if(ok){Q.ok++;try{sfx("ok")}catch(e){}mz("happy");Q.tip=pick(CHEER)}
+  else{try{sfx("no")}catch(e){}mz("sad");Q.tip=`Era «${q.w.t}»: ${q.w.es}.`;
+    if(A.st==="ready")quizTip(q.w,o)}
+  try{speak(q.w.t)}catch(e){}draw()}
+async function quizTip(w,o){if(!Q)return;Q.tipBusy=true;draw();const me=Q;
+  try{const r=await ask(`You are ${NAME()}, a ${PERS_EN[av()]} language tutor. A Spanish-speaking beginner learning ${LANG_EN[S.lang]} confused "${w.t}" (means "${w.es}") with "${o.t}" (means "${o.es}").
+In Spanish (Mexico), give ONE short friendly tip (max 25 words) to remember which is which. Do not translate other words.`,{type:"object",properties:{tip:{type:"string"}},required:["tip"]},90);
+    if(Q===me&&r&&r.tip)Q.tip=`Era «${w.t}»: ${w.es}. ${String(r.tip).trim()}`}catch(e){}
+  if(Q===me){Q.tipBusy=false;draw()}}
+function quizNext(){if(!Q)return;Q.i++;Q.ans=null;Q.tip="";Q.tipBusy=false;
+  if(Q.i>=Q.qs.length){const n=Q.qs.length,ok=Q.ok;try{addXP(Math.max(2,ok))}catch(e){}try{sfx(ok>=n-1?"win":"part")}catch(e){}
+    if(ok===n){mz("dance");try{typeof confetti==="function"&&confetti({particleCount:90,spread:80,origin:{y:.35},disableForReducedMotion:true})}catch(e){}}else mz(ok>=n/2?"happy":"wave");
+    log("ia_reto",{l:S.lang,ok,g:n,ms:Date.now()-Q.t0,ai:A.st==="ready"?1:0})}
+  draw();if(Q&&Q.i<Q.qs.length)sayQ()}
+
+/* ---------- 5 · la mascota (dibujo animado) ---------- */
+let MZI=null;
+function mountMz(){const h=document.getElementById("v89mz");if(!h)return;
+  try{if(MZI&&MZI.host===h)return;if(MZI)MZI.destroy()}catch(e){}MZI=null;
+  try{if(typeof HarfMascot==="function"&&typeof gsap!=="undefined"){MZI=new HarfMascot(h,{species:av(),collar:"#2E2430",name:NAME()});
+      if(!mountMz.waved){mountMz.waved=1;setTimeout(()=>mz("wave"),350)}if(A.busy)think(true)}
+    else h.innerHTML=face("")}catch(e){h.innerHTML=face("")}}
+function mz(k){try{MZI&&!MZI.dead&&MZI[k]&&MZI[k]()}catch(e){}}
+function think(on){const h=document.getElementById("v89mz");if(h)h.classList.toggle("v89-thinking",!!on);if(on)mz("think")}
+function scrollEnd(){const e=document.getElementById("v89end");if(e&&e.scrollIntoView)try{e.scrollIntoView({block:"end",behavior:"smooth"})}catch(_){e.scrollIntoView(false)}}
+
+/* ---------- 6 · pantalla ---------- */
+function aiCard(){
+  const nm=E(NAME()),ln=E(HARF[S.lang].name.toLowerCase());
+  if(A.st==="idle"||A.st==="checking")return `<div class="v89-card v89-soft"><p>Revisando si tu celular puede correr la IA…</p></div>`;
+  if(A.st==="nogpu")return `<div class="v89-card v89-soft"><b>${nm} trae retos y pláticas guiadas</b><p>${A.why==="mem"?"Tu celular no tiene memoria suficiente para la IA.":"La IA que platica libre necesita un iPhone con iOS 26 o más nuevo (Safari), o Chrome reciente en Android o computadora."} Todo lo demás funciona igual.</p></div>`;
+  if(A.st==="need")return `<div class="v89-card v89-get">
+    <div class="v89-gh"><span class="v89-badge">Gratis</span><b>Dale cerebro a ${nm}</b></div>
+    <p>Descarga una IA que vive en tu celular: platica contigo en ${ln}, te corrige y te explica tus errores. Sin cuenta ni pagos, y lo que escribes no sale de tu celular.</p>
+    <p class="v89-fine">Se baja una sola vez (${E(A.m.mb)}, mejor con Wi‑Fi) y después funciona sin internet. Modelo: ${E(A.m.name)}.</p>
+    ${A.crashed?`<p class="v89-warn">La vez pasada la IA no terminó de abrir. Puede ser falta de memoria: cierra otras apps antes de intentarlo.</p>`:""}
+    <button class="btn wide" data-v89="dl">Descargar la IA</button></div>`;
+  if(A.st==="cached")return `<div class="v89-card v89-soft"><b>${nm} ya tiene su IA guardada</b><p>${A.crashed?"La vez pasada no terminó de abrir. Cierra otras apps y vuelve a intentarlo.":"Toca para despertarla."}</p><button class="btn wide" data-v89="dl">Despertar a ${nm}</button></div>`;
+  if(A.st==="loading"){const pc=Math.round(A.p*100),cache=/cache/i.test(A.txt)||pc>=98;
+    return `<div class="v89-card v89-load"><b id="v89pt">${cache?`Despertando a ${nm}…`:`Descargando el cerebro de ${nm}…`}</b><div class="v89-bar"><i id="v89pb" style="width:${pc}%"></i></div><small id="v89ps">${pc}%${A.mb?` · ${A.mb} MB`:""}</small><p class="v89-fine">Deja Harf abierto mientras termina. La primera vez tarda unos minutos.</p></div>`}
+  if(A.st==="error")return `<div class="v89-card v89-err"><b>No se pudo abrir la IA</b><p>${E(A.err)}</p><button class="btn wide" data-v89="dl">Reintentar</button></div>`;
+  return "";
+}
+function drawProg(){const b=document.getElementById("v89pb");if(!b){draw();return}const pc=Math.round(A.p*100);b.style.width=pc+"%";
+  const s=document.getElementById("v89ps");if(s)s.textContent=pc+"%"+(A.mb?` · ${A.mb} MB`:"");
+  const t=document.getElementById("v89pt");if(t&&(/cache/i.test(A.txt)||pc>=98))t.textContent=`Despertando a ${NAME()}…`}
+function guided(){const nm=E(NAME());return `<div class="v89-guide">
+  <button class="v58-tb" data-h48="chat"><span class="v58-ti" style="background:var(--pink)"><svg viewBox="0 0 24 24" fill="none" stroke="#1C2033" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a7 7 0 0 1-10.5 6L4 19l1.2-4.6A7 7 0 1 1 20 12z"/></svg></span><span><b>Charla guiada con ${nm}</b><small>Eliges la respuesta correcta en una plática de tu unidad</small></span></button>
+  <button class="v58-tb" data-h46="rp"><span class="v58-ti" style="background:var(--lime)"><svg viewBox="0 0 24 24" fill="none" stroke="#1C2033" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span><b>Juego de rol</b><small>Actúa la escena de la unidad en voz alta</small></span></button>
+  <button class="v58-tb" data-h48="story"><span class="v58-ti" style="background:#E4DBFF"><svg viewBox="0 0 24 24" fill="none" stroke="#1C2033" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/></svg></span><span><b>Historia de la unidad</b><small>Escucha la plática y contesta preguntas</small></span></button></div>`}
+function chatView(){
+  const t=st(),un=units(),nm=E(NAME()),l=S.lang;
+  if(!un.length){const f=U().findIndex(u=>!u.read);return `<div class="v89-card v89-soft"><b>Primero aprende a leer</b><p>La plática con ${nm} se abre al llegar a «${E(f>=0?U()[f].t:"")}».</p></div>`}
+  const cur=t?t.u:null;
+  const chips=`<div class="v89-chips" role="group" aria-label="Tema">${un.map(i=>`<button class="v89-chip" data-v89="unit" data-i="${i}" aria-pressed="${cur===i}">U${i+1} · ${E(U()[i].t)}</button>`).join("")}</div>`;
+  if(!t)return chips+`<div class="v89-card v89-soft"><b>Elige un tema</b><p>${nm} empieza la plática. Tú contestas tocando una opción o escribiendo, incluso en español.</p></div>`;
+  const u=U()[t.u],ps=people(u);
+  const who=`<div class="v89-who"><span>Platicas con:</span><button class="v89-chip sm" data-v89="who" data-p="" aria-pressed="${!t.p}">${nm}</button>${ps.map(p=>`<button class="v89-chip sm" data-v89="who" data-p="${E(p)}" aria-pressed="${t.p===p}">${E(p)}</button>`).join("")}<button class="v89-ib" data-v89="reset" aria-label="Empezar de nuevo" title="Empezar de nuevo"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button></div>`;
+  const msgs=t.msgs.map(m=>m.who==="me"
+    ?`<div class="v89-row me"><div class="v89-b me">${TL(m.text,!m.pick&&/[ñ¿¡]|\b(que|como|hola|yo|tengo|quiero|gracias)\b/i.test(m.text)?"es":l)}</div></div>${m.better?`<div class="v89-fix"><b>${nm} te corrige:</b> ${TL(m.better)} ${sp(m.better)}${m.fix?`<small>${E(m.fix)}</small>`:""}</div>`:""}`
+    :`<div class="v89-row"><span class="v89-av ${m.p?"pp":""}">${face(m.p)}</span><div class="v89-b"><div class="v89-n">${E(m.p||NAME())}</div>${TL(m.reply)} ${sp(m.reply)}${m.es?`<em>${E(m.es)}</em>`:""}</div></div>`).join("");
+  const lastT=[...t.msgs].reverse().find(m=>m.who==="t");const lastIsT=t.msgs.length&&t.msgs[t.msgs.length-1].who==="t";
+  const opts=lastT&&lastIsT&&!A.busy&&lastT.ideas&&lastT.ideas.length?`<p class="v89-ask">Elige tu respuesta:</p><div class="v89-opts">${lastT.ideas.map((x,k)=>`<button class="v89-op" data-v89="idea" data-k="${k}">${TL(x.t)}${x.es?`<small>${E(x.es)}</small>`:""}</button>`).join("")}</div>`:"";
+  return chips+`${u.d&&u.d.set?`<p class="v89-set">${E(u.d.set)}</p>`:""}${who}
+   <div class="v89-chat">${msgs}${A.busy?`<div class="v89-row"><span class="v89-av ${t.p?"pp":""}">${face(t.p)}</span><div class="v89-b v89-typing" aria-label="Escribiendo"><span></span><span></span><span></span></div></div>`:""}
+   ${tErr?`<div class="v89-terr"><span>${E(tErr)}</span><button class="btn text" data-v89="retry">Reintentar</button></div>`:""}<div id="v89end"></div></div>
+   ${opts}
+   <form class="v89-in" data-v89f="1"><input id="v89box" autocomplete="off" enterkeyhint="send" placeholder="O escribe tu respuesta" aria-label="Tu respuesta" value="${E(draft)}" ${A.busy?"disabled":""}><button class="v89-send" type="submit" aria-label="Enviar" ${A.busy?"disabled":""}><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></form>`;
+}
+function quizView(){
+  if(!Q)return "";const n=Q.qs.length,nm=E(NAME());
+  if(Q.i>=n){const ok=Q.ok;return `<div class="v89-card v89-res"><span class="v89-big">${ok}/${n}</span><b>${ok===n?"¡Reto perfecto!":ok>=n/2?"¡Bien hecho!":"Vas aprendiendo. Otra ronda y sale."}</b><p>Ganaste ${Math.max(2,ok)} XP.</p>
+    <div class="v89-two"><button class="btn" data-v89="quiz">Otro reto</button><button class="btn sec" data-v89="mode" data-m="">Terminar</button></div></div>`}
+  const q=Q.qs[Q.i],w=q.w;
+  const prompt=q.kind==="es"?`<p class="v89-qk">¿Cómo se dice?</p><div class="v89-qw es">${E(w.es)}</div>`
+    :q.kind==="oir"?`<p class="v89-qk">Escucha y elige</p><button class="v89-big-sp" data-say="${E(w.t)}" aria-label="Escuchar otra vez">${SPK}</button>`
+    :`<p class="v89-qk">¿Qué significa?</p><div class="v89-qw">${TL(w.t)} ${sp(w.t)}</div>`;
+  const showEs=q.kind==="t";
+  return `<div class="v89-qhead"><div class="v89-bar sm"><i style="width:${Math.round(Q.i/n*100)}%"></i></div><span>${Q.i+1}/${n}</span></div>
+   <div class="v89-card v89-q">${prompt}</div>
+   <div class="v89-opts">${q.opts.map((o,k)=>{const cls=Q.ans==null?"":o===w?"ok":k===Q.ans?"bad":"dim";return `<button class="v89-op ${cls}" data-v89="qa" data-k="${k}" ${Q.ans!=null?"disabled":""}>${showEs?`<span class="es">${E(o.es)}</span>`:TL(o.t)}</button>`}).join("")}</div>
+   ${Q.ans!=null?`<div class="v89-tip ${q.opts[Q.ans]===w?"good":"bad"}"><span class="v89-av">${face("")}</span><p><b>${nm}:</b> ${E(Q.tip)}${Q.tipBusy?` <i class="v89-dots"><span></span><span></span><span></span></i>`:""}</p></div><button class="btn wide" data-v89="next">${Q.i+1<n?"Siguiente":"Ver resultado"}</button>`:""}`;
+}
+function view(){
+  const nm=E(NAME()),ln=E(HARF[S.lang].name),ready=A.st==="ready";
+  const line=mode==="quiz"?"Te pregunto palabras de tus unidades. Tú eliges.":ready?`Platico contigo en ${ln.toLowerCase()}, te corrijo y te doy opciones para contestar.`:`Practica conmigo en ${ln.toLowerCase()}.`;
+  const tabs=`<div class="v89-seg" role="tablist"><button role="tab" data-v89="mode" data-m="" aria-selected="${mode!=="quiz"&&mode!=="guide"}">Platicar</button><button role="tab" data-v89="mode" data-m="quiz" aria-selected="${mode==="quiz"}">Reto</button><button role="tab" data-v89="mode" data-m="guide" aria-selected="${mode==="guide"}">Guiada</button></div>`;
+  let body="";
+  if(mode==="quiz")body=Q?quizView():`<div class="v89-card v89-soft"><b>Reto de ${nm}</b><p>8 preguntas de opción múltiple con las palabras de tus unidades.${ready?` Si fallas, ${nm} te explica.`:""}</p><button class="btn wide" data-v89="quiz">Empezar reto</button></div>`;
+  else if(mode==="guide")body=guided();
+  else body=ready?chatView():aiCard()+`<p class="v89-sub">Mientras tanto:</p><button class="v89-cta" data-v89="mode" data-m="quiz"><b>Reto de opción múltiple</b><small>Funciona sin IA y sin internet</small></button>`+guided();
+  const foot=ready&&mode!=="quiz"&&mode!=="guide"?`<p class="v89-foot">IA en tu celular · ${E(A.m.name)} · funciona sin internet. <button class="btn text" data-v89="forget">Borrar la IA</button></p>`:"";
+  return `<div class="v58-tu v89"><div class="v89-hero"><div class="v89-mz" id="v89mz" aria-hidden="true"></div><div class="v89-hi"><span class="eyebrow">Tutor · ${ln}</span><h2>${nm}, tu tutor</h2><p>${line}</p>${ready?`<span class="v89-on">IA lista</span>`:""}</div></div>${tabs}${body}${foot}</div>`;
+}
+let drawing=false;
+function draw(){if(tab!=="tutor"||drawing)return;const v=document.getElementById("view");if(!v)return;
+  const inp=document.getElementById("v89box");if(inp)draft=inp.value;
+  const keepMz=document.getElementById("v89mz");drawing=true;
+  try{const html=view();v.innerHTML=html;
+    /* conservar la mascota animada entre repintados */
+    const nh=document.getElementById("v89mz");if(keepMz&&MZI&&MZI.host===keepMz&&nh){nh.replaceWith(keepMz)}mountMz();
+  }finally{drawing=false}}
+
+/* ---------- 7 · engancharse ---------- */
+renderTutor=function(){return view()};
+{const _r=render;render=function(){const keep=document.getElementById("v89mz");_r.apply(this,arguments);try{if(tab==="tutor"){const v=document.getElementById("view");if(v&&!v.querySelector(".v89"))v.innerHTML=view();
+      const nh=document.getElementById("v89mz");if(keep&&nh&&keep!==nh&&MZI&&MZI.host===keep)nh.replaceWith(keep);mountMz();if(A.st==="idle")detect();else if(A.st==="cached"&&!A.crashed)load()}else if(MZI){try{MZI.destroy()}catch(e){}MZI=null}}catch(e){console.warn("v89",e)}}}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-v89]");if(!b||!b.closest(".v89"))return;e.preventDefault();e.stopPropagation();
+  const k=b.dataset.v89;
+  if(k==="dl"){log("ia_dl",{k:A.m&&A.m.id.slice(0,16)});load()}
+  else if(k==="forget"){if(confirm("¿Borrar la IA de tu celular? Se puede volver a bajar después."))forget()}
+  else if(k==="mode"){mode=b.dataset.m||null;if(mode!=="quiz")Q=null;draw()}
+  else if(k==="unit"){const i=+b.dataset.i,t=st();if(t&&t.u===i)return;startConv(i,"")}
+  else if(k==="who"){const t=st();if(!t)return;const p=b.dataset.p||"";if((t.p||"")===p)return;startConv(t.u,p)}
+  else if(k==="reset"){const t=st();if(t)startConv(t.u,t.p||"")}
+  else if(k==="idea"){const t=st();const lt=t&&[...t.msgs].reverse().find(m=>m.who==="t");const x=lt&&lt.ideas&&lt.ideas[+b.dataset.k];if(x){try{speak(x.t)}catch(_){}send(x.t,true)}}
+  else if(k==="retry"){tErr="";turn()}
+  else if(k==="quiz")quizStart();
+  else if(k==="qa")quizPick(+b.dataset.k);
+  else if(k==="next")quizNext();
+},true);
+document.addEventListener("submit",e=>{const f=e.target;if(!f||!f.dataset||!f.dataset.v89f)return;e.preventDefault();e.stopPropagation();const i=document.getElementById("v89box");send(i&&i.value)},true);
+document.addEventListener("input",e=>{if(e.target&&e.target.id==="v89box")draft=e.target.value},true);
+window.V89={A,detect,load,forget,ask,convPrompt,quizStart,draw,MODELS};
 })();
 </script>
 <script>/* arranque: valida el estado guardado contra los datos ya cargados y pinta una sola vez */
