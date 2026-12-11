@@ -4243,11 +4243,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-<<<<<<< HEAD
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v176",LSK="harf-sb";
-=======
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v172",LSK="harf-sb";
->>>>>>> 343d696 (v172: árabe y francés nuevos al ritmo del audio de A1; inglés de A1 regrabado con la misma voz (898 frases))
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v177",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -14173,9 +14169,29 @@ render=function(){const out=_r.apply(this,arguments);
   const goNew=()=>{try{save()}catch(e){}location.reload()};
   const upBar=()=>{if(document.getElementById("v90up"))return;const b=document.createElement("button");b.id="v90up";b.type="button";
     b.textContent="Hay una versión nueva de Harf · Toca para actualizar";b.onclick=goNew;document.body.appendChild(b)};
-  navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!hadSW||upd)return;upd=true;
-    const busy=(typeof lesson!=="undefined"&&lesson)||(window.V89&&V89.A&&(V89.A.st==="loading"||V89.A.busy))||(document.activeElement&&/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName));
-    if(document.visibilityState!=="visible"||!busy)goNew();else upBar()});
+  const isBusy=()=>!!((typeof lesson!=="undefined"&&lesson)||(window.V89&&V89.A&&(V89.A.st==="loading"||V89.A.busy))||(document.activeElement&&/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)));
+  /* v175 · abrir directo en la versión nueva: se lee el número de versión de sw.js (sin caché) y, si es más nuevo
+     que la página, se recarga antes de que uses la app; al volver a la app después de un rato se tapa la pantalla
+     vieja mientras se revisa. Si la página ya es la última, el cambio de service worker no vuelve a recargar. */
+  const curN=+String(typeof HSB!=="undefined"&&HSB&&HSB.VER||"v0").replace(/\D/g,"")||0;
+  const latest=()=>{const ac=window.AbortController?new AbortController():null;const t=setTimeout(()=>{try{ac&&ac.abort()}catch(e){}},2500);
+    return fetch("sw.js?vc="+Date.now(),{cache:"no-store",signal:ac?ac.signal:undefined}).then(r=>r.ok?r.text():"").then(x=>{const m=/V="v(\d+)-/.exec(x);return m?+m[1]:0}).catch(()=>0).finally(()=>clearTimeout(t))};
+  const VK="harf-vr";
+  const tryNew=n=>{if(!curN||!(n>curN))return false;let k=null;try{k=JSON.parse(sessionStorage.getItem(VK)||"null")}catch(e){}
+    if(k&&k.n===n&&Date.now()-k.t<60000)return false;try{sessionStorage.setItem(VK,JSON.stringify({n,t:Date.now()}))}catch(e){}
+    if(isBusy()){upBar();return false}upd=true;goNew();return true};
+  const cover=on=>{let c=document.getElementById("v175cov");
+    if(!on){if(c)c.remove();return}if(c)return;c=document.createElement("div");c.id="v175cov";
+    c.style.cssText="position:fixed;inset:0;z-index:2147483000;background:var(--page,#FBF8F3)";document.body.appendChild(c);setTimeout(()=>cover(false),3000)};
+  navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!hadSW||upd)return;
+    latest().then(n=>{if(upd)return;if(n&&curN&&n<=curN)return;upd=true;
+      if(document.visibilityState!=="visible"||!isBusy())goNew();else upBar()})});
+  latest().then(tryNew);
+  let hidAt=0;
+  const back=long=>{if(long&&!isBusy())cover(true);latest().then(n=>{if(!tryNew(n))cover(false)})};
+  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"){hidAt=Date.now();return}
+    back(hidAt&&Date.now()-hidAt>30000);hidAt=0});
+  addEventListener("pageshow",e=>{if(e.persisted)back(true)});
   navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(reg=>{
     const chk=()=>{try{reg.update().catch(()=>{})}catch(e){}};
     document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk()});

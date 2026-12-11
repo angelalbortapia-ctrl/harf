@@ -1,5 +1,5 @@
 /* Harf: funciona sin internet. index.html se pide primero a la red (para recibir cambios); lo demás sale de la caché. */
-const V="v176-ebd1985cb3",CORE="harf-core-"+V,ASSETS="harf-assets",META="harf-meta";
+const V="v177-f799b9a72b",CORE="harf-core-"+V,ASSETS="harf-assets",META="harf-meta";
 const CORE_FILES=["./","index.html","manifest.webmanifest","icons/icon-192.png","icons/apple-touch-icon.png","audio/sfx.json","audio/mz.json","fonts/dmserif.woff2","stories/covers.json","content/ar.js","content/tr.js"];
 self.addEventListener("install",e=>{e.waitUntil((async()=>{
   const c=await caches.open(CORE);await Promise.all(CORE_FILES.map(u=>c.add(new Request(u,{cache:"reload"})).catch(()=>{})));
@@ -11,7 +11,10 @@ self.addEventListener("install",e=>{e.waitUntil((async()=>{
 self.addEventListener("activate",e=>{e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith("harf-core-")&&k!==CORE)await caches.delete(k);await self.clients.claim()})())});
 self.addEventListener("fetch",e=>{const r=e.request;if(r.method!=="GET")return;const u=new URL(r.url);if(u.origin!==location.origin)return;
   const isPage=r.mode==="navigate"||u.pathname.endsWith("/")||u.pathname.endsWith("/index.html");
-  if(isPage){e.respondWith(fetch(r.url,{cache:"no-cache",credentials:"same-origin"}).then(res=>{if(!res.ok)throw 0;const cp=res.clone();caches.open(CORE).then(c=>c.put("index.html",cp));return res}).catch(()=>caches.match("index.html")));return}
+  /* página y contenido del curso: primero la red (versión nueva), con tope de 6 s; sin internet sale de la caché */
+  const net=(url,key)=>Promise.race([fetch(url,{cache:"no-cache",credentials:"same-origin"}).then(res=>{if(!res.ok)throw 0;const cp=res.clone();caches.open(CORE).then(c=>c.put(key,cp));return res}),new Promise((_,no)=>setTimeout(no,6000))]).catch(()=>caches.match(key,{ignoreSearch:true}).then(h=>h||fetch(url)));
+  if(isPage){e.respondWith(net(r.url,"index.html"));return}
+  if(/\/content\/[a-z]{2}\.js$/.test(u.pathname)){e.respondWith(net(u.href,"content/"+u.pathname.split("/").pop()));return}
   if(u.pathname.endsWith("files.json")||u.pathname.endsWith("sw.js"))return;
   e.respondWith((async()=>{const hit=await caches.match(r,{ignoreSearch:true});if(hit)return hit;
     const res=await fetch(r);if(res.ok){const cp=res.clone();caches.open(ASSETS).then(c=>c.put(r,cp))}return res})())});
