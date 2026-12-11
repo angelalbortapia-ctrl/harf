@@ -4243,7 +4243,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v185",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v186",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -17377,6 +17377,86 @@ html.th-brut body main .phc.phc>button.btn:active{transform:translateY(1px)!impo
 </style>
 <script>/* v186 · tarjetas de práctica: el estilo nuevo sí gana */
 void 0;
+</script>
+<style>/* v182 · diálogo: la burbuja que suena se marca */
+.lines.h182-play .bub{transition:opacity .25s,transform .25s,box-shadow .25s}
+.lines.h182-play .bub:not(.h182-on){opacity:.55}
+.lines .bub.h182-on{opacity:1;transform:scale(1.02);box-shadow:0 0 0 3px rgba(245,158,11,.55),0 6px 18px rgba(0,0,0,.08)}
+@media (prefers-reduced-motion: reduce){.lines .bub.h182-on{transform:none}}
+</style>
+<script>/* ===== v182 · diálogos en orden (cada frase arranca cuando termina la anterior, con su burbuja y su boca a tiempo)
+   y voz natural de Google también en las lecciones (palabras y frases; los diálogos conservan la voz de cada personaje).
+   La voz de Google se pide una vez por frase y queda guardada; si tarda o falla, suena el audio grabado de siempre. ===== */
+(function(){try{
+if(typeof AUD!=="object"||typeof speak!=="function")return;
+const SS=typeof speechSynthesis!=="undefined"?speechSynthesis:null;
+const nrm=s=>String(s||"").replace(/[ً-ْٰ]/g,"").replace(/[.!?¿¡،؟。！？…,"'«»“”\s]+/g," ").trim().toLowerCase();
+const busyNat=()=>{try{const V=window.H118&&H118.V;return !!(V&&V.playing)}catch(_){return false}};
+const busy=()=>{try{return !!(AUD.playing||(SS&&(SS.speaking||SS.pending))||busyNat())}catch(_){return false}};
+/* ---------- 1 · fila de frases del diálogo ---------- */
+const Q=[];let cur=null,curAt=0,T=0;
+function lineIdx(text){try{const u=typeof LU==="function"&&typeof lesson!=="undefined"&&lesson?LU():null;if(!u||!u.d||!u.d.l)return -1;
+  const k=nrm(text);return u.d.l.findIndex(z=>nrm(z[1])===k)}catch(_){return -1}}
+function mark(text){try{const v=document.getElementById("view");if(!v)return;const ls=v.querySelector(".lines");if(!ls)return;
+  ls.querySelectorAll(".bub.h182-on").forEach(b=>b.classList.remove("h182-on"));
+  if(text==null){ls.classList.remove("h182-play");return}
+  const i=lineIdx(text);const b=i>=0&&ls.querySelector(`.bub[data-li="${i}"]`);
+  if(b){ls.classList.add("h182-play");b.classList.add("h182-on");try{const r=b.getBoundingClientRect();if(r.bottom>innerHeight-40||r.top<60)b.scrollIntoView({block:"center",behavior:"smooth"})}catch(_){}}}catch(_){}}
+function clear(){Q.length=0;cur=null;clearTimeout(T);T=0;mark(null)}
+function pump(){clearTimeout(T);T=0;
+  if(cur){const dt=Date.now()-curAt;if((busy()||dt<450)&&dt<20000){T=setTimeout(pump,120);return}cur=null}
+  const nx=Q.shift();if(!nx){mark(null);return}
+  cur=nx;curAt=Date.now();mark(nx.a[0]);
+  try{inner.apply(nx.th,nx.a)}catch(_){}
+  T=setTimeout(pump,Q.length?380:300)}
+const inner=speak;
+speak=function(text,slow,queue){
+  if(!queue){clear();const r=inner.apply(this,arguments);if(lineIdx(text)>=0){cur={a:[text]};curAt=Date.now();mark(text);T=setTimeout(pump,300)}return r}
+  /* en fila: no se le pasa al reproductor hasta que le toca (así la boca y la burbuja empiezan con su audio) */
+  Q.push({th:this,a:[text,slow,true]});if(!cur)pump();
+};
+{const _st=audStop;audStop=function(){clear();return _st.apply(this,arguments)};}
+if(SS){const _c=SS.cancel.bind(SS);SS.cancel=function(){clear();return _c()}}
+document.addEventListener("visibilitychange",()=>{if(document.hidden)clear()});
+/* ---------- 2 · voz natural de Google en las lecciones ---------- */
+const me=()=>{try{const m=typeof HSB!=="undefined"&&HSB&&HSB.me&&HSB.me();return m&&m.id&&m.key?m:null}catch(e){return null}};
+const VX=l=>{const o=new Set();try{const V=AUD.vx&&AUD.vx[l];if(V)for(const k in V)o.add(nrm(k.slice(k.indexOf("|")+1)))}catch(_){}return o};
+const vxc={};
+function natOK(job){try{const H=window.H118;if(!H||!H.getAudio||!H.V)return false;
+  if(typeof S!=="undefined"&&S.vozNube===false)return false;if(navigator.onLine===false||Date.now()<(H.V.off||0)||!me())return false;
+  const n=nrm(job.text);if(!n||n.length>300)return false;
+  if(lineIdx(job.text)>=0)return false;/* diálogos: voz de cada personaje */
+  (vxc[job.l]=vxc[job.l]||VX(job.l));if(vxc[job.l].has(n))return false;
+  return true}catch(_){return false}}
+const sleep=ms=>new Promise(r=>setTimeout(()=>r(null),ms));
+let NS=0;const bad=new Set();
+const _an=audNext;
+audNext=async function(){
+  const job=AUD.q[0];if(!job||bad.has(job.l+"|"+job.text)||!natOK(job))return _an.apply(this,arguments);
+  const my=++NS;AUD.playing=true;
+  let url=null;try{url=await Promise.race([H118.getAudio(job.l,job.text),sleep(1500)])}catch(_){}
+  if(my!==NS||AUD.q[0]!==job)return;
+  if(!url)return _an.apply(this,arguments);
+  AUD.q.shift();const e=audEl();if(!e){AUD.q.unshift(job);return _an.apply(this,arguments)}
+  const back=()=>{if(my!==NS)return;NS++;bad.add(job.l+"|"+job.text);AUD.q.unshift(job);_an()};
+  e.onended=()=>{if(my===NS)audNext()};e.onerror=back;
+  try{window.H44&&H44.sess&&H44.sess("playback")}catch(_){}
+  e.src=url;try{e.preservesPitch=true;e.webkitPreservesPitch=true}catch(_){}
+  const r=typeof RATE==="function"?RATE():1;e.playbackRate=Math.max(.5,Math.min(1.5,(job.slow?.75:1)*r));
+  e._p182=0;const pl=()=>{e._p182=1;e.removeEventListener("playing",pl)};e.addEventListener("playing",pl);
+  setTimeout(()=>{if(my===NS&&!e._p182){try{e.pause()}catch(_){}back()}},4000);
+  try{await e.play()}catch(x){if(x&&x.name==="AbortError")return;back()}
+};
+{const _st=audStop;audStop=function(){NS++;return _st.apply(this,arguments)};}
+/* al empezar una lección se piden de antemano las palabras de la unidad (una por una, sin prisa) */
+let PF=0;
+function prefetch(ui){const my=++PF;setTimeout(async()=>{try{
+  const l=S.lang,u=HARF[l]&&HARF[l].units&&HARF[l].units[ui];if(!u)return;
+  const ts=[...new Set((u.v||[]).map(w=>w&&w[0]).filter(Boolean))].slice(0,30);
+  for(const t of ts){if(my!==PF||!natOK({l,text:t}))return;await Promise.race([H118.getAudio(l,t),sleep(8000)])}}catch(_){}},1500)}
+if(typeof startLesson==="function"){const _sl=startLesson;startLesson=function(ui){try{prefetch(ui)}catch(_){}return _sl.apply(this,arguments)}}
+window.H182={clear,natOK,Q};
+}catch(e){}})();
 </script>
 <script>/* arranque: valida el estado guardado contra los datos ya cargados y pinta una sola vez */
 try{sanitizeState()}catch(e){}
