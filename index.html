@@ -4243,7 +4243,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v162",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v163",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -16792,6 +16792,14 @@ html.th-brut body .match .colm .opt:active:not([disabled]){transform:translateY(
 
 </style>
 <script>/* v162 · parejas con color (solo estilos) */
+</script>
+<style>
+/* v163 · Parejas: la entrada animada solo al aparecer (no en cada toque) */
+html.th-brut body .match:has(.sel,.hit,.gone,.no) .colm .opt{animation:none!important}
+html.th-brut body .match:has(.sel,.hit,.gone,.no) .colm .opt.hit{animation:v76pulse .5s ease!important}
+
+</style>
+<script>/* v163 · parejas sin repetir la entrada (solo estilos) */
 </script>
 <script>/* arranque: valida el estado guardado contra los datos ya cargados y pinta una sola vez */
 try{sanitizeState()}catch(e){}
