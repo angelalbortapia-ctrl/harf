@@ -4347,7 +4347,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v109",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v110",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -15214,16 +15214,16 @@ const cleanEs=s=>String(s||"").replace(/\([^)]*\)/g,"").split(/[;/]/)[0].replace
 const A={st:"idle",p:0,txt:"",mb:0,err:"",eng:null,m:null,busy:false,crashed:false,cph:"",cn:0,why:"",f16:false};
 /* ---------- 1b · IA en la nube (Google Gemini por la función harf-ia de Supabase) ---------- */
 const FN="https://amloxigjxnyhikfyoqae.supabase.co/functions/v1/harf-ia",FNK="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t";
-const C={st:"unk",at:0,model:"",fails:0};
+const C={st:"unk",at:0,model:"",fails:0,pf:0};
 const meId=()=>{try{const m=typeof HSB!=="undefined"&&HSB&&HSB.me&&HSB.me();return m&&m.id&&m.key?m:null}catch(e){return null}};
 const TO=ms=>{try{return AbortSignal.timeout(ms)}catch(e){return undefined}};
 async function cloudPing(force){
-  if(C.st==="checking")return;if(!force&&C.at&&Date.now()-C.at<(C.st==="on"?15:2)*60*1000)return;
+  if(C.st==="checking")return;if(!force&&C.at&&Date.now()-C.at<(C.st==="on"?15*60:C.st==="off"&&C.pf<5?30:120)*1000)return;
   if(!meId()){C.st="off";return}
   const prev=C.st;C.st="checking";
-  try{const r=await fetch(FN,{method:"POST",headers:{"Content-Type":"application/json",apikey:FNK},body:JSON.stringify({ping:1}),signal:TO(8000)});
-    const d=await r.json().catch(()=>({}));C.st=d&&d.ready?"on":"nokey";C.model=(d&&d.models&&d.models[0])||""}
-  catch(e){C.st="off"}
+  try{const r=await fetch(FN,{method:"POST",headers:{"Content-Type":"application/json",apikey:FNK},body:JSON.stringify({ping:1}),signal:TO(15000)});
+    const d=await r.json().catch(()=>({}));C.st=d&&d.ready?"on":"nokey";C.model=(d&&(d.model||(d.models&&d.models[0])))||"";C.pf=0}
+  catch(e){C.st="off";C.pf++}
   C.at=Date.now();if(C.st!==prev)log("ia_nube",{st:C.st});draw();
   if(C.st!=="on"&&A.st==="cached"&&!A.crashed&&tab==="tutor")load()}
 async function cloudAsk(prompt,max){const m=meId();if(!m)throw new Error("sin perfil");
@@ -15234,7 +15234,7 @@ async function cloudAsk(prompt,max){const m=meId();if(!m)throw new Error("sin pe
 const brain=()=>C.st==="on"||A.st==="ready";
 const src=()=>C.st==="on"?"nube":"cel";
 function stFor(m){return ls().dl===m.id?"cached":"need"}
-function pickModel(){if(!A.f16)return MODELS.q;const k=ls().pick||(IOS?"l":"g");return MODELS[k]||MODELS.l}
+function pickModel(){if(!A.f16)return MODELS.q;if(IOS)return MODELS.l;const k=ls().pick||"g";return MODELS[k]||MODELS.l}
 async function detect(){
   if(A.st!=="idle")return;A.st="checking";
   try{
@@ -15401,7 +15401,7 @@ function crashMsg(){if(!A.crashed)return "";
   const what=A.cph==="resp"?"mientras pensaba su respuesta":"mientras se abría";
   if(A.cn>=2&&A.m.k!=="g")return `<p class="v89-warn">Safari cerró Harf ${A.cn} veces ${what}. Tu avance está guardado. Puede ser que este iPhone no tenga memoria para la IA: reinícialo, cierra otras apps y vuelve a intentar, o usa el reto y la práctica guiada, que funcionan igual.</p>`;
   return `<p class="v89-warn">La vez pasada Safari cerró Harf ${what}, casi seguro por falta de memoria. Tu avance está guardado. ${A.m.k==="g"?"Te recomiendo la IA ligera.":"Ahora uso la IA ligera, que pide mucha menos memoria. Cierra otras apps antes de empezar."}</p>`}
-function altBtn(){if(!A.f16||A.st==="loading")return "";
+function altBtn(){if(!A.f16||A.st==="loading"||IOS)return "";
   if(A.m.k==="g")return `<button class="btn text v89-alt" data-v89="model" data-k="l">Usar la IA ligera (${E(MODELS.l.mb)}, pide menos memoria)</button>`;
   return `<button class="btn text v89-alt" data-v89="model" data-k="g">Prefiero la IA grande (${E(MODELS.g.mb)}, más lista, puede cerrar Safari en iPhone)</button>`}
 function aiCard(){
@@ -15487,7 +15487,7 @@ let prevTab="";
       const nh=document.getElementById("v89mz");if(keep&&nh&&keep!==nh&&MZI&&MZI.host===keep)nh.replaceWith(keep);mountMz();cloudPing();if(A.st==="idle")detect();else if(A.st==="cached"&&!A.crashed&&C.st!=="on"&&C.st!=="checking")load()}else if(MZI){try{MZI.destroy()}catch(e){}MZI=null}}catch(e){console.warn("v89",e)}}}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-v89]");if(!b||!b.closest(".v89"))return;e.preventDefault();e.stopPropagation();
   const k=b.dataset.v89;
-  if(k==="dl"){log("ia_dl",{k:A.m&&A.m.id.slice(0,16)});load()}
+  if(k==="dl"){if(C.st==="checking")return;if(C.st!=="on"&&meId()){cloudPing(true).then(()=>{if(C.st==="on")draw();else{log("ia_dl",{k:A.m&&A.m.id.slice(0,16)});load()}});return}log("ia_dl",{k:A.m&&A.m.id.slice(0,16)});load()}
   else if(k==="model")useModel(b.dataset.k);
   else if(k==="forget"){if(confirm("¿Borrar la IA de tu celular? Se puede volver a bajar después."))forget()}
   else if(k==="mode"){mode=b.dataset.m||null;if(mode!=="quiz")Q=null;draw()}
