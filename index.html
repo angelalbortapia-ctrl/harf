@@ -4349,7 +4349,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v121",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v122",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -16314,6 +16314,30 @@ function quit(){
 function errs(){document.querySelectorAll(".lh .err").forEach(e=>e.classList.toggle("v117-z",/^0\s/.test((e.textContent||"").trim())))}
 if(typeof renderSheet==="function"){const _rs=renderSheet;renderSheet=function(){const r=_rs.apply(this,arguments);try{quit()}catch(e){console.warn("v117",e)}return r}}
 if(typeof render==="function"){const _r=render;render=function(){const r=_r.apply(this,arguments);try{errs()}catch(e){}return r}}
+})();
+</script>
+<style>
+/* barra · en la lección la barra de versión nueva deja libre la X */
+body:has(.lesson):not(.sheetopen) #v90up{left:calc(50% + 28px)!important;width:min(400px,calc(100% - 84px))!important}
+.v117-q{animation:v120in .4s cubic-bezier(.2,.9,.3,1.15) both}
+@keyframes v120in{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.v117-q{animation:none}}
+
+</style>
+<script>/* triste · la mascota de «¿Ya te vas?» sigue triste mientras decides */
+(function(){
+if(window.__v120)return;window.__v120=1;
+let tk=0;
+function tick(){
+  const q=document.querySelector("#sheet .v117-q");
+  if(!q){clearInterval(tk);tk=0;return}
+  const p=q.querySelector("p");
+  if(p&&!p.__v120){p.__v120=1;p.childNodes.forEach(n=>{if(n.nodeType===3)n.textContent=n.textContent.replace(/\s*Tu avance se guarda aunque salgas\./,"")})}
+  const h=q.querySelector(".v117-mz"),m=h&&h.__mz;
+  if(m&&!m.dead&&m.state!=="sad"&&!m.talking){try{m.sad()}catch(e){}}
+}
+function watch(){tick();if(!tk&&document.querySelector("#sheet .v117-q"))tk=setInterval(tick,2600)}
+if(typeof renderSheet==="function"){const _rs=renderSheet;renderSheet=function(){const r=_rs.apply(this,arguments);try{setTimeout(watch,60)}catch(e){}return r}}
 })();
 </script>
 <script>/* arranque: valida el estado guardado contra los datos ya cargados y pinta una sola vez */
