@@ -4347,7 +4347,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v103",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v104",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -14414,7 +14414,7 @@ render=function(){const out=_r.apply(this,arguments);
   const upBar=()=>{if(document.getElementById("v90up"))return;const b=document.createElement("button");b.id="v90up";b.type="button";
     b.textContent="Hay una versión nueva de Harf · Toca para actualizar";b.onclick=goNew;document.body.appendChild(b)};
   navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!hadSW||upd)return;upd=true;
-    const busy=(typeof lesson!=="undefined"&&lesson)||(document.activeElement&&/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName));
+    const busy=(typeof lesson!=="undefined"&&lesson)||(window.V89&&V89.A&&(V89.A.st==="loading"||V89.A.busy))||(document.activeElement&&/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName));
     if(document.visibilityState!=="visible"||!busy)goNew();else upBar()});
   navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(reg=>{
     const chk=()=>{try{reg.update().catch(()=>{})}catch(e){}};
@@ -15151,6 +15151,30 @@ try{if(typeof HARF==="object")for(const l in D){const U=HARF[l]&&HARF[l].units;i
 .v89 .v89-foot .btn.text{font-size:12.5px;padding:0 4px;color:var(--ink2);text-decoration:underline}
 .v89 [lang="ar"]{font-family:"Noto Naskh Arabic","Geeza Pro",serif!important}
 @media (prefers-reduced-motion:reduce){.v89 .v89-typing span,.v89 .v89-dots span,.v89 .v89-mz.v89-thinking::after{animation:none}}
+/* v89h · la IA a la vista desde Inicio */
+.v89h{display:flex;align-items:center;gap:12px;width:100%;margin:12px 0 2px;padding:14px 16px;border:0;border-radius:20px;background:var(--acc,#3D6BE4);color:#fff;text-align:left;font:inherit;box-shadow:var(--e1,0 2px 8px rgba(0,0,0,.12));cursor:pointer;-webkit-tap-highlight-color:transparent}
+.v89h:active{transform:scale(.98)}
+.v89h-i{flex:0 0 42px;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center}
+.v89h-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.v89h-t b{font-size:17px;font-weight:800;line-height:1.2}
+.v89h-t small{font-size:13px;opacity:.9;line-height:1.3}
+.v89h-go{font-size:28px;line-height:1;opacity:.9}
+.v89h-pill{position:absolute;right:12px;bottom:12px;z-index:5;border:0;border-radius:99px;padding:9px 14px;background:#fff;color:var(--acc,#3D6BE4);font:800 14px var(--f,inherit);box-shadow:0 2px 10px rgba(0,0,0,.16);cursor:pointer}
+.tab{position:relative}
+.v89h-dot{position:absolute;top:4px;left:calc(50% + 8px);padding:1px 5px;border-radius:99px;background:var(--acc,#3D6BE4);color:#fff;font:800 10px/14px var(--f,inherit);pointer-events:none}
+.v89h-ov{position:fixed;inset:0;z-index:9999;display:flex;align-items:flex-end;justify-content:center;background:rgba(30,20,30,.38);padding:16px;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+.v89h-box{width:100%;max-width:420px;background:var(--surface,#fff);color:var(--ink,#2E2430);border-radius:26px;padding:22px 20px 16px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.2);animation:v89hup .35s ease}
+.v89h-mz{width:120px;height:140px;margin:-4px auto 4px}
+.v89h-new{display:inline-block;padding:3px 10px;border-radius:99px;background:var(--tint,#E9F0FF);color:var(--acc,#3D6BE4);font-weight:800;font-size:12px}
+.v89h-box h2{margin:8px 0 6px;font-size:22px;line-height:1.2}
+.v89h-box p{margin:0 0 16px;font-size:15px;line-height:1.45;color:var(--ink2,#5A4E58)}
+.v89h-yes{display:block;width:100%;min-height:50px;border:0;border-radius:16px;background:var(--acc,#3D6BE4);color:#fff;font:800 17px var(--f,inherit)}
+.v89h-no{display:block;width:100%;min-height:44px;margin-top:6px;border:0;background:none;color:var(--ink2,#5A4E58);font:700 15px var(--f,inherit)}
+.v89h-box small{display:block;margin-top:6px;font-size:12px;color:var(--ink3,#8A7F88)}
+@keyframes v89hup{from{transform:translateY(40px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.v89h-box{animation:none}}
+
+.v89 .v89-alt{display:block;width:100%;margin-top:8px;font-size:14px;color:var(--ink2,#5A4E58);text-decoration:underline;text-underline-offset:3px}
 </style>
 <script>/* ===== v89 · tu mascota con IA propia: platica, corrige y pone retos de opción múltiple.
    La IA corre dentro del celular (WebLLM + Gemma 3 1B de Google; Qwen2.5 0.5B si el teléfono no tiene f16).
@@ -15162,9 +15186,11 @@ try{if(typeof HARF==="object")for(const l in D){const U=HARF[l]&&HARF[l].units;i
 if(window.claude)return;
 const BASE=new URL("ai/",document.baseURI).href;
 const MODELS={
-  g:{id:"gemma3-1b-it-q4f16_1-MLC",name:"Gemma 3 1B de Google",mb:"unos 700 MB",model:"https://huggingface.co/mlc-ai/gemma3-1b-it-q4f16_1-MLC",lib:"gemma3-1b-it-q4f16_1_cs512-webgpu.wasm",vram:711.07,ov:{context_window_size:4096,sliding_window_size:-1}},
-  q:{id:"Qwen2.5-0.5B-Instruct-q4f32_1-MLC",name:"Qwen2.5 0.5B de Alibaba",mb:"unos 300 a 400 MB",model:"https://huggingface.co/mlc-ai/Qwen2.5-0.5B-Instruct-q4f32_1-MLC",lib:"Qwen2-0.5B-Instruct-q4f32_1_cs1k-webgpu.wasm",vram:1060.2,ov:{context_window_size:4096}}
+  g:{k:"g",id:"gemma3-1b-it-q4f16_1-MLC",name:"Gemma 3 1B de Google",short:"la grande",mb:"unos 540 MB",model:"https://huggingface.co/mlc-ai/gemma3-1b-it-q4f16_1-MLC",lib:"gemma3-1b-it-q4f16_1_cs512-webgpu.wasm",vram:711.07,ov:{context_window_size:1536,sliding_window_size:-1}},
+  l:{k:"l",id:"Qwen2.5-0.5B-Instruct-q4f16_1-MLC",name:"Qwen 2.5 0.5B de Alibaba",short:"la ligera",mb:"unos 300 MB",model:"https://huggingface.co/mlc-ai/Qwen2.5-0.5B-Instruct-q4f16_1-MLC",lib:"Qwen2-0.5B-Instruct-q4f16_1_cs1k-webgpu.wasm",vram:944.62,ov:{context_window_size:2048}},
+  q:{k:"q",id:"Qwen2.5-0.5B-Instruct-q4f32_1-MLC",name:"Qwen 2.5 0.5B de Alibaba",short:"la ligera",mb:"unos 300 a 400 MB",model:"https://huggingface.co/mlc-ai/Qwen2.5-0.5B-Instruct-q4f32_1-MLC",lib:"Qwen2-0.5B-Instruct-q4f32_1_cs1k-webgpu.wasm",vram:1060.2,ov:{context_window_size:2048}}
 };
+const IOS=(()=>{try{return /iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)}catch(e){return false}})();
 const SPEC_EN={gato:"cat",zorro:"fox",conejo:"bunny",oso:"bear",pinguino:"penguin",rana:"frog",koala:"koala",erizo:"hedgehog",ajolote:"axolotl"};
 const LANG_EN={tr:"Turkish",ar:"Modern Standard Arabic",en:"English",fr:"French",zh:"Mandarin Chinese"};
 const PERS_EN=["curious and playful, loves little challenges","calm and patient, never rushes","sweet and steady, celebrates every small win","jokey and loyal, always cheers the student on"];
@@ -15185,21 +15211,26 @@ const pick=a=>a[Math.floor(Math.random()*a.length)];
 const cleanEs=s=>String(s||"").replace(/\([^)]*\)/g,"").split(/[;/]/)[0].replace(/\s+/g," ").trim();
 
 /* ---------- 1 · el motor de IA ---------- */
-const A={st:"idle",p:0,txt:"",mb:0,err:"",eng:null,m:null,busy:false,crashed:false,why:""};
+const A={st:"idle",p:0,txt:"",mb:0,err:"",eng:null,m:null,busy:false,crashed:false,cph:"",cn:0,why:"",f16:false};
+function stFor(m){return ls().dl===m.id?"cached":"need"}
+function pickModel(){if(!A.f16)return MODELS.q;const k=ls().pick||(IOS?"l":"g");return MODELS[k]||MODELS.l}
 async function detect(){
   if(A.st!=="idle")return;A.st="checking";
   try{
-    if(!navigator.gpu){A.st="nogpu";return}
-    const ad=await navigator.gpu.requestAdapter();
-    if(!ad){A.st="nogpu";return}
+    if(!navigator.gpu){A.st="nogpu";A.why="sin";return}
+    const ad=await Promise.race([navigator.gpu.requestAdapter(),new Promise(r=>setTimeout(()=>r("slow"),6000))]);
+    if(ad==="slow"){A.st="nogpu";A.why="slow";return}
+    if(!ad){A.st="nogpu";A.why="noad";return}
     const lim=(ad.limits&&ad.limits.maxStorageBufferBindingSize)||0;
     if(lim&&lim<128*1024*1024){A.st="nogpu";A.why="mem";return}
-    A.m=ad.features&&ad.features.has("shader-f16")?MODELS.g:MODELS.q;
-    const L0=ls();
-    if(L0.crash){A.crashed=true;setLs({crash:0,fails:(L0.fails|0)+1})}
-    A.st=L0.dl===A.m.id?"cached":"need";
+    A.f16=!!(ad.features&&ad.features.has("shader-f16"));
+    const L0=ls(),cm=L0.cm||"";
+    if(L0.crash||L0.gen){const fx=L0.fx||{};A.crashed=true;A.cph=L0.gen?"resp":"carga";fx[cm]=(fx[cm]|0)+1;A.cn=fx[cm];
+      const o={crash:0,gen:0,fx};if(IOS&&cm===MODELS.g.id&&!L0.pick)o.pick="l";setLs(o);
+      log("ia_cierre",{fase:A.cph,m:cm.slice(0,16),n:A.cn})}
+    A.m=pickModel();A.st=stFor(A.m);
   }catch(e){A.st="nogpu"}
-  finally{if(A.st==="checking")A.st="nogpu";draw();if(A.st==="cached"&&!A.crashed&&tab==="tutor")load()}
+  finally{if(A.st==="checking")A.st="nogpu";log("ia_estado",{st:A.st,why:A.why||"",m:A.m?A.m.id.slice(0,12):"",gpu:!!navigator.gpu,cr:A.crashed?1:0});draw();if(A.st==="cached"&&!A.crashed&&tab==="tutor")load()}
 }
 function friendly(e){const m=String(e&&(e.message||e)||"");
   if(/quota|QuotaExceeded|storage/i.test(m))return "Tu celular no tiene espacio libre para guardar la IA. Libera espacio e inténtalo otra vez.";
@@ -15208,9 +15239,9 @@ function friendly(e){const m=String(e&&(e.message||e)||"");
   if(/f16|feature/i.test(m))return "Tu celular no tiene una función que esta IA necesita.";
   return "La IA no pudo arrancar. Inténtalo de nuevo en un momento.";}
 async function load(){
-  if(!A.m||A.st==="loading"||A.st==="ready")return;
+  if(!A.m||A.st==="loading"||A.st==="ready")return;const L1=ls();
   const wasCached=A.st==="cached";A.st="loading";A.p=0;A.mb=0;A.txt="";A.err="";A.crashed=false;draw();
-  setLs({crash:Date.now()});const t0=Date.now();
+  setLs({crash:Date.now(),cm:A.m.id});const t0=Date.now();
   try{
     const wl=await import(BASE+"web-llm.js");
     const worker=new Worker(BASE+"harf-ai-worker.js",{type:"module"});
@@ -15218,7 +15249,8 @@ async function load(){
     const appConfig={model_list:[{model:m.model,model_id:m.id,model_lib:BASE+"libs/"+m.lib,vram_required_MB:m.vram,low_resource_required:true,overrides:m.ov}]};
     A.eng=await wl.CreateWebWorkerMLCEngine(worker,m.id,{appConfig,initProgressCallback:r=>{
       A.p=Math.max(A.p,+r.progress||0);A.txt=String(r.text||"");const mm=/([\d.]+)\s*MB/i.exec(A.txt);if(mm)A.mb=Math.round(+mm[1]);drawProg()}});
-    A.st="ready";setLs({crash:0,dl:m.id,fails:0});
+    A.st="ready";setLs({crash:0,dl:m.id});
+    if(L1.dl&&L1.dl!==m.id){const old=Object.values(MODELS).find(x=>x.id===L1.dl);if(old)wl.deleteModelAllInfoInCache(old.id,{model_list:[{model:old.model,model_id:old.id,model_lib:BASE+"libs/"+old.lib}]}).catch(()=>{})}
     log("ia_carga",{ok:true,k:m.id.slice(0,16),ms:Date.now()-t0,c:wasCached?1:0,mb:A.mb});
   }catch(e){A.st="error";A.err=friendly(e);setLs({crash:0});try{A.eng&&A.eng.unload&&A.eng.unload()}catch(_){}A.eng=null;
     log("ia_carga",{ok:false,k:A.m.id.slice(0,16),ms:Date.now()-t0,m:String(e&&e.message||e).slice(0,120)})}
@@ -15227,16 +15259,23 @@ async function load(){
 async function forget(){
   try{const wl=await import(BASE+"web-llm.js");try{A.eng&&await A.eng.unload()}catch(_){}A.eng=null;
     const m=A.m;await wl.deleteModelAllInfoInCache(m.id,{model_list:[{model:m.model,model_id:m.id,model_lib:BASE+"libs/"+m.lib}]})}catch(e){}
-  setLs({dl:"",crash:0});A.st="need";A.p=0;draw();toast("Listo: borré la IA de tu celular.")}
-/* pide un objeto JSON con forma fija (la gramática JSON de WebLLM evita respuestas rotas) */
-async function ask(prompt,schema,max){
+  setLs({dl:"",crash:0,gen:0});A.st="need";A.p=0;draw();toast("Listo: borré la IA de tu celular.")}
+/* pide un objeto JSON; sin gramática (la gramática de WebLLM pesa en memoria con vocabularios grandes y en iPhone cerraba Safari) */
+function pj(t){t=String(t||"").replace(/```(?:json)?/gi,"");const a=t.indexOf("{"),b=t.lastIndexOf("}");
+  if(a>=0&&b>a){const x=t.slice(a,b+1);try{return JSON.parse(x)}catch(e){try{return JSON.parse(x.replace(/,\s*([}\]])/g,"$1").replace(/[“”]/g,'"'))}catch(_){}}}
+  return {_raw:t.trim()}}
+async function ask(prompt,keys,max){
   if(!A.eng)throw new Error("sin motor");
-  let to;const run=A.eng.chat.completions.create({messages:[{role:"user",content:prompt}],temperature:.6,top_p:.9,max_tokens:max||260,
-    response_format:{type:"json_object",schema:JSON.stringify(schema)}});
+  let to;setLs({gen:Date.now(),cm:A.m.id});
+  const run=A.eng.chat.completions.create({messages:[{role:"user",content:prompt+`\nAnswer with ONLY one JSON object with the keys: ${keys}. No other text.`}],temperature:.6,top_p:.9,max_tokens:max||260});
   const lim=new Promise((_,rej)=>{to=setTimeout(()=>{try{A.eng.interruptGenerate()}catch(_){}rej(new Error("timeout"))},70000)});
   try{const r=await Promise.race([run,lim]);const t=r&&r.choices&&r.choices[0]&&r.choices[0].message&&r.choices[0].message.content||"";
-    return JSON.parse(t)}finally{clearTimeout(to)}
+    return pj(t)}finally{clearTimeout(to);setLs({gen:0})}
 }
+
+addEventListener("pagehide",()=>{const L=ls();if(L.crash||L.gen)setLs({crash:0,gen:0})});
+function useModel(k){const m=MODELS[k];if(!m||A.st==="loading"||A.busy)return;setLs({pick:k});
+  if(A.eng){try{A.eng.unload()}catch(e){}A.eng=null}A.m=m;A.st=stFor(m);A.crashed=false;A.err="";log("ia_modelo",{k});draw()}
 
 /* ---------- 2 · datos de la unidad ---------- */
 const U=()=>HARF[S.lang].units;
@@ -15268,13 +15307,14 @@ ${fixRule}
 - "opts": 3 different short answers the student could say now, in ${LANG_EN[l]}. "opts_es": their Spanish translations.
 ${hist?"Conversation so far:\n"+hist:`Start the conversation: greet the student${who?"":" as "+me} and ask a first easy question.`}`;
 }
-const CONV_SCHEMA={type:"object",properties:{reply:{type:"string"},es:{type:"string"},fix:{type:"string"},better:{type:"string"},opts:{type:"array",items:{type:"string"}},opts_es:{type:"array",items:{type:"string"}}},required:["reply","es","fix","better","opts","opts_es"]};
+const CONV_SCHEMA_OLD={type:"object",properties:{reply:{type:"string"},es:{type:"string"},fix:{type:"string"},better:{type:"string"},opts:{type:"array",items:{type:"string"}},opts_es:{type:"array",items:{type:"string"}}},required:["reply","es","fix","better","opts","opts_es"]};
 function fallbackOpts(u,reply){const pool=[];(u.s||[]).forEach(s=>{if(s&&s[0]){let t=s[0];try{if(typeof jt==="function")t=jt(S.lang,s[0])}catch(e){}pool.push({t,es:s[2]||""})}});
   (u.d&&u.d.l||[]).forEach(z=>{if(z&&z[1])pool.push({t:z[1],es:z[3]||""})});return shuf(pool.filter(p=>p.t&&p.t!==reply)).slice(0,3)}
 async function turn(){
   const t=st(),l0=S.lang;if(!t||A.busy||A.st!=="ready")return;A.busy=true;tErr="";draw();think(true);const t0=Date.now();
   try{
-    const r=await ask(convPrompt(t),CONV_SCHEMA,300);
+    const r=await ask(convPrompt(t),'"reply", "es", "fix", "better", "opts" (array of 3 strings), "opts_es" (array of 3 strings)',300);
+    if(r._raw!=null&&!r.reply){r.reply=r._raw.replace(/[{}"\[\]]/g,"").split("\n")[0].slice(0,200)}
     const reply=String(r.reply||"").trim();if(!reply)throw new Error("vacía");
     const last=t.msgs[t.msgs.length-1];
     if(last&&last.who==="me"&&!last.pick){const b=String(r.better||"").trim(),f=String(r.fix||"").trim();
@@ -15311,7 +15351,8 @@ function quizPick(k){if(!Q||Q.ans!=null)return;const q=Q.qs[Q.i],o=q.opts[k];Q.a
   try{speak(q.w.t)}catch(e){}draw()}
 async function quizTip(w,o){if(!Q)return;Q.tipBusy=true;draw();const me=Q;
   try{const r=await ask(`You are ${NAME()}, a ${PERS_EN[av()]} language tutor. A Spanish-speaking beginner learning ${LANG_EN[S.lang]} confused "${w.t}" (means "${w.es}") with "${o.t}" (means "${o.es}").
-In Spanish (Mexico), give ONE short friendly tip (max 25 words) to remember which is which. Do not translate other words.`,{type:"object",properties:{tip:{type:"string"}},required:["tip"]},90);
+In Spanish (Mexico), give ONE short friendly tip (max 25 words) to remember which is which. Do not translate other words.`,'"tip"',90);
+    if(r&&!r.tip&&r._raw)r.tip=r._raw.replace(/[{}"]/g,"").slice(0,160);
     if(Q===me&&r&&r.tip)Q.tip=`Era «${w.t}»: ${w.es}. ${String(r.tip).trim()}`}catch(e){}
   if(Q===me){Q.tipBusy=false;draw()}}
 function quizNext(){if(!Q)return;Q.i++;Q.ans=null;Q.tip="";Q.tipBusy=false;
@@ -15332,6 +15373,13 @@ function think(on){const h=document.getElementById("v89mz");if(h)h.classList.tog
 function scrollEnd(){const e=document.getElementById("v89end");if(e&&e.scrollIntoView)try{e.scrollIntoView({block:"end",behavior:"smooth"})}catch(_){e.scrollIntoView(false)}}
 
 /* ---------- 6 · pantalla ---------- */
+function crashMsg(){if(!A.crashed)return "";
+  const what=A.cph==="resp"?"mientras pensaba su respuesta":"mientras se abría";
+  if(A.cn>=2&&A.m.k!=="g")return `<p class="v89-warn">Safari cerró Harf ${A.cn} veces ${what}. Tu avance está guardado. Puede ser que este iPhone no tenga memoria para la IA: reinícialo, cierra otras apps y vuelve a intentar, o usa el reto y la práctica guiada, que funcionan igual.</p>`;
+  return `<p class="v89-warn">La vez pasada Safari cerró Harf ${what}, casi seguro por falta de memoria. Tu avance está guardado. ${A.m.k==="g"?"Te recomiendo la IA ligera.":"Ahora uso la IA ligera, que pide mucha menos memoria. Cierra otras apps antes de empezar."}</p>`}
+function altBtn(){if(!A.f16||A.st==="loading")return "";
+  if(A.m.k==="g")return `<button class="btn text v89-alt" data-v89="model" data-k="l">Usar la IA ligera (${E(MODELS.l.mb)}, pide menos memoria)</button>`;
+  return `<button class="btn text v89-alt" data-v89="model" data-k="g">Prefiero la IA grande (${E(MODELS.g.mb)}, más lista, puede cerrar Safari en iPhone)</button>`}
 function aiCard(){
   const nm=E(NAME()),ln=E(HARF[S.lang].name.toLowerCase());
   if(A.st==="idle"||A.st==="checking")return `<div class="v89-card v89-soft"><p>Revisando si tu celular puede correr la IA…</p></div>`;
@@ -15340,12 +15388,12 @@ function aiCard(){
     <div class="v89-gh"><span class="v89-badge">Gratis</span><b>Dale cerebro a ${nm}</b></div>
     <p>Descarga una IA que vive en tu celular: platica contigo en ${ln}, te corrige y te explica tus errores. Sin cuenta ni pagos, y lo que escribes no sale de tu celular.</p>
     <p class="v89-fine">Se baja una sola vez (${E(A.m.mb)}, mejor con Wi‑Fi) y después funciona sin internet. Modelo: ${E(A.m.name)}.</p>
-    ${A.crashed?`<p class="v89-warn">La vez pasada la IA no terminó de abrir. Puede ser falta de memoria: cierra otras apps antes de intentarlo.</p>`:""}
-    <button class="btn wide" data-v89="dl">Descargar la IA</button></div>`;
-  if(A.st==="cached")return `<div class="v89-card v89-soft"><b>${nm} ya tiene su IA guardada</b><p>${A.crashed?"La vez pasada no terminó de abrir. Cierra otras apps y vuelve a intentarlo.":"Toca para despertarla."}</p><button class="btn wide" data-v89="dl">Despertar a ${nm}</button></div>`;
+    ${crashMsg()}
+    <button class="btn wide" data-v89="dl">Descargar ${A.m.k==="g"?"la IA":"la IA ligera"}</button>${altBtn()}</div>`;
+  if(A.st==="cached")return `<div class="v89-card v89-soft"><b>${nm} ya tiene su IA guardada</b><p>Toca para despertarla.</p>${crashMsg()}<button class="btn wide" data-v89="dl">Despertar a ${nm}</button>${altBtn()}</div>`;
   if(A.st==="loading"){const pc=Math.round(A.p*100),cache=/cache/i.test(A.txt)||pc>=98;
     return `<div class="v89-card v89-load"><b id="v89pt">${cache?`Despertando a ${nm}…`:`Descargando el cerebro de ${nm}…`}</b><div class="v89-bar"><i id="v89pb" style="width:${pc}%"></i></div><small id="v89ps">${pc}%${A.mb?` · ${A.mb} MB`:""}</small><p class="v89-fine">Deja Harf abierto mientras termina. La primera vez tarda unos minutos.</p></div>`}
-  if(A.st==="error")return `<div class="v89-card v89-err"><b>No se pudo abrir la IA</b><p>${E(A.err)}</p><button class="btn wide" data-v89="dl">Reintentar</button></div>`;
+  if(A.st==="error")return `<div class="v89-card v89-err"><b>No se pudo abrir la IA</b><p>${E(A.err)}</p><button class="btn wide" data-v89="dl">Reintentar</button>${altBtn()}</div>`;
   return "";
 }
 function drawProg(){const b=document.getElementById("v89pb");if(!b){draw();return}const pc=Math.round(A.p*100);b.style.width=pc+"%";
@@ -15396,7 +15444,7 @@ function view(){
   if(mode==="quiz")body=Q?quizView():`<div class="v89-card v89-soft"><b>Reto de ${nm}</b><p>8 preguntas de opción múltiple con las palabras de tus unidades.${ready?` Si fallas, ${nm} te explica.`:""}</p><button class="btn wide" data-v89="quiz">Empezar reto</button></div>`;
   else if(mode==="guide")body=guided();
   else body=ready?chatView():aiCard()+`<p class="v89-sub">Mientras tanto:</p><button class="v89-cta" data-v89="mode" data-m="quiz"><b>Reto de opción múltiple</b><small>Funciona sin IA y sin internet</small></button>`+guided();
-  const foot=ready&&mode!=="quiz"&&mode!=="guide"?`<p class="v89-foot">IA en tu celular · ${E(A.m.name)} · funciona sin internet. <button class="btn text" data-v89="forget">Borrar la IA</button></p>`:"";
+  const foot=ready&&mode!=="quiz"&&mode!=="guide"?`<p class="v89-foot">IA en tu celular · ${E(A.m.name)} (${E(A.m.short)}) · funciona sin internet. <button class="btn text" data-v89="forget">Borrar la IA</button>${A.f16?` · <button class="btn text" data-v89="model" data-k="${A.m.k==="g"?"l":"g"}">Cambiar a ${A.m.k==="g"?"la ligera":"la grande"}</button>`:""}</p>`:"";
   return `<div class="v58-tu v89"><div class="v89-hero"><div class="v89-mz" id="v89mz" aria-hidden="true"></div><div class="v89-hi"><span class="eyebrow">Tutor · ${ln}</span><h2>${nm}, tu tutor</h2><p>${line}</p>${ready?`<span class="v89-on">IA lista</span>`:""}</div></div>${tabs}${body}${foot}</div>`;
 }
 let drawing=false;
@@ -15410,11 +15458,13 @@ function draw(){if(tab!=="tutor"||drawing)return;const v=document.getElementById
 
 /* ---------- 7 · engancharse ---------- */
 renderTutor=function(){return view()};
-{const _r=render;render=function(){const keep=document.getElementById("v89mz");_r.apply(this,arguments);try{if(tab==="tutor"){const v=document.getElementById("view");if(v&&!v.querySelector(".v89"))v.innerHTML=view();
+let prevTab="";
+{const _r=render;render=function(){const keep=document.getElementById("v89mz");_r.apply(this,arguments);try{const vis=tab==="tutor"&&!lesson;if(vis&&prevTab!=="tutor"){log("ia_tutor",{st:A.st,de:openFrom||"barra"});openFrom="";setLs({tu:1})}prevTab=vis?"tutor":tab;if(tab==="tutor"){const v=document.getElementById("view");if(v&&!v.querySelector(".v89"))v.innerHTML=view();
       const nh=document.getElementById("v89mz");if(keep&&nh&&keep!==nh&&MZI&&MZI.host===keep)nh.replaceWith(keep);mountMz();if(A.st==="idle")detect();else if(A.st==="cached"&&!A.crashed)load()}else if(MZI){try{MZI.destroy()}catch(e){}MZI=null}}catch(e){console.warn("v89",e)}}}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-v89]");if(!b||!b.closest(".v89"))return;e.preventDefault();e.stopPropagation();
   const k=b.dataset.v89;
   if(k==="dl"){log("ia_dl",{k:A.m&&A.m.id.slice(0,16)});load()}
+  else if(k==="model")useModel(b.dataset.k);
   else if(k==="forget"){if(confirm("¿Borrar la IA de tu celular? Se puede volver a bajar después."))forget()}
   else if(k==="mode"){mode=b.dataset.m||null;if(mode!=="quiz")Q=null;draw()}
   else if(k==="unit"){const i=+b.dataset.i,t=st();if(t&&t.u===i)return;startConv(i,"")}
@@ -15428,7 +15478,43 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 },true);
 document.addEventListener("submit",e=>{const f=e.target;if(!f||!f.dataset||!f.dataset.v89f)return;e.preventDefault();e.stopPropagation();const i=document.getElementById("v89box");send(i&&i.value)},true);
 document.addEventListener("input",e=>{if(e.target&&e.target.id==="v89box")draft=e.target.value},true);
-window.V89={A,detect,load,forget,ask,convPrompt,quizStart,draw,MODELS};
+
+/* ---------- 8 · que se vea desde Inicio ---------- */
+let openFrom="";
+function openTutor(de){openFrom=de;mode=null;try{goTab("tutor")}catch(e){tab="tutor";render()}try{window.scrollTo(0,0)}catch(e){}}
+const CHAT='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg>';
+function homeCard(){
+  if(tab!=="path"||lesson)return;const v=document.getElementById("view");if(!v)return;
+  const room=v.querySelector(".h60-room");if(!room||v.querySelector(".v89h"))return;
+  const b=document.createElement("button");b.className="v89h";b.type="button";b.dataset.v89h="card";
+  b.innerHTML=`<span class="v89h-i">${CHAT}</span><span class="v89h-t"><b>Platica con ${E(NAME())}</b><small>Tu tutor con IA. Gratis y en tu idioma.</small></span><span class="v89h-go" aria-hidden="true">›</span>`;
+  room.after(b);
+  if(!room.querySelector(".v89h-pill")){const p=document.createElement("button");p.className="v89h-pill";p.type="button";p.dataset.v89h="pill";p.textContent="Platica conmigo";room.appendChild(p)}
+}
+function tabDot(){const t=document.getElementById("tb-tutor");if(!t)return;const on=!ls().tu;let d=t.querySelector(".v89h-dot");
+  if(on&&!d){d=document.createElement("span");d.className="v89h-dot";d.textContent="IA";t.appendChild(d)}else if(!on&&d)d.remove()}
+let ovShown=false;
+function notice(){
+  if(ovShown||ls().seen||tab!=="path"||lesson)return;
+  if([...document.querySelectorAll(".ov,.sheet,.overlay,[role=dialog],.m52-gift")].some(e=>!e.hidden&&e.offsetParent!==null||(!e.hidden&&getComputedStyle(e).display!=="none"&&e.childElementCount>0)))return;
+  ovShown=true;setLs({seen:1});log("ia_aviso",{});
+  let mz="";try{mz=MZ_SPECIES.build(SPc(),"#2E2430").replace('<svg class="mz"','<svg class="mz" width="100%" height="100%"')}catch(e){}
+  const o=document.createElement("div");o.className="v89h-ov";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-label","Novedad");
+  o.innerHTML=`<div class="v89h-box"><div class="v89h-mz">${mz}</div><span class="v89h-new">Nuevo</span><h2>${E(NAME())} ya platica contigo</h2>
+   <p>Ahora tu mascota tiene su propia IA. Platica contigo en tu idioma, te corrige y te da respuestas para elegir. Es gratis y funciona en tu celular.</p>
+   <button class="v89h-yes" data-v89h="yes">Platicar ahora</button><button class="v89h-no" data-v89h="no">Después</button>
+   <small>La encuentras siempre en Inicio y en la pestaña Tutor.</small></div>`;
+  document.body.appendChild(o);try{sfx("tap")}catch(e){}
+}
+function closeNotice(){const o=document.querySelector(".v89h-ov");if(o)o.remove()}
+{const _r2=render;render=function(){_r2.apply(this,arguments);try{tabDot();homeCard();if(tab==="path"&&!lesson)setTimeout(()=>{homeCard();notice()},1500)}catch(e){console.warn("v89h",e)}}}
+try{new MutationObserver(()=>{if(tab==="path"&&!lesson&&!document.querySelector("#view .v89h"))homeCard()}).observe(document.getElementById("view")||document.body,{childList:true,subtree:true})}catch(e){}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-v89h]");if(!b)return;e.preventDefault();e.stopPropagation();const k=b.dataset.v89h;
+  if(k==="no"){closeNotice();log("ia_aviso_no",{});return}
+  if(k==="yes"){closeNotice();openTutor("aviso");return}
+  openTutor(k==="pill"?"cuarto":"inicio")},true);
+setTimeout(()=>{try{tabDot();homeCard();notice()}catch(e){}},2500);
+window.V89={A,detect,load,forget,ask,convPrompt,quizStart,draw,MODELS,useModel,pj,openTutor,homeCard,notice};
 })();
 </script>
 <script src="content/ar.js"></script>
