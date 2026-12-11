@@ -2300,7 +2300,7 @@ function renderLesson(){
   }
   else if(s.k==="spell"){
     const w=u.v[s.vi],ar=S.lang==="ar",picked=(x.sp||[]).map(i=>s.bank[i]).join(""),c=ar?"ar":"";
-    body=`<div class="stage">${lab("Arma la palabra")}<div class="lh"><h2>Arma la palabra en ${l.name.toLowerCase()}</h2><h1>${esc(w[2])}</h1></div>
+    body=`<div class="stage">${lab("Arma la palabra")}<div class="lh"><h2>Arma la palabra en ${l.name.toLowerCase()}</h2><h1>${esc(String(w[0]).includes("/")?String(w[2]).split("/")[0].trim():w[2])}</h1>${String(w[0]).includes("/")&&S.lang==="fr"?`<p class="sub">Forma masculina</p>`:""}</div>
       <div class="spans ${c}" ${ar?'dir="rtl"':""} aria-live="polite">${picked?`<span class="${c}" lang="${S.lang}">${esc(picked)}</span>`:`<span class="ph">Toca las letras en orden</span>`}</div>
       <div class="sptiles" ${ar?'dir="rtl"':""}>${s.bank.map((t,i)=>`<button class="tok sp ${c} ${(x.sp||[]).includes(i)?"used":""}" data-sp="${i}" ${a||(x.sp||[]).includes(i)?"disabled":""}>${esc(t)}</button>`).join("")}</div>
       ${!a?`<div class="lcenter"><button class="linkbtn" data-act="spundo" ${(x.sp||[]).length?"":"disabled"}>Borrar la última</button></div>`:""}</div>
@@ -4335,7 +4335,8 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
     if(d.sp!==undefined){const x=lesson.x;x.sp=x.sp||[];const i=+d.sp;if(!x.sp.includes(i)){x.sp.push(i);render()}return}
     if(d.act==="spundo"){(lesson.x.sp||[]).pop();render();return}
     if(d.act==="checkspell"){const got=(lesson.x.sp||[]).map(i=>s.bank[i]).join(""),want=spellBase(LU().v[s.vi]);
-      answer(S.lang==="ar"?sNorm(got)===sNorm(want):got===want,{val:got});return}}
+      const alt=String(LU().v[s.vi][0]).split("/").map(t=>t.trim().toLocaleLowerCase(S.lang==="tr"?"tr":"en"));
+      answer(S.lang==="ar"?sNorm(got)===sNorm(want):got===want||alt.includes(got),{val:got});return}}
   if(d.act==="giveopts"&&s.k==="type"&&!lesson.ans){const u=LU();s.k="mc";s.type="word";s.opts=vOpts(u.v,s.vi,false);s.helped=true;lesson.x={};render()}
 });
 /* modo desde Ajustes o el perfil */
@@ -4349,7 +4350,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v125",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v126",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
