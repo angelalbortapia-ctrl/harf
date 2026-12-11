@@ -4244,7 +4244,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
 <<<<<<< HEAD
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v174",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v175",LSK="harf-sb";
 =======
   const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v172",LSK="harf-sb";
 >>>>>>> 343d696 (v172: árabe y francés nuevos al ritmo del audio de A1; inglés de A1 regrabado con la misma voz (898 frases))
@@ -16972,8 +16972,8 @@ html.th-brut body .nm-lc.on,html.th-brut body .nm-lc.ok{color:var(--c)!important
 html.th-brut body .nm-lc.on i{box-shadow:0 0 0 2px var(--cl)!important}
 html.th-brut body .nm-path{position:relative!important;margin:0!important}
 html.th-brut body .nm-path>svg{position:absolute!important;left:0!important;top:0!important;width:100%!important;overflow:visible!important;pointer-events:none!important}
-html.th-brut body .nm-path path{fill:none!important;stroke-width:7px!important;stroke-linecap:round!important}
-html.th-brut body .nm-path path.off{stroke:#E4E8F0!important;stroke-dasharray:1 13!important}
+html.th-brut body .nm-path>svg path{fill:none!important;stroke-width:7px!important;stroke-linecap:round!important}
+html.th-brut body .nm-path>svg path.off{stroke:#E4E8F0!important;stroke-dasharray:1 13!important}
 html.th-brut body .nm-n{position:absolute!important;width:60px!important;height:60px!important;margin:-30px 0 0 -30px!important;border-radius:50%!important;border:0!important;padding:0!important;display:grid!important;place-items:center!important;font-size:21px!important;font-weight:800!important;color:#fff!important;background:var(--c)!important;box-shadow:0 5px 0 color-mix(in srgb,var(--c) 68%,#000)!important;transition:transform .12s ease!important;-webkit-tap-highlight-color:transparent!important;z-index:2!important;min-height:0!important}
 html.th-brut body .nm-n>span{display:grid!important;place-items:center!important;line-height:1!important}
 html.th-brut body .nm-n:active{transform:translateY(3px)!important}
@@ -17064,7 +17064,7 @@ function data(l){const U=HARF[l].units,p=prog(l);let cur=U.findIndex((u,k)=>!(p[
 function mascot(){try{const a=(((S.profile&&S.profile.av)|0)%4+4)%4;return MZ_SPECIES.build(MZ_SPECIES.list[a],"#2E2430").replace('<svg class="mz"','<svg class="mz" width="100%" height="100%"')}catch(_){return ""}}
 function snd(k){try{H50.play(k)}catch(_){}}
 /* items: {u} o {x:grupo}; devuelve html del camino */
-function path(items,o){o=o||{};const ST=o.step||96;let y=o.top||52;const P=[];let k=0;
+function path(items,o){o=o||{};const ST=o.step||96;let y=(o.top||52)+(items[0]&&items[0].u&&items[0].u.cur?46:0);const P=[];let k=0;
  items.forEach((it,j)=>{const isCur=it.u&&it.u.cur;if(isCur&&j>0)y+=34;let x;
   if(it.x)x=50;else{const s=Math.sin((k+(o.phase||0))*1.05);x=50+21*s;if(isCur)x=s>=0?67:33;k++}
   P.push({x,y,it});y+=ST;if(isCur)y+=34});
@@ -17125,6 +17125,16 @@ H54.isOpen=()=>!!ov;
 H54.adopt=()=>{};
 H54.recenter=()=>{};
 })();
+</script>
+<style>
+html.th-brut body .nm-go,html.th-brut body .nm-big{display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important}
+html.th-brut body .nm-mz{width:70px!important;height:70px!important}
+html.th-brut body .nm-n.cur::after{animation:nmPulse2 2.2s ease-out infinite!important}
+@keyframes nmPulse2{0%{opacity:.6;transform:scale(.95)}100%{opacity:0;transform:scale(1.22)}}
+
+</style>
+<script>/* v175 · mapa: ajustes finos */
+void 0;
 </script>
 <script>/* arranque: valida el estado guardado contra los datos ya cargados y pinta una sola vez */
 try{sanitizeState()}catch(e){}
