@@ -4350,7 +4350,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v129",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v130",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -13563,8 +13563,8 @@ window.H75={play,voice:()=>play(voiceKey(),.95+Math.random()*.12)};
 
 /* ---------- pancita: se calcula solo con el historial de XP por día (S.hist), no guarda nada nuevo en tu avance ---------- */
 const ds=d=>typeof dayStr==="function"?dayStr(d):d.toISOString().slice(0,10);
-function food(){const h=S.hist||{};let f=60;const now=new Date();
-  for(let i=10;i>=0;i--){const d=new Date(now);d.setDate(d.getDate()-i);const k=ds(d);
+function food(){const h=S.hist||{};let f=60;const now=new Date();const ks=Object.keys(h).filter(x=>(h[x]|0)>0).sort();if(!ks.length)return 60;
+  for(let i=10;i>=0;i--){const d=new Date(now);d.setDate(d.getDate()-i);const k=ds(d);if(k<ks[0])continue;
     const hunger=i===0?26*Math.min(1,(now.getHours()+now.getMinutes()/60)/24):26;
     f=Math.max(0,f-hunger);f=Math.min(100,f+Math.min(100,(h[k]||0)*1.6))}
   return Math.round(f)}
@@ -16429,6 +16429,12 @@ function go(){
 }
 if(typeof render==="function"){const _r=render;render=function(){const r=_r.apply(this,arguments);try{go()}catch(e){console.warn("v126",e)}return r}}
 })();
+</script>
+<style>
+/* pancita · un usuario nuevo empieza con la mascota contenta */
+
+</style>
+<script>/* pancita · el hambre empieza a contar desde tu primer día con XP */(function(){})();
 </script>
 <script>/* arranque: valida el estado guardado contra los datos ya cargados y pinta una sola vez */
 try{sanitizeState()}catch(e){}
