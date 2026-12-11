@@ -2398,8 +2398,6 @@ function go(d){lesson.i=Math.max(0,Math.min(lesson.steps.length-1,lesson.i+d));l
    Esto solo queda como respaldo si esos archivos no cargan. */
 const GAP=[0,1,2,4,8,16,32,64,120];
 function renderReview(){return `<div class="phead"><h1>Repaso</h1></div>`}
-/* Primera letra (en árabe, con sus vocales cortas) para la pista del repaso */
-function firstG(t){const a=Array.from(String(t).trim());let o=a[0]||"";for(let i=1;i<a.length&&/[\u064B-\u0652\u0670\u0300-\u036F]/.test(a[i]);i++)o+=a[i];return o}
 function gradeCard(ok){
   if(!review)return;const k=review.list[review.i],c=srs(S.lang)[k];
   if(c){c.box=ok?Math.min(c.box+1,6):1;c.due=Date.now()+GAP[c.box]*864e5}
@@ -2693,17 +2691,6 @@ async function saveUnitDoc(lang,ui,res,quiet){
 /* sin tarjetas de Drive en pantalla: un aviso breve una sola vez por sesión */
 let driveToasted=false;
 function driveAlert(){if(driveMsg&&typeof MCP!=="undefined"&&MCP&&!driveToasted){driveToasted=true;setTimeout(()=>toast(driveMsg),0)}return ""}
-function driveCard(){
-  const n=Object.keys(S.drive.docs).length;
-  if(MCP===undefined)return `<section class="drive"><div class="dhead"><span class="dico">${DRIVE_ICO}</span><div><b>Google Drive</b><p>Comprobando conexión…</p></div></div></section>`;
-  if(MCP===null)return `<section class="drive"><div class="dhead"><span class="dico">${DRIVE_ICO}</span><div><b>Google Drive</b><p>La sincronización funciona cuando abres Harf dentro de claude.ai. Aquí tu progreso se guarda solo en este navegador.</p></div></div></section>`;
-  const needs=!!driveMsg;
-  const st=driveBusy?"Sincronizando con tu Drive…":S.drive.linked?`Todo se guarda solo · ${S.drive.savedAt?"última copia "+ago(S.drive.savedAt):"conectado"} · ${n} lección${n===1?"":"es"} en Drive`:"Conectando con tu Drive…";
-  return `<section class="drive ${S.drive.linked&&!needs?"on":""}"><div class="dhead"><span class="dico">${DRIVE_ICO}</span><div class="grow"><b>${needs?"Drive necesita tu atención":S.drive.linked?"Guardado automático en Google Drive":"Google Drive"}</b><p>${esc(st)}</p></div>
-    ${S.drive.folderUrl&&!needs?`<a class="btn line sm" href="${esc(S.drive.folderUrl)}" target="_blank" rel="noopener">Abrir</a>`:""}</div>
-    ${needs?`<p class="derr">${esc(driveMsg)}</p><button class="btn sm wide" data-act="dconnect" ${driveBusy?"disabled":""}>Permitir y reintentar</button>`:""}</section>`;
-}
-const DRIVE_ICO='<svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 3h8l6 10h-8z" fill="#FFC23D"/><path d="M8 3 2 13l4 7 6-10z" fill="#13A26B"/><path d="M6 20h12l4-7H10z" fill="#3D7BFF"/></svg>';
 
 /* ================= TUTOR ================= */
 let tutorBusy=false,tutorErr="";
@@ -2881,7 +2868,6 @@ document.addEventListener("change",e=>{
   if(e.target&&e.target.id==="vrate"){const r=S.voice.rate;S.voice.rate=r&&typeof r==="object"?r:{};S.voice.rate[k]=+e.target.value;save();speak(SAMPLEV[S.lang])}
 });
 document.addEventListener("input",e=>{if(e.target&&e.target.id==="vrate"){const lb=document.querySelector("#vratev");if(lb)lb.textContent=Math.round(+e.target.value*100)+" %"}});
-function renderVoice(){if(typeof renderSheet==="function")renderSheet()}
 </script>
 <script>/* ================= BIBLIOTECA DE CLASES EN GOOGLE DRIVE ================= */
 function DL(){S.drive=S.drive||{linked:false,docs:{}};S.drive.lib=S.drive.lib||{};S.drive.lf=S.drive.lf||{};S.drive.sheet=S.drive.sheet||{};return S.drive}DL();
@@ -2997,11 +2983,6 @@ async function syncLibrary(){
 /* reemplaza los documentos por lección terminada por la biblioteca de clases */
 saveUnitDoc=async function(){syncLibrary()};
 backfillDocs=async function(){syncLibrary()};
-function classLink(lang,ui,cls){const d=DL().lib[lang+ui];
-  if(d&&d.url)return `<a class="${cls||"btn line sm"}" href="${esc(d.url)}" target="_blank" rel="noopener">Clase completa en Drive</a>`;
-  if(libNow===lang+ui)return `<span class="${cls||"btn line sm"}" aria-disabled="true">Preparando la clase…</span>`;
-  return "";
-}
 /* la biblioteca trabaja en segundo plano: sin enlaces en pantalla */
 </script>
 <script>/* ================= IA: asistente, práctica extra y entrenador ================= */
@@ -3250,17 +3231,6 @@ function finishOnb(go){
 }
 
 /* ---------- siguiente paso y primeros pasos ---------- */
-function anyDone(){return Object.values(S.prog||{}).some(p=>Object.values(p||{}).some(x=>x.done))}
-function checklist(){
-  const due=dueList(S.lang).length,hasCards=Object.keys(srs(S.lang)).length>0;
-  return [
-    {k:"lesson",t:"Completa tu primera lección",d:"Unos 5 a 7 minutos. Empieza por la unidad 1.",ok:anyDone(),act:"start"},
-    {k:"review",t:"Haz tu primer repaso de tarjetas",d:hasCards?"Dos minutos para fijar lo que aprendiste.":"Se activa al terminar tu primera lección.",ok:!!(S.done&&S.done.review),act:"review",off:!hasCards},
-    {k:"tutor",t:"Conversa con el tutor de IA",d:"Practica el diálogo de la unidad escribiendo como puedas.",ok:Object.values(S.tutor||{}).some(t=>t&&t.msgs&&t.msgs.some(m=>m.who==="me")),act:"tutor"},
-    {k:"asst",t:"Hazle una pregunta al asistente",d:"Por ejemplo: «¿cómo se dice buenos días?»",ok:Object.values(S.asst||{}).some(a=>Array.isArray(a)&&a.some(m=>m.who==="me")),act:"asst"},
-    {k:"script",t:"Conoce cómo se escribe y suena",d:"Letras, tonos o sonidos difíciles, con audio.",ok:!!(S.tips&&S.tips.script),act:"script"}
-  ].filter(x=>(x.k!=="tutor"&&x.k!=="asst")||(typeof aiAvailable==="function"&&aiAvailable()));
-}
 function nextStep(){
   const l=L(),p=prog(S.lang),cur=S.cur[S.lang],due=dueList(S.lang).filter(k=>findWord(S.lang,k)).length,tx=S.today.d===dayStr()?S.today.xp:0;
   const nx=l.units.findIndex((u,i)=>!p[i]?.done&&(i===0||p[i-1]?.done));
@@ -3628,17 +3598,6 @@ document.addEventListener("input",e=>{if(!e.target||e.target.id!=="wsearch")retu
 document.addEventListener("compositionend",e=>{if(e.target&&e.target.id==="wsearch"){wq=e.target.value;wRefresh()}});
 </script>
 <script>/* ================= APRENDER MEJOR: mapa de la lección, contexto, tonos y cierre ================= */
-const SECN={card:"Palabras",match:"Palabras",teach:"Gramática",check:"Gramática",scene:"Diálogo",sceneq:"Diálogo"};
-function secOf(s){if(s.retry)return "Repaso";if(s.k==="check"&&s.again)return "Práctica";const r=lesson&&LU()&&LU().read;
-  if(r&&(s.k==="teach"||s.k==="check"))return "Cómo se lee";if(r&&(s.k==="scene"||s.k==="sceneq"))return "Lectura";if(r&&(s.k==="card"||s.k==="match"))return S.lang==="zh"?"Tonos":"Letras";
-  return SECN[s.k]||(s.k==="intro"||s.k==="wrap"?null:"Práctica")}
-function secMap(){
-  const st=lesson.steps,cur=secOf(st[lesson.i]);const order=[];
-  st.forEach(s=>{const n=secOf(s);if(n&&!order.includes(n))order.push(n)});
-  if(lesson.exam||!cur)return "";
-  const ci=order.indexOf(cur);
-  return `<div class="secmap">${order.map((n,i)=>`<span class="${i<ci?"done":i===ci?"on":""}">${n}</span>`).join("")}</div>`;
-}
 function ctxFor(u,w){
   const k=w[0],low=x=>String(x).toLocaleLowerCase(S.lang==="tr"?"tr":"en");
   if(k.length<2&&S.lang!=="zh")return null;
@@ -4350,7 +4309,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v130",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v131",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -9061,13 +9020,6 @@ function focusOf(g){
   out.w=[...new Set(out.w)].sort((a,b)=>b.length-a.length);out.s=[...new Set(out.s)];
   return g._fx=out;
 }
-function markText(el,fx){
-  if(!el||(!fx.w.length&&!fx.s.length)||el.dataset.gf)return;el.dataset.gf=1;
-  let h=el.textContent,html=esc(h);
-  fx.w.forEach(w=>{const re=new RegExp("("+w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")","giu");html=html.replace(re,'<mark class="gf">$1</mark>')});
-  if(fx.s.length&&S.lang==="tr")html=html.replace(/(^|[\s>])([A-Za-zÇĞİÖŞÜçğıöşü']+)/g,(m,a,t)=>{if(m.includes("gf"))return m;const s=fx.s.find(x=>t.toLocaleLowerCase("tr").endsWith(x.toLocaleLowerCase("tr"))&&t.length>x.length+1);return s?`${a}${t.slice(0,t.length-s.length)}<mark class="gf sx">${t.slice(-s.length)}</mark>`:m});
-  el.innerHTML=html;
-}
 
 /* ---------- la escena al empezar cada parte ---------- */
 if(typeof buildLesson==="function"){const _bl=buildLesson;buildLesson=function(ui,part){
@@ -10299,55 +10251,6 @@ const L=[
 ];
 const st=(d,c,w)=>`<path d="${d}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
 
-/* Moncho (pug) con proporciones chibi: cabeza grande, cuerpo regordete, patitas cortas, ojos oscuros brillantes */
-function buildPug(sp){const c={fur:"#F3DEC0",dk:"#E5C79F",lt:"#FFF1DC",belly:"#FFF6E8",ear:"#3E3129",earL:"#57473C",muz:"#4A3B32",nose:"#1F1A17",eye:"#1F1A17",ln:"#292320",blush:"#F9A8D4",col:"#A78BFA",tag:"#FACC15"};
-  const O=`stroke="${c.ln}" stroke-width="1.5" stroke-linejoin="round"`,ey=106,ex=[88,132];
-  const tail=`<path d="M146 214c14-2 22-10 21-20c-1-8-9-10-13-5c-4 5 0 11 6 9" fill="none" stroke="${c.ln}" stroke-width="12" stroke-linecap="round"/><path d="M146 214c14-2 22-10 21-20c-1-8-9-10-13-5c-4 5 0 11 6 9" fill="none" stroke="${c.fur}" stroke-width="9" stroke-linecap="round"/>`;
-  const leg=x=>`<ellipse cx="${x}" cy="246" rx="16" ry="11.5" fill="${c.fur}" ${O}/><path d="M${x-7} 250q7 4 14 0" stroke="${c.dk}" stroke-width="2" fill="none" stroke-linecap="round"/>`;
-  const arm=s=>{const x=110-s*30;return `<path d="M${x+s*2} 176c${-s*12} 6 ${-s*16} 18 ${-s*12} 28c3 6 10 6 13 0c2-6 2-14 ${s*3}-24z" fill="${c.fur}" ${O}/>`};
-  const body=`<path d="M64 212C64 178 84 160 110 160C136 160 156 178 156 212C156 238 136 250 110 250C84 250 64 238 64 212Z" fill="${c.fur}" ${O}/><path d="M156 212C156 238 136 250 110 250C132 244 146 230 147 206C148 190 143 176 135 166C148 176 156 192 156 212Z" fill="${c.dk}" opacity=".55"/><ellipse cx="110" cy="214" rx="26" ry="27" fill="${c.belly}"/>`;
-  const ear=s=>{const X=v=>110-s*v;return `<path d="M${X(30)} 58C${X(52)} 50 ${X(70)} 56 ${X(74)} 72C${X(76)} 86 ${X(68)} 96 ${X(60)} 94C${X(54)} 92 ${X(52)} 82 ${X(46)} 76C${X(40)} 70 ${X(34)} 66 ${X(30)} 58Z" fill="${c.ear}" ${O}/><path d="M${X(44)} 62C${X(56)} 60 ${X(64)} 66 ${X(66)} 76" stroke="${c.earL}" stroke-width="3" fill="none" stroke-linecap="round" class="in"/>`};
-  const head=`<ellipse cx="110" cy="104" rx="66" ry="58" fill="${c.fur}" ${O}/><path d="M176 104A66 58 0 0 1 110 162C146 152 166 132 168 100C169 86 165 72 158 62C170 72 176 88 176 104Z" fill="${c.dk}" opacity=".5" class="sh"/><ellipse cx="80" cy="64" rx="18" ry="7" transform="rotate(-18 80 64)" fill="${c.lt}" class="hl"/>
-    <path d="M100 68q10-4 20 0" stroke="${c.dk}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
-  const muz=`<ellipse cx="110" cy="128" rx="23" ry="16" fill="${c.muz}"/><ellipse cx="104" cy="122" rx="8" ry="3" fill="#fff" opacity=".08"/>`;
-  const nose=`<ellipse cx="110" cy="120" rx="6.5" ry="4.6" fill="${c.nose}"/><ellipse cx="108" cy="118.6" rx="2.2" ry="1.2" fill="#fff" opacity=".55"/>`;
-  const eye=x=>`<ellipse cx="${x}" cy="${ey}" rx="11.5" ry="13.5" fill="${c.eye}"/><circle cx="${x-4}" cy="${ey-5.5}" r="4.6" fill="#fff"/><circle cx="${x+4.2}" cy="${ey+5.2}" r="1.9" fill="#fff"/>`;
-  const arcs=f=>ex.map(f).join("");
-  const eyes=`<g class="mz-eyes ceye"><g class="mz-eyesO"><g class="mz-eyeL">${eye(ex[0])}</g><g class="mz-eyeR">${eye(ex[1])}</g></g>
-    <path class="mz-eyesHappy" d="${arcs(x=>`M${x-10} ${ey+4}q10-13 20 0`)}" stroke="${c.eye}" stroke-width="4.4" fill="none" stroke-linecap="round" opacity="0"/>
-    <path class="mz-eyesShut" d="${arcs(x=>`M${x-10} ${ey}q10 8 20 0`)}" stroke="${c.eye}" stroke-width="4" fill="none" stroke-linecap="round" opacity="0"/>
-    <g class="mz-eyesX" opacity="0" stroke="${c.eye}" stroke-width="4" stroke-linecap="round"><path d="${arcs(x=>`M${x-6} ${ey-6}l12 12M${x+6} ${ey-6}l-12 12`)}"/></g></g>`;
-  const brows=`<g class="mz-brows" stroke="${c.dk}" stroke-width="3" stroke-linecap="round" fill="none" opacity=".0"><path class="mz-browL" d="M82 86l12-2"/><path class="mz-browR" d="M138 86l-12-2"/></g>`;
-  const my=129,W="#FFF1DE",MD="#5A1F2B",TG="#FF8FA0";
-  const mouth=`<path class="mz-m-smile" d="M102 ${my}q4 4.6 8 0q4 4.6 8 0" fill="none" stroke="${W}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-    <g class="mz-m-open" opacity="0"><path d="M103 ${my-1}q7 11 14 0z" fill="${MD}"/><path d="M106 ${my+4}q4 3 8 0" fill="${TG}"/></g>
-    <g class="mz-m-big" opacity="0"><path d="M100 ${my-2}q10 17 20 0z" fill="${MD}"/><path d="M104 ${my+6}q6 5 12 0" fill="${TG}"/></g>
-    <path class="mz-m-sad" d="M103 ${my+5}q7-6 14 0" fill="none" stroke="${W}" stroke-width="2.4" stroke-linecap="round" opacity="0"/>
-    <ellipse class="mz-m-o" cx="110" cy="${my+2}" rx="3.6" ry="4.6" fill="${MD}" opacity="0"/>
-    <path class="mz-m-flat" d="M104 ${my+2}h12" stroke="${W}" stroke-width="2.4" stroke-linecap="round" opacity="0"/>`;
-  const collar=`<path d="M80 158Q110 174 140 158" stroke="${c.col}" stroke-width="8.5" fill="none" stroke-linecap="round"/><path d="M80 158Q110 174 140 158" stroke="${c.ln}" stroke-width="1.2" fill="none" opacity=".35"/><g class="mz-bell"><circle cx="110" cy="171" r="6.4" fill="${c.tag}" stroke="${c.ln}" stroke-width="1.5"/><path d="M107.6 171h4.8" stroke="${c.ln}" stroke-width="1.3" stroke-linecap="round"/></g>`;
-  return `<svg class="mz" viewBox="0 0 220 280" aria-hidden="true" overflow="visible">
-  <ellipse class="mz-shadow" cx="110" cy="262" rx="52" ry="8" fill="rgba(40,20,0,.12)"/>
-  <g class="mz-all">
-   <g class="mz-t1">${tail}<g class="mz-t2"><g class="mz-t3"></g></g></g>
-   <g class="mz-legL">${leg(88)}</g><g class="mz-legR">${leg(132)}</g>
-   <g class="mz-body">${body}</g>
-   <g class="mz-armL">${arm(1)}</g>
-   <g class="mz-collar">${collar}</g>
-   <g class="mz-head">
-     <g class="mz-earL">${ear(1)}</g><g class="mz-earR">${ear(-1)}</g>
-     ${head}${muz}
-     <g class="mz-blush" fill="${c.blush}" opacity=".55"><ellipse cx="72" cy="126" rx="10" ry="6"/><ellipse cx="148" cy="126" rx="10" ry="6"/></g>
-     ${brows}${eyes}${nose}
-     <g class="mz-mouth">${mouth}</g>
-     <g class="mz-whisk"></g>
-     <path class="mz-sweat" d="M166 64c3 4.6 5 7.6 5 10.2a5 5 0 0 1-10 0c0-2.6 2-5.6 5-10.2z" fill="#8FD2F7" opacity="0"/>
-     <g class="mz-anger" opacity="0" stroke="#E5483D" stroke-width="3" stroke-linecap="round"><path d="M152 52q4 4 0 8M160 50q-4 4 0 8"/></g>
-   </g>
-   <g class="mz-armR">${arm(-1)}</g>
-  </g>
-  <g class="mz-fx"></g>
-  </svg>`}
 function build(sp){
   const c=sp.col,k=sp.k,owl=k==="buho",cam=k==="camello",pan=k==="panda",cat=k==="gato",bear=k==="oso",bun=k==="conejo",pug=k==="pug";
   const H=cam?{rx:52,ry:48,cy:94}:{rx:62,ry:54,cy:100};
@@ -11748,10 +11651,6 @@ function tasks(l){const t=today(),du=doneUnits(l),U=HARF[l].units,ui=curUnit(l),
   T.push({k:"game",ic:"game",col:"var(--pink)",t:g[1],s:"Con las palabras que ya viste · 3 min",done:S.g48day&&S.g48day[l]===t,xp:10,g:g[0]});
   return T}
 window.H48T=tasks;
-function langCards(){const L=Object.keys(HARF);return `<div class="m48-sec"><h3>Tus ${L.length} idiomas</h3></div><div class="m48-langs">${L.map(l=>{const p=prog(l),A1=STATIC[l],A2=(SYL&&SYL.A2?SYL.A2.length:8),tot=A1+A2;
-   let d=0;for(const i in p)if(p[i]&&p[i].done)d++;const words=Object.keys(srs(l)).filter(k=>!/^[sgd]:/.test(k)).length;const lv=typeof lvlNow==="function"?lvlNow(l):"A1";const pct=Math.min(100,Math.round(d/tot*100));
-   return `<button class="m48-lang ${l===S.lang?"on":""}" ${l===S.lang?"":`data-lang="${l}"`}><span class="m48-lf">${typeof STAMP==="function"?STAMP((typeof GL!=="undefined"&&GL[l])||l,{sc:l,c:LCOL[l]}):""}</span>
-    <span class="m48-li"><b>${esc(HARF[l].name)}</b><small>${lv} · ${d} de ${tot} unidades · ${words} palabras</small><i class="m48-bar"><i style="width:${pct}%;background:${LCOL[l]}"></i></i></span><em>${pct}%</em></button>`}).join("")}</div>`}
 function homeHTML(old){const l=S.lang,T=tasks(l),ui=curUnit(l),u=HARF[l].units[ui];
   const nDone=T.filter(x=>x.done).length,cur=T.findIndex(x=>!x.done),allDone=cur<0,gift=S.gift48&&S.gift48[l]===today();
   const lib=libItems(l).length;const lv=lvl();
