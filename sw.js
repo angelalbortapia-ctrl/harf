@@ -1,6 +1,6 @@
 /* Harf: funciona sin internet. index.html se pide primero a la red (para recibir cambios); lo demás sale de la caché. */
-const V="v108-9b2d945683",CORE="harf-core-"+V,ASSETS="harf-assets",META="harf-meta";
-const CORE_FILES=["./","index.html","manifest.webmanifest","icons/icon-192.png","icons/apple-touch-icon.png","audio/sfx.json","audio/mz.json","fonts/dmserif.woff2","stories/covers.json","content/ar.js"];
+const V="v109-b9887a0806",CORE="harf-core-"+V,ASSETS="harf-assets",META="harf-meta";
+const CORE_FILES=["./","index.html","manifest.webmanifest","icons/icon-192.png","icons/apple-touch-icon.png","audio/sfx.json","audio/mz.json","fonts/dmserif.woff2","stories/covers.json","content/ar.js","content/tr.js"];
 self.addEventListener("install",e=>{e.waitUntil((async()=>{
   const c=await caches.open(CORE);await Promise.all(CORE_FILES.map(u=>c.add(new Request(u,{cache:"reload"})).catch(()=>{})));
   /* archivos que cambiaron desde la versión anterior: se sacan de la caché para que se bajen nuevos */
