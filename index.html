@@ -2841,7 +2841,7 @@ speak=function(text,slow,queue){
     /* sin lookbehind: Safari anterior a iOS 16.4 no lo entiende y tumbaría todo este archivo */
     const parts=clean.length>160?(clean.match(/[^.!?。！？؟]+[.!?。！？؟]*\s*/g)||[clean]).map(x=>x.trim()).filter(Boolean):[clean];
     const go=()=>parts.forEach(t=>{
-      const u=new SpeechSynthesisUtterance(t);u.lang=code;if(v)u.voice=v;
+      const u=new SpeechSynthesisUtterance(t);u.lang=code;if(v)u.voice=v;else if(allVoices().length)return;
       const base=nat?.95:.85;u.rate=(slow?base*.68:base)*RATE();u.pitch=1;
       speechSynthesis.speak(u);
     });
@@ -4347,7 +4347,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v107",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v108",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -15843,6 +15843,36 @@ Mz2.__v97=1;window.HarfMascot=Mz2;
 if(typeof speak==="function"){const _s=speak;speak=function(text){const r=_s.apply(this,arguments);
   try{const h=document.getElementById("v89mz"),m=h&&h.__mz;if(m&&!m.dead&&h.isConnected&&m.state!=="thinking"){const n=String(text||"").length;m.talkFor(Math.max(900,Math.min(4000,n*90)))}}catch(e){}return r}}
 })();
+</script>
+<script>/* v101 · voz del celular: cuando una frase no trae audio grabado, se usa la mejor voz instalada para ese idioma
+   (Premium o Mejorada en iPhone, Natural en Edge, Google en Android). Nunca una voz de juguete, ni Eloquence
+   (Eddy, Flo, Reed…, suenan robóticas), ni cantonés para chino mandarín. */
+(function(){try{
+  if(typeof scoreVoice!=="function")return;
+  const NOVEL=/\b(albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|fred|junior|kathy|ralph|deranged|hysterical|princess)\b/i;
+  const ELOQ=/^(eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley)\b/i;
+  scoreVoice=function(v,code){
+    const n=v.name||"",u=String(v.voiceURI||""),both=u+" "+n,lg=(v.lang||"").replace("_","-").toLowerCase(),k=code.slice(0,2);let s=0;
+    if(lg===code.toLowerCase())s+=6;
+    if(k==="zh"){if(/hk|yue|mo$/.test(lg)||/cantonese|cantonés|粵|粤|sin-ji|sinji/i.test(n))s-=60;else if(/tw/.test(lg))s-=3;else s+=4}
+    if(k==="en"&&/en-us/.test(lg))s+=2;
+    if(/premium/i.test(both))s+=34;else if(/enhanced|mejorad|optimiz|améliorée|amelioree/i.test(both))s+=26;
+    if(/siri/i.test(both))s+=28;
+    if(/natural|neural|wavenet|studio|journey|chirp/i.test(n))s+=30;
+    if(/online/i.test(n))s+=8;
+    if(/network/i.test(both))s+=10;
+    if(/google/i.test(n))s+=12;
+    if(v.localService===false)s+=4;
+    if(typeof PREF==="object"&&PREF[k]&&PREF[k].test(n))s+=3;
+    if(/com\.apple\.eloquence/i.test(u)||ELOQ.test(n))s-=40;
+    if(/speech\.synthesis\.voice|novelty/i.test(u)||NOVEL.test(n))s-=80;
+    if(/espeak|e-speak|robot/i.test(both))s-=25;
+    if(v.default)s+=1;
+    return s;
+  };
+  /* si la persona eligió antes una voz que ahora sabemos que es de juguete o Eloquence, se vuelve a la automática */
+  try{if(S.voice)for(const k of Object.keys(S.voice)){if(k==="rate")continue;const id=String(S.voice[k]||"");if(/eloquence|speech\.synthesis\.voice|novelty/i.test(id)){delete S.voice[k];if(typeof save==="function")save()}}}catch(_){}
+}catch(e){}})();
 </script>
 <script>/* arranque: valida el estado guardado contra los datos ya cargados y pinta una sola vez */
 try{sanitizeState()}catch(e){}
