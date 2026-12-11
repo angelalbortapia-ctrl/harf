@@ -4297,7 +4297,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v143",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v144",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -16503,6 +16503,24 @@ html.th-brut body .gm .gm-back svg{fill:var(--acc,#2457D6)!important;opacity:.9!
   new MutationObserver(()=>{document.querySelectorAll("[data-v80n]:not([data-v142])").forEach(el=>{el.dataset.v142=1;const fin=el.textContent;
     if(!/[1-9]/.test(fin))return;setTimeout(()=>{if(document.body.contains(el)&&el.textContent!==fin&&!/[1-9]/.test(el.textContent))el.textContent=fin},1600)})})
   .observe(document.body,{childList:true,subtree:true});})();
+</script>
+<style>
+/* v143 · tipografía de apoyo y detalles del lector y el mapa */
+html body{--fb:"Nunito",var(--f)}
+#view:has(.rdtop){padding-top:6px!important}
+#view .rdnav .btn:disabled{opacity:.42;box-shadow:none!important;filter:saturate(.6)}
+.gm-tile em[data-v143z]{display:none!important}
+
+</style>
+<script>/* v143 · centra el mapa en pantallas anchas y oculta «Récord 0» */
+(function(){
+  function center(){document.querySelectorAll(".m54-ov .m54, .m54-inl .m54").forEach(box=>{const inn=box.querySelector(".m54-in");if(!inn)return;
+    const m=/scale\(([\d.]+)\)/.exec(inn.style.transform||"");if(!m)return;const sc=+m[1],w=inn.offsetWidth*sc,W=box.clientWidth;
+    const ml=W-w>2?Math.round((W-w)/2):0;if(inn.dataset.v143!==String(ml)){inn.dataset.v143=ml;inn.style.marginLeft=ml+"px";inn.style.marginRight="0"}})}
+  function rec(){document.querySelectorAll(".gm-tile em:not([data-v143c])").forEach(e=>{e.dataset.v143c=1;if(/^\s*Récord\s+0\s*$/.test(e.textContent))e.dataset.v143z=1})}
+  let t=0;new MutationObserver(()=>{if(t)return;t=requestAnimationFrame(()=>{t=0;rec();center()});setTimeout(()=>{rec();center()},120)}).observe(document.body,{childList:true,subtree:true});
+  addEventListener("resize",()=>setTimeout(center,200));
+})();
 </script>
 <script>/* arranque: valida el estado guardado contra los datos ya cargados y pinta una sola vez */
 try{sanitizeState()}catch(e){}
