@@ -4243,7 +4243,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v169",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v170",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -15108,7 +15108,8 @@ Words from this unit you can use: ${vv}.
 
 How to talk:
 - Sound like a real person chatting by text: warm, relaxed, a little playful. Never robotic, never like a textbook.
-- First react briefly to what the student just said (agree, comment, joke), then ask ONE new question about their own life or opinion, related to the topic.
+- First react briefly to what the student just said (agree, comment, joke), then ALWAYS end "reply" with ONE new question about their own life or opinion, related to the topic. Every "reply" ends with a question mark, so the student always has something to answer.
+- Keep the chat moving: each new question opens something new (name, where they live, family, likes, plans...). Do not praise or state things about the student that they did not say.
 - Never repeat a question that was already asked. Never greet again after the first message. Do not translate yourself inside "reply".
 - Language level ${lv}: ${LVL_HOW[lv]}.
 - If the student writes in Spanish or mixes languages, keep answering in ${LN} and show them how to say it in "better".
@@ -15118,7 +15119,7 @@ Output, as one JSON object:
 - "es": natural Mexican Spanish translation of "reply".
 - "better": if the student's last typed message has a real mistake (grammar, wrong word, word order, wrong suffix, or it was in Spanish), the corrected message in ${LN}; otherwise "". Ignore capital letters, punctuation and missing accent marks.
 - "fix": when "better" is not empty, ONE friendly sentence in Mexican Spanish (max 20 words) talking to the student ("tú"), saying what changes and why. Otherwise "".
-- "opts": 3 short things the student could answer next, in ${LN}, first person, true to what the student has said about themself${nk?` (name: ${nk})`:""}. Make them different: one very easy, one a bit richer, one that asks something back.
+- "opts": 3 short things the student could answer next, in ${LN}, first person, true to what the student has said about themself${nk?` (name: ${nk})`:""}. All 3 must answer your new question. Make them different: one very easy, one a bit richer with one more detail, and one that answers briefly and then asks you the same back (like "And you?"). Never repeat something the student already said and never copy your own question.
 - "opts_es": the Mexican Spanish translations of "opts".`;
 }
 function convPrompt(t){
@@ -15253,6 +15254,7 @@ function chatView(){
   const msgs=t.msgs.map(m=>m.who==="me"
     ?`<div class="v89-row me"><div class="v89-b me">${TL(m.text,!m.pick&&/[ñ¿¡]|\b(que|como|hola|yo|tengo|quiero|gracias)\b/i.test(m.text)?"es":l)}</div></div>${m.better?`<div class="v89-fix"><b>Mejor así:</b> ${TL(m.better)} ${sp(m.better)}${m.fix?`<small>${E(m.fix)}</small>`:""}</div>`:""}`
     :`<div class="v89-row"><span class="v89-av ${m.p?"pp":""}">${face(m.p)}</span><div class="v89-b"><div class="v89-n">${E(m.p||NAME())}</div>${TL(m.reply)} ${sp(m.reply)}${m.es?`<em>${E(m.es)}</em>`:""}</div></div>`).join("");
+  {const lm=t.msgs[t.msgs.length-1];if(lm&&lm.who==="me"&&!A.busy&&!tErr&&brain())setTimeout(()=>{const t2=st();const l2=t2&&t2.msgs[t2.msgs.length-1];if(t2===t&&l2===lm&&!A.busy&&!tErr&&tab==="tutor")turn()},0)}
   const lastT=[...t.msgs].reverse().find(m=>m.who==="t");const lastIsT=t.msgs.length&&t.msgs[t.msgs.length-1].who==="t";
   const opts=lastT&&lastIsT&&!A.busy&&lastT.ideas&&lastT.ideas.length?`<p class="v89-ask">Elige tu respuesta:</p><div class="v89-opts">${lastT.ideas.map((x,k)=>`<button class="v89-op" data-v89="idea" data-k="${k}">${TL(x.t)}${x.es?`<small>${E(x.es)}</small>`:""}</button>`).join("")}</div>`:"";
   return chips+`${u.d&&u.d.set?`<p class="v89-set">${E(u.d.set)}</p>`:""}${who}
