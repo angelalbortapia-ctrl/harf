@@ -4347,7 +4347,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v112",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v113",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -15883,6 +15883,11 @@ if(typeof speak==="function"){const _s=speak;speak=function(text){const r=_s.app
 .gxc-i{font-size:15px;line-height:1.45;color:var(--ink2,#5b6070);margin:2px 0 6px}
 .gxc-b{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;min-height:48px;padding:0 14px;border:0;background:transparent;font:inherit;font-size:16px;color:var(--ink,#1C2033);cursor:pointer;text-align:left}
 .gxc-b svg{color:var(--ink3,#8a8f9c)}
+.dcard .dc-b{flex-wrap:wrap}
+.gxhz{margin:10px 0 2px}
+.gxhz-r{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.gxhz-c{border-radius:14px;background:var(--tint,#FAF6EF);box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.gxhz-m{text-align:center;font-size:14px;color:var(--ink2,#5b6070);margin:8px 0 0}
 </style>
 <script id="gx-extras">/* ===== gh-extras (v108) · recursos abiertos de GitHub
    1) Diccionario al tocar: suma el vocabulario de todas las unidades del curso (francés incluido, que no tenía diccionario),
@@ -16048,7 +16053,22 @@ function fixSrc(card){try{const p=card.querySelector(".dc-src");if(!p||p.dataset
   const r=window.H38&&H38.lookup?H38.lookup(l,card.dataset.w||""):null;const c=r&&r.ents&&r.ents[0]&&r.ents[0][6];
   p.textContent=!r?"":(c?"Significado: Harf":"Diccionario: Wiktionary (CC BY-SA)")+" · frecuencia: OpenSubtitles vía FrequencyWords (CC BY-SA 4.0)";
   if(!r&&l==="fr"){const n=card.querySelector(".dc-none");if(n)n.textContent="Esta palabra todavía no está en tus unidades de francés."}}catch(_){}}
-try{new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.nodeType===1&&n.classList&&n.classList.contains("dcard"))fixSrc(n)}).observe(document.body||document.documentElement,{childList:true})}catch(_){}
+/* chino: «Ver trazos» y «Practicar» también en la tarjeta del diccionario */
+function hzCard(card){try{if(typeof S==="undefined"||S.lang!=="zh"||typeof HanziWriter==="undefined")return;const w=card.dataset.w||"";
+  const cs=Array.from(w).filter(c=>/[\u3400-\u9fff]/.test(c));if(!cs.length||cs.length>4)return;const b=card.querySelector(".dc-b");if(!b||card.querySelector("[data-gxhz]"))return;
+  b.insertAdjacentHTML("beforeend",`<button class="btn sec" data-gxhz="anim">Ver trazos</button><button class="btn sec" data-gxhz="quiz">Practicar</button>`);
+  b.insertAdjacentHTML("afterend",`<div class="gxhz" hidden></div>`)}catch(_){}}
+function hzPlay(card,mode){const box=card.querySelector(".gxhz");if(!box)return;const cs=Array.from(card.dataset.w||"").filter(c=>/[\u3400-\u9fff]/.test(c));
+  box.hidden=false;const size=Math.max(70,Math.min(120,Math.floor(((box.clientWidth||300)-12*cs.length)/cs.length)));
+  box.innerHTML=`<div class="gxhz-r">${cs.map((c,i)=>`<div class="gxhz-c" style="width:${size}px;height:${size}px"></div>`).join("")}</div><p class="gxhz-m">${mode==="quiz"?"Dibuja cada trazo con el dedo, en orden.":"Así se escribe, trazo por trazo."}</p>`;
+  GX.hzEnsure(card.dataset.w).then(D=>{if(!D||!box.isConnected)return;const els=box.querySelectorAll(".gxhz-c");
+    const run=i=>{if(i>=cs.length){if(mode==="quiz"){const m=box.querySelector(".gxhz-m");if(m)m.textContent="¡Muy bien! Lo escribiste completo.";try{sfx("combo")}catch(_){}}return}
+      if(!D[cs[i]]||!els[i])return run(i+1);
+      const wr=HanziWriter.create(els[i],cs[i],{width:size,height:size,padding:5,showOutline:true,strokeAnimationSpeed:1.1,delayBetweenStrokes:180,strokeColor:"#1D1A17",radicalColor:"#C4322E",outlineColor:"#E7DED2",drawingColor:"#2F6CC4",highlightColor:"#22A06B",charDataLoader:(c,ok)=>ok(D[c]),showCharacter:mode!=="quiz"});
+      if(mode==="quiz")wr.quiz({onComplete:()=>{try{sfx("ok")}catch(_){}run(i+1)},onMistake:()=>{try{sfx("undo")}catch(_){}}});else wr.animateCharacter({onComplete:()=>setTimeout(()=>run(i+1),250)})};
+    run(0)})}
+document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("[data-gxhz]");if(!b)return;e.preventDefault();e.stopPropagation();const c=b.closest(".dcard");if(c)hzPlay(c,b.dataset.gxhz)},true);
+try{new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.nodeType===1&&n.classList&&n.classList.contains("dcard")){fixSrc(n);hzCard(n)}}).observe(document.body||document.documentElement,{childList:true})}catch(_){}
 
 /* ---------- trazos chinos de todo el curso ---------- */
 const HX={idx:null,packs:{},last:""};
