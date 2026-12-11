@@ -4133,7 +4133,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
 {const _hv=hasVoice;hasVoice=function(code){const l=String(code||"").slice(0,2);if(AUD.idx[l]&&Object.keys(AUD.idx[l]).length)return true;return _hv(code)};}
 /* Ajustes: explicar qué voz suena dónde */
 {const _vs=voiceSection;voiceSection=function(){const l=S.lang,n=AUD.idx[l]?Object.keys(AUD.idx[l]).length:0;
-  const top=n?`<p class="sgh">Voz grabada</p><div class="sbox"><div class="field"><div class="qual good">Incluida: ${n} audios de ${esc(L().name.toLowerCase())}</div></div><div class="field"><p class="muted" style="margin:0;font-size:14px;line-height:1.45">Las palabras, frases y diálogos del curso suenan con la misma voz en cualquier celular, sin instalar nada. La voz del dispositivo de abajo solo se usa en las unidades A2 en adelante y en el tutor.</p></div><div class="field"><p class="muted" style="margin:0;font-size:12px">Voces: Supertonic (Supertone) y MeloTTS (MyShell), licencia MIT. Íconos: Lucide (ISC). Repaso: ts-fsrs (MIT). Confeti: canvas-confetti (ISC). Sonidos de interfaz: websfx (MIT). Letra árabe de respaldo: Vazirmatn (OFL). Tipografías: Plus Jakarta Sans e Inter (OFL). Trazos: Hanzi Writer (MIT) con datos de Make Me a Hanzi (Arphic Public License). Cuentos: African Storybook y Global Storybooks (CC BY y CC BY-NC), con los créditos de cada uno al final del cuento. Lista HSK: complete-hsk-vocabulary (MIT). Pinyin de los cuentos: pinyin-pro (MIT). Voz de las palabras en chino: audio-cmn (grabaciones de Chen Wang y Yue Tan, CC BY-SA). Dibujos: Fluent Emoji (Microsoft, MIT) y banderas de Twemoji (CC BY 4.0). Efectos de sonido: Kenney (CC0). Voces de diálogos en chino: Kokoro (Apache 2.0). Animación: GSAP, anime.js (MIT) y auto-animate (MIT). Maullidos: grabaciones de dominio público (ESC-50 / Freesound). Ladridos, maullido y gruñido de los compañeros: Blip (Apache-2.0).</p></div></div>`:"";
+  const top=n?`<p class="sgh">Voz grabada</p><div class="sbox"><div class="field"><div class="qual good">Incluida: ${n} audios de ${esc(L().name.toLowerCase())}</div></div><div class="field"><p class="muted" style="margin:0;font-size:14px;line-height:1.45">Las palabras, frases y diálogos del curso suenan con la misma voz en cualquier celular, sin instalar nada. Si una frase todavía no tiene audio grabado, suena la voz del dispositivo de abajo. La mascota del tutor habla con una voz natural en la nube cuando hay internet.</p></div><div class="field"><p class="muted" style="margin:0;font-size:12px">Voces: Supertonic 3 (Supertone; código MIT, modelo OpenRAIL-M), Kokoro (Apache 2.0) y MeloTTS (MyShell, MIT); voz del tutor: Google Gemini. Íconos: Lucide (ISC). Repaso: ts-fsrs (MIT). Confeti: canvas-confetti (ISC). Sonidos de interfaz: websfx (MIT). Letra árabe de respaldo: Vazirmatn (OFL). Tipografías: Plus Jakarta Sans e Inter (OFL). Trazos: Hanzi Writer (MIT) con datos de Make Me a Hanzi (Arphic Public License). Cuentos: African Storybook y Global Storybooks (CC BY y CC BY-NC), con los créditos de cada uno al final del cuento. Lista HSK: complete-hsk-vocabulary (MIT). Pinyin de los cuentos: pinyin-pro (MIT). Voz de las palabras en chino: audio-cmn (grabaciones de Chen Wang y Yue Tan, CC BY-SA). Dibujos: Fluent Emoji (Microsoft, MIT) y banderas de Twemoji (CC BY 4.0). Efectos de sonido: Kenney (CC0). Voces de diálogos en chino: Kokoro (Apache 2.0). Animación: GSAP, anime.js (MIT) y auto-animate (MIT). Maullidos: grabaciones de dominio público (ESC-50 / Freesound). Ladridos, maullido y gruñido de los compañeros: Blip (Apache-2.0).</p></div></div>`:"";
   let h=_vs.apply(this,arguments);if(n)h=h.replace('>Voz de ','>Voz del dispositivo · ').replace('Sin voz para este idioma en tu dispositivo','Tu dispositivo no tiene voz de este idioma (solo afecta A2+ y tutor)');return top+h}}
 </script>
 <div class="asst" id="asst" hidden></div>
@@ -4309,7 +4309,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v133",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v134",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -15929,8 +15929,10 @@ const CR=[
 ["Escritura china","Hanzi Writer","MIT"],
 ["Escritura china","Make Me a Hanzi y hanzi-writer-data (trazos de los 1,187 caracteres del curso)","Arphic Public License"],
 ["Cuentos","African Storybook y Global Storybooks (créditos al final de cada cuento)","CC BY y CC BY-NC"],
-["Voces","Supertonic (Supertone) y MeloTTS (MyShell)","MIT"],
-["Voces","Kokoro (diálogos en chino)","Apache 2.0"],
+["Voces","Supertonic 3 (Supertone)","Código MIT, modelo OpenRAIL-M"],
+["Voces","MeloTTS (MyShell)","MIT"],
+["Voces","Kokoro (inglés del curso y diálogos en chino)","Apache 2.0"],
+["Voces","Voz de la mascota del tutor: Google Gemini (en la nube)","Términos de Google"],
 ["Voces","audio-cmn, grabaciones de Chen Wang y Yue Tan (palabras en chino)","CC BY-SA"],
 ["Tutor","WebLLM (MLC)","Apache 2.0"],
 ["Tutor","Qwen2.5 (Alibaba)","Apache 2.0"],
@@ -16371,6 +16373,32 @@ body:has(.gm) #v90up::after{content:none}
 
 </style>
 <script>/* v132 · sopa suave (sin js) */
+</script>
+<script>/* v119 · audio grabado para el contenido nuevo (A2 a C2): voces neuronales libres generadas una vez.
+   El índice de cada idioma (audio/<idioma>-n.json) se baja aparte al elegir idioma, así no pesa en el arranque;
+   los paquetes audio/<idioma>-n<unidad>.json se bajan al abrir la unidad. */
+(function(){try{
+  if(typeof AUD!=="object"||typeof audBundle!=="function"||typeof audPreload!=="function")return;
+  const got={},bund={};
+  function loadIdx(l){
+    if(!l||typeof fetch!=="function")return Promise.resolve();
+    if(got[l])return got[l];
+    got[l]=fetch(`audio/${l}-n.json`).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;
+      const m=AUD.idx[l]||(AUD.idx[l]={}),b=bund[l]||(bund[l]=new Set());
+      for(const t in j){const v=j[t];if(!Array.isArray(v))continue;if(!m[t])m[t]=v;b.add(String(v[0]))}
+    }).catch(()=>{setTimeout(()=>{delete got[l]},30000)});
+    return got[l]}
+  const _ab=audBundle;
+  audBundle=function(l,b){b=String(b);if(b[0]!=="n")return _ab.apply(this,arguments);
+    const k=l+"-"+b;if(AUD.cache[k])return Promise.resolve(AUD.cache[k]);
+    if(!AUD.loading[k])AUD.loading[k]=fetch(`audio/${k}.json`).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>(AUD.cache[k]=j)).catch(()=>{delete AUD.loading[k];return null});
+    return AUD.loading[k]};
+  const _ap=audPreload;
+  audPreload=function(l,u){let r;try{r=_ap.apply(this,arguments)}catch(e){}
+    loadIdx(l).then(()=>{if(u!=null&&bund[l]&&bund[l].has("n"+u))audBundle(l,"n"+u)});return r};
+  try{if(typeof S==="object"&&S&&S.lang)loadIdx(S.lang)}catch(e){}
+  window.H119={loadIdx,bund};
+}catch(e){}})();
 </script>
 <script>/* arranque: valida el estado guardado contra los datos ya cargados y pinta una sola vez */
 try{sanitizeState()}catch(e){}
