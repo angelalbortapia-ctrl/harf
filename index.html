@@ -4297,7 +4297,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v144",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v145",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -16520,6 +16520,27 @@ html body{--fb:"Nunito",var(--f)}
   function rec(){document.querySelectorAll(".gm-tile em:not([data-v143c])").forEach(e=>{e.dataset.v143c=1;if(/^\s*Récord\s+0\s*$/.test(e.textContent))e.dataset.v143z=1})}
   let t=0;new MutationObserver(()=>{if(t)return;t=requestAnimationFrame(()=>{t=0;rec();center()});setTimeout(()=>{rec();center()},120)}).observe(document.body,{childList:true,subtree:true});
   addEventListener("resize",()=>setTimeout(center,200));
+})();
+</script>
+<style>
+/* v145 · ajustes con renglones limpios y pestañas del tutor parejas */
+html.th-brut body #sheet .sbox .toggle{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:4px 2px!important;margin:0!important}
+html.th-brut body #sheet .sbox .toggle+.toggle,html.th-brut body #sheet .sbox .field+.toggle,html.th-brut body #sheet .sbox .toggle+.field{border-top:1px solid rgba(28,32,51,.08)!important}
+html.th-brut body .v89-seg{display:grid!important;grid-template-columns:repeat(3,1fr);gap:4px}
+html.th-brut body .v89-seg button{width:100%!important;min-width:0!important;text-align:center!important;justify-content:center!important;margin:0!important}
+html.th-brut body .v89-hero{margin-top:10px}
+#sheet .s55-n[data-v145]{display:none!important}
+.gm-ok.v145-zero{color:var(--ink2,#4B5167)!important;font-weight:600!important}
+
+</style>
+<script>/* v145 · nota de mapa fuera de ajustes y mensaje justo cuando se acaba el tiempo sin respuestas */
+(function(){
+  function run(){
+    document.querySelectorAll("#sheet .s55-n:not([data-v145])").forEach(p=>{if(/^Mapa: Kenney/.test(p.textContent.trim()))p.dataset.v145=1});
+    const ok=document.querySelector(".gm-res .gm-ok:not(.v145-zero)"),big=document.querySelector(".gm-res .gm-big");
+    if(ok&&big&&/^0\b/.test(big.textContent.trim())&&/Sin errores/.test(ok.textContent)){ok.classList.add("v145-zero");ok.textContent="Se acabó el tiempo. ¡Va otra, que ya sabes más de lo que crees!"}
+  }
+  let t=0;new MutationObserver(()=>{if(t)return;t=setTimeout(()=>{t=0;run()},60)}).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
 <script>/* arranque: valida el estado guardado contra los datos ya cargados y pinta una sola vez */
