@@ -4297,7 +4297,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v139",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v140",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -16464,6 +16464,24 @@ html.th-brut body .gm-res>b.v139-rec{display:inline-block;background:linear-grad
       const u=t.replace(/^1 palabras atrapadas/,"1 palabra atrapada").replace(/^1 respuestas correctas/,"1 respuesta correcta");if(u!==t)s.textContent=u});
     const b=r.querySelector(":scope>b");if(b&&/récord/i.test(b.textContent))b.classList.add("v139-rec")})
   .observe(document.body,{childList:true,subtree:true});})();
+</script>
+<style>
+/* v140 · cuento a pantalla completa y mapa sin desplazamiento de lado */
+#view:has(.rdtop) :is(h1,.m48-map,.seg){display:none!important}
+#view:has(.rdtop) .rdtop{margin-top:0}
+#view .rdnav{position:sticky;bottom:calc(88px + env(safe-area-inset-bottom));z-index:4;margin:14px -6px 6px;padding:10px 6px 4px;background:linear-gradient(rgba(247,245,240,0),var(--page,#F7F5F0) 30%)}
+#view .rdnav .btn{box-shadow:0 1px 2px rgba(28,32,51,.06),0 6px 16px rgba(28,32,51,.08)}
+#view .rddots{margin:6px 0 10px}
+.m54{overflow-x:hidden!important;overscroll-behavior:contain}
+
+</style>
+<script>/* v140 · biblioteca: al cambiar de sección vuelve arriba */
+(function(){if(window.__v140)return;window.__v140=1;
+  document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#view .seg button");if(!b)return;
+    setTimeout(()=>{try{const se=document.scrollingElement;if(se&&se.scrollTop>0)se.scrollTo({top:0,behavior:"smooth"});const v=document.getElementById("view");if(v&&v.scrollTop>0)v.scrollTo({top:0,behavior:"smooth"})}catch(err){}},30)},true);
+  document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-story]");if(!b)return;
+    setTimeout(()=>{try{document.scrollingElement.scrollTo({top:0});const v=document.getElementById("view");if(v)v.scrollTop=0}catch(err){}},60)},true);
+})();
 </script>
 <script>/* arranque: valida el estado guardado contra los datos ya cargados y pinta una sola vez */
 try{sanitizeState()}catch(e){}
