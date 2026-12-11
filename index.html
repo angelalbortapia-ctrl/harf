@@ -4347,7 +4347,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v118",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v119",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -16269,6 +16269,50 @@ html.th-brut body .btn.sec[disabled],html.th-brut body .btn.soft[disabled]{opaci
   SS.cancel=function(){V.seq++;V.q=[];pend=[];clearTimeout(pT);pT=0;V.playing=false;try{if(V.el&&!V.el.paused)V.el.pause()}catch(_){}return oCancel()};
   window.H118={V,getAudio,want};
 }catch(e){}})();
+</script>
+<style>
+/* salir · salir de la lección con la mascota, tarjeta de palabra con aire, contador de errores solo si hay */
+.wcard{padding-bottom:26px!important}
+.lh .err.v117-z{visibility:hidden}
+.v117-q{display:flex;align-items:center;gap:12px;margin:2px 0 14px;padding:10px 14px 10px 6px;background:linear-gradient(135deg,#FFF6E5,#FFFDF8);border-radius:18px}
+.v117-q .v117-mz{width:86px;height:100px;flex:none;position:relative}
+.v117-q .v117-mz .mzbub{display:none!important}
+.v117-q .v117-mz .mzwrap{position:absolute;inset:0}
+.v117-q .v117-mz svg.mz{width:100%;height:100%}
+.v117-q p{margin:0;font-size:15px;line-height:1.35;color:var(--ink,#1F2937)}
+.v117-q p b{display:block;font:800 17px/1.25 var(--fh,inherit);margin-bottom:3px}
+.v117-bar{height:8px;border-radius:99px;background:#F0E6D2;margin-top:8px;overflow:hidden}
+.v117-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#F5B300,#F08C00)}
+
+</style>
+<script>/* salir · salir de la lección con la mascota */
+(function(){
+if(window.__v117)return;window.__v117=1;
+let qm=null;
+function quit(){
+  const el=document.getElementById("sheet");
+  if(qm&&(!qm.host||!document.body.contains(qm.host))){try{qm.destroy()}catch(e){}qm=null}
+  if(!el||el.hidden||el.querySelector(".v117-q"))return;
+  const ok=el.querySelector('[data-act="quitok"]');if(!ok)return;
+  const row=ok.closest(".row")||ok.parentElement;
+  let left=0,tot=0;try{if(typeof lesson!=="undefined"&&lesson&&lesson.steps){tot=lesson.steps.length;left=Math.max(0,tot-lesson.i)}}catch(e){}
+  const pct=tot?Math.round((tot-left)/tot*100):0;
+  let name="";try{name=window.HMZ&&HMZ.room&&HMZ.room.sp?HMZ.room.sp.name:""}catch(e){}
+  const msg=left<=0?"Ya casi terminas.":left<=3?`Solo te faltan ${left} ${left===1?"paso":"pasos"}.`:left<=8?`Te faltan ${left} pasos para terminar esta parte.`:`Llevas ${pct} % de esta parte.`;
+  const d=document.createElement("div");d.className="v117-q";
+  d.innerHTML=`<div class="v117-mz" aria-hidden="true"></div><div><p><b>¿Ya te vas?</b>${msg} Tu avance se guarda aunque salgas.</p>${tot?`<div class="v117-bar" role="img" aria-label="${pct} % de la parte"><i style="width:${pct}%"></i></div>`:""}</div>`;
+  row.before(d);
+  const host=d.querySelector(".v117-mz");
+  try{
+    const av=(((S.profile&&S.profile.av)|0)%4+4)%4;
+    if(typeof HarfMascot==="function"&&S.mz!==false){qm=new HarfMascot(host,{species:av,collar:"#2E2430",quiet:true,name:name||undefined});qm.host=host;setTimeout(()=>{try{qm&&qm.sad&&qm.sad()}catch(e){}},250)}
+    else if(typeof MZ_SPECIES!=="undefined")host.innerHTML=MZ_SPECIES.build(MZ_SPECIES.list[av],"#2E2430");
+  }catch(e){try{host.innerHTML=MZ_SPECIES.build(MZ_SPECIES.list[0],"#2E2430")}catch(_){}}
+}
+function errs(){document.querySelectorAll(".lh .err").forEach(e=>e.classList.toggle("v117-z",/^0\s/.test((e.textContent||"").trim())))}
+if(typeof renderSheet==="function"){const _rs=renderSheet;renderSheet=function(){const r=_rs.apply(this,arguments);try{quit()}catch(e){console.warn("v117",e)}return r}}
+if(typeof render==="function"){const _r=render;render=function(){const r=_r.apply(this,arguments);try{errs()}catch(e){}return r}}
+})();
 </script>
 <script>/* arranque: valida el estado guardado contra los datos ya cargados y pinta una sola vez */
 try{sanitizeState()}catch(e){}
