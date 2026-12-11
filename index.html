@@ -4243,7 +4243,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v166",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v167",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -16878,6 +16878,25 @@ html.th-brut body .lesson.v76-good .answer .tok,html.th-brut body .v76-good .ans
 
 </style>
 <script>/* v165 · ordena la frase (solo estilo) */
+</script>
+<style>
+/* v166 · arma la palabra con letras de color */
+html.th-brut body .lesson .stage>.lh>h1:not(.h1s){font-size:36px!important;font-weight:800!important;letter-spacing:-.01em;line-height:1.1}
+html.th-brut body .lesson .spans{min-height:84px!important;margin:16px 0 14px!important;border:0!important;border-radius:22px!important;background:#fff!important;box-shadow:0 10px 26px -14px rgba(37,60,120,.35),inset 0 0 0 1.5px #E3E8F2!important;color:#1E40AF!important;font-size:36px!important;font-weight:800!important;letter-spacing:.06em}
+html.th-brut body .lesson .spans .ph{color:#A7B0C4!important;font-weight:700!important;font-size:15px!important;letter-spacing:.01em}
+html.th-brut body .lesson .spans.fxbump{animation:v166bump .25s ease}
+html.th-brut body .lesson .sptiles{gap:10px!important;justify-content:center}
+html.th-brut body .lesson .sptiles .tok.sp{--oc:#CFE0FF;--ocl:#AFC8F7;--ot:#1E3A8A;min-width:56px;min-height:58px;padding:6px 12px!important;font-size:24px!important;font-weight:800!important;border-radius:16px!important;background:#fff!important;border:2px solid var(--oc)!important;box-shadow:0 5px 0 var(--ocl)!important;color:var(--ot)!important;transition:transform .12s ease,box-shadow .12s ease}
+html.th-brut body .lesson .sptiles .tok.sp:nth-child(4n+2){--oc:#E3D6FD;--ocl:#C9B3F7;--ot:#5B21B6}
+html.th-brut body .lesson .sptiles .tok.sp:nth-child(4n+3){--oc:#FBE3B0;--ocl:#F2C873;--ot:#92400E}
+html.th-brut body .lesson .sptiles .tok.sp:nth-child(4n+4){--oc:#F9D2E4;--ocl:#F0A9CA;--ot:#9D174D}
+html.th-brut body .lesson .sptiles .tok.sp:active{transform:translateY(4px)!important;box-shadow:0 1px 0 var(--ocl)!important}
+html.th-brut body .lesson .sptiles .tok.sp.used{opacity:1!important;background:#EEF1F6!important;border:2px dashed #D5DBE6!important;box-shadow:none!important;color:transparent!important}
+@keyframes v166bump{0%{transform:scale(1)}40%{transform:scale(1.03)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){html.th-brut body .lesson .spans.fxbump{animation:none!important}}
+
+</style>
+<script>/* v166 · arma la palabra (solo estilo) */
 </script>
 <script>/* arranque: valida el estado guardado contra los datos ya cargados y pinta una sola vez */
 try{sanitizeState()}catch(e){}
