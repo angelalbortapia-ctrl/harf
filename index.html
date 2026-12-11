@@ -4243,7 +4243,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v160",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v161",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -16762,6 +16762,20 @@ html.th-brut body .empty.v159 .btn{position:relative;margin-top:14px!important;d
   new MutationObserver(()=>{if(!busy){busy=true;requestAnimationFrame(fix)}}).observe(document.body,{childList:true,subtree:true});
   fix();
 })();
+</script>
+<style>
+/* v160 · barra de avance con bolita, títulos de pantalla y pestañas con color */
+html.th-brut body .lhead .segbar span i.v72-cur::after{left:auto!important;right:1px!important;top:50%!important;width:12px!important;height:12px!important;margin-top:-6px!important;border-radius:50%!important;background:#fff!important;box-shadow:0 1px 2px rgba(0,0,0,.25)!important;border:0!important}
+html.th-brut body .lhead .segbar span:has(i.v72-cur){overflow:hidden}
+/* títulos grandes de Repaso, Biblioteca y Tutor */
+html.th-brut body main>div>h1:first-child,html.th-brut body main>h1:first-child{display:inline!important;font:900 34px var(--fh)!important;letter-spacing:-.01em;background:linear-gradient(180deg,rgba(0,0,0,0) 62%,#FFE08A 62%,#FFE08A 90%,rgba(0,0,0,0) 90%)!important;padding:0 4px!important}
+/* pestañas: la elegida con color y un brinquito */
+html.th-brut body .tabs .tab[aria-current="page"]{background:linear-gradient(180deg,#E8EFFF,#D9E5FF)!important;color:#2A5BE0!important;box-shadow:inset 0 -3px 0 rgba(42,91,224,.18)!important;font-weight:800!important}
+@media (prefers-reduced-motion:no-preference){html.th-brut body .tabs .tab[aria-current="page"] svg{animation:v160hop .4s cubic-bezier(.3,1.6,.5,1)}}
+@keyframes v160hop{0%{transform:translateY(0) scale(1)}40%{transform:translateY(-4px) scale(1.12)}100%{transform:none}}
+
+</style>
+<script>/* v160 · bolita de avance, títulos y pestañas (solo estilos) */
 </script>
 <script>/* arranque: valida el estado guardado contra los datos ya cargados y pinta una sola vez */
 try{sanitizeState()}catch(e){}
