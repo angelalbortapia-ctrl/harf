@@ -4309,7 +4309,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v134",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v135",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -16399,6 +16399,26 @@ body:has(.gm) #v90up::after{content:none}
   try{if(typeof S==="object"&&S&&S.lang)loadIdx(S.lang)}catch(e){}
   window.H119={loadIdx,bund};
 }catch(e){}})();
+</script>
+<style>
+/* v134 · lluvia de palabras: nubes suaves y opciones centradas */
+html.th-brut body .gm-sky::before{content:"";position:absolute;inset:0 -30% 0 -30%;pointer-events:none;opacity:.95;
+background:
+radial-gradient(34px 20px at 14% 18%,#fff 98%,transparent 100%),radial-gradient(26px 18px at 19% 15%,#fff 98%,transparent 100%),radial-gradient(40px 16px at 17% 21%,#fff 98%,transparent 100%),
+radial-gradient(30px 17px at 58% 34%,rgba(255,255,255,.85) 98%,transparent 100%),radial-gradient(22px 15px at 62% 31%,rgba(255,255,255,.85) 98%,transparent 100%),radial-gradient(36px 13px at 60% 37%,rgba(255,255,255,.85) 98%,transparent 100%),
+radial-gradient(26px 14px at 84% 60%,rgba(255,255,255,.7) 98%,transparent 100%),radial-gradient(20px 12px at 87% 57%,rgba(255,255,255,.7) 98%,transparent 100%),radial-gradient(32px 11px at 86% 63%,rgba(255,255,255,.7) 98%,transparent 100%);
+animation:v134drift 38s ease-in-out infinite alternate}
+@keyframes v134drift{from{transform:translateX(-6%)}to{transform:translateX(6%)}}
+@media (prefers-reduced-motion:reduce){html.th-brut body .gm-sky::before{animation:none}}
+html.th-brut body .gm-drop small{font:600 13px/1.3 var(--fb,inherit)!important;color:var(--ink2,#4B5167)!important;margin-top:2px}
+html.th-brut body .gm-o{text-align:center!important;justify-content:center}
+
+</style>
+<script>/* v134 · lluvia: sin pronunciación repetida cuando se escribe igual */
+(function(){const norm=s=>(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ\-·\s.]/g,"");
+  new MutationObserver(()=>{const s=document.querySelector(".gm-drop small:not([data-v134])");if(!s)return;s.dataset.v134=1;
+    const c=s.parentNode.cloneNode(true);const cs=c.querySelector("small");if(cs)cs.remove();if(norm(c.textContent)===norm(s.textContent))s.style.display="none"})
+  .observe(document.body,{childList:true,subtree:true});})();
 </script>
 <script>/* arranque: valida el estado guardado contra los datos ya cargados y pinta una sola vez */
 try{sanitizeState()}catch(e){}
