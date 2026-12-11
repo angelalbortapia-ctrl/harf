@@ -14668,6 +14668,109 @@ function start(){const V=document.getElementById("view");if(!V)return;new Mutati
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
 })();
 </script>
+<style>
+/* v85: personajes con vida */
+html.th-brut body .v84p svg .pe,html.th-brut body .v84-fig svg .pe{transform-box:fill-box;transform-origin:center;animation:v85blink var(--bk,5s) infinite var(--bd,0s)}
+@keyframes v85blink{0%,93%,100%{transform:scaleY(1)}95.5%{transform:scaleY(.08)}}
+html.th-brut body .v84p svg .ph,html.th-brut body .v84-fig svg .ph{transform-box:view-box;transform-origin:32px 46px;transition:transform .3s}
+html.th-brut body .v84p svg .pall,html.th-brut body .v84-fig svg .pall{transform-box:view-box;transform-origin:32px 64px}
+html.th-brut body .v85-talk svg .ph{animation:v85nod .42s ease-in-out infinite alternate}
+html.th-brut body .v85-talk svg .pm0{animation:v85m0 .26s steps(1) infinite}
+html.th-brut body .v85-talk svg .pm1{animation:v85m1 .26s steps(1) infinite}
+@keyframes v85nod{from{transform:rotate(-2.2deg)}to{transform:rotate(2.4deg) translateY(-.5px)}}
+@keyframes v85m0{0%{opacity:1}50%{opacity:0}}
+@keyframes v85m1{0%{opacity:0}50%{opacity:1}}
+html.th-brut body .sca.v84s .v84-fig.v85-talk{filter:drop-shadow(0 3px 4px rgba(28,32,51,.18)) drop-shadow(0 0 6px color-mix(in srgb,var(--acc,#1F5FAE) 45%,transparent))}
+html.th-brut body .v85-yay svg .pall{animation:v85yay .7s cubic-bezier(.3,1.6,.5,1) var(--rd,0s) both}
+html.th-brut body .v85-yay svg .pm0{opacity:0}html.th-brut body .v85-yay svg .pm1{opacity:1}
+@keyframes v85yay{0%{transform:none}25%{transform:scale(1.06,.9)}55%{transform:translateY(-9px) scale(.96,1.06)}80%{transform:translateY(0) scale(1.04,.96)}100%{transform:none}}
+html.th-brut body .v85-hm svg .ph{animation:v85hm 1.2s ease-in-out var(--rd,0s) both}
+@keyframes v85hm{0%,100%{transform:none}20%,70%{transform:rotate(-9deg) translateY(.6px)}}
+/* brillo detrás de la mascota cuando aciertas */
+.mzhost .v85-glow{position:absolute;left:50%;top:52%;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;pointer-events:none;z-index:0;opacity:0;
+  background:radial-gradient(circle,color-mix(in srgb,#E3A324 55%,transparent) 0%,color-mix(in srgb,#E3A324 18%,transparent) 45%,transparent 70%)}
+.mzhost .v85-glow.on{animation:v85glow 1.1s ease-out}
+@keyframes v85glow{0%{opacity:0;transform:scale(.4)}30%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.35)}}
+.mzhost .mzwrap>svg{position:relative;z-index:1}
+@media (prefers-reduced-motion:reduce){html.th-brut body .v84p svg .pe,html.th-brut body .v84-fig svg .pe,html.th-brut body .v85-talk svg .ph,html.th-brut body .v85-yay svg .pall,html.th-brut body .v85-hm svg .ph{animation:none}}
+
+</style>
+<script>/* ===== v85: personajes con vida (parpadean, hablan, reaccionan) y mascota con más efectos (GSAP + canvas-confetti, ya incluidos) ===== */
+(()=>{
+const RM=()=>{try{return matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){return false}};
+const V=()=>document.getElementById("view");
+const norm=s=>String(s||"").replace(/[ً-ْٰ]/g,"").replace(/[.!?¿¡،؟。！？…,\s]+/g," ").trim().toLowerCase();
+/* ---------- 1 · parpadeo con ritmo propio para cada persona ---------- */
+function seed(el){if(el.dataset.v85)return;el.dataset.v85=1;el.style.setProperty("--bk",(3.8+Math.random()*3).toFixed(2)+"s");el.style.setProperty("--bd",(-Math.random()*5).toFixed(2)+"s")}
+function seedAll(){const v=V();if(!v)return;v.querySelectorAll(".v84-fig,.v84p").forEach(seed)}
+/* ---------- 2 · quien habla mueve la boca y la cabeza ---------- */
+function who(text){const k=norm(text);if(!k)return null;
+  try{const us=HARF[S.lang].units||[];let cu=null;try{cu=typeof lesson!=="undefined"&&lesson&&typeof LU==="function"?LU():null}catch(e){}
+    const look=u=>u&&u.d&&u.d.l&&u.d.l.find(z=>norm(z[1])===k);
+    let z=look(cu);if(z)return z[0];for(const u of us){z=look(u);if(z)return z[0]}}catch(e){}
+  return null}
+let talkT=null,talkEls=[];
+function talkStop(){clearInterval(talkT);talkT=null;talkEls.forEach(e=>e.classList.remove("v85-talk"));talkEls=[]}
+function talkStart(name){talkStop();const v=V();if(!v||!name)return;
+  const q=String(name).replace(/["\\]/g,"\\$&"),sel=`.v84-fig[data-n="${q}"],.v84p[data-v84="${q}"]`;
+  talkEls=[...v.querySelectorAll(sel)];if(!talkEls.length)return;talkEls.forEach(e=>e.classList.add("v85-talk"));
+  const t0=Date.now();talkT=setInterval(()=>{const dt=Date.now()-t0;let on=false;
+    try{on=(typeof AUD!=="undefined"&&AUD.playing)||(window.speechSynthesis&&speechSynthesis.speaking)}catch(e){}
+    if(dt>10000||(dt>700&&!on))talkStop()},150)}
+if(typeof speak==="function"){const _s=speak;speak=function(text){const r=_s.apply(this,arguments);try{const n=who(text);if(n)talkStart(n)}catch(e){}return r}}
+/* ---------- 3 · reaccionan a tu respuesta ---------- */
+let lastAns=null;
+function react(ok){const v=V();if(!v)return;const els=[...v.querySelectorAll(".v84-fig,.sca .v84p,.bub .v84p")];if(!els.length)return;
+  const c=ok?"v85-yay":"v85-hm";els.forEach((e,i)=>{e.classList.remove("v85-yay","v85-hm");void e.offsetWidth;e.style.setProperty("--rd",(i*.09).toFixed(2)+"s");e.classList.add(c)});
+  setTimeout(()=>els.forEach(e=>e.classList.remove(c)),1500)}
+function tick(){try{seedAll();const a=typeof lesson!=="undefined"&&lesson?lesson.ans:null;
+  if(a&&a!==lastAns){lastAns=a;const ok=!!a.ok;setTimeout(()=>react(ok),70)}if(!a)lastAns=null}catch(e){}}
+/* ---------- 4 · mascota: más variedad y confeti desde ella ---------- */
+function burst(host,big){try{if(RM()||typeof window.confetti!=="function"||!host)return;const r=host.getBoundingClientRect();if(!r.width)return;
+  const o={x:(r.left+r.width/2)/innerWidth,y:(r.top+r.height*.35)/innerHeight};
+  const col=["#1F5FAE","#0E8C6B","#E3A324","#D4513E","#7A4FB5","#F6D9A8"];
+  window.confetti({particleCount:big?90:36,spread:big?100:70,startVelocity:big?42:30,origin:o,colors:col,scalar:.9,ticks:big?220:150,zIndex:99999,disableForReducedMotion:true});
+  if(big)setTimeout(()=>window.confetti({particleCount:40,spread:120,startVelocity:26,origin:o,colors:col,shapes:["star"],scalar:1.1,zIndex:99999,disableForReducedMotion:true}),220)}catch(e){}}
+function glow(host){const w=host&&host.querySelector(".mzwrap");if(!w||RM())return;let g=w.querySelector(".v85-glow");if(!g){g=document.createElement("i");g.className="v85-glow";w.prepend(g)}
+  g.classList.remove("on");void g.offsetWidth;g.classList.add("on")}
+const M=window.HarfMascot&&window.HarfMascot.prototype;
+if(M&&typeof gsap!=="undefined"){
+  const _happy=M.happy,_dance=M.dance,_sad=M.sad;
+  M.flip=function(){const $=this.$;this._killMoves();this._reset(.06);this.state="happy";this.eyes("happy");this.mouth("big");this.brows("up");this.hap([18]);this._tail(2.2,2.6);
+    gsap.set($.all,{svgOrigin:"110 175"});
+    this.tlAct=gsap.timeline({onComplete:()=>{gsap.set($.all,{rotation:0,svgOrigin:"110 258"});this._done()}});
+    this.tlAct.to($.all,{scaleY:.86,scaleX:1.1,y:6,duration:.12,ease:"power2.in"})
+      .to($.all,{y:-70,scaleY:1.08,scaleX:.94,duration:.28,ease:"power2.out"}).to($.shadow,{attr:{rx:28},opacity:.4,duration:.28},"<")
+      .to([$.armL],{rotation:120,duration:.2},"<").to([$.armR],{rotation:-120,duration:.2},"<")
+      .to($.all,{rotation:360,duration:.42,ease:"power1.inOut"},"<.12").add(()=>{this._fx("star",8);this._jingle()},"<.2")
+      .to($.all,{y:0,scaleY:.9,scaleX:1.08,duration:.2,ease:"power2.in"}).add(()=>this._fx("puff",4))
+      .to($.all,{scaleY:1,scaleX:1,duration:.4,ease:"elastic.out(1,.4)"}).to($.shadow,{attr:{rx:50},opacity:1,duration:.3},"<")
+      .to([$.armL,$.armR],{rotation:0,duration:.3},"<");
+    return this.tlAct};
+  M.clap=function(){const $=this.$;this._killMoves();this._reset(.06);this.state="happy";this.eyes("happy");this.mouth("big");this.brows("up");this.hap([10,60,10,60,10]);this._tail(2,2.2);
+    this.tlAct=gsap.timeline({onComplete:()=>this._done()});
+    this.tlAct.to($.all,{y:-10,duration:.14,ease:"power2.out"}).to($.all,{y:0,duration:.22,ease:"bounce.out"})
+      .to($.armL,{rotation:-40,duration:.16},0).to($.armR,{rotation:40,duration:.16},0)
+      .to($.armL,{rotation:-58,duration:.11,yoyo:true,repeat:5,ease:"sine.inOut"},.16).to($.armR,{rotation:58,duration:.11,yoyo:true,repeat:5,ease:"sine.inOut"},.16)
+      .to($.head,{rotation:-6,duration:.18,yoyo:true,repeat:3},.16).add(()=>this._fx("star",5,110,130),.3).add(()=>this._fx("heart",2,110,80),.6)
+      .to([$.armL,$.armR,$.head],{rotation:0,duration:.3});
+    return this.tlAct};
+  let hn=0;
+  M.happy=function(){hn++;glow(this.host);const r=hn%5;const tl=r===2?this.flip():r===4?this.clap():_happy.apply(this,arguments);
+    if(r===2)burst(this.host,false);return tl};
+  M.dance=function(){glow(this.host);const tl=_dance.apply(this,arguments);burst(this.host,true);return tl};
+  M.sad=function(){const tl=_sad.apply(this,arguments);const $=this.$;
+    /* después del susto, un gesto de ánimo: puño arriba */
+    try{tl&&tl.add(()=>{this.mouth("smile");this.brows("up");this.eyes("happy")}).to($.armR,{rotation:-150,duration:.3,ease:"back.out(2.5)"}).to($.armR,{rotation:-138,duration:.12,yoyo:true,repeat:3}).to($.armR,{rotation:0,duration:.3})}catch(e){}
+    return tl};
+}
+/* ---------- engancharse ---------- */
+{const _r=render;render=function(){_r.apply(this,arguments);tick()}}
+document.addEventListener("click",()=>setTimeout(tick,60),true);
+const v=V();if(v)new MutationObserver(()=>{requestAnimationFrame(seedAll)}).observe(v,{childList:true,subtree:true});
+window.V85={talkStart,talkStop,react,burst};
+})();
+</script>
 <script>/* arranque: valida el estado guardado contra los datos ya cargados y pinta una sola vez */
 try{sanitizeState()}catch(e){}
 render();</script>
