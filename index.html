@@ -4297,7 +4297,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v147",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v148",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -16567,6 +16567,25 @@ stations=function(){try{
   return `<div class="stn" aria-label="Estaciones de esta parte">${have.map(([k,t],n)=>{const on=k===ck,done=!on&&!rest(k)&&before(k),seen=!on&&!done&&before(k);
     return `${n?`<i class="stn-l${n<=ci?" v147f":""}"></i>`:""}<div class="stn-s ${on?"on":done?"done":seen?"v147s":""}"><b>${done?CHK:n+1}</b><span>${t}</span></div>`}).join("")}</div>`;
 }catch(_){return _st.apply(this,arguments)}};
+})();
+</script>
+<style>
+/* v148 · sin estilos nuevos (usa los de v147) */
+
+</style>
+<script>/* v148 · estaciones de la lección: las visitadas en verde (sobre el DOM) */
+(function(){
+const so=s=>!s?null:s.k==="scene"||s.k==="sceneq"||(s.k==="mc"&&s.type==="listen")||s.k==="listen"?"e":s.k==="card"||s.k==="match"||s.k==="teach"?"a":s.k==="say"?"h":s.k==="intro"||s.k==="wrap"?null:"p";
+const NM={Escucha:"e",Aprende:"a",Practica:"p",Habla:"h"};
+function fix(){const box=document.querySelector(".lesson .stn");if(!box)return;
+  let L;try{L=lesson}catch(_){return}if(!L||!L.steps)return;
+  const st=L.steps,i=L.i;let ci=-1;
+  box.querySelectorAll(".stn-s").forEach((el,n)=>{const on=el.classList.contains("on");if(on)ci=n;
+    const k=NM[((el.querySelector("span")||{}).textContent||"").trim()];
+    const seen=!on&&!el.classList.contains("done")&&!!k&&st.slice(0,i).some(s=>so(s)===k);
+    if(el.classList.contains("v147s")!==seen)el.classList.toggle("v147s",seen)});
+  box.querySelectorAll(".stn-l").forEach((l,n)=>{const f=n<ci;if(l.classList.contains("v147f")!==f)l.classList.toggle("v147f",f)})}
+let q=0;new MutationObserver(()=>{if(q)return;q=1;requestAnimationFrame(()=>{q=0;fix()})}).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
 <script>/* arranque: valida el estado guardado contra los datos ya cargados y pinta una sola vez */
