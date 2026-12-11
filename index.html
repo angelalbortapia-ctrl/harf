@@ -4243,7 +4243,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v189",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v190",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -17539,6 +17539,14 @@ if(typeof renderSheet==="function"){const _rs=renderSheet;renderSheet=function()
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-v189]");if(!b)return;e.preventDefault();e.stopPropagation();
   S.ladra=S.ladra===false;save();b.setAttribute("aria-pressed",S.ladra!==false);if(S.ladra!==false){load().then(()=>play("si",{force:true}))}},true);
 }catch(e){}})();
+</script>
+<style>
+html.th-brut body .dock.fb .v184{top:10px!important}
+html.th-brut body .dock.fb .v184>svg{width:42px!important;height:42px!important}
+
+</style>
+<script>/* v189 · mascota del resultado sin tapar el botón de audio */
+void 0;
 </script>
 <script>/* arranque: valida el estado guardado contra los datos ya cargados y pinta una sola vez */
 try{sanitizeState()}catch(e){}
