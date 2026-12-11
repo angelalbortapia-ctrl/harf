@@ -2052,7 +2052,7 @@ function buildLesson0(ui){
   st.push({k:"wrap"});
   return {lang:S.lang,u:ui,steps:st,i:0,res:{},ans:null,x:{}};
 }
-function mkMatch(idx){return {k:"match",idx,left:shuffle(idx),right:shuffle(idx)}}
+function mkMatch(idx){const left=shuffle(idx);let right=shuffle(idx);for(let t=0;t<30&&idx.length>1&&right.some((v,i)=>v===left[i]);t++)right=shuffle(idx);if(idx.length>1&&right.some((v,i)=>v===left[i]))right=left.slice(1).concat(left[0]);return {k:"match",idx,left,right}}
 /* Fichas en minúscula salvo nombres propios (la mayúscula inicial delataba el orden) */
 const lowL=x=>x.toLocaleLowerCase(S.lang==="tr"?"tr":"en");
 function properSet(u){const P=new Set(["I",...(L().proper||[])]);const texts=[...u.s.map(s=>s[0]),...u.d.l.map(x=>x[1]),...u.g.flatMap(g=>(g.ex||[]).map(e=>e[0]))];
@@ -4243,7 +4243,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v163",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v164",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
