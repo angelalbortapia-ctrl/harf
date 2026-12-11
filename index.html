@@ -2507,7 +2507,7 @@ document.addEventListener("click",e=>{
   else if(a==="rvline"){lesson.x.rv=(lesson.x.rv||[]).concat(+t.dataset.k);render()}
   else if(a==="gback"){gramOpen=null;render();window.scrollTo(0,0)}
   else if(a==="checkorder"){const s=lesson.steps[lesson.i],sen=LU().s[s.si];
-    const got=lesson.x.p.map(bi=>nt(s.bank[bi])).join(" "),want=[sen[0],...(Array.isArray(sen[3])?sen[3]:[])].map(x=>toks(x).map(nt).join(" "));answer(want.includes(got),{})}
+    const got=lesson.x.p.map(bi=>nt(s.bank[bi])).join(" "),want=[sen[0],...(Array.isArray(sen[3])?sen[3]:[])].map(x=>toks(x).map(nt).join(" "));answer(want.includes(got),{val:got})}
   else if(a==="drill")startDrill();
   else if(a==="enddrill"){drill=null;render();window.scrollTo(0,0)}
   else if(a==="dnext"){if(!drill)return;drill.i++;drill.ans=null;render();const d0=drill,i0=drill.i,q=drill.qs[i0];if(q&&S.lang==="zh")setTimeout(()=>{if(drill===d0&&d0.i===i0)speak(q.say)},200)}
@@ -4309,7 +4309,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v132",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v133",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -13975,7 +13975,7 @@ function graded(L){const R=L.res||{},g=Object.keys(R).length,ok=Object.values(R)
 function finEv(L){if(T.fin)return;T.fin=true;const r=graded(L);log("lec_fin",Object.assign(base(L),{tipo:tipo(L),ok:r.ok,g:r.g,sc:r.sc,n:L.steps.length,xp:L.xp|0,ms:Date.now()-T.at0}))}
 function leaveEv(L){if(T.fin)return;const s=L.steps[L.i]||{};const r=graded(L);
   log("lec_sal",Object.assign(base(L),{tipo:tipo(L),i:L.i,k:s.k||"",n:L.steps.length,ok:r.ok,g:r.g,it:item(L,s),ms:Date.now()-T.at0}))}
-function pauseEv(){const L=lesson;if(!L||T.fin)return;const s=L.steps[L.i]||{};log("lec_pausa",Object.assign(base(L),{i:L.i,k:s.k||"",n:L.steps.length}))}
+let pauseAt=0;function pauseEv(){const L=lesson;if(!L||T.fin||Date.now()-pauseAt<1500)return;pauseAt=Date.now();const s=L.steps[L.i]||{};log("lec_pausa",Object.assign(base(L),{i:L.i,k:s.k||"",n:L.steps.length}))}
 function watch(){const L=(typeof lesson!=="undefined")?lesson:null;
   if(T.L&&T.L!==L&&L&&L._t82&&L._t82===T.L._t82){T.L=L}
   if(T.L&&T.L!==L){const P=T.L,ps=P.steps&&P.steps[P.i];if(P.result||(ps&&ps.k==="wrap"))finEv(P);else leaveEv(P);T.L=null}
