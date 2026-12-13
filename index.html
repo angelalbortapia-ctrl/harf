@@ -2433,7 +2433,7 @@ function renderDrill(){
    ${a?`<div class="dock fb ${a.ok?"ok":"no"}" role="status"><div class="dockin"><div class="fbh"><span class="ico">${a.ok?OKI:NOI}</span><b>${a.ok?"¡Bien!":["¡Casi!","Uy, por poco","¡Casi lo tienes!"][lesson.i%3]}</b></div>${a.ok?"":`<span class="fbk">La buena · la guardamos en Tu libreta para repasarla</span>`}<div class="sol"><div>${S.lang==="ar"?`${T(q.show)} <span class="e">${esc(sc.items[q.ans][1])} · ${esc(sc.items[q.ans][2])}</span>`:`${T(q.say)} <span class="e">${esc(sc.drill[q.ans][1])}</span>`}</div></div><button class="btn wide ${a.ok?"ok":"no"}" data-act="dnext">Continuar</button></div></div>`:""}</div>`;
 }
 /* ================= EVENTOS ================= */
-function goTab(t){stopAuto();if(LIBT[t]){S.libTab=t;t="lib"}tab=t;drill=null;gramOpen=null;if(tab==="path")lesson=S.cur[S.lang]||null;if(typeof closeSheet==="function")closeSheet(true);render();window.scrollTo(0,0)}
+function goTab(t){stopAuto();if(LIBT[t]){S.libTab=t;t="lib"}tab=t;drill=null;gramOpen=null;if(tab==="path")lesson=null;/* v203: Aprender abre Inicio; la lección a medias sigue con Seguir */if(typeof closeSheet==="function")closeSheet(true);render();window.scrollTo(0,0)}
 document.addEventListener("click",e=>{
   const t=e.target.closest("button");if(!t)return;
   const d=t.dataset;
@@ -4243,7 +4243,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v202",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v203",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -4284,7 +4284,7 @@ const HSB=(function(){
       if(r.profile&&r.profile.name&&!(S.profile&&S.profile.name))S.profile=r.profile;
       if(r.mode&&!S._modeSet)S.mode=r.mode;
       try{sanitizeState()}catch(e){}
-      if(!inLesson)lesson=S.cur[S.lang]||null;
+      /* v203: al abrir se queda en Inicio (antes metía a la lección a medias) */
       return true}
     return false}
   async function connect(){if(H.busy||H.ready)return;if(navigator.onLine===false){retry();return}
@@ -4352,7 +4352,7 @@ function profBegin(){PROF.state=S.profile&&S.profile.name?"ready":"setup";if(PRO
         try{mergeRemote(r)}catch(e){}
         if(r.profile&&!(S.profile&&S.profile.name))S.profile=r.profile;
         if(r.mode&&!S._modeSet)S.mode=r.mode;
-        try{sanitizeState()}catch(e){}lesson=S.cur[S.lang]||null}}
+        try{sanitizeState()}catch(e){}if(lesson&&!lesson.syn)lesson=S.cur[S.lang]||lesson}}
     PROF.cloud=true;
     try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
   }catch(e){PROF.local=true;PROF.err="read";return profBegin()}
