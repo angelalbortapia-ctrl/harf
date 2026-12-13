@@ -2313,7 +2313,7 @@ function renderWrap(l,u,AI){
   const lvl=typeof lvlOf==="function"&&!lesson.syn?lvlOf(S.lang,lesson.u):"A1";
   let title,sub,post;
   const mark=`<span class="mark">${pct}%<small>${lesson.exam?"aprobado":"superada"}</small></span>`;
-  if(lesson.review||lesson.warm){title="Repaso terminado";sub=`${ok} de ${graded} a la primera. Lo que fallaste vuelve pronto.`;
+  if(lesson.review||lesson.warm){title="Repaso terminado";sub=ok>=graded?`${ok} de ${graded} a la primera. ¡Repaso perfecto!`:`${ok} de ${graded} a la primera. Lo que fallaste vuelve pronto.`;
     post=`<div class="wpost" style="--pc:${col}"><span class="pcn">Repaso</span><b>${esc(l.name)}</b><span class="ugl">${GL[S.lang]}</span></div>`}
   else if(lesson.exam){const lv=lesson.exam,nm=typeof LEVELS!=="undefined"?(LEVELS.find(z=>z[0]===lv)||[])[1]:"";
     title=pass?`Ganaste la Insignia de nivel ${lv}`:`Necesitas 80&nbsp;% para la Insignia de nivel ${lv}`;
@@ -4243,7 +4243,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v196",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v197",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -17338,7 +17338,7 @@ function go(){try{
  if(typeof lesson==="undefined"||!lesson)return;
  const dk=document.querySelector(".dock.fb .dockin");if(!dk||dk.querySelector(".v184"))return;
  const a=lesson.ans;if(!a||a===last)return;last=a;
- const ok=!!a.ok;run=ok?run+1:0;
+ const ok=!!a.ok;run=(typeof FX!=="undefined"&&typeof FX.combo==="number")?(FX.combo|0):(ok?run+1:0);
  let t=ok?OK[Math.floor(Math.random()*OK.length)]:NO[Math.floor(Math.random()*NO.length)];
  if(ok&&run===3)t="¡Tres seguidas!";if(ok&&run===5)t="¡Cinco seguidas, nadie te para!";if(ok&&run>=8&&run%4===0)t=`¡${run} seguidas! Qué nivel.`;
  const src=[...document.querySelectorAll(".lesson svg")].find(v=>{const r=v.getBoundingClientRect();return r.width>60&&r.height>60});
@@ -17943,6 +17943,15 @@ if(typeof buildLesson==="function"){const _bl=buildLesson;buildLesson=function(u
 /* la pregunta de la historia también sale en «¿Por qué?» de la mascota */
 if(typeof coachTip==="function"){const _ct=coachTip;coachTip=function(){try{const s=lesson&&lesson.steps[lesson.i],u=LU();if(s&&s.k==="storyq"&&u.hs){const q=u.hs.q[s.qi];return `${esc(q.why||"")} La correcta es <b>${esc(q.o[q.a])}</b>.`}}catch(e){}return _ct.apply(this,arguments)}}
 })();
+</script>
+<style>
+html.th-brut body .lesson .lhead{position:relative}
+html.th-brut body .lesson .lhead .v76-combo{position:absolute!important;right:14px!important;top:100%!important;margin:6px 0 0!important;z-index:6!important;height:28px!important;padding:0 11px 0 7px!important;border:0!important;border-radius:999px!important;background:linear-gradient(180deg,#FFE08A,#FFC53D)!important;color:#7A3E00!important;font-size:13px!important;box-shadow:0 1px 2px rgba(122,62,0,.12),0 8px 18px -8px rgba(245,158,11,.65)!important;pointer-events:none}
+html.th-brut body .lesson .lhead .v76-combo i{width:18px!important;height:18px!important}
+
+</style>
+<script>/* v197 · racha de la mascota = pastilla, repaso perfecto, pastilla flotando bajo la barra */
+void 0;
 </script>
 <script>/* arranque: valida el estado guardado contra los datos ya cargados y pinta una sola vez */
 try{sanitizeState()}catch(e){}
