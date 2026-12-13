@@ -4243,7 +4243,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v203",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v204",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -8827,7 +8827,7 @@ render=function(){
         location.reload()}}}
   const _rs=renderSheet;renderSheet=function(){const r=_rs.apply(this,arguments);try{
     const b=document.querySelector('#sheet [data-act="snd"]');const sb=b&&b.closest(".sbox");
-    if(sb&&!document.querySelector('#sheet [data-avx]'))sb.insertAdjacentHTML("afterend",`<p class="sgh">Tu avance</p><div class="sbox avrow"><button class="btn sec wide" data-avx="exp">Exportar avance</button><button class="btn sec wide" data-avx="imp">Importar avance</button><p class="avnote">Para pasar tu racha y tus unidades a otro celular o a la app instalada.</p></div>`)
+    if(sb&&!document.querySelector('#sheet [data-avx]'))sb.insertAdjacentHTML("afterend",`<p class="sgh">Pasar a otro celular</p><div class="sbox avrow"><button class="btn sec wide" data-avx="exp">Exportar avance</button><button class="btn sec wide" data-avx="imp">Importar avance</button><p class="avnote">Para pasar tu racha y tus unidades a otro celular o a la app instalada.</p></div>`)
   }catch(e){}return r};
   document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-avx]");if(!b)return;e.stopPropagation();e.preventDefault();b.dataset.avx==="exp"?doExport():doImport()},true);
   window.H31={pack,unpack};
@@ -16058,7 +16058,7 @@ function organize(){
   if(rest.length){rest.forEach(ch=>seq.push(...ch.n))}
   if(note&&!seq.includes(note))seq.push(note);
   let cred=box.querySelector(":scope>details.v107-cred");
-  if(credits.some(p=>!cred||p.parentElement!==cred)){if(!cred){cred=document.createElement("details");cred.className="v107-cred";cred.innerHTML="<summary>Créditos y licencias</summary>"}credits.forEach(p=>{p.removeAttribute("style");cred.appendChild(p)})}
+  if(credits.some(p=>!cred||p.parentElement!==cred)){if(!cred){cred=document.createElement("details");cred.className="v107-cred";cred.innerHTML="<summary>Más créditos</summary>"}credits.forEach(p=>{p.removeAttribute("style");cred.appendChild(p)})}
   if(cred)seq.push(cred);
   if(reset){let d=box.querySelector(":scope>.v107-danger");if(!d){d=document.createElement("div");d.className="v107-danger"}if(reset.parentElement!==d)d.appendChild(reset);seq.push(d)}
   Object.values(oldG).forEach(g=>g.remove());
@@ -17979,6 +17979,41 @@ try{if(typeof audHit==="function"){const _h=audHit,NV=t=>String(t||"").replace(/
     return M[l].o[NV(t)]||null}}}catch(e){}
 })();
 </script>
+<style id="v203">/* v203 · Tutor parejo: reto con ícono como las demás tarjetas, aviso de despertar en blanco */
+html body .v89 .v89-cta{display:grid;grid-template-columns:42px 1fr;column-gap:12px;align-items:center;padding:14px;border-radius:20px}
+html body .v89 .v89-cta::before{content:"";grid-row:1/3;width:42px;height:42px;border-radius:14px;background:#FFE9B8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231C2033' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13 2 4 14h7l-1 8 9-12h-7z'/%3E%3C/svg%3E") center/22px no-repeat}
+html body .v89 .v89-cta b,html body .v89 .v89-cta small{grid-column:2}
+html body .v89 .v89-soft{background:#fff!important;box-shadow:var(--e1)!important;display:flex;align-items:center;gap:10px}
+html body .v89 .v89-soft::before{content:"";width:18px;height:18px;flex:none;border-radius:50%;border:2.5px solid #E7E1FF;border-top-color:var(--acc,#4F46E5);animation:v203s .8s linear infinite}
+html body .v89 .v89-soft p{margin:0;font-weight:700}
+@keyframes v203s{to{transform:rotate(360deg)}}
+</style>
+<script id="v203-intro">/* v203 · la portada de cada parte la presenta la mascota (antes era solo texto y la gente salía ahí) */
+(function(){if(typeof render!=="function")return;
+const av=()=>(((S.profile&&S.profile.av)|0)%4+4)%4;
+const svg=()=>{try{return MZ_SPECIES.build(MZ_SPECIES.list[av()],"#2E2430").replace('<svg class="mz"','<svg class="mz" width="100%" height="100%"')}catch(e){return ""}};
+const nm=()=>{try{return MZ_SPECIES.list[av()].name}catch(e){return ""}};
+function line(L){const n=L.np||3,p=L.part|0;
+  if(p===0)return ["¡Hola! Empezamos una unidad nueva.","Aprendes poco a poco y yo te acompaño en cada paso."];
+  if(p===n-1)return ["¡Última parte!","Termínala y la unidad es tuya."];
+  return ["¡Vas muy bien!","Parte "+(p+1)+" de "+n+". Seguimos donde te quedaste."]}
+function deco(){try{
+  if(typeof lesson==="undefined"||!lesson||!lesson.plan||lesson.exam||lesson.syn)return;
+  const st=lesson.steps&&lesson.steps[lesson.i];if(!st||st.k!=="intro")return;
+  if(S.mz===false)return;
+  const lh=document.querySelector(".lesson .stage>.lh");if(!lh||lh.parentNode.querySelector(".v203g"))return;
+  const [a,b]=line(lesson);const m=svg();if(!m)return;
+  lh.insertAdjacentHTML("afterend",`<div class="cl-g v203g"><span class="h60-amz cl-mz">${m}</span><div class="cl-b"><small>${esc(nm())}</small>${esc(a)} <span class="v203s">${esc(b)}</span></div></div>`);
+}catch(e){}}
+const _r=render;render=function(){const r=_r.apply(this,arguments);deco();return r};
+})();
+</script>
+<style id="v203-introcss">
+.lesson .v203g{margin:14px 0 6px}
+.lesson .v203g .cl-b{font-size:17px}
+.lesson .v203g .v203s{display:block;font-weight:600;font-size:15px;color:var(--ink2,#4A5068);margin-top:3px}
+.lesson .stage:has(.v203g) .foot{font-size:12.5px;opacity:.8}
+</style>
 <script>/* arranque: valida el estado guardado contra los datos ya cargados y pinta una sola vez */
 try{sanitizeState()}catch(e){}
 render();</script>
