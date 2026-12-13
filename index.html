@@ -4243,7 +4243,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v198",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v199",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -13882,7 +13882,7 @@ function item(L,s){try{const u=unitOf(L);if(!u||!s)return "";
   if(s.vi!=null&&u.v&&u.v[s.vi])return cut(u.v[s.vi][0]+" = "+(u.v[s.vi][2]||""),70);
   if(s.si!=null&&u.s&&u.s[s.si])return cut(u.s[s.si][0],70);
   if(s.li!=null&&u.d&&u.d.l&&u.d.l[s.li])return cut(u.d.l[s.li][1],70);
-  if(s.gi!=null)return "gramática "+s.gi;return ""}catch(_){return ""}}
+  if(s.gi!=null){const g=u.g&&u.g[s.gi],q=g&&g.q&&s.qi!=null?g.q[s.qi]:null;return cut("gramática "+s.gi+(q&&q.q?": "+String(q.q).replace(/<[^>]+>/g,""):""),70)}return ""}catch(_){return ""}}
 function said(L,a){try{const o={};for(const k in a){if(k==="ok")continue;const v=a[k];if(v==null||typeof v==="function")continue;o[k]=typeof v==="object"?cut(JSON.stringify(v),60):cut(v,60)}
   const s=L.steps[L.i];if(o.pick!=null&&s&&s.k==="mc"){const u=unitOf(L),vv=u&&u.v&&u.v[+o.pick];if(vv)o.pick=cut(vv[0],40)}
   else if(o.pick!=null&&s&&Array.isArray(s.opts)){const op=s.opts[+o.pick];const u=unitOf(L);
@@ -17767,6 +17767,7 @@ void 0;
 <script src="content/clase-en.js"></script>
 <script src="content/clase-fr.js"></script>
 <script src="content/clase-zh.js"></script>
+<script src="content/arreglos.js"></script>
 <style id="v185-cl">/* v185 · clase guiada: la mascota guía cada tema (descúbrelo → la regla → ejemplos) y la mini historia final */
 .cl-g{display:flex;align-items:flex-end;gap:10px;margin:4px 0 14px}
 .cl-g .cl-mz{width:84px!important;height:106px!important;flex:none;position:relative}
@@ -17954,6 +17955,24 @@ if(typeof buildLesson==="function"){const _bl=buildLesson;buildLesson=function(u
   return les}}
 /* la pregunta de la historia también sale en «¿Por qué?» de la mascota */
 if(typeof coachTip==="function"){const _ct=coachTip;coachTip=function(){try{const s=lesson&&lesson.steps[lesson.i],u=LU();if(s&&s.k==="storyq"&&u.hs){const q=u.hs.q[s.qi];return `${esc(q.why||"")} La correcta es <b>${esc(q.o[q.a])}</b>.`}}catch(e){}return _ct.apply(this,arguments)}}
+})();
+</script>
+<script id="v199">/* v199 · arreglos de funcionamiento
+   1) «Ordena la frase» en turco: la ficha trampa solo puede ser la misma palabra con otro sufijo (otel/otelde, adım/adın),
+      ya no una palabra que solo se parece (yarın/yarım confundía en el Repaso).
+   2) Audio grabado en árabe: si el texto cambió solo en las vocales (sukún, etc.), sigue encontrando su grabación. */
+(function(){
+try{if(typeof trNeighbors==="function"){
+  trNeighbors=function(t,u){
+    const U=HARF.tr.units,idx=U.indexOf(u),pool=trUnitsTok(idx<0?U.length-1:idx),T=t.map(w=>w.toLocaleLowerCase("tr")),out=[];
+    T.forEach(a=>{if(a.length<3)return;for(const b of pool){if(b===a||T.includes(b)||b.length<3||out.includes(b))continue;
+      const sh=a.length<b.length?a:b,lg=a.length<b.length?b:a;if(sh.length>=3&&lg.startsWith(sh)&&lg.length-sh.length<=5)out.push(b)}});
+    T.forEach(a=>trPersonSwap(a).forEach(b=>{if(!T.includes(b)&&!out.includes(b))out.push(b)}));
+    return shuffle(out)}}}catch(e){}
+try{if(typeof audHit==="function"){const _h=audHit,NV=t=>String(t||"").replace(/[\u064b-\u0652\u0670\u0640]/g,"").replace(/[\s.,;:!?¿¡"'«»“”‘’…،؛؟。，！？、：；]+/g,""),M={};
+  audHit=function(l,t){const r=_h(l,t);if(r||l!=="ar")return r;
+    const m=(typeof AUD!=="undefined"&&AUD.idx[l])||{},c=Object.keys(m).length;if(!M[l]||M[l].c!==c){const o={};for(const x in m){const n=NV(x);if(n&&!o[n])o[n]=m[x]}M[l]={c,o}}
+    return M[l].o[NV(t)]||null}}}catch(e){}
 })();
 </script>
 <script>/* arranque: valida el estado guardado contra los datos ya cargados y pinta una sola vez */
