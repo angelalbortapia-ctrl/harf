@@ -3175,7 +3175,7 @@ function nextStep(){
   if(cur){const pc=Math.round(cur.i/(cur.steps.length-1)*100);return {t:`Continúa tu lección «${l.units[cur.u].t}»`,d:`Vas en ${pc} %. Retomas justo donde te quedaste.`,cta:"Continuar",act:'data-resume="1"'}}
   if(!Object.keys(p).length)return {t:`Empieza tu primera lección: «${l.units[0].t}»`,d:`Unos 5 a 7 minutos, con audio en todo. ${l.units[0].goal}`,cta:"Empezar ahora",act:'data-start="0"'};
   if(due)return {t:`Repasa ${due} tarjeta${due===1?"":"s"} antes de seguir`,d:"Toma unos 2 minutos y evita que se te olviden las palabras que ya aprendiste.",cta:"Repasar",act:'data-tab="review"'};
-  if(nx>=0&&p[nx]&&!p[nx].done)return {t:`Vuelve a intentar «${l.units[nx].t}»`,d:`Tu mejor resultado fue ${Math.round((p[nx].best||0)*100)} %. Con 70 % se abre la siguiente unidad.`,cta:"Intentar de nuevo",act:`data-start="${nx}"`};
+  if(nx>=0&&p[nx]&&!p[nx].done)return {t:`Vuelve a intentar «${l.units[nx].t}»`,d:retryWhy(p[nx]).replace(/&nbsp;/g," "),cta:"Intentar de nuevo",act:`data-start="${nx}"`};
   if(tx>=GOAL()&&typeof aiAvailable==="function"&&aiAvailable())return {t:"Meta de hoy cumplida",d:"Si quieres seguir, practica una conversación con el tutor: es la mejor forma de soltarte.",cta:"Ir al tutor",act:'data-tab="tutor"'};
   if(nx>=0)return {t:`Sigue con la unidad ${nx+1}: «${l.units[nx].t}»`,d:l.units[nx].goal,cta:"Empezar lección",act:`data-start="${nx}"`};
   const ai=typeof aiAvailable==="function"&&aiAvailable(),lv=typeof lvlNow==="function"?lvlNow(S.lang):"A1",ex=typeof lvlDone==="function"&&lvlDone(S.lang,lv)&&!((S.cert||{})[S.lang]||{})[lv];
@@ -3283,6 +3283,12 @@ const UICON=(lang,i,u)=>(typeof u3dImg==="function"?u3dImg(lang,i,u):UICON0(lang
   return `<svg viewBox="0 0 80 80" class="uic" aria-hidden="true">${P[ic]}</svg>`;
 };
 /* ---------- estado de la tarjeta «Ahora» ---------- */
+/* v217: por qué una unidad no quedó pasada, con lo que de verdad falta */
+function retryWhy(pu){pu=pu||{};const M=typeof PED!=="undefined"&&PED.MASTERY?PED.MASTERY.first:.8,b=Math.round((pu.best||0)*100),m=Math.round(M*100),w=pu.why||{};
+  if((pu.best||0)<M)return `Tu mejor resultado: ${b}&nbsp;%. Necesitas ${m}&nbsp;% a la primera para abrir la siguiente.`;
+  const r=[];if(w.l)r.push(w.l===1?"corregir el ejercicio que fallaste en su segunda vuelta":`corregir ${w.l} ejercicios que fallaste en su segunda vuelta`);
+  if(w.w&&w.w.length)r.push("reforzar el tema «"+w.w.map(esc).join("», «")+"»");
+  return `Sacaste ${b}&nbsp;%, más que el ${m}&nbsp;% que se pide. Para abrir la siguiente ${r.length?"falta "+r.join(" y "):"faltó corregir un ejercicio fallado o reforzar un tema"}: repítela una vez.`}
 function nowState(){
   const l=L(),p=prog(S.lang),cur=S.cur[S.lang];
   if(cur&&l.units[cur.u]){const P=typeof lessonProgress==="function"?lessonProgress(cur):null;return {k:"cur",u:cur.u,pct:Math.round((P?P.frac:cur.i/(cur.steps.length-1))*100)}}
@@ -3308,7 +3314,7 @@ renderPath=function(){
       <p class="pmeta">${U.v.length} ${U.read?"letras y sílabas":"palabras"} · ${U.g.length} ${U.g.length===1?"tema":"temas"} · ${U.read?"15 a 20 min":"3 partes de 5 a 7 min"}</p>
       ${N.k==="part"?`<div class="parts3" aria-label="Parte ${N.pn+1} de ${N.np||3}">${[...Array(N.np||3).keys()].map(k=>`<i class="${k<N.pn?"ok":""}"></i>`).join("")}</div>`:""}
       ${N.k==="cur"?`<div class="pbarw"><div class="pbar"><i style="width:${N.pct}%"></i></div><b>${N.pct}&nbsp;%</b></div>`:""}
-      ${N.k==="retry"?`<p class="bad">Tu mejor resultado: ${Math.round((N.best||0)*100)}&nbsp;%. Necesitas ${typeof PED!=="undefined"?Math.round(PED.MASTERY.first*100):70}&nbsp;% a la primera.</p>`:""}${btn}`}
+      ${N.k==="retry"?`<p class="bad">${retryWhy(p[N.u])}</p>`:""}${btn}`}
   else{const n=typeof nextStep==="function"?nextStep():{t:"",d:"",cta:"Ir al repaso",act:'data-tab="review"'};
     const lv=N.lv||(typeof lvlNow==="function"?lvlNow(S.lang):"A1");
     card=`<div class="ptop"><span class="ptag">Nivel ${lv}</span><span class="plv">${lv}</span></div>
@@ -3733,6 +3739,7 @@ commit=function(score,ok){
     else if(st.k==="sceneq")srsPut(Q,"d:"+u.d.l[st.li][1],1,now)});
   const V=lessonVerdict(les,score);les.verdict=V;
   const P=prog(S.lang);if(!P[les.u])P[les.u]={};
+  try{if(V.pass)delete P[les.u].why;else{const U_=LU();P[les.u].why={l:V.lost.length,w:V.weak.map(g=>U_&&U_.g[g]&&U_.g[g].h).filter(Boolean)}}}catch(_){}
   if(les.part!=null){const pp=P[les.u].parts=_pp;if(V.pass)pp[les.part]=true;P[les.u].done=wasDone||[...Array(les.np||3).keys()].every(k=>pp[k])}
   else P[les.u].done=wasDone||V.pass;
   setLessonXP(les.part!=null?Math.round(20*score)+(V.pass?10:0):Math.round(40*score)+(V.pass?20:0));save();
@@ -4244,7 +4251,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v216",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v217",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -9146,38 +9153,41 @@ renderPath=function(){
     if(lesson&&lesson.lang===S.lang)return h;
     const T=document.createElement("div");T.innerHTML=h;
     const q=s=>T.querySelector(s),oh=e=>e?e.outerHTML:"";
-    const pnow=q(".pnow"),psecs=[...T.querySelectorAll(".pmain > section")],pathSec=psecs.find(s=>s.querySelector(".ppath")),wodSec=psecs.find(s=>s.querySelector(".wod"));
-    if(!pnow||!pathSec){hmBad("falta",{message:(pnow?"":"pnow ")+(pathSec?"":"camino")});return h}
-    if(HM.map)return `<div class="hm-mapv"><div class="hm-maph"><button class="hm-back" data-hm="back">‹ Inicio</button><b>Mapa del nivel</b></div>${oh(pathSec)}</div>`;
+    const pnow=q(".pnow"),psecs=[...T.querySelectorAll(".pmain > section")],pathSec=psecs.find(s=>s.querySelector(".ppath"))||q(".ppath")&&q(".ppath").closest("section"),wodSec=psecs.find(s=>s.querySelector(".wod"));
+    /* v217: si falta una pieza se anota, pero Inicio se arma igual con el diseño nuevo */
+    if(!pnow||!pathSec)hmBad("falta",{message:(pnow?"":"pnow ")+(pathSec?"":"camino")});
+    if(HM.map&&pathSec)return `<div class="hm-mapv"><div class="hm-maph"><button class="hm-back" data-hm="back">‹ Inicio</button><b>Mapa del nivel</b></div>${oh(pathSec)}</div>`;
     const sf=f=>{try{return f()}catch(e){hmBad("w",e);return ""}};
-    const now=new Date(),date=`${DIAS[now.getDay()]} ${now.getDate()} de ${MES[now.getMonth()]}`;
+    const now=new Date(),date=sf(()=>`${DIAS[now.getDay()]} ${now.getDate()} de ${MES[now.getMonth()]}`);
     const greet=q(".pgreet"),gs=q(".pgs");const name=S.profile&&S.profile.name?S.profile.name:"";
-    const btn=pnow.querySelector(".btn"),img=pnow.querySelector("img.u3d"),h2=pnow.querySelector("h2"),top=pnow.querySelector(".ptop"),goalP=pnow.querySelector(".pgoal");
-    /* parte en curso de la unidad actual */
-    const N=typeof nowState==="function"?nowState():{},ui=N&&N.u!=null?N.u:null,pr=ui!=null?(prog(S.lang)[ui]||{}):{},ps=pr.parts||[];
-    const np=ui!=null&&typeof npOf==="function"?npOf(L().units[ui]):3;
-    const parts=ui!=null&&np>1?`<div class="hm-pp" aria-label="Partes de la unidad">${[...Array(np)].map((_,k)=>`<i class="${ps[k]?"ok":(N.pn===k||(!ps[k]&&ps.filter(Boolean).length===k))?"on":""}"></i>`).join("")}</div>`:"";
-    const due=typeof dueList==="function"?dueList(S.lang).length:0,tx=xpOn(dayStr()),g=goal();
-    const st=stories(),lv=level(),p=prog(S.lang);
-    const strip=lv.ids.slice(0,lv.tot).map((i,k)=>{const u=L().units[i],d=p[i]&&p[i].done,on=i===ui;const nm=typeof u3dName==="function"?u3dName(S.lang,i,u):"star";
-      return `<button class="hm-us ${d?"done":on?"on":"lk"}" data-hm="map" aria-label="${esc(u.t)}"><img src="img/u/${nm}.webp" alt="">${d?`<span class="ck">${CHK}</span>`:""}<small>${k+1}</small></button>`}).join("");
-    const story=q(".rdhome"),wod=wodSec?wodSec.querySelector(".wod"):null;
-    return `<div class="hm">
-      <div class="hm-greet"><p class="hm-date">${date}</p><div class="hm-gl">${greet?greet.outerHTML:""}${name?`<span class="hm-nm">${esc(name)}</span>`:""}</div>${gs?`<p class="hm-gs">${gs.innerHTML}</p>`:""}</div>
-      <section class="hm-hero"><div class="hm-mzslot"></div>
+    const pq=s=>pnow?pnow.querySelector(s):null;
+    const btn=pq(".btn"),img=pq("img.u3d"),h2=pq("h2"),top=pq(".ptop"),goalP=pq(".pgoal");
+    let N={},ui=null;try{N=typeof nowState==="function"?nowState()||{}:{};ui=N.u!=null?N.u:null}catch(e){hmBad("n",e)}
+    const parts=sf(()=>{const pr=ui!=null?(prog(S.lang)[ui]||{}):{},ps=pr.parts||[];const np=ui!=null&&typeof npOf==="function"?npOf(L().units[ui]):3;
+      return ui!=null&&np>1?`<div class="hm-pp" aria-label="Partes de la unidad">${[...Array(np)].map((_,k)=>`<i class="${ps[k]?"ok":(N.pn===k||(!ps[k]&&ps.filter(Boolean).length===k))?"on":""}"></i>`).join("")}</div>`:""});
+    const lv=sf(level)||{lv:"A1",nm:"",ids:[],tot:0,done:0};
+    const hero=sf(()=>`<section class="hm-hero"><div class="hm-mzslot"></div>
         <div class="hm-u">${img?`<img class="hm-ui" src="${img.getAttribute("src")}" alt="">`:""}<div><small>${top?[...top.children].map(c=>c.textContent.trim()).filter(Boolean).join(" · ")||top.textContent.trim():""}</small><b>${h2?h2.innerHTML:""}</b>${parts}</div></div>
-        ${goalP?`<p class="hm-goal">${goalP.innerHTML}</p>`:""}${btn?btn.outerHTML:""}</section>
-      <h3 class="hm-sh">Tu día</h3>
+        ${goalP?`<p class="hm-goal">${goalP.innerHTML}</p>`:""}${btn?btn.outerHTML:""}</section>`);
+    const day3=sf(()=>{const due=typeof dueList==="function"?dueList(S.lang).length:0,tx=xpOn(dayStr()),g=goal();
+      return `<h3 class="hm-sh">Tu día</h3>
       <div class="hm-day3">
         <div class="hm-d"><div class="hm-dn sm">${ring(tx/g,`<b>${tx}</b><small>de ${g}</small>`)}</div><span>XP de hoy</span></div>
         <button class="hm-d" data-tab="review"><div class="hm-di rv ${due?"":"zero"}">${due}</div><span>${due?"Por repasar":"Repaso al día"}</span></button>
-        <button class="hm-d" data-libgo="read"><div class="hm-di bk"><img src="img/u/openbook.webp" alt=""></div><span>Cuento del día</span></button></div>
+        <button class="hm-d" data-libgo="read"><div class="hm-di bk"><img src="img/u/openbook.webp" alt=""></div><span>Cuento del día</span></button></div>`});
+    const strip=sf(()=>{const p=prog(S.lang),U=L().units;return lv.ids.slice(0,lv.tot).map((i,k)=>{const u=U[i];if(!u)return "";const d=p[i]&&p[i].done,on=i===ui;const nm=typeof u3dName==="function"?u3dName(S.lang,i,u):"star";
+      return `<button class="hm-us ${d?"done":on?"on":"lk"}" data-hm="map" aria-label="${esc(u.t)}"><img src="img/u/${nm}.webp" alt="">${d?`<span class="ck">${CHK}</span>`:""}<small>${k+1}</small></button>`}).join("")});
+    const lvl=sf(()=>`<div class="hm-secH"><h3 class="hm-sh">Nivel ${lv.lv} · ${esc(lv.nm)}</h3><button class="hm-link" data-hm="map">Ver mapa</button></div>
+      <div class="hm-lvl"><div class="hm-bar"><i style="width:${lv.tot?(lv.done/lv.tot*100).toFixed(1):0}%"></i></div><small>${lv.done} de ${lv.tot} unidades · examen al final</small><div class="hm-strip">${strip}</div></div>`);
+    const story=q(".rdhome"),wod=wodSec?wodSec.querySelector(".wod"):q(".wod");
+    const more=sf(()=>`<h3 class="hm-sh">Para leer y practicar</h3>
+      <div class="hm-more">${oh(story)}${S.lang==="tr"||S.lang==="ar"?`<button class="hm-mini" data-libgo="prac"><img src="img/u/brain.webp" alt=""><span><b>Práctica</b><small>${S.lang==="tr"?"Sufijos con explicación":S.lang==="ar"?"Conjugación de verbos":"Ejercicios extra"}</small></span><span class="hm-chev">›</span></button>`:""}</div>`);
+    return `<div class="hm">
+      <div class="hm-greet"><p class="hm-date">${date}</p><div class="hm-gl">${greet?greet.outerHTML:""}${name?`<span class="hm-nm">${esc(name)}</span>`:""}</div>${gs?`<p class="hm-gs">${gs.innerHTML}</p>`:""}</div>
+      ${hero}${day3}
       <h3 class="hm-sh">Tu avance</h3>
       <div class="hm-grid">${[wStreak,wBars,wWords,wLevel,wStories,wTime,wHeat].map(sf).join("")}</div>
-      <div class="hm-secH"><h3 class="hm-sh">Nivel ${lv.lv} · ${esc(lv.nm)}</h3><button class="hm-link" data-hm="map">Ver mapa</button></div>
-      <div class="hm-lvl"><div class="hm-bar"><i style="width:${lv.tot?(lv.done/lv.tot*100).toFixed(1):0}%"></i></div><small>${lv.done} de ${lv.tot} unidades · examen al final</small><div class="hm-strip">${strip}</div></div>
-      <h3 class="hm-sh">Para leer y practicar</h3>
-      <div class="hm-more">${oh(story)}${S.lang==="tr"||S.lang==="ar"?`<button class="hm-mini" data-libgo="prac"><img src="img/u/brain.webp" alt=""><span><b>Práctica</b><small>${S.lang==="tr"?"Sufijos con explicación":S.lang==="ar"?"Conjugación de verbos":"Ejercicios extra"}</small></span><span class="hm-chev">›</span></button>`:""}</div>
+      ${lvl}${more}
       ${wod?`<h3 class="hm-sh">Palabra del día</h3>${wod.outerHTML}`:""}
     </div>`;
   }catch(e){hmBad("x",e);return h}
@@ -18051,7 +18061,9 @@ const _r=render;render=function(){const r=_r.apply(this,arguments);deco();return
 (function(){let sent=0;
 function chk(){try{if(sent>=2||typeof tab==="undefined"||tab!=="path"||(typeof lesson!=="undefined"&&lesson))return;const v=document.getElementById("view");if(!v||!v.querySelector(".phero"))return;
   sent++;const H=window.H82;if(!H)return;H.log("hm_viejo",{v33:typeof window.HM,hb:JSON.stringify(window.__hb||[]).slice(0,600),eb:JSON.stringify(window.__eb||[]).slice(0,600),l:S.lang,n:sent});
-  if(typeof H.flush==="function")setTimeout(H.flush,1500)}catch(_){}}
+  if(typeof H.flush==="function")setTimeout(H.flush,1500)}catch(_){}
+  /* v217: se vuelve a pintar una vez por si fue algo pasajero */
+  if(sent===1)setTimeout(()=>{try{if(tab==="path"&&!lesson&&typeof render==="function")render()}catch(_){}},400)}
 let q=0;new MutationObserver(()=>{if(!q){q=1;setTimeout(()=>{q=0;chk()},800)}}).observe(document.getElementById("view")||document.body,{childList:true});
 setTimeout(chk,2500);
 try{const H=window.H82;if(H&&window.__eb&&window.__eb.length)H.log("err_arranque",{eb:JSON.stringify(window.__eb).slice(0,900)})}catch(_){}
