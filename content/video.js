@@ -507,18 +507,18 @@ const okLes=()=>{try{return typeof lesson!=="undefined"&&lesson&&tab==="path"&&!
 const autoDone={};
 const _r=render;
 render=function(){_r.apply(this,arguments);
-  try{if(!okLes())return;const s=lesson.steps[lesson.i];if(!s||s.k!=="intro"||!has(S.lang,lesson.u))return;
+  try{if(!okLes())return;const s=lesson.steps[lesson.i];const sceneStep=s&&s.k==="scene"&&lesson.i<=2;if(!s||(s.k!=="intro"&&!sceneStep)||!has(S.lang,lesson.u))return;
     const stg=document.querySelector(".lesson .stage");if(!stg||stg.querySelector(".hv-post"))return;
     if(!document.getElementById("v216-css")){const st=document.createElement("style");st.id="v216-css";st.textContent=CSS;document.head.appendChild(st)}
     const part=lesson.part|0,sn=seen()[S.lang+":"+lesson.u]|0,c=COL[S.lang]||COL.en,kd=kind(S.lang,lesson.u),v=kd==="g"?G[S.lang][lesson.u]:D[S.lang][lesson.u];
-    const sm=part>0||sn>=2,mn=(()=>{const l0=P.l;P.l=S.lang;const r=mins(v);P.l=l0;return r})();
-    const h=`<button class="hv-post${sm?" sm":""}" data-hvpost="1" style="--hvc:${c[0]};--hvbg1:${c[1]}"><span class="hv-pth"><b>${mn}</b>min</span><span class="hv-pt"><b>${sm?"Ver el video otra vez":kd==="g"?"Video: la gramática de la clase":"Video: antes de empezar"}</b><small>${kd==="g"?"Los 3 temas, explicados con ejemplos":"Explicado paso a paso"}</small></span><span class="hv-pb">${IC.play}</span></button>`;
-    const h1=stg.querySelector("h1");
+    const sm=part>0||sn>=2||sceneStep,mn=(()=>{const l0=P.l;P.l=S.lang;const r=mins(v);P.l=l0;return r})();
+    const h=`<button class="hv-post${sm?" sm":""}" data-hvpost="1" style="--hvc:${c[0]};--hvbg1:${c[1]}"><span class="hv-pth"><b>${mn}</b>min</span><span class="hv-pt"><b>${sn>=2?"Ver el video otra vez":kd==="g"?"Video: la gramática de la clase":"Video: antes de empezar"}</b><small>${kd==="g"?"Los 3 temas, explicados con ejemplos":"Explicado paso a paso"}</small></span><span class="hv-pb">${IC.play}</span></button>`;
+    const h1=sceneStep?null:stg.querySelector("h1");
     if(h1&&h1.parentElement===stg)h1.insertAdjacentHTML("afterend",h);
     else if(h1&&h1.closest(".lh"))h1.closest(".lh").insertAdjacentHTML("afterend",h);
     else stg.insertAdjacentHTML("afterbegin",h);
     const k=S.lang+":"+lesson.u;
-    if(part===0&&!sn&&!autoDone[k]){autoDone[k]=1;setTimeout(()=>{try{if(okLes()&&lesson.steps[lesson.i].k==="intro")open(S.lang,lesson.u,{auto:true})}catch(e){}},450)}
+    if(part===0&&!sn&&!autoDone[k]){autoDone[k]=1;setTimeout(()=>{try{if(okLes()&&/^(intro|scene)$/.test(lesson.steps[lesson.i].k))open(S.lang,lesson.u,{auto:true})}catch(e){}},450)}
   }catch(e){console.warn("v216 póster",e)}};
 document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("[data-hvpost]");if(!b)return;e.stopPropagation();e.preventDefault();
   try{open(S.lang,lesson.u,{})}catch(x){}},true);
