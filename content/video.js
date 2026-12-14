@@ -1199,7 +1199,11 @@ function build(S,D,A){
   var cur=0,pi=-1,prevEnd=null;
   function vkey(who){return who==null?'es-N':S.L+'-'+S.cast[who].v}
   function dur(vk,txt){var id=hid(vk+'|'+txt);var d=D&&D[id];if(d==null)d=.45+txt.length*.065;return{id:id,d:d}}
-  function chunk(txt){var w=txt.split(' '),out=[],c='';for(var i=0;i<w.length;i++){var nx=c?c+' '+w[i]:w[i];if(nx.length>40&&c){out.push(c);c=w[i]}else c=nx;if(/[.?!:;]$/.test(w[i])&&c.length>18){out.push(c);c=''}}if(c)out.push(c);for(var j=out.length-1;j>0;j--){if((out[j].length<14||out[j-1].length<10)&&out[j-1].length+out[j].length<56){out[j-1]+=' '+out[j];out.splice(j,1)}}return out}
+  var FW=/^(de|del|la|el|los|las|un|una|unos|y|o|a|al|en|con|su|sus|mi|tu|que|por|para|se|lo|le|les|me|te|nos|como|si|es|muy|más|no|ni|pero|cuando|sin|ya)$/i;
+  function cut2(s){var w=s.split(' '),best=-1,bs=1e9,L=s.length,acc=0;for(var i=0;i<w.length-1;i++){acc+=w[i].length+1;var sc=Math.abs(acc-L/2);if(/,$/.test(w[i]))sc-=14;if(FW.test(w[i].replace(/[,.]$/,'')))sc+=40;if(FW.test(w[i+1])&&!/,$/.test(w[i]))sc-=3;if(acc<10||L-acc<10)sc+=60;if(sc<bs){bs=sc;best=i}}
+    if(best<0)return[s];var a=w.slice(0,best+1).join(' '),b=w.slice(best+1).join(' ');return(a.length>44?cut2(a):[a]).concat(b.length>44?cut2(b):[b])}
+  function chunk(txt){var ss=txt.match(/[^.?!:;…]+[.?!:;…]*/g)||[txt],out=[];ss.forEach(function(s){s=s.trim();if(!s)return;if(s.length<=44)out.push(s);else out=out.concat(cut2(s))});
+    for(var j=out.length-1;j>0;j--){if((out[j].length<14||out[j-1].length<10)&&out[j-1].length+out[j].length<56){out[j-1]+=' '+out[j];out.splice(j,1)}}return out}
   function sayN(txt){var r=dur('es-N',txt);TL.aud.push({t:cur,id:r.id,d:r.d,who:null});var parts=chunk(txt),tot=0,i;for(i=0;i<parts.length;i++)tot+=parts[i].length;var t=cur;
     for(i=0;i<parts.length;i++){var dd=r.d*parts[i].length/tot;TL.subs.push({t0:t,t1:t+dd+(i==parts.length-1?.25:0),txt:parts[i]});t+=dd}cur+=r.d+.28;return r}
   var lastCam={x:0,y:0,z:1};
@@ -1358,7 +1362,7 @@ var PLACES={
  bakery:{floor:'#f0e6d6',tile:'#e3d4bd',wall:'#f5ece0',S:74,oy:-40,items:[
    {b:[0,0,0,5.6,.25,2.6],c:'#f3e7d3',win:1},{b:[0,.25,0,.25,5.4,2.6],c:'#ead9c2'},
    {b:[.7,1.0,0,3.4,.8,1.0],c:'#7a4f3a'},{b:[.8,1.1,1.0,.6,.5,.25],c:'#e0a84a',round:1},{b:[1.6,1.15,1.0,.9,.35,.18],c:'#e8b86a'},{b:[2.8,1.1,1.0,.5,.5,.3],c:'#d9a066',round:1},
-   {b:[.5,.35,1.4,3.6,.3,.08],c:'#d97757'},{b:[4.6,4.2,0,.6,.6,1.2],c:'#6b9e78',round:1}]},
+   {b:[.5,.3,2.05,3.6,.3,.08],c:'#d97757'},{b:[4.6,4.2,0,.6,.6,1.2],c:'#6b9e78',round:1}]},
  tea:{floor:'#eee4d4',tile:'#dfd0b8',wall:'#f3e9db',S:74,oy:-40,items:[
    {b:[0,0,0,5.6,.25,2.6],c:'#f3e9db',win:1},{b:[0,.25,0,.25,5.4,2.6],c:'#e8d9c4'},
    {b:[.6,.4,0,2.8,.7,1.0],c:'#b3453a'},{b:[.8,.5,1.0,.35,.35,.3],c:'#f6f1e7',round:1},{b:[1.5,.5,1.0,.3,.3,.22],c:'#1f8a8a',round:1},
@@ -1732,7 +1736,7 @@ beats:[
  ['n','Y en la noche, al llegar, dices este otro.']]},
 {k:'bd',st:[
  ['W','h1','con respeto',140,190,38,'b'],['W','h2','con amigos',400,190,38,'b'],['ln',270,150,270,560,'m',3],
- ['W','r1','Bonjour,',140,300,44,'k'],['w','r1b','madame',140,360,44,'k'],['w','r1c','monsieur',140,420,44,'k'],['v','Bonjour, madame.',0,'Buenos días, señora.','r1'],
+ ['W','r1','Bonjour,',140,300,44,'k'],['w','r1b','madame /',140,360,44,'k'],['w','r1c','monsieur',140,420,44,'k'],['v','Bonjour, madame.',0,'Buenos días, señora.','r1'],
  ['W','r2','Salut !',400,330,56,'a'],['v','Salut !',2,'¡Hola!','r2'],
  ['n','A un desconocido lo saludas así, y mejor si agregas señora o señor. El saludo corto es solo para tus amigos.'],
  ['W','m','Merci',270,690,66,'k'],['v','Merci !',0,'¡Gracias!','m'],['gl','m','= gracias','b',34,8],
