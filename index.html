@@ -4243,7 +4243,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v212",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v213",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -16143,7 +16143,9 @@ html.th-brut body .btn.sec[disabled],html.th-brut body .btn.soft[disabled]{opaci
   /* v212 · algunos modelos de voz de Google leen en voz alta, en inglés, la instrucción que acompaña a la frase
      (una palabra de 1 s llegaba como audio de 10 a 15 s). Si el audio dura mucho más de lo que tarda en decirse
      el texto, no se usa: suena el audio grabado o la voz del celular en el idioma correcto. */
-  const RJK="harf-voz-rej",rej=new Set((()=>{try{return JSON.parse(localStorage.getItem(RJK)||"[]")}catch(e){return []}})());
+  /* v213: la voz en la nube ya se arregló de raíz (14 dic): se olvidan los rechazos anteriores para volver a pedirlos */
+  try{localStorage.removeItem("harf-voz-rej")}catch(e){}
+  const RJK="harf-voz-rej2",rej=new Set((()=>{try{return JSON.parse(localStorage.getItem(RJK)||"[]")}catch(e){return []}})());
   const maxSec=(lang,text)=>{const n=String(text).replace(/[\s.,!?¿¡،؟。！？…"'«»“”\u064B-\u0652]/g,"").length;return 1.5+n*(lang==="zh"?.45:.14)};
   const secOf=b=>Math.max(0,((b&&b.size)||0)-44)/48000;
   const tooLong=(lang,text,b)=>secOf(b)>maxSec(lang,text);
