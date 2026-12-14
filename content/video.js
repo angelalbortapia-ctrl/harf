@@ -72,9 +72,9 @@ const CSS=`
 #hv .hv-hd{align-self:stretch;display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;color:var(--hvc);letter-spacing:.4px;text-transform:uppercase;margin:0 2px 10px}
 #hv .hv-hd i{font-style:normal;background:var(--hvc);color:#fff;border-radius:7px;padding:2px 7px}
 #hv .hv-hd span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:none;letter-spacing:0;font-size:13.5px;color:#5E6478}
-#hv .hv-bd{display:flex;flex-direction:column;gap:12px;width:100%;max-width:420px;flex:1;min-height:0;justify-content:flex-start}
+#hv .hv-bd{display:flex;flex-direction:column;gap:12px;width:100%;max-width:420px;flex:1;min-height:0;justify-content:center;padding-bottom:24px}
 #hv .hv-blk{background:#fff;border-radius:22px;padding:14px 16px;box-shadow:0 10px 26px -18px rgba(20,30,60,.45);transition:opacity .45s,transform .45s,filter .45s}
-#hv .hv-blk.old{opacity:.42;transform:scale(.97);filter:saturate(.7)}
+#hv .hv-blk.old{opacity:.42!important;transform:scale(.97);filter:saturate(.7)}
 #hv .hv-blk p{margin:0;font-size:18px;line-height:1.42;font-weight:650;color:#3C4152}
 #hv .hv-blk p b{color:var(--ink,#1C2033);background:linear-gradient(transparent 62%,var(--hvh) 62%);border-radius:3px;padding:0 1px}
 #hv .hv-blk p .w{display:inline-block;opacity:0;transform:translateY(8px)}
@@ -91,7 +91,7 @@ const CSS=`
 /* tabla */
 #hv .hv-tb{width:100%;max-width:430px;background:#fff;border-radius:22px;box-shadow:0 10px 26px -18px rgba(20,30,60,.45);overflow:hidden}
 #hv .hv-tr{display:grid;grid-template-columns:var(--cols);gap:8px;padding:11px 14px;align-items:center;border-top:1px solid #F1EDE6;opacity:0}
-#hv .hv-tr:first-child{border-top:0;background:var(--hv1);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;color:var(--hvc)}
+#hv .hv-tr:first-child{border-top:0;background:var(--hv1)}#hv .hv-tr:first-child div{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.2px;color:var(--hvc);overflow-wrap:normal;hyphens:auto}
 #hv .hv-tr div{font-size:15.5px;font-weight:650;color:#5E6478;overflow-wrap:anywhere}
 #hv .hv-tr div.tg{font-size:18.5px;font-weight:800;color:var(--ink,#1C2033)}
 #hv .hv-tr div[lang=ar]{font-size:22px}#hv .hv-tr div[lang=zh]{font-size:20px}
@@ -205,7 +205,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms/hvF()));
 const now=()=>Date.now()*hvF();
 const RM=()=>{try{return matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){return false}};
 const GS=()=>typeof gsap!=="undefined"&&!RM();
-const LSK="harf-vid";
+const LSK="harf-vid2";
 const seen=()=>{try{return JSON.parse(localStorage.getItem(LSK)||"{}")}catch(e){return {}}};
 const markSeen=(l,u,v)=>{try{const o=seen();o[l+":"+u]=Math.max(o[l+":"+u]|0,v);localStorage.setItem(LSK,JSON.stringify(o))}catch(e){}};
 const log=(k,o)=>{try{window.H82&&H82.log("video",Object.assign({k},o||{}))}catch(e){}};
@@ -307,14 +307,21 @@ function scExplain(t,k){
   return{ch:k+1,cls:"top",html:`<div class="hv-hd"><i>${k+1}</i><span>${e_(t.h)}</span></div><div class="hv-bd"></div>`,beats}}
 function scTable(t,k){const rows=(t.tb||[]).slice(0,6);if(rows.length<2)return null;
   const nc=Math.min(3,Math.max(...rows.map(r=>r.length)));
-  const tgc=[...Array(nc).keys()].map(c=>rows.slice(1).some(r=>isTg(r[c]||""))||(P.l!=="ar"&&P.l!=="zh"&&c===0));
+  const idx=(()=>{try{return (AUD.idx&&AUD.idx[P.l])||{}}catch(e){return {}}})();
+  const hit=c=>rows.slice(1).filter(r=>{const x=plain(r[c]||"");return idx[x]||idx[x.replace(/[.!?]$/,"")]}).length;
+  const hits=[...Array(nc).keys()].map(hit),best=hits.indexOf(Math.max(...hits));
+  const SPW=/(^|[\s(])(¿|¡|de|del|la|el|los|las|que|y|es|un|una|soy|yo|tú|mi|con|por|para|cómo|dónde|qué|me|llamo|estás|persona|cualquier|hora|nosotros|ellos|él|ella|ciudad|nombre|usted)(?=[\s?!.,)]|$)/i;
+  const esc_=c=>rows.slice(1).filter(r=>SPW.test(r[c]||"")||/[¿¡]/.test(r[c]||"")).length>(rows.length-1)/2;
+  const fb=[...Array(nc).keys()].find(c=>!esc_(c));
+  const tgc=[...Array(nc).keys()].map(c=>rows.slice(1).some(r=>isTg(r[c]||""))||(P.l!=="ar"&&P.l!=="zh"&&(hits[best]>0?hits[c]>0:c===fb)));
+  const spk=hits[best]>0?best:tgc.findIndex(x=>x);
   const cols=tgc.map(x=>x?"1.25fr":"1fr").join(" ");
   const rowH=(r,i)=>`<div class="hv-tr" data-r="${i}">${r.slice(0,nc).map((c,j)=>`<div class="${i&&tgc[j]?"tg":""}"${i&&tgc[j]?lg(c):""}>${e_(c)}</div>`).join("")}</div>`;
   const beats=[async g=>{const st=sc();const h=st.querySelector(".hv-tr");inn(h,{from:{y:-10,opacity:0}});await narr(g,t.tbn)}];
   rows.slice(1).forEach((r,i)=>beats.push(async g=>{const st=sc();const el=st.querySelector(`[data-r="${i+1}"]`);if(!el)return;
     st.querySelectorAll(".hv-tr").forEach(x=>x.classList.remove("on"));el.classList.add("on");inn(el,{from:{x:40,opacity:0},ease:"power3.out",d:.45});
-    const c=tgc.findIndex(x=>x);const s=c>=0?r[c]:"";
-    if(s&&(isTg(s)||P.l==="tr"||P.l==="en"||P.l==="fr")&&s.length<60&&!/[()]/.test(s))await say(g,s);else await waitG(g,1500)}));
+    const s=spk>=0?plain(r[spk]||""):"";
+    if(s&&(isTg(s)||P.l==="tr"||P.l==="en"||P.l==="fr")&&s.length<60&&!/[()\/]/.test(s))await say(g,s);else await waitG(g,1500)}));
   return{ch:k+1,html:`<div class="hv-hd" style="max-width:430px;width:100%"><i>${k+1}</i><span>Tabla</span></div><div class="hv-tb" style="--cols:${cols}">${rows.map(rowH).join("")}</div>`,beats}}
 function scEx(t,k){const ex=(t.ex||[]).slice(0,2);if(!ex.length)return null;
   const beats=[async g=>{await narr(g,t.exn)}];
