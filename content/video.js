@@ -514,7 +514,7 @@ const okLes=()=>{try{return typeof lesson!=="undefined"&&lesson&&tab==="path"&&!
 const autoDone={};
 const _r=render;
 render=function(){_r.apply(this,arguments);
-  try{if(!okLes())return;if(window.HV&&HV.v4&&HV.v4.has(S.lang,lesson.u))return;if(window.HV&&HV.v3&&HV.v3.has(S.lang,lesson.u))return;const s=lesson.steps[lesson.i];const sceneStep=s&&s.k==="scene"&&lesson.i<=2;if(!s||(s.k!=="intro"&&!sceneStep)||!has(S.lang,lesson.u))return;
+  try{if(!okLes())return;if(window.HV&&HV.v4)return;if(window.HV&&HV.v3&&HV.v3.has(S.lang,lesson.u))return;const s=lesson.steps[lesson.i];const sceneStep=s&&s.k==="scene"&&lesson.i<=2;if(!s||(s.k!=="intro"&&!sceneStep)||!has(S.lang,lesson.u))return;
     const stg=document.querySelector(".lesson .stage");if(!stg||stg.querySelector(".hv-post"))return;
     if(!document.getElementById("v216-css")){const st=document.createElement("style");st.id="v216-css";st.textContent=CSS;document.head.appendChild(st)}
     const part=lesson.part|0,sn=seen()[S.lang+":"+lesson.u]|0,c=COL[S.lang]||COL.en,kd=kind(S.lang,lesson.u),v=kd==="g"?G[S.lang][lesson.u]:D[S.lang][lesson.u];
@@ -1145,7 +1145,7 @@ const okLes=()=>{try{return typeof lesson!=="undefined"&&lesson&&tab==="path"&&!
 const autoDone={};
 const _r=render;
 render=function(){_r.apply(this,arguments);
-  try{if(!okLes())return;if(window.HV&&HV.v4&&HV.v4.has(S.lang,lesson.u))return;const s=lesson.steps[lesson.i];const sceneStep=s&&s.k==="scene"&&lesson.i<=2;if(!s||(s.k!=="intro"&&!sceneStep)||!has3(S.lang,lesson.u))return;
+  try{if(!okLes())return;if(window.HV&&HV.v4)return;const s=lesson.steps[lesson.i];const sceneStep=s&&s.k==="scene"&&lesson.i<=2;if(!s||(s.k!=="intro"&&!sceneStep)||!has3(S.lang,lesson.u))return;
     const stg=document.querySelector(".lesson .stage");if(!stg)return;stg.querySelectorAll(".hv-post").forEach(x=>x.remove());if(stg.querySelector(".hv3-post"))return;css();
     const v=D[S.lang][lesson.u],part=lesson.part|0,sn=seen()[S.lang+":"+lesson.u]|0,c=COL[S.lang]||COL.en,sm=part>0||sn>=2||sceneStep;
     const h=`<button class="hv3-post${sm?" sm":""}" data-hv3post="1" style="--c:${c[0]}"><span class="th" data-w="${e_(v.w||"")}"><small>${mins(v)} MIN</small></span><span class="tx"><b>${sn>=2?"Ver la clase en video otra vez":"La clase en video"}</b><small>${e_(v.ch.slice(0,3).join(" · "))}</small></span><span class="pb">${IC.play}</span></button>`;
@@ -1949,7 +1949,7 @@ function sched(){stopSrc();if(!ctx)return;var c=ctx.currentTime,g=ctx.destinatio
     if(w>=c)s.start(w);else s.start(c+.02,c+.02-w);P.src.push(s)})}
 function play(){if(!P||!P.TL)return;actx();if(P.ended){P.ended=false;P.t=0;var e=P.el.querySelector('.end');e&&e.remove()}
   P.base=(ctx?ctx.currentTime:0)-P.t;P.playing=true;sched();ppI(1);showUI();
-  if(!P.started){P.started=1;mark(P.l+':'+P.u)}}
+  if(!P.started){P.started=1;mark(P.l+':'+P.u);log('v4_play',{l:P.l,u:P.u,ac:ctx?ctx.state:'no',nb:Object.keys(BUF).length})}}
 function pause(){if(!P||!P.playing)return;P.t=now();P.playing=false;stopSrc();ppI(0);P.el.classList.remove('hide');clearTimeout(P.ui)}
 function toggle(){P.playing?pause():play()}
 function seek(t){if(!P||!P.TL)return;t=Math.max(0,Math.min(P.TL.dur-.05,t));var pl=P.playing;if(pl){stopSrc()}P.t=t;if(pl){P.base=ctx.currentTime-t;sched()}showUI()}
@@ -1979,7 +1979,7 @@ function thumb(cv,l){try{var S=D4.S[l],TL=H4.build(S,D4.dur,A),d=Math.min(window
 
 /* ---------- el póster en la lección ---------- */
 var okLes=function(){try{return typeof lesson!=='undefined'&&lesson&&tab==='path'&&!lesson.exam&&!lesson.syn&&!lesson.review&&!lesson.warm&&(lesson.lang||S.lang)===S.lang}catch(e){return false}};
-var autoDone={},autoT=0;
+var autoDone={},autoT=0,postLog={};
 if(typeof render==='function'){var _r=render;render=function(){_r.apply(this,arguments);
   try{if(!okLes()||!has(S.lang,lesson.u))return;var st=lesson.steps[lesson.i];var sceneStep=st&&st.k==='scene'&&lesson.i<=2;if(!st||(st.k!=='intro'&&!sceneStep))return;
     var stg=document.querySelector('.lesson .stage');if(!stg)return;stg.querySelectorAll('.hv-post,.hv3-post').forEach(function(x){x.remove()});if(stg.querySelector('.hv4-post'))return;css();
@@ -1987,7 +1987,7 @@ if(typeof render==='function'){var _r=render;render=function(){_r.apply(this,arg
     var h='<button class="hv4-post'+(sm?' sm':'')+'" data-hv4post="1"><span class="th"><canvas></canvas><small>'+Math.max(1,Math.round(TLd/60))+' MIN</small></span><span class="tx"><b>'+(sn?'Ver la clase en video otra vez':'La clase en video')+'</b><small>Con personajes, ejemplos y el pizarrón</small></span><span class="pb">'+IC.play+'</span></button>';
     var h1=sceneStep?null:stg.querySelector('h1');
     if(h1&&h1.parentElement===stg)h1.insertAdjacentHTML('afterend',h);else if(h1&&h1.closest('.lh'))h1.closest('.lh').insertAdjacentHTML('afterend',h);else stg.insertAdjacentHTML('afterbegin',h);
-    var pc=stg.querySelector('.hv4-post canvas');pc&&fontsReady().then(function(){thumb(pc,S.lang)});
+    if(!postLog[k]){postLog[k]=1;log('v4_post',{l:S.lang,u:lesson.u,sn:sn})}var pc=stg.querySelector('.hv4-post canvas');pc&&fontsReady().then(function(){thumb(pc,S.lang)});
     if(part===0&&!sn&&!autoDone[k]){clearTimeout(autoT);autoT=setTimeout(function(){try{if(!autoDone[k]&&okLes()&&S.lang+':'+lesson.u===k&&(lesson.part|0)===0&&/^(intro|scene)$/.test(lesson.steps[lesson.i].k)&&document.querySelector('.lesson .stage .hv4-post')&&!document.getElementById('hv4')){autoDone[k]=1;open(S.lang,lesson.u,{auto:true})}}catch(e){}},700)}
   }catch(e){console.warn('v4 póster',e)}}}
 document.addEventListener('click',function(e){var b=e.target&&e.target.closest&&e.target.closest('[data-hv4post]');if(!b)return;e.stopPropagation();e.preventDefault();try{open(S.lang,lesson.u,{})}catch(x){}},true);
