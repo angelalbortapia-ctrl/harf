@@ -2143,7 +2143,8 @@ function gFetch(text){var k='es|'+text;if(GV.mem[k])return GV.mem[k];
   GV.mem[k]=p;p.then(function(b){if(!b)delete GV.mem[k]});return p}
 function gPrep(S,prog,ms){var segs=segsOf(S),i=0,done=0,n=segs.length;if(!n||!window.H118||!H118.getAudio)return Promise.resolve(null);
   return new Promise(function(fin){var over=false,to=setTimeout(function(){over=true;fin(null)},ms);
-    function next(){if(i>=n)return;var g=segs[i++];gFetch(g.text).then(function(b){g.b=b;done++;if(!over)prog(done/n);
+    var miss=0;/* si Google no contesta dos veces seguidas (cupo del día lleno), ya no se le pide más en esta apertura */
+    function next(){if(i>=n||miss>=2)return;var g=segs[i++];gFetch(g.text).then(function(b){g.b=b;done++;miss=b?0:miss+1;if(miss>=2&&!over){over=true;clearTimeout(to);fin(null)}if(!over)prog(done/n);
       if(done>=n&&!over){clearTimeout(to);fin(segs.every(function(x){return x.b})?segs:null)}else next()})}
     next();next();next()})}
 function gGain(b){try{var x=b.getChannelData(0),w=720,fr=[],mx=0,s=0,c=0;for(var i=0;i+w<=x.length;i+=w){var e=0;for(var j=i;j<i+w;j++)e+=x[j]*x[j];e=Math.sqrt(e/w);fr.push(e);if(e>mx)mx=e}
@@ -2231,7 +2232,7 @@ if(typeof render==='function'){var _r=render;render=function(){_r.apply(this,arg
   try{if(!okLes()||!has(S.lang,lesson.u))return;var st=lesson.steps[lesson.i];var sceneStep=st&&st.k==='scene'&&lesson.i<=2;if(!st||(st.k!=='intro'&&!sceneStep))return;
     var stg=document.querySelector('.lesson .stage');if(!stg)return;stg.querySelectorAll('.hv-post,.hv3-post').forEach(function(x){x.remove()});if(stg.querySelector('.hv4-post'))return;css();
     var part=lesson.part|0,k=S.lang+':'+lesson.u,sn=seen()[k]|0,sm=part>0||sn>=2||sceneStep,TLd=0;try{TLd=EN(D4.S[S.lang]).build(D4.S[S.lang],D4.dur,A).dur}catch(e){}
-    var h='<button class="hv4-post'+(sm?' sm':'')+'" data-hv4post="1"><span class="th"><canvas></canvas><small>'+Math.max(1,Math.round(TLd/60))+' MIN</small></span><span class="tx"><b>'+(sn?'Ver la clase en video otra vez':'La clase en video')+'</b><small>'+(D4.S[S.lang]&&D4.S[S.lang].e==5?'Rápida, con personajes y ejemplos':'Con personajes, ejemplos y el pizarrón')+'</small></span><span class="pb">'+IC.play+'</span></button>';
+    var h='<button class="hv4-post'+(sm?' sm':'')+'" data-hv4post="1"><span class="th"><canvas></canvas><small>'+Math.max(1,Math.round(TLd/60))+' MIN</small></span><span class="tx"><b>'+(sn?'Ver la clase en video otra vez':'La clase en video')+'</b><small>'+(D4.S[S.lang]&&D4.S[S.lang].e==5?'Con historia, ejemplos y errores comunes':'Con personajes, ejemplos y el pizarrón')+'</small></span><span class="pb">'+IC.play+'</span></button>';
     var h1=sceneStep?null:stg.querySelector('h1');
     if(h1&&h1.parentElement===stg)h1.insertAdjacentHTML('afterend',h);else if(h1&&h1.closest('.lh'))h1.closest('.lh').insertAdjacentHTML('afterend',h);else stg.insertAdjacentHTML('afterbegin',h);
     if(!postLog[k]){postLog[k]=1;log('v4_post',{l:S.lang,u:lesson.u,sn:sn})}var pc=stg.querySelector('.hv4-post canvas');pc&&fontsReady().then(function(){thumb(pc,S.lang)});
