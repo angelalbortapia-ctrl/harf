@@ -533,7 +533,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&P.el)close()});
 })();
 
 /* v224 · voz del maestro grabada en la app (Supertonic 3, sherpa-onnx) */
-window.HV3L=["b02ad078", "519aeb59", "2d9086a7", "f63640da", "984cc86e", "0c1c55df", "68de654d", "15b0d33b", "f2d681c3", "ed80b62d", "6d4d9230", "2eb9a947", "322adee1", "9c723f96", "e989e83b", "377d886b", "101fdb29", "02c72538", "47403c56", "8fa304d6", "9630a177", "71760885", "74e45148", "f302e85a", "02d5262e", "7c3070c3", "05f2099d", "f6907628", "c4f85435", "a3c26d23", "4776cdb2", "fc227980", "639894cb", "33fba2dd", "4c77f228", "e8253e6c", "8a13db3f", "710eed92", "1be86791", "43301885", "3dc4c0f3", "e881955f", "1065c846", "b8c3c72d", "fc397d36", "76a3481d", "da28e677", "bada761e", "436c5b9c", "a63743ab", "bac9449e", "d7057777", "c7cc94d3", "7a4f79ce", "bb9593f9", "d698d004", "a0fcd4b9", "a142b769", "4699433a", "7f4aef12", "3b2484dc", "0ec577f5", "c98677d8", "dcd1b011", "c7bde07a", "27a3ca95", "65d3317c", "53a78d4f", "fde0b887", "9adc11b3", "0fd60d50", "b47e4e47", "b3c237ec", "28ddb42e", "2cd48a21", "8ff6ed80", "d8ab17ab", "b7f11be0", "b774f5f4", "00d9d93e", "b93cd1ed", "2b156d8f", "3207a9b4", "09d238e7", "7ff65584", "d3d961bf", "62221505", "51a5a846", "faa739bf", "d5490e77", "e80c229f", "5c873be8", "edb25205", "be03ecb1", "f49d796e", "3e6c12ae", "3cd06582", "252b2775", "5944dd39", "07fa6fde", "ea21dd3a", "933e408e", "c1707af4", "dc08ff6d", "e899faec", "09b00988", "e2fae654", "f354c02a", "9035d1a8", "24957fb0", "1f1b21ce", "6852f6f6", "8ee18ddb", "727da69a"];
+window.HV3L=["b02ad078", "519aeb59", "2d9086a7", "f63640da", "984cc86e", "0c1c55df", "68de654d", "15b0d33b", "f2d681c3", "ed80b62d", "6d4d9230", "2eb9a947", "322adee1", "9c723f96", "e989e83b", "377d886b", "101fdb29", "02c72538", "47403c56", "8fa304d6", "9630a177", "71760885", "74e45148", "bbfbadbc", "02d5262e", "7c3070c3", "05f2099d", "f6907628", "c4f85435", "a3c26d23", "4776cdb2", "fc227980", "639894cb", "33fba2dd", "4c77f228", "e8253e6c", "8a13db3f", "710eed92", "1be86791", "43301885", "3dc4c0f3", "e881955f", "1065c846", "b8c3c72d", "fc397d36", "76a3481d", "da28e677", "bada761e", "436c5b9c", "a63743ab", "bac9449e", "d7057777", "c7cc94d3", "7a4f79ce", "bb9593f9", "d698d004", "fb7cf807", "a142b769", "4699433a", "7f4aef12", "3b2484dc", "0ec577f5", "c98677d8", "dcd1b011", "c7bde07a", "27a3ca95", "65d3317c", "53a78d4f", "fde0b887", "9adc11b3", "0fd60d50", "b47e4e47", "b3c237ec", "28ddb42e", "2cd48a21", "8ff6ed80", "d8ab17ab", "b7f11be0", "b774f5f4", "00d9d93e", "b93cd1ed", "2b156d8f", "3207a9b4", "09d238e7", "7ff65584", "d3d961bf", "62221505", "51a5a846", "faa739bf", "d5490e77", "e80c229f", "5c873be8", "edb25205", "be03ecb1", "f49d796e", "3e6c12ae", "3cd06582", "252b2775", "5944dd39", "07fa6fde", "ea21dd3a", "933e408e", "c1707af4", "dc08ff6d", "e899faec", "09b00988", "e2fae654", "f354c02a", "9035d1a8", "24957fb0", "1f1b21ce", "6852f6f6", "8ee18ddb", "727da69a"];
 window.HV3T={"ad": "t4724fc58", "Ben öğretmenim.": "tcdb1cd40", "Türküm.": "t265c89f1", "O öğrenci.": "tbf09b7ac", "nasıl": "te5418c1c", "Nasılsın?": "t3dfdc433", "Nasılsınız?": "t7f65fb8e", "Merhaba, nasılsınız?": "t3bf9ad6e", "İyiyim, teşekkür ederim. Siz nasılsınız?": "te7a0253c", "Ben de iyiyim.": "td6f6b251", "İstanbullu": "t8f04a1e1", "Biz Meksikalıyız.": "tdb864a64", "Türküz.": "t44727f7a", "Siz öğrencisiniz.": "t99e2f7c0", "Onlar öğrenci.": "te5c098ef", "Merhaba! Türk müsünüz?": "t5b3f8cda", "Hayır, Türk değiliz. Meksikalıyız.": "t43c996b9", "Hoş geldiniz!": "t91fe41d2", "on bir": "tb2e08a6d", "yirmi beş": "t07776d03", "bin dokuz yüz seksen beş": "t7c19d475", "biraz": "t311ae739", "Daha ucuz var mı?": "t851bf6e2"};
 
 /* Harf · v223 · guiones de los videos de turco, unidades 1 a 3 (maestro que da la clase; la voz dice el español y el turco suena con su audio) */
@@ -576,8 +576,8 @@ window.HV3D.tr={
  {ch:1,v:{k:"big",t:"El pedacito {cambia}",s:"Copia la última vocal de la palabra"},st:[
   ["say","Pero ojo, que aquí viene lo bueno: ^a ese pedacito no siempre suena igual."],
   ["say","Cambia para sonar parecido a la última vocal de la palabra. ^s A eso le dicen armonía vocal, y es lo que hace que el turco suene tan bonito."]]},
- {ch:1,v:{k:"harm",h:"«Soy…» según la última vocal",r:[["a · ı","Meksik{a}lı","Meksikalı","yım","Soy mexicano"],["e · i","öğrenc{i}","öğrenci","yim","Soy estudiante"],["o · u","dokt{o}r","doktor","um","Soy doctor"],["ö · ü","T{ü}rk","Türk","üm","Soy turco"]]},st:[
-  ["say","Mira cómo funciona. ^r0,ring0 Si la última vocal es una «a», el pedacito suena con esa «i» oscura del turco."],["tr","Meksikalıyım.","r0"],
+ {ch:1,v:{k:"harm",h:"«Soy…» según la última vocal",r:[["a · ı","Meksikal{ı}","Meksikalı","yım","Soy mexicano"],["e · i","öğrenc{i}","öğrenci","yim","Soy estudiante"],["o · u","dokt{o}r","doktor","um","Soy doctor"],["ö · ü","T{ü}rk","Türk","üm","Soy turco"]]},st:[
+  ["say","Mira cómo funciona. ^r0,ring0 Fíjate en la última vocal. Si es la letra «a», o esta «i» oscura, el pedacito suena con «i» oscura."],["tr","Meksikalıyım.","r0"],
   ["say","^r1,ring1 Si es una «e» o una «i», suena con «i» normal."],["tr","Ben öğrenciyim.","r1"],
   ["say","^r2,ring2 Con «o» o «u», cambia a «u»."],["tr","doktorum","r2"],
   ["say","^r3,ring3 Y con las vocales de puntitos, la «ü»."],["tr","Türküm.","r3"],
@@ -623,8 +623,8 @@ window.HV3D.tr={
   ["say","Para preguntar, va una palabrita aparte ^p1 que hace de signo de interrogación. ^p2 Y el «tú» se le pega a ella, no a «turco». ^join"],
   ["tr","Sen Türk müsün?","res"],
   ["say","Y fíjate: ^x esa palabrita también copia la vocal, como los pedacitos del video anterior."]]},
- {ch:0,v:{k:"harm",h:"La palabrita de pregunta",r:[["a · ı","Meksik{a}lı","Meksikalı ","mı?","¿Mexicano?"],["e · i","İstanbul güz{e}l","İstanbul güzel ","mi?","¿Estambul es bonito?"],["o · u","dokt{o}r","doktor ","mu?","¿Doctor?"],["ö · ü","T{ü}rk","Türk ","mü?","¿Turco?"]]},st:[
-  ["say","Las mismas cuatro formas de siempre. ^r0,ring0 Con «a», suena así:"],["tr","Meksikalı mısın?","r0"],
+ {ch:0,v:{k:"harm",h:"La palabrita de pregunta",r:[["a · ı","Meksikal{ı}","Meksikalı ","mı?","¿Mexicano?"],["e · i","İstanbul güz{e}l","İstanbul güzel ","mi?","¿Estambul es bonito?"],["o · u","dokt{o}r","doktor ","mu?","¿Doctor?"],["ö · ü","T{ü}rk","Türk ","mü?","¿Turco?"]]},st:[
+  ["say","Las mismas cuatro formas de siempre. ^r0,ring0 Con la letra «a», o con «i» oscura, suena así:"],["tr","Meksikalı mısın?","r0"],
   ["say","^r1,ring1 Con «e» o «i», así:"],["tr","İstanbul güzel mi?","r1"],
   ["say","^r2,ring2 Con «o» o «u», ^r3,ring3 y con las de puntitos. ^punch Si ya dominaste la regla del video uno, esto ya lo sabes."]]},
  {ch:0,v:{k:"fix",bad:"Sen mi Türk?",good:"Sen Türk müsün?",n:"La palabrita va {justo después} de lo que preguntas"},st:[
@@ -862,6 +862,10 @@ const CSS=`
 #hv3 .v3bub .t{font:800 19.5px/1.2 BRIC,SG,sans-serif}
 #hv3 .v3bub .s{font:600 13.5px/1.25 SG,sans-serif;opacity:.72;margin-top:3px}
 #hv3 .v3bub .nm{font:800 11px/1 BRIC,SG,sans-serif;letter-spacing:.06em;text-transform:uppercase;opacity:.6;margin-bottom:4px}
+#hv3 .v3bub .nm{color:var(--c)}
+#hv3 .v3bub.r .nm{color:#fff;opacity:.85}
+#hv3 .v3bub.talk{outline:none}
+#hv3 .v3bub.talk.on .bx{box-shadow:0 0 0 3px var(--c3),0 12px 26px -18px rgba(27,31,42,.45)}
 /* armonía */
 #hv3 .v3hm{display:grid;gap:10px;width:100%;max-width:410px}
 #hv3 .v3hm .row{display:grid;grid-template-columns:64px 1fr 22px 1.25fr;align-items:center;gap:8px;padding:11px 12px}
