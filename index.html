@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
+<script>/* v216 · guarda los errores que pasan antes de que exista el registro */window.__eb=[];window.addEventListener("error",function(e){try{if(window.__eb&&window.__eb.length<8)window.__eb.push([String(e.message||"").slice(0,200),String(e.filename||"").split("/").pop().slice(0,40),e.lineno|0])}catch(_){}});</script>
 <title>Harf</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Harf"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" href="icons/icon-192.png"><meta name="theme-color" content="#F8F6F1"><script>document.documentElement.classList.add("th-brut")</script><style id="hboot">html.hboot body{visibility:hidden!important}html.hboot{background:#F8F6F1}html.hboot::after{content:"";position:fixed;left:50%;top:46%;width:88px;height:88px;margin:-44px 0 0 -44px;border-radius:22px;background:url(icons/apple-touch-icon.png) center/cover no-repeat;box-shadow:0 8px 24px rgba(40,30,20,.12);visibility:visible}</style><script>/* v191 · tapa de arranque: la app arma su pantalla en varias capas; se tapa hasta la última para no mostrar el diseño viejo */document.documentElement.classList.add("hboot");setTimeout(function(){document.documentElement.classList.remove("hboot")},8000)</script><script>(function(){function fit(){try{var d=document.documentElement,sw=Math.min(screen.width||0,screen.height||0)||screen.width,iw=window.innerWidth,phone=sw>0&&sw<=600&&(matchMedia("(pointer:coarse)").matches||"ontouchstart" in window);if(phone&&iw>sw*1.25){d.style.zoom=(iw/sw).toFixed(3);d.classList.add("pfit")}else{d.style.zoom="";d.classList.remove("pfit")}}catch(e){}}fit();addEventListener("resize",fit);addEventListener("orientationchange",function(){setTimeout(fit,200)})})();</script>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -4243,7 +4244,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v215",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v216",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -9097,6 +9098,7 @@ button.hm-w:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
 <script>/* v33: pantalla principal con estructura (propuesta A) + widgets de avance */
 (()=>{
 const HM={map:false};window.HM=HM;
+const hmSeen={};function hmBad(k,e){try{const m=String(e&&e.message||e).slice(0,160);if(hmSeen[k+m])return;hmSeen[k+m]=1;(window.__hb=window.__hb||[]).push([k,m,String(e&&e.stack||"").split("\n").slice(0,3).join(" | ").slice(0,300)]);if(window.H82)H82.log("hm_err",{k,m,st:window.__hb[window.__hb.length-1][2]})}catch(_){}}
 const DIAS=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"],MES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
 const INI=["D","L","M","M","J","V","S"];
 const CHK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
@@ -9145,8 +9147,9 @@ renderPath=function(){
     const T=document.createElement("div");T.innerHTML=h;
     const q=s=>T.querySelector(s),oh=e=>e?e.outerHTML:"";
     const pnow=q(".pnow"),psecs=[...T.querySelectorAll(".pmain > section")],pathSec=psecs.find(s=>s.querySelector(".ppath")),wodSec=psecs.find(s=>s.querySelector(".wod"));
-    if(!pnow||!pathSec)return h;
+    if(!pnow||!pathSec){hmBad("falta",{message:(pnow?"":"pnow ")+(pathSec?"":"camino")});return h}
     if(HM.map)return `<div class="hm-mapv"><div class="hm-maph"><button class="hm-back" data-hm="back">‹ Inicio</button><b>Mapa del nivel</b></div>${oh(pathSec)}</div>`;
+    const sf=f=>{try{return f()}catch(e){hmBad("w",e);return ""}};
     const now=new Date(),date=`${DIAS[now.getDay()]} ${now.getDate()} de ${MES[now.getMonth()]}`;
     const greet=q(".pgreet"),gs=q(".pgs");const name=S.profile&&S.profile.name?S.profile.name:"";
     const btn=pnow.querySelector(".btn"),img=pnow.querySelector("img.u3d"),h2=pnow.querySelector("h2"),top=pnow.querySelector(".ptop"),goalP=pnow.querySelector(".pgoal");
@@ -9170,14 +9173,14 @@ renderPath=function(){
         <button class="hm-d" data-tab="review"><div class="hm-di rv ${due?"":"zero"}">${due}</div><span>${due?"Por repasar":"Repaso al día"}</span></button>
         <button class="hm-d" data-libgo="read"><div class="hm-di bk"><img src="img/u/openbook.webp" alt=""></div><span>Cuento del día</span></button></div>
       <h3 class="hm-sh">Tu avance</h3>
-      <div class="hm-grid">${wStreak()}${wBars()}${wWords()}${wLevel()}${wStories()}${wTime()}${wHeat()}</div>
+      <div class="hm-grid">${[wStreak,wBars,wWords,wLevel,wStories,wTime,wHeat].map(sf).join("")}</div>
       <div class="hm-secH"><h3 class="hm-sh">Nivel ${lv.lv} · ${esc(lv.nm)}</h3><button class="hm-link" data-hm="map">Ver mapa</button></div>
       <div class="hm-lvl"><div class="hm-bar"><i style="width:${lv.tot?(lv.done/lv.tot*100).toFixed(1):0}%"></i></div><small>${lv.done} de ${lv.tot} unidades · examen al final</small><div class="hm-strip">${strip}</div></div>
       <h3 class="hm-sh">Para leer y practicar</h3>
       <div class="hm-more">${oh(story)}${S.lang==="tr"||S.lang==="ar"?`<button class="hm-mini" data-libgo="prac"><img src="img/u/brain.webp" alt=""><span><b>Práctica</b><small>${S.lang==="tr"?"Sufijos con explicación":S.lang==="ar"?"Conjugación de verbos":"Ejercicios extra"}</small></span><span class="hm-chev">›</span></button>`:""}</div>
       ${wod?`<h3 class="hm-sh">Palabra del día</h3>${wod.outerHTML}`:""}
     </div>`;
-  }catch(e){return h}
+  }catch(e){hmBad("x",e);return h}
 };
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-hm]");if(!b)return;e.stopPropagation();HM.map=b.dataset.hm==="map";render();window.scrollTo(0,0)},true);
 /* al salir de la pestaña, el mapa se cierra */
@@ -18044,6 +18047,15 @@ const _r=render;render=function(){const r=_r.apply(this,arguments);deco();return
 .lesson .stage:has(.v203g) .foot{font-size:12.5px;opacity:.8}
 </style>
 <script src="content/video.js"></script>
+<script>/* v216 · si Inicio sale con el diseño anterior, lo anota con la causa para poder arreglarlo */
+(function(){let sent=0;
+function chk(){try{if(sent>=2||typeof tab==="undefined"||tab!=="path"||(typeof lesson!=="undefined"&&lesson))return;const v=document.getElementById("view");if(!v||!v.querySelector(".phero"))return;
+  sent++;const H=window.H82;if(!H)return;H.log("hm_viejo",{v33:typeof window.HM,hb:JSON.stringify(window.__hb||[]).slice(0,600),eb:JSON.stringify(window.__eb||[]).slice(0,600),l:S.lang,n:sent});
+  if(typeof H.flush==="function")setTimeout(H.flush,1500)}catch(_){}}
+let q=0;new MutationObserver(()=>{if(!q){q=1;setTimeout(()=>{q=0;chk()},800)}}).observe(document.getElementById("view")||document.body,{childList:true});
+setTimeout(chk,2500);
+try{const H=window.H82;if(H&&window.__eb&&window.__eb.length)H.log("err_arranque",{eb:JSON.stringify(window.__eb).slice(0,900)})}catch(_){}
+})();</script>
 <script>/* arranque: valida el estado guardado contra los datos ya cargados y pinta una sola vez */
 try{sanitizeState()}catch(e){}
 render();</script>
