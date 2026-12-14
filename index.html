@@ -2092,7 +2092,9 @@ const XI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-widt
 const FIRE='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-6 1-9.5z"/></svg>';
 const libTab=()=>LIBT[S.libTab]?S.libTab:"words";
 let gramOpen=null;
+window.__boot1=1;/* v221 · no se pinta nada hasta el «arranque»: así ya no sale el Inicio viejo primero */
 function render(){
+  if(window.__boot1)return;
   if(LIBT[tab]){S.libTab=tab;tab="lib"}
   if(!PT[tab])tab="path";
   document.body.dataset.lang=S.lang;
@@ -4251,7 +4253,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v221",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v222",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -14180,31 +14182,23 @@ render=function(){const out=_r.apply(this,arguments);
      y cada 20 min; cuando entra una versión nueva se recarga sola (o avisa con una barra si estás a media lección) */
   const hadSW=!!navigator.serviceWorker.controller;let upd=false;
   const goNew=()=>{try{save()}catch(e){}location.reload()};
-  const upBar=()=>{if(document.getElementById("v90up"))return;const b=document.createElement("button");b.id="v90up";b.type="button";
-    b.textContent="Hay una versión nueva de Harf · Toca para actualizar";b.onclick=goNew;document.body.appendChild(b)};
   const isBusy=()=>!!((typeof lesson!=="undefined"&&lesson)||(window.V89&&V89.A&&(V89.A.st==="loading"||V89.A.busy))||(document.activeElement&&/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)));
-  /* v175 · abrir directo en la versión nueva: se lee el número de versión de sw.js (sin caché) y, si es más nuevo
-     que la página, se recarga antes de que uses la app; al volver a la app después de un rato se tapa la pantalla
-     vieja mientras se revisa. Si la página ya es la última, el cambio de service worker no vuelve a recargar. */
-  const curN=+String(typeof HSB!=="undefined"&&HSB&&HSB.VER||"v0").replace(/\D/g,"")||0;
-  const latest=()=>{const ac=window.AbortController?new AbortController():null;const t=setTimeout(()=>{try{ac&&ac.abort()}catch(e){}},2500);
-    return fetch("sw.js?vc="+Date.now(),{cache:"no-store",signal:ac?ac.signal:undefined}).then(r=>r.ok?r.text():"").then(x=>{const m=/V="v(\d+)-/.exec(x);return m?+m[1]:0}).catch(()=>0).finally(()=>clearTimeout(t))};
-  const VK="harf-vr";
-  const tryNew=n=>{if(!curN||!(n>curN))return false;let k=null;try{k=JSON.parse(sessionStorage.getItem(VK)||"null")}catch(e){}
-    if(k&&k.n===n&&Date.now()-k.t<60000)return false;try{sessionStorage.setItem(VK,JSON.stringify({n,t:Date.now()}))}catch(e){}
-    if(isBusy()){upBar();return false}upd=true;goNew();return true};
-  const cover=on=>{let c=document.getElementById("v175cov");
-    if(!on){if(c)c.remove();return}if(c)return;c=document.createElement("div");c.id="v175cov";
-    c.style.cssText="position:fixed;inset:0;z-index:2147483000;background:var(--page,#FBF8F3)";document.body.appendChild(c);setTimeout(()=>cover(false),3000)};
-  navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!hadSW||upd)return;
-    latest().then(n=>{if(upd)return;if(n&&curN&&n<=curN)return;upd=true;
-      if(document.visibilityState!=="visible"||!isBusy())goNew();else upBar()})});
-  window.__hbV=0;latest().then(n=>{if(tryNew(n))return;window.__hbV=1;if(window.__hbS)document.documentElement.classList.remove("hboot")});
+  /* v221 · la app abre al instante desde lo guardado en el teléfono. La versión nueva se baja por detrás (el service worker
+     la guarda completa antes de activarse) y se cambia sola: de inmediato si acabas de abrir y no has tocado nada,
+     o en cuanto sales de la app. Nunca a media lección. */
+  const t0=Date.now();let touched=false,pend=false;
+  addEventListener("pointerdown",()=>{touched=true},{capture:true,passive:true});
+  const cover=()=>{if(document.getElementById("v175cov"))return;const c=document.createElement("div");c.id="v175cov";
+    c.style.cssText="position:fixed;inset:0;z-index:2147483000;background:var(--page,#FBF8F3)";document.body.appendChild(c)};
+  const apply=why=>{if(!pend||isBusy())return;pend=false;try{window.H82&&(H82.log("actualiza",{por:why}),H82.flush&&H82.flush())}catch(e){}
+    if(document.visibilityState==="visible")cover();goNew()};
+  navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!hadSW||upd)return;upd=true;pend=true;
+    if(document.visibilityState!=="visible")apply("fuera");else if(!touched&&Date.now()-t0<12000)apply("al_abrir")});
+  window.__hbV=1;
   let hidAt=0;
-  const back=long=>{if(long&&!isBusy())cover(true);latest().then(n=>{if(!tryNew(n))cover(false)})};
-  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"){hidAt=Date.now();return}
-    back(hidAt&&Date.now()-hidAt>30000);hidAt=0});
-  addEventListener("pageshow",e=>{if(e.persisted)back(true)});
+  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"){hidAt=Date.now();apply("al_salir");return}
+    if(pend&&hidAt&&Date.now()-hidAt>30000)apply("al_volver");hidAt=0});
+  addEventListener("pagehide",()=>apply("al_salir"));
   navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(reg=>{
     const chk=()=>{try{reg.update().catch(()=>{})}catch(e){}};
     document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk()});
@@ -14236,7 +14230,6 @@ render=function(){const out=_r.apply(this,arguments);
 </script>
 <style>
 /* v91 · barra «versión nueva» (tema claro, tokens v83) */
-#v90up{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 84px);z-index:9999;border:0;border-radius:16px;padding:14px 16px;background:var(--acc,#1F6FB2);color:#fff;font:600 15px/1.3 inherit;box-shadow:0 6px 24px rgba(20,30,50,.18);cursor:pointer}
 </style>
 <style>
 /* v84 · personajes dibujados y juegos más bonitos (sigue el diseño v83 «Iznik suave») */
@@ -15985,8 +15978,6 @@ document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.targ
 /* v112 · pulido de pantallas: ajustes en orden, perfil, repaso vacío, buscador, barra de actualización */
 .top .v70-frz{margin-left:2px!important}
 .top{column-gap:6px}
-body.sheetopen #v90up,body:has(.lesson) #v90up,body:has(.v58-ov) #v90up,body:has(.gm) #v90up{top:calc(env(safe-area-inset-top,0px) + 8px)!important;bottom:auto!important}
-#v90up{left:50%!important;right:auto!important;transform:translateX(-50%);width:min(420px,calc(100% - 24px));animation:v107up .35s cubic-bezier(.2,.9,.3,1.2)}
 @keyframes v107up{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}
 /* buscador: la lupa dentro del campo */
 label.search{position:relative!important;display:block!important}
@@ -16115,8 +16106,6 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 html.th-brut body .btn.sec:not(.text):not(.ghost):not(.linkbtn),html.th-brut body .btn.soft:not(.text):not(.ghost):not(.linkbtn){background:var(--surface,#fff)!important;color:var(--accd,#1D4ED8)!important;box-shadow:inset 0 0 0 1.5px var(--tint2,#C9DAF8),0 3px 0 var(--tint2,#C9DAF8)!important}
 html.th-brut body .btn.sec:not(.text):not(.ghost):not(.linkbtn):active,html.th-brut body .btn.soft:not(.text):not(.ghost):not(.linkbtn):active{transform:translateY(2px);box-shadow:inset 0 0 0 1.5px var(--tint2,#C9DAF8),0 1px 0 var(--tint2,#C9DAF8)!important}
 html.th-brut body .btn.sec[disabled],html.th-brut body .btn.soft[disabled]{opacity:.5!important}
-#v90up{font-size:14px!important;padding:11px 16px 11px 42px!important;text-align:left;line-height:1.3!important}
-#v90up::before{content:"";position:absolute;left:14px;top:50%;width:18px;height:18px;margin-top:-9px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 12a9 9 0 1 1-3-6.7L21 8'/%3E%3Cpath d='M21 3v5h-5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 12a9 9 0 1 1-3-6.7L21 8'/%3E%3Cpath d='M21 3v5h-5'/%3E%3C/svg%3E") center/contain no-repeat}
 .rdpic{display:block;width:100%!important;max-width:none!important;max-height:320px;object-fit:contain;background:radial-gradient(120% 90% at 50% 40%,#FFFDF7,#F3ECDD)}
 
 </style>
@@ -16259,7 +16248,6 @@ if(typeof render==="function"){const _r=render;render=function(){const r=_r.appl
 </script>
 <style>
 /* barra · en la lección la barra de versión nueva deja libre la X */
-body:has(.lesson):not(.sheetopen) #v90up{left:calc(50% + 28px)!important;width:min(400px,calc(100% - 84px))!important}
 .v117-q{animation:v120in .4s cubic-bezier(.2,.9,.3,1.15) both}
 @keyframes v120in{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.v117-q{animation:none}}
@@ -16302,16 +16290,12 @@ html.th-brut body .phome .phc{gap:6px!important;padding:16px 16px 14px!important
 html.th-brut body .phome .phc>span{font-size:14.5px!important;line-height:1.45!important}
 html.th-brut body .phome .phc .btn:not(.sec){background:var(--tint,#EEF3FF)!important;color:var(--accd,#1E3FA6)!important;box-shadow:none!important;border:0!important;min-height:46px!important;font-size:16px!important;margin-top:8px!important}
 html.th-brut body .phome .phc .btn:not(.sec):active{background:var(--tint2,#DCE6FF)!important}
-body:has(#v90up) #toast{translate:0 -60px}
 
 </style>
 <script>/* práctica · solo estilos */(function(){})();
 </script>
 <style>
 /* pastilla · la barra de versión nueva es una pastilla corta que no tapa títulos ni la X */
-#v90up,body:has(.lesson):not(.sheetopen) #v90up,body.sheetopen #v90up{width:auto!important;max-width:calc(100% - 140px)!important;left:50%!important;right:auto!important;font-size:0!important;line-height:1!important;padding:10px 16px 10px 38px!important;border-radius:99px!important;white-space:nowrap}
-#v90up::before{left:13px!important}
-#v90up::after{content:"Actualizar Harf";font-size:14px;font-weight:700;line-height:18px}
 .v117-q>div:last-child{flex:1;min-width:0}
 
 </style>
@@ -16329,7 +16313,6 @@ body:has(#v90up) #toast{translate:0 -60px}
 </script>
 <style>
 /* cuentos · por nivel, con chip de color y barra de leídos */
-#v90up::after{content:"Actualizar Harf"/""}
 .v126-lv{display:flex;align-items:baseline;gap:8px;margin:18px 4px 8px}
 .v126-lv:first-child{margin-top:4px}
 .v126-lv b{font:800 18px/1.2 var(--fh,inherit);color:var(--ink,#1F2937)}
@@ -16396,9 +16379,6 @@ html.th-brut body .gm-lt{border:1px solid var(--ol);border-radius:14px;box-shado
 html.th-brut body .gm-lt:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(28,32,51,.12)}
 html.th-brut body .gm-tip{color:var(--ink2,#4B5167)}
 /* en los juegos la barra de versión es un botón redondo junto a la X, para no tapar el título */
-body:has(.gm) #v90up{top:calc(env(safe-area-inset-top,0px) + 12px)!important;bottom:auto!important;left:auto!important;right:64px!important;transform:none!important;width:40px!important;height:40px!important;max-width:none!important;padding:0!important;animation:none}
-body:has(.gm) #v90up::before{left:50%!important;margin-left:-9px}
-body:has(.gm) #v90up::after{content:none}
 
 </style>
 <script>/* v132 · sopa suave (sin js) */
@@ -16542,9 +16522,6 @@ html.th-brut body .gm-res>b.v139-rec{display:inline-block;background:linear-grad
 </script>
 <style>
 /* v141 · en lecciones, «Actualizar» es un botón redondo bajo las estaciones: ya no tapa la barra de avance */
-body:has(.lesson):not(.sheetopen):not(:has(.gm)) #v90up{top:calc(env(safe-area-inset-top,0px) + 112px)!important;bottom:auto!important;left:auto!important;right:14px!important;transform:none!important;width:38px!important;height:38px!important;max-width:none!important;min-width:0!important;padding:0!important;border-radius:50%!important;animation:none;box-shadow:0 2px 6px rgba(36,89,214,.25),0 6px 16px rgba(36,89,214,.18)!important}
-body:has(.lesson):not(.sheetopen):not(:has(.gm)) #v90up::before{left:50%!important;margin-left:-9px!important}
-body:has(.lesson):not(.sheetopen):not(:has(.gm)) #v90up::after{content:none!important}
 
 </style>
 <script>/* v141 · sin JS */
@@ -18070,5 +18047,6 @@ try{const H=window.H82;if(H&&window.__eb&&window.__eb.length)H.log("err_arranque
 })();</script>
 <script>/* arranque: valida el estado guardado contra los datos ya cargados y pinta una sola vez */
 try{sanitizeState()}catch(e){}
-render();</script>
-<script>/* v191 · quita la tapa del arranque (si ya se sabe que esta es la versión más nueva) */window.__hbS=1;if(window.__hbV!==0)document.documentElement.classList.remove("hboot")</script>
+window.__boot1=0;render();</script>
+<script>/* v191/v221 · quita la tapa del arranque en cuanto la pantalla está lista (ya no espera a la red) y anota cuánto tardó en abrir */window.__hbS=1;document.documentElement.classList.remove("hboot");
+try{const nv=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0]||{};window.H82&&H82.log("arranque",{ms:Math.round(performance.now()),pag:Math.round(nv.responseEnd||0),kb:Math.round((nv.transferSize||0)/1024),sw:navigator.serviceWorker&&navigator.serviceWorker.controller?1:0})}catch(e){}</script>
