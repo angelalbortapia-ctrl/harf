@@ -5671,7 +5671,7 @@ if(typeof render==='function'){var _r=render;render=function(){_r.apply(this,arg
     var h='<button class="hv4-post'+(sm?' sm':'')+'" data-hv4post="1"><span class="th"><canvas></canvas><small>'+Math.max(1,Math.round(TLd/60))+' MIN</small></span><span class="tx"><b>'+(sn?'Ver la clase en video otra vez':'La clase en video')+'</b><small>'+(scr(S.lang,lesson.u).e==5?'Con historia, ejemplos y errores comunes':'Con personajes, ejemplos y el pizarrón')+'</small></span><span class="pb">'+IC.play+'</span></button>';
     var h1=sceneStep?null:stg.querySelector('h1');
     if(h1&&h1.parentElement===stg)h1.insertAdjacentHTML('afterend',h);else if(h1&&h1.closest('.lh'))h1.closest('.lh').insertAdjacentHTML('afterend',h);else stg.insertAdjacentHTML('afterbegin',h);
-    if(!postLog[k]){postLog[k]=1;log('v4_post',{l:S.lang,u:lesson.u,sn:sn})}var pc=stg.querySelector('.hv4-post canvas');pc&&fontsReady().then(function(){thumb(pc,S.lang,lesson.u)});
+    if(!postLog[k]){postLog[k]=1;log('v4_post',{l:S.lang,u:lesson.u,sn:sn})}var pc=stg.querySelector('.hv4-post canvas'),pu=lesson.u;pc&&fontsReady().then(function(){thumb(pc,S.lang,pu)});
     if(part===0&&!sn&&!autoDone[k]){clearTimeout(autoT);autoT=setTimeout(function(){try{if(!autoDone[k]&&okLes()&&S.lang+':'+lesson.u===k&&(lesson.part|0)===0&&/^(intro|scene)$/.test(lesson.steps[lesson.i].k)&&document.querySelector('.lesson .stage .hv4-post')&&!document.getElementById('hv4')){autoDone[k]=1;open(S.lang,lesson.u,{auto:true})}}catch(e){}},700)}
   }catch(e){console.warn('v4 póster',e)}}}
 document.addEventListener('click',function(e){var b=e.target&&e.target.closest&&e.target.closest('[data-hv4post]');if(!b)return;e.stopPropagation();e.preventDefault();try{open(S.lang,lesson.u,{})}catch(x){}},true);

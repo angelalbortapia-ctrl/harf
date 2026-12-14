@@ -4253,7 +4253,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v263",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v264",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -10981,7 +10981,7 @@ function pool(){const l=S.lang,U=HARF[l].units,p=prog(l);
   const add=i=>(U[i].v||[]).forEach(w=>{if(!w||!w[0]||!w[2])return;const es=cleanEs(w[2]);if(!es||seen.has(w[0])||seenEs.has(es.toLowerCase()))return;seen.add(w[0]);seenEs.add(es.toLowerCase());out.push({t:w[0].split("/")[0].trim(),r:w[1]||"",es,u:i})});
   if(G.focus!=null&&U[G.focus]){add(G.focus);if(out.length>=6)return out;idx=idx.filter(i=>i!==G.focus)}
   idx.forEach(add);let k=0;while(out.length<16&&k<extra.length)add(extra[k++]);
-  return out}
+  return (window.HJG&&HJG.pool)?HJG.pool(out,G):out}
 /* letras de una palabra para sopa y crucigrama */
 function letters(t){const l=S.lang;let s=String(t);
   if(l==="ar")s=s.replace(/[ً-ْٰـ]/g,"");
@@ -11008,12 +11008,12 @@ function stop(){if(G.st){G.st.dead=true;cancelAnimationFrame(G.st.raf);clearInte
 function close(){stop();if(G.el){G.el.remove();G.el=null}G.focus=null;try{render()}catch(e){}}
 function hub(){stop();const P=pool();const sp=((S.profile&&S.profile.av)|0)%4;
   const ok=P.length>=6;
-  shell("Juegos",`<div class="gm-hero">${typeof charSVG==="function"?`<span class="gm-mz">${charSVG(sp)}</span>`:""}<p>Repasa jugando con las ${P.length} palabras que ya viste. Lo que falles se va a tu repaso.</p></div>
+  shell("Juegos",`<div class="gm-hero">${typeof charSVG==="function"?`<span class="gm-mz">${charSVG(sp)}</span>`:""}<p>${window.HJG?HJG.hero(P):`Repasa jugando con las ${P.length} palabras que ya viste. Lo que falles se va a tu repaso.`}</p></div>${window.HJG?HJG.modeBtn():""}
     ${ok?"":`<p class="gm-warn">Termina tu primera unidad para tener palabras con qué jugar.</p>`}
-    <div class="gm-list">${GAMES.filter(g=>!(g.no||[]).includes(S.lang)).map(g=>{const b=getBest(g.k);return `<button class="gm-tile" data-gm="play" data-g="${g.k}" ${ok?"":"disabled"}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${g.ic}</svg><span><b>${g.n}</b><small>${g.d}</small></span>${b!=null?`<em>Récord ${b}</em>`:""}</button>`}).join("")}</div>`);
+    <div class="gm-list">${GAMES.filter(g=>!(g.no||[]).includes(S.lang)).map(g=>{const b=getBest(g.k);return `<button class="gm-tile" data-gm="play" data-g="${g.k}" ${ok?"":"disabled"}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${g.ic}</svg><span><b>${g.n}</b><small>${g.d}</small></span>${b!=null?`<em>Récord ${b}</em>`:""}</button>`}).join("")}${window.HJG?HJG.hubEnd():""}</div>`);
 }
 G.open=function(){hub();try{SND.go()}catch(e){}};
-function results(g,score,info,missed){stop();const nb=best(g,score);const gm=GAMES.find(x=>x.k===g);
+function results(g,score,info,missed){stop();try{window.HJG&&HJG.res&&HJG.res(g,score,missed)}catch(e){}const nb=best(g,score);const gm=GAMES.find(x=>x.k===g);
   if(missed&&missed.length)missToSrs(missed);try{addXP(Math.min(30,Math.max(3,Math.round(score/10))))}catch(e){}
   if(nb&&score>0)party();SND.end();
   shell(gm.n,`<div class="gm-res"><span class="gm-big">${score}</span><b>${nb&&score>0?"¡Nuevo récord!":"puntos"}</b><span>${info||""}</span>
@@ -11172,7 +11172,7 @@ function cw(){const l=S.lang;let lay=null,ws_=[];
 /* ---------- eventos ---------- */
 const PLAY={rain,mem,tf,ws,cw};
 document.addEventListener("click",e=>{const b=e.target.closest("[data-gm]");if(!b)return;e.preventDefault();e.stopPropagation();const a=b.dataset.gm,st=G.st;
-  if(a==="open")return G.open();if(a==="x")return close();if(a==="hub")return hub();
+  if(a==="open")return G.open();if(a==="x")return close();if(a==="hub")return hub();if(a==="hjmode"){try{window.HJG&&HJG.setMode(b.dataset.v)}catch(e){}return hub()}
   if(a==="play"){stop();SND.go();return PLAY[b.dataset.g]()}
   if(a==="say")return speak(b.dataset.t);
   if(!st)return;
@@ -11186,7 +11186,7 @@ document.addEventListener("keydown",e=>{if(!G.el)return;if(e.key==="Escape"){clo
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&G.st&&G.st.g==="rain"){/* pausa simple: termina la caída actual sin castigo */}});
 
 /* ---------- entradas: inicio, práctica y final de lección ---------- */
-const CARD=()=>`<button class="gm-entry" data-gm="open"><span class="gm-ei">${typeof charSVG==="function"?charSVG(((S.profile&&S.profile.av)|0)%4):""}</span><span><b>Juegos</b><small>Repasa jugando: lluvia de palabras, memorama, contrarreloj, sopa de letras${S.lang==="zh"?"":" y crucigrama"}.</small></span><i>›</i></button>`;
+const CARD=()=>`<button class="gm-entry" data-gm="open"><span class="gm-ei">${typeof charSVG==="function"?charSVG(((S.profile&&S.profile.av)|0)%4):""}</span><span><b>Juegos</b><small>Juegos con tus fallos, misiones de escena y jefes de unidad.</small></span><i>›</i></button>`;
 const _r=render;render=function(){_r.apply(this,arguments);try{
   if(tab==="path"&&!lesson){const a=document.querySelector(".lr-cards")||document.querySelector(".hm-hero");if(a&&!document.querySelector(".gm-entry"))a.insertAdjacentHTML("afterend",CARD())}
   else if(tab==="lib"&&typeof libTab==="function"&&libTab()==="prac"){const h=document.querySelector(".phome");if(h&&!h.querySelector(".gm-entry"))h.insertAdjacentHTML("afterbegin",CARD())}
@@ -18037,6 +18037,7 @@ const _r=render;render=function(){const r=_r.apply(this,arguments);deco();return
 <script src="content/video.js"></script>
 <script src="content/rva.js"></script>
 <script src="content/mx.js"></script>
+<script src="content/juegos.js"></script>
 <script>/* v216 · si Inicio sale con el diseño anterior, lo anota con la causa para poder arreglarlo */
 (function(){let sent=0;
 function chk(){try{if(sent>=2||typeof tab==="undefined"||tab!=="path"||(typeof lesson!=="undefined"&&lesson))return;const v=document.getElementById("view");if(!v||!v.querySelector(".phero"))return;
