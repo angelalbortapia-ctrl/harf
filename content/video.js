@@ -514,7 +514,7 @@ const okLes=()=>{try{return typeof lesson!=="undefined"&&lesson&&tab==="path"&&!
 const autoDone={};
 const _r=render;
 render=function(){_r.apply(this,arguments);
-  try{if(!okLes())return;const s=lesson.steps[lesson.i];const sceneStep=s&&s.k==="scene"&&lesson.i<=2;if(!s||(s.k!=="intro"&&!sceneStep)||!has(S.lang,lesson.u))return;
+  try{if(!okLes())return;if(window.HV&&HV.v3&&HV.v3.has(S.lang,lesson.u))return;const s=lesson.steps[lesson.i];const sceneStep=s&&s.k==="scene"&&lesson.i<=2;if(!s||(s.k!=="intro"&&!sceneStep)||!has(S.lang,lesson.u))return;
     const stg=document.querySelector(".lesson .stage");if(!stg||stg.querySelector(".hv-post"))return;
     if(!document.getElementById("v216-css")){const st=document.createElement("style");st.id="v216-css";st.textContent=CSS;document.head.appendChild(st)}
     const part=lesson.part|0,sn=seen()[S.lang+":"+lesson.u]|0,c=COL[S.lang]||COL.en,kd=kind(S.lang,lesson.u),v=kd==="g"?G[S.lang][lesson.u]:D[S.lang][lesson.u];
@@ -530,4 +530,612 @@ render=function(){_r.apply(this,arguments);
 document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("[data-hvpost]");if(!b)return;e.stopPropagation();e.preventDefault();
   try{open(S.lang,lesson.u,{})}catch(x){}},true);
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&P.el)close()});
+})();
+
+/* Harf · v223 · guiones de los videos de turco, unidades 1 a 3 (maestro que da la clase; la voz dice el español y el turco suena con su audio) */
+window.HV3D=window.HV3D||{};
+window.HV3D.tr={
+0:{t:"Preséntate en turco",w:"Adım",ch:["Me llamo…","Soy…","Tú y usted"],sc:[
+ {ch:0,v:{k:"hook",a:"Me [llamo] Ana",flag:"🇹🇷 TURCO",b:"Benim {adım} Ana",gl:"mío · mi nombre · Ana"},st:[
+  ["do","es",.2],["say","¿Sabías que en turco ^a no existe el verbo ^cut «llamarse»?"],
+  ["say","Ni «llamarse», ni «ser». Para decir tu nombre, ^tf un turco dice literal: ^b «mío, mi nombre, Ana». ^gl"],
+  ["tr","Benim adım Ana","b"],
+  ["say","Dame tres minutos y te vas a presentar como si fueras de Estambul. ^punch ¡Vámonos!"]]},
+ {ch:0,v:{k:"title",n:"1",t:"Me llamo…"},st:[["do",["n","h"],.2],["say","Empezamos con lo primero que vas a decir allá: tu nombre."]]},
+ {ch:0,v:{k:"build",p:[["ad","nombre"],["ım","mi"]],r:["ad{ım}","mi nombre"],x:"El «mi» no va antes: se {pega al final}"},st:[
+  ["say","Esta palabra ^p0 es «nombre». Escúchala."],["tr","ad"],
+  ["say","Ahora, para decir «mi nombre» no pones nada antes. ^p1 Le pegas un pedacito al final… ^join ¡y listo!"],
+  ["tr","Adım Elif.","res"],
+  ["say","Es como si en español dijeras «nombremío». ^x Acostúmbrate, porque todo el turco funciona así: con pedacitos pegados."]]},
+ {ch:0,v:{k:"gloss",es:"Me llamo Carlos",w:[["Benim","mío"],["adım","mi nombre"],["Carlos","Carlos"]],x:"No hay verbo. Y «Benim» {casi siempre se quita}."},st:[
+  ["do","es",.3],["say","Mira la frase palabra por palabra. ^w0 Primero «mío», ^w1 luego «mi nombre», ^w2 y al final tu nombre."],
+  ["tr","Benim adım Carlos.","w1"],
+  ["say","¿Te fijaste? ^x No hay ningún verbo. Y la primera palabra es opcional: en la calle casi nadie la dice."]]},
+ {ch:0,v:{k:"cards",h:"Así se oye de verdad",c:[["{Adım} Elif.","a-dem e-lif","Me llamo Elif.","👩🏻"],["Benim {adım} Ana.","be-nim a-dem a-na","Me llamo Ana.","👧🏽"],["Senin {adın} ne?","se-nin a-den ne","¿Cómo te llamas?","🤔"]]},st:[
+  ["say","Ahora escúchalo en boca de turcos. ^c0"],["tr","Adım Elif.","c0"],["tr","Benim adım Ana.","c1"],
+  ["say","¿Y si tú quieres preguntar? ^c2 Cambias el pedacito: en lugar de «mi nombre», «tu nombre»."],["tr","Senin adın ne?","c2"],
+  ["say","Literal es: ^punch «¿tu nombre, qué?»"]]},
+ {ch:0,v:{k:"fix",bad:"Ne senin adın?",good:"Senin adın ne?",n:"La palabra de pregunta va {al final}"},st:[
+  ["say","Y aquí viene el error que cometemos todos los que hablamos español. ^bad"],
+  ["say","Ponemos el «qué» al principio, como en «¿qué es tu nombre?». ^x ¡Mal!"],
+  ["say","En turco el «qué» se va hasta el final de la frase. ^ok ^n"],["tr","Senin adın ne?","good"]]},
+ {ch:0,v:{k:"chat",who:[["Ana","👩🏽"],["Mehmet","👨🏻"]],m:[[0,"Merhaba! Benim adım Ana.","¡Hola! Me llamo Ana."],[1,"Memnun oldum Ana. Ben Mehmet.","Mucho gusto, Ana. Yo soy Mehmet."],[0,"Ben de memnun oldum.","El gusto es mío."]]},st:[
+  ["say","Vamos a una plática de verdad. Ana acaba de conocer a Mehmet en un café."],
+  ["tr","Merhaba! Benim adım Ana.","m0"],["tr","Memnun oldum Ana. Ben Mehmet.","m1"],["tr","Ben de memnun oldum.","m2"],
+  ["say","Lo que dijo Mehmet es tu «mucho gusto». Y para regresarlo, Ana le puso «yo también» al principio. ^punch Fácil, ¿no?"]]},
+ {ch:1,v:{k:"title",n:"2",t:"Soy…"},st:[["do",["n","h"],.2],["say","Ahora vamos a decir qué eres. Y aquí está el truco más chido del turco."]]},
+ {ch:1,v:{k:"build",p:[["öğretmen","maestro"],["im","soy"]],r:["öğretmen{im}","soy maestro"],x:"«Soy» también va {pegado al final}"},st:[
+  ["say","Esta palabra ^p0 es «maestro»."],["tr","öğretmen","p0"],
+  ["say","¿Y dónde va el verbo «ser»? ^p1 ¡Adivinaste! Otro pedacito pegado al final. ^join"],
+  ["tr","Ben öğretmenim.","res"],
+  ["say","Una sola palabra y ya dijiste «soy maestro». ^x Nada de verbo suelto."]]},
+ {ch:1,v:{k:"big",t:"El pedacito {cambia}",s:"Copia la última vocal de la palabra"},st:[
+  ["say","Pero ojo, que aquí viene lo bueno: ^a ese pedacito no siempre suena igual."],
+  ["say","Cambia para sonar parecido a la última vocal de la palabra. ^s A eso le dicen armonía vocal, y es lo que hace que el turco suene tan bonito."]]},
+ {ch:1,v:{k:"harm",h:"«Soy…» según la última vocal",r:[["a · ı","Meksik{a}lı","Meksikalı","yım","Soy mexicano"],["e · i","öğrenc{i}","öğrenci","yim","Soy estudiante"],["o · u","dokt{o}r","doktor","um","Soy doctor"],["ö · ü","T{ü}rk","Türk","üm","Soy turco"]]},st:[
+  ["say","Mira cómo funciona. ^r0,ring0 Si la última vocal es una «a», el pedacito suena con esa «i» oscura del turco."],["tr","Meksikalıyım.","r0"],
+  ["say","^r1,ring1 Si es una «e» o una «i», suena con «i» normal."],["tr","Ben öğrenciyim.","r1"],
+  ["say","^r2,ring2 Con «o» o «u», cambia a «u»."],["tr","doktorum","r2"],
+  ["say","^r3,ring3 Y con las vocales de puntitos, la «ü»."],["tr","Türküm.","r3"],
+  ["say","Cuatro formas, una sola regla: ^punch copia la última vocal."]]},
+ {ch:1,v:{k:"big",t:"¿Y esa {y}?",s:"Si la palabra acaba en vocal, entra una «y» de pegamento",x:"öğrenci{y}im"},st:[
+  ["say","¿Notaste una «y» de más en «mexicano» y en «estudiante»? ^a"],
+  ["say","Es pegamento. ^s Cuando la palabra termina en vocal, el turco mete una «y» para que no choquen dos vocales. ^x"],
+  ["tr","Ben öğrenciyim.","x"]]},
+ {ch:1,v:{k:"cards",h:"Para tú y para él",c:[["Sen öğretmen{sin}.","sen ö-ret-men-sin","Tú eres maestro.","🧑🏽‍🏫"],["Sen doktor{sun}.","sen dok-tor-sun","Tú eres doctor.","🩺"],["O öğrenci.","o ö-ren-yi","Él (o ella) es estudiante.","🎒"]]},st:[
+  ["say","¿Y para decir «tú eres»? ^c0 Otro pedacito, y también copia la vocal."],["tr","Sen öğretmensin.","c0"],["tr","Sen doktorsun.","c1"],
+  ["say","¿Y para él o ella? ^c2 ¡Nada! Dices solo la palabra. Y otro dato: en turco no hay «él» ni «ella». ^punch Una sola palabra sirve para los dos."],["tr","O öğrenci.","c2"]]},
+ {ch:1,v:{k:"quiz",q:"¿Cómo dices «soy doctor»?",o:["Doktorım","Doktorum","Doktorim"],a:1,
+   ok:"¡Eso! La última vocal es «o», así que el pedacito suena con «u».",no:"Casi. Fíjate en la última vocal: es «o», y con «o» el pedacito suena con «u».",none:"Era la segunda. La última vocal es «o», y con «o» el pedacito suena con «u»."},st:[
+  ["say","A ver si pusiste atención. Tienes siete segundos."],["quiz"],["tr","doktorum"]]},
+ {ch:2,v:{k:"title",n:"3",t:"Tú y usted"},st:[["do",["n","h"],.2],["say","Último truco. Este te salva de quedar mal con la gente mayor."]]},
+ {ch:2,v:{k:"split",l:{e:"🧑🏽",h:"sen",s:"tú",d:"Amigos, familia, niños"},r:{e:"👵🏻",h:"siz",s:"usted",d:"Gente mayor, desconocidos, el trabajo"},x:"¿En duda? Usa {siz}"},st:[
+  ["say","Igual que en español, en turco hay «tú» ^l y hay «usted». ^r"],
+  ["say","Con tus amigos, la primera. Con la señora de la tienda o con tu jefe, la segunda. ^x Y si tienes duda, usa «usted». Nunca falla."]]},
+ {ch:2,v:{k:"build",p:[["nasıl","cómo"],["sın","tú"]],r:["nasıl{sın}?","¿cómo estás?"],x:"Con usted: nasıl{sınız}?"},st:[
+  ["say","Esta palabra ^p0 es «cómo»."],["tr","nasıl","p0"],
+  ["say","Le pegas el pedacito de «tú» ^p1 y ya estás preguntando cómo está alguien. ^join"],["tr","Nasılsın?","res"],
+  ["say","¿Y si le hablas de usted? ^x Le agregas un pedacito más al final."],["tr","Nasılsınız?","x"]]},
+ {ch:2,v:{k:"chat",who:[["Tú","🙂"],["Ayşe Hanım","👵🏻"]],m:[[0,"Merhaba, nasılsınız?","Hola, ¿cómo está usted?"],[1,"İyiyim, teşekkür ederim. Siz nasılsınız?","Bien, gracias. ¿Y usted?"],[0,"Ben de iyiyim.","Yo también estoy bien."]]},st:[
+  ["say","Vamos a usarlo. Llegas a la tienda de la señora Ayşe."],
+  ["tr","Merhaba, nasılsınız?","m0"],["tr","İyiyim, teşekkür ederim. Siz nasılsınız?","m1"],["tr","Ben de iyiyim.","m2"],
+  ["say","¿Viste cómo dice «estoy bien»? ^punch Es el mismo pedacito de «soy» que ya aprendiste. Todo se conecta."]]},
+ {ch:2,v:{k:"quiz",q:"¿Cómo preguntas «¿cómo te llamas?»",o:["Adım ne?","Adın ne?","Ad ne?"],a:1,
+   ok:"¡Exacto! Con ese pedacito es «tu nombre». El primero sería «mi nombre».",no:"Ojo: la primera es «mi nombre». Para preguntar necesitas «tu nombre», que es la segunda.",none:"Era la segunda: «tu nombre, qué». La primera sería «mi nombre»."},st:[
+  ["say","Último reto. Siete segundos, ¡ya!"],["quiz"],["tr","Senin adın ne?"]]},
+ {ch:2,v:{k:"fin",t:"Ya sabes:",p:["Tu nombre: <b>Adım</b> Ana","«Soy» va pegado y copia la vocal: doktor<b>um</b>","Tú o usted: <b>sen</b> · <b>siz</b>"]},st:[
+  ["do",["h","p0"],.5],["do","p1",.5],["do","p2",.5],
+  ["say","Con esto ya te puedes presentar en turco. Ahora ve a la lección y dilo con tu propia voz. ^punch ¡Nos vemos en el siguiente video!"]]}
+]},
+1:{t:"¿De dónde eres?",w:"mı?",ch:["Preguntar sí o no","No soy… / Soy de…","Nosotros, ustedes, ellos"],sc:[
+ {ch:0,v:{k:"hook",a:"¿[Eres] mexicano?",flag:"🇹🇷 TURCO",b:"Meksikalı {mısın}?",gl:"mexicano · ¿tú?"},st:[
+  ["do","es",.2],["say","En español, para preguntar ^a solo subes el tono. ^cut En turco no basta."],
+  ["say","Tienes que pegar una palabrita de pregunta. ^tf ^b Es como poner signos de interrogación hablados. ^gl"],
+  ["tr","Meksikalı mısın?","b"],
+  ["say","Hoy aprendes a preguntar de dónde es alguien, a decir que no, y a hablar de varias personas. ^punch ¡Va!"]]},
+ {ch:0,v:{k:"title",n:"1",t:"Preguntar sí o no"},st:[["do",["n","h"],.2],["say","Empezamos con las preguntas que se contestan con sí o no."]]},
+ {ch:0,v:{k:"build",sp:1,p:[["Türk","turco"],["mü","¿?"],["sün","tú"]],r:["Türk {müsün}?","¿eres turco?"],x:"La palabrita de pregunta {va separada}, pero también copia la vocal"},st:[
+  ["say","Esta palabra ^p0 es «turco»."],["tr","Türk","p0"],
+  ["say","Para preguntar, va una palabrita aparte ^p1 que hace de signo de interrogación. ^p2 Y el «tú» se le pega a ella, no a «turco». ^join"],
+  ["tr","Sen Türk müsün?","res"],
+  ["say","Y fíjate: ^x esa palabrita también copia la vocal, como los pedacitos del video anterior."]]},
+ {ch:0,v:{k:"harm",h:"La palabrita de pregunta",r:[["a · ı","Meksik{a}lı","Meksikalı ","mı?","¿Mexicano?"],["e · i","İstanbul güz{e}l","İstanbul güzel ","mi?","¿Estambul es bonito?"],["o · u","dokt{o}r","doktor ","mu?","¿Doctor?"],["ö · ü","T{ü}rk","Türk ","mü?","¿Turco?"]]},st:[
+  ["say","Las mismas cuatro formas de siempre. ^r0,ring0 Con «a», suena así:"],["tr","Meksikalı mısın?","r0"],
+  ["say","^r1,ring1 Con «e» o «i», así:"],["tr","İstanbul güzel mi?","r1"],
+  ["say","^r2,ring2 Con «o» o «u», ^r3,ring3 y con las de puntitos. ^punch Si ya dominaste la regla del video uno, esto ya lo sabes."]]},
+ {ch:0,v:{k:"fix",bad:"Sen mi Türk?",good:"Sen Türk müsün?",n:"La palabrita va {justo después} de lo que preguntas"},st:[
+  ["say","Error típico: ^bad poner la palabrita de pregunta donde se te ocurra. ^x"],
+  ["say","Va pegadita después de lo que estás preguntando. ^ok ^n Si preguntas «¿turco?», va después de «turco»."],["tr","Sen Türk müsün?","good"]]},
+ {ch:1,v:{k:"title",n:"2",t:"No soy… / Soy de…"},st:[["do",["n","h"],.2],["say","Ahora, ¿cómo dices que no? Y de paso, ¿cómo dices de dónde eres?"]]},
+ {ch:1,v:{k:"build",sp:1,p:[["Türk","turco"],["değil","no"],["im","soy"]],r:["Türk {değilim}","no soy turco"],x:"El «no» va {después}, y el «soy» se le pega"},st:[
+  ["say","Para negar, hay una palabra ^p1 que es como un «no es»."],["tr","değil","p1"],
+  ["say","Va después de la palabra, ^p0 no antes como en español. Y el «soy» ^p2 se le pega al «no». ^join"],
+  ["tr","Ben Türk değilim.","res"],
+  ["say","Literal: ^x «turco, no soy». Suena a Yoda, pero así hablan."]]},
+ {ch:1,v:{k:"build",p:[["Meksika","México"],["lı","de"],["yım","soy"]],r:["Meksika{lı}yım","soy de México"],x:"«-lı» = «de» un lugar"},st:[
+  ["say","Y ahora lo más útil del video. ^p0 Le pegas este pedacito a cualquier lugar ^p1 y significa «de ahí»."],
+  ["say","Mexicano es literal «de México». ^p2 Le pones el «soy», con su pegamento… ^join"],
+  ["tr","Meksikalıyım.","res"],["say","¡Y ya dijiste soy mexicano! ^x"]]},
+ {ch:1,v:{k:"cards",h:"Funciona con cualquier lugar",c:[["İstanbul{lu}","is-tan-bul-lu","De Estambul","🕌"],["Nere{li}sin?","ne-re-li-sin","¿De dónde eres?","🌍"],["Ben Türk değilim, Meksika{lı}yım.","ben türk de-i-lim, mek-si-ka-le-yem","No soy turco, soy mexicano.","🇲🇽"]]},
+  st:[["say","Funciona con ciudades. ^c0 De Estambul es así:"],["tr","İstanbullu","c0"],
+  ["say","Y si se lo pegas a «dónde», ^c1 tienes la pregunta que te van a hacer cien veces en Turquía."],["tr","Nerelisin?","c1"],
+  ["say","¿Y tu respuesta? ^c2 Juntamos todo lo de hoy:"],["tr","Ben Türk değilim, Meksikalıyım.","c2"]]},
+ {ch:1,v:{k:"quiz",q:"«¿Eres mexicano?»",o:["Meksikalıyım.","Meksikalı mısın?","Meksikalı değil."],a:1,
+   ok:"¡Bien! Lugar más «de», y luego la palabrita de pregunta con el «tú».",no:"Esa no es pregunta. Para preguntar necesitas la palabrita de interrogación: la segunda.",none:"Era la segunda: la única con la palabrita de pregunta."},st:[
+  ["say","Reto. ¿Cuál es la pregunta? Siete segundos."],["quiz"],["tr","Meksikalı mısın?"]]},
+ {ch:2,v:{k:"title",n:"3",t:"Nosotros, ustedes, ellos"},st:[["do",["n","h"],.2],["say","Último tema: hablar de varias personas. Si ya entendiste «soy», esto es pan comido."]]},
+ {ch:2,v:{k:"harm",h:"Somos, son, están…",r:[["biz","Meksikal{ı}","Meksikalı","yız","Somos mexicanos"],["biz","T{ü}rk","Türk","üz","Somos turcos"],["siz","öğrenc{i}","öğrenci","siniz","Ustedes son estudiantes"],["onlar","öğrenc{i}","öğrenci","(ler)","Ellos son estudiantes"]]},st:[
+  ["say","«Nosotros» es otro pedacito más. ^r0,ring0 Y sí, copia la vocal."],["tr","Biz Meksikalıyız.","r0"],["tr","Türküz.","r1"],
+  ["say","^r2,ring2 «Ustedes» se parece al «usted» del video uno."],["tr","Siz öğrencisiniz.","r2"],
+  ["say","^r3,ring3 ¿Y «ellos»? Igual que «él»: casi nada. A veces un plural, y ya."],["tr","Onlar öğrenci.","r3"]]},
+ {ch:2,v:{k:"chat",who:[["Elif","👩🏻"],["Carlos y Ana","👫🏽"]],m:[[0,"Merhaba! Türk müsünüz?","¡Hola! ¿Son turcos?"],[1,"Hayır, Türk değiliz. Meksikalıyız.","No, no somos turcos. Somos mexicanos."],[0,"Hoş geldiniz!","¡Bienvenidos!"]]},st:[
+  ["say","Mini escena. Elif ve a Carlos y Ana en el Gran Bazar."],
+  ["tr","Merhaba! Türk müsünüz?","m0"],["tr","Hayır, Türk değiliz. Meksikalıyız.","m1"],["tr","Hoş geldiniz!","m2"],
+  ["say","Pregunta, negación y lugar en tres líneas. ^punch Eso es todo lo que vimos hoy."]]},
+ {ch:2,v:{k:"fin",t:"Ya sabes:",p:["Preguntar: Türk <b>müsün</b>?","Negar: Türk <b>değilim</b>","De un lugar: Meksika<b>lı</b>yım · İstanbul<b>lu</b>"]},st:[
+  ["do",["h","p0"],.5],["do","p1",.5],["do","p2",.5],
+  ["say","Ya puedes preguntar de dónde es alguien y contestar. Practícalo en la lección. ^punch ¡Al rato nos vemos!"]]}
+]},
+2:{t:"Números, edad y precios",w:"Kaç?",ch:["Los números","Edad y precio","Regatear"],sc:[
+ {ch:0,v:{k:"hook",a:"[Treinta y cinco]",flag:"🇹🇷 TURCO",b:"otuz {beş}",gl:"treinta · cinco"},st:[
+  ["do","es",.2],["say","Buena noticia: los números en turco son ^a más fáciles que en español. ^cut"],
+  ["say","No hay «dieciséis», ni «quinientos», ni nada raro. ^tf ^b Treinta y cinco es literal «treinta cinco». ^gl"],
+  ["tr","otuz beş","b"],
+  ["say","Hoy aprendes a contar, a decir tu edad, y a regatear en el bazar. ^punch ¡Arrancamos!"]]},
+ {ch:0,v:{k:"title",n:"1",t:"Los números"},st:[["do",["n","h"],.2],["say","Primero los que vas a usar todo el tiempo."]]},
+ {ch:0,v:{k:"cards",h:"Del uno al diez, los básicos",c:[["bir · iki · üç","bir · i-ki · üch","1 · 2 · 3","☝🏽"],["dört · beş","dört · besh","4 · 5","🖐🏽"],["on","on","10","🔟"]]},st:[
+  ["say","Escucha y repite en voz alta. ^c0"],["tr","bir","c0"],["tr","iki"],["tr","üç"],
+  ["say","^c1 Cuatro y cinco."],["tr","dört","c1"],["tr","beş"],["say","^c2 Y el diez, cortito."],["tr","on","c2"]]},
+ {ch:0,v:{k:"num",n:"11",p:[["on","10"],["bir","1"]],r:["on bir","diez uno"]},st:[
+  ["say","Ahora el truco. ^n ¿Once? ^p0 Diez… ^p1 uno. ^res Así de simple."],["tr","on bir","res"]]},
+ {ch:0,v:{k:"num",n:"25",p:[["yirmi","20"],["beş","5"]],r:["yirmi beş","veinte cinco"]},st:[
+  ["say","^n ¿Veinticinco? ^p0 Veinte… ^p1 cinco. ^res"],["tr","yirmi beş","res"]]},
+ {ch:0,v:{k:"num",n:"1985",p:[["bin","1000"],["dokuz yüz","900"],["seksen beş","85"]],r:["bin dokuz yüz seksen beş","mil nueve cien ochenta cinco"]},st:[
+  ["say","^n ¿Y un año? ^p0 Mil, ^p1 nueve cien, ^p2 ochenta y cinco. ^res Puros bloques, como Lego."],["tr","bin dokuz yüz seksen beş","res"]]},
+ {ch:0,v:{k:"fix",bad:"bir yüz",good:"yüz",n:"Cien y mil van {solos}, sin «uno»"},st:[
+  ["say","Un detalle donde todos caemos: ^bad decir «un cien». ^x"],
+  ["say","Cien y mil se dicen solos, igual que en español. ^ok ^n"],["tr","yüz","good"]]},
+ {ch:1,v:{k:"title",n:"2",t:"Edad y precio"},st:[["do",["n","h"],.2],["say","Ahora vamos a usar esos números en la vida real."]]},
+ {ch:1,v:{k:"gloss",es:"¿Cuántos años tienes?",w:[["Kaç","cuántos"],["yaşındasın?","en tu edad estás"]],x:"No «tienes» años: {estás en} una edad"},st:[
+  ["do","es",.3],["say","En turco no «tienes» años. ^w0 Te preguntan «cuántos», ^w1 y luego algo como «en tu edad estás»."],
+  ["tr","Kaç yaşındasın?","w1"],["say","Raro, ¿no? ^x Tú no tienes treinta años: estás en los treinta."]]},
+ {ch:1,v:{k:"chat",who:[["Mehmet","👨🏻"],["Tú","🙂"]],m:[[0,"Kaç yaşındasın?","¿Cuántos años tienes?"],[1,"Otuz yaşındayım.","Tengo treinta años."]]},st:[
+  ["say","Así suena la plática."],["tr","Kaç yaşındasın?","m0"],["tr","Otuz yaşındayım.","m1"],
+  ["say","¿Reconoces el final? ^punch ¡Es el pedacito de «soy» del primer video! Literal: «en los treinta estoy»."]]},
+ {ch:1,v:{k:"cards",h:"Precios y cantidades",c:[["Bu ne kadar?","bu ne ka-dar","¿Cuánto cuesta esto?","🏷️"],["İki {çay}, lütfen.","i-ki chai, lüt-fen","Dos tés, por favor.","🍵"],["Yüz lira çok pahalı","yüz li-ra chok pa-ha-le","Cien liras es muy caro","💸"]]},st:[
+  ["say","Para preguntar el precio, ^c0 la frase que más vas a usar en Turquía:"],["tr","Bu ne kadar?","c0"],
+  ["say","Y fíjate en esta: ^c1 «dos té», no «dos tés». ^punch Después de un número, el turco no pone plural."],["tr","İki çay, lütfen.","c1"],
+  ["say","¿Y si está caro? ^c2"],["tr","Yüz lira çok pahalı","c2"]]},
+ {ch:1,v:{k:"fix",bad:"İki çaylar",good:"İki çay",n:"Después de un número {no hay plural}"},st:[
+  ["say","Repito porque es el error número uno: ^bad nada de plural después del número. ^x"],["say","^ok El número ya dice que son varios. ^n"],["tr","İki çay, lütfen.","good"]]},
+ {ch:2,v:{k:"title",n:"3",t:"Regatear"},st:[["do",["n","h"],.2],["say","Y ahora sí: al Gran Bazar. Ahí regatear es casi obligatorio."]]},
+ {ch:2,v:{k:"split",l:{e:"🐘",h:"çok",s:"muy · mucho",d:"Çok pahalı = muy caro"},r:{e:"🤏🏽",h:"biraz",s:"un poco",d:"Biraz pahalı = un poco caro"},x:"Y para comparar: {daha} = más"},st:[
+  ["say","Dos palabras que te salvan: ^l «muy» ^r y «un poco»."],["tr","çok","l"],["tr","biraz","r"],
+  ["say","Y una tercera para comparar: ^x «más». Con ella preguntas si hay algo más barato."],["tr","Daha ucuz var mı?","x"]]},
+ {ch:2,v:{k:"chat",who:[["Tú","🙂"],["Vendedor","👳🏽‍♂️"]],m:[[0,"Bu ne kadar?","¿Cuánto cuesta?"],[1,"Yüz lira.","Cien liras."],[0,"Çok pahalı! Seksen lira?","¡Muy caro! ¿Ochenta?"],[1,"Doksan lira, son fiyat.","Noventa, último precio."],[0,"Tamam, teşekkürler.","Va, gracias."]]},st:[
+  ["say","Escena real. Ves una lámpara en el bazar."],
+  ["tr","Bu ne kadar?","m0"],["tr","Yüz lira.","m1"],["tr","Çok pahalı! Seksen lira?","m2"],["tr","Doksan lira, son fiyat.","m3"],["tr","Tamam, teşekkürler.","m4"],
+  ["say","Le bajaste diez liras. ^punch ¡Ya regateas como local!"]]},
+ {ch:2,v:{k:"quiz",q:"¿Cómo se dice 35?",o:["otuz beş","beş otuz","üç beş"],a:0,
+   ok:"¡Perfecto! Treinta… cinco. Bloques en orden.",no:"Nop. Va como en español: primero el treinta y luego el cinco. Era la primera.",none:"Era la primera: treinta, luego cinco."},st:[
+  ["say","Último reto. Siete segundos."],["quiz"],["tr","otuz beş"]]},
+ {ch:2,v:{k:"fin",t:"Ya sabes:",p:["Números en bloques: <b>yirmi beş</b> = 20 + 5","Tu edad: <b>Otuz yaşındayım</b>","En el bazar: <b>Bu ne kadar?</b> · <b>Çok pahalı!</b>"]},st:[
+  ["do",["h","p0"],.5],["do","p1",.5],["do","p2",.5],
+  ["say","Ya puedes contar, decir tu edad y regatear. Practícalo en la lección, ^punch ¡y nos vemos en el bazar!"]]}
+]}
+};
+
+/* Harf · v223 · videos de gramática estilo «video viral»: un maestro da la clase con voz natural (Google, la misma voz de la app),
+   subtítulos palabra por palabra, ejemplos con el audio grabado del idioma, palabras que se arman en pantalla, mini escenas y retos.
+   Datos: window.HV3D[lang][unidad] = {t, ch:[capítulos], sc:[escenas]}. Cada escena: {ch, v:{k:tipo,...}, st:[pasos]}.
+   Pasos: ["say", texto, {at:{índiceDePalabra:acción}, hl:[palabras]}] · ["tr", frase, destino] · ["do", acción] · ["wait", s].
+   Este reproductor toma las unidades que tienen guion nuevo; las demás siguen con el de v216. */
+(function(){
+if(window.__v223)return;window.__v223=1;
+const D=new Proxy({},{get:(t,k)=>(window.HV3D||{})[k]});
+const HV=window.HV=window.HV||{};
+const has3=(l,u)=>!!(D[l]&&D[l][u]);
+const COL={tr:["#D9434E","#FFE9EA","#FFF4E8"],ar:["#0F8A6B","#E1F5EC","#FFF7E6"],en:["#2F6CC4","#E4EEFF","#FFF6EC"],fr:["#5B5BD6","#ECEBFF","#FFF3EF"],zh:["#D9472B","#FFECE4","#FFF8E6"]};
+const e_=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const hvF=()=>window.__hvF||1;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms/hvF()));
+const now=()=>Date.now()*hvF();
+const RM=()=>{try{return matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){return false}};
+const GS=()=>typeof gsap!=="undefined"&&!RM();
+const LSK="harf-vid3";
+const seen=()=>{try{return JSON.parse(localStorage.getItem(LSK)||"{}")}catch(e){return {}}};
+const markSeen=(l,u,v)=>{try{const o=seen();o[l+":"+u]=Math.max(o[l+":"+u]|0,v);localStorage.setItem(LSK,JSON.stringify(o))}catch(e){}};
+const log=(k,o)=>{try{window.H82&&H82.log("video",Object.assign({k,v3:1},o||{}))}catch(e){}};
+const fnv=s=>{let h=2166136261>>>0;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return ("0000000"+h.toString(16)).slice(-8)};
+const P={el:null,l:"",u:0,v:null,si:0,gen:0,playing:false,started:false,voz:true,au:null,raf:0,t0:0,nar:new Map(),ready:0,total:0,ac:null,pick:null};
+try{if(localStorage.getItem("harf-vid-voz")==="0")P.voz=false}catch(e){}
+const live=g=>g===P.gen&&P.playing&&P.el&&P.el.isConnected;
+const IC={play:'<svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>',pause:'<svg viewBox="0 0 24 24"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z" fill="currentColor"/></svg>',
+  prev:'<svg viewBox="0 0 24 24"><path d="M6 5h2.4v14H6zM19 5.5v13L9.5 12z" fill="currentColor"/></svg>',next:'<svg viewBox="0 0 24 24"><path d="M15.6 5H18v14h-2.4zM5 5.5v13L14.5 12z" fill="currentColor"/></svg>',
+  again:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg>',
+  voz:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>',
+  ok:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  no:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>',
+  spk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4z" fill="currentColor"/><path d="M16 9a4 4 0 0 1 0 6"/></svg>'};
+
+/* ---------------- estilos ---------------- */
+const CSS=`
+#hv3{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;background:#FBF7F1;color:#1B1F2A;
+  font-family:SG,Inter,system-ui,-apple-system,sans-serif;-webkit-user-select:none;user-select:none;overflow:hidden;
+  padding:max(10px,env(safe-area-inset-top)) 0 max(10px,env(safe-area-inset-bottom))}
+#hv3 *{box-sizing:border-box}
+#hv3 .v3-bg{position:absolute;inset:0;pointer-events:none;overflow:hidden;
+  background-image:radial-gradient(rgba(27,31,42,.075) 1.1px,transparent 1.3px);background-size:22px 22px}
+#hv3 .v3-bg i{position:absolute;border-radius:50%;filter:blur(46px);opacity:.55}
+#hv3 .v3-bg i:nth-child(1){width:62vmax;height:62vmax;left:-28vmax;top:-26vmax;background:var(--c2)}
+#hv3 .v3-bg i:nth-child(2){width:52vmax;height:52vmax;right:-26vmax;bottom:-20vmax;background:var(--c3)}
+#hv3 .v3-wrap{position:relative;width:100%;max-width:480px;flex:1;display:flex;flex-direction:column;min-height:0}
+#hv3 .v3-top{display:flex;align-items:center;gap:10px;padding:4px 14px 0}
+#hv3 .v3-bars{flex:1;display:flex;gap:5px}
+#hv3 .v3-bars i{flex:1;height:5px;border-radius:9px;background:rgba(27,31,42,.1);overflow:hidden}
+#hv3 .v3-bars i b{display:block;height:100%;width:0;background:var(--c);border-radius:9px;transition:width .35s ease}
+#hv3 .v3-x{width:38px;height:38px;border:0;border-radius:50%;background:#fff;color:#1B1F2A;font-size:22px;line-height:1;
+  box-shadow:0 1px 2px rgba(27,31,42,.06),0 6px 16px -8px rgba(27,31,42,.25);cursor:pointer}
+#hv3 .v3-chap{align-self:flex-start;margin:10px 16px 0;padding:5px 11px 5px 6px;border-radius:99px;background:#fff;font:800 12.5px/1 BRIC,SG,sans-serif;
+  letter-spacing:.02em;display:flex;align-items:center;gap:7px;box-shadow:0 1px 2px rgba(27,31,42,.05),0 6px 14px -10px rgba(27,31,42,.3)}
+#hv3 .v3-chap b{display:grid;place-items:center;min-width:20px;height:20px;border-radius:50%;background:var(--c);color:#fff;font-size:11.5px}
+#hv3 .v3-stage{position:relative;flex:1;min-height:0;overflow:hidden}
+#hv3 .v3-cam{position:absolute;inset:0;transform-origin:50% 45%}
+#hv3 .v3-sc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 18px 8px;gap:14px;text-align:center}
+#hv3 .v3h{opacity:0;visibility:hidden}
+#hv3 .v3-cap{position:relative;min-height:112px;padding:0 18px 4px;display:flex;align-items:center;justify-content:center;text-align:center}
+#hv3 .v3-cap p{margin:0;font:800 27px/1.18 BRIC,SG,sans-serif;letter-spacing:-.01em;max-width:430px}
+#hv3 .v3-cap span{display:inline-block;opacity:0;transform:translateY(10px) scale(.9);transition:opacity .14s,transform .22s cubic-bezier(.3,1.6,.5,1),color .2s}
+#hv3 .v3-cap span.on{opacity:1;transform:none}
+#hv3 .v3-cap span.now{color:var(--c)}
+#hv3 .v3-cap span.hl{background:linear-gradient(transparent 58%,#FFE27A 58%,#FFE27A 92%,transparent 92%);padding:0 2px}
+#hv3 .v3-ctl{display:flex;align-items:center;justify-content:center;gap:14px;padding:6px 0 2px}
+#hv3 .v3-ctl button{width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#1B1F2A;display:grid;place-items:center;cursor:pointer;
+  box-shadow:0 1px 2px rgba(27,31,42,.06),0 6px 16px -10px rgba(27,31,42,.35)}
+#hv3 .v3-ctl button svg{width:20px;height:20px}
+#hv3 .v3-ctl .v3-pp{width:58px;height:58px;background:var(--c);color:#fff}
+#hv3 .v3-ctl .v3-pp svg{width:24px;height:24px}
+#hv3 .v3-ctl [aria-pressed=false]{opacity:.45}
+/* portada */
+#hv3 .v3-cv{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;justify-content:center;padding:24px 24px 40px;gap:14px;background:transparent}
+#hv3 .v3-cv .k{font:800 13px/1 BRIC,SG,sans-serif;color:var(--c);letter-spacing:.06em;text-transform:uppercase}
+#hv3 .v3-cv h2{margin:0;font:800 40px/1.02 BRIC,SG,sans-serif;letter-spacing:-.025em}
+#hv3 .v3-cv ol{list-style:none;margin:4px 0 6px;padding:0;display:grid;gap:8px}
+#hv3 .v3-cv li{display:flex;gap:10px;align-items:center;background:#fff;border-radius:16px;padding:11px 12px;font:700 15.5px/1.25 SG,sans-serif;
+  box-shadow:0 1px 2px rgba(27,31,42,.05),0 10px 22px -16px rgba(27,31,42,.35)}
+#hv3 .v3-cv li i{font:800 14px/1 BRIC,SG,sans-serif;font-style:normal;min-width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:var(--c2);color:var(--c)}
+#hv3 .v3-go{display:flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:20px;padding:17px;background:var(--c);color:#fff;
+  font:800 19px/1 BRIC,SG,sans-serif;cursor:pointer;box-shadow:0 14px 30px -14px var(--c)}
+#hv3 .v3-go svg{width:22px;height:22px}
+#hv3 .v3-go[disabled]{opacity:.55}
+#hv3 .v3-skip{border:0;background:none;color:#5B6172;font:700 15px/1 SG,sans-serif;padding:8px;cursor:pointer}
+#hv3 .v3-prep{height:6px;border-radius:9px;background:rgba(27,31,42,.08);overflow:hidden}
+#hv3 .v3-prep b{display:block;height:100%;width:0;background:var(--c);transition:width .3s}
+#hv3 .v3-prept{font:600 13px/1.3 SG,sans-serif;color:#5B6172;margin-top:-6px}
+/* piezas */
+#hv3 .tg{font-family:BRIC,SG,sans-serif;font-weight:800}
+#hv3 .card{background:#fff;border-radius:26px;box-shadow:0 1px 2px rgba(27,31,42,.05),0 18px 40px -22px rgba(27,31,42,.38)}
+#hv3 .lbl{font:800 12px/1 BRIC,SG,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#6B7183}
+#hv3 .hook-a{font:800 44px/1.02 BRIC,SG,sans-serif;letter-spacing:-.03em;position:relative}
+#hv3 .hook-a s{text-decoration:none;position:relative}
+#hv3 .hook-a s::after{content:"";position:absolute;left:-4%;right:-4%;top:52%;height:7px;border-radius:9px;background:#E5484D;transform:scaleX(var(--k,0));transform-origin:left;transition:transform .45s cubic-bezier(.6,0,.2,1)}
+#hv3 .hook-a s.cut::after{--k:1}
+#hv3 .flag{font:800 13px/1 BRIC,SG,sans-serif;letter-spacing:.06em;display:inline-flex;gap:6px;align-items:center;padding:6px 10px;border-radius:99px;background:#fff;color:#6B7183}
+#hv3 .hook-b{font:800 58px/1 BRIC,SG,sans-serif;letter-spacing:-.03em;color:var(--c)}
+#hv3 .gl{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+#hv3 .gl>div{display:flex;flex-direction:column;align-items:center;gap:6px}
+#hv3 .gl .w{font:800 34px/1.05 BRIC,SG,sans-serif;color:var(--c);padding:6px 12px;border-radius:16px;background:#fff;box-shadow:0 10px 24px -16px rgba(27,31,42,.4)}
+#hv3 .gl .g{font:700 14px/1.1 SG,sans-serif;color:#5B6172}
+#hv3 .es{font:700 19px/1.25 SG,sans-serif;color:#3B4152}
+#hv3 .es b{font-family:BRIC,SG,sans-serif;font-weight:800}
+#hv3 .ghost{font:800 30px/1 BRIC,SG,sans-serif;color:#B9BDC8;position:relative;padding:4px 10px}
+#hv3 .ghost::after{content:"";position:absolute;left:0;right:0;top:50%;height:5px;border-radius:9px;background:#E5484D;transform:rotate(-8deg)}
+/* armar palabra */
+#hv3 .bd{display:flex;align-items:flex-end;justify-content:center;gap:12px;position:relative}
+#hv3 .bd .pc{display:flex;flex-direction:column;align-items:center;gap:7px}
+#hv3 .bd .ch{font:800 42px/1 BRIC,SG,sans-serif;padding:14px 18px 15px;border-radius:20px;background:#fff;color:#1B1F2A;box-shadow:0 2px 0 rgba(27,31,42,.06),0 14px 30px -18px rgba(27,31,42,.45)}
+#hv3 .bd .pc.sf .ch{background:var(--c);color:#fff;box-shadow:0 14px 28px -14px var(--c)}
+#hv3 .bd .g{font:700 15px/1 SG,sans-serif;color:#5B6172}
+#hv3 .bd .plus{font:800 32px/1 BRIC,SG,sans-serif;color:#9AA0AE;align-self:center;margin-bottom:24px}
+#hv3 .res{display:flex;flex-direction:column;align-items:center;gap:8px}
+#hv3 .res .w{font:800 60px/1 BRIC,SG,sans-serif;letter-spacing:-.025em}
+#hv3 .res .w em{font-style:normal;color:var(--c)}
+#hv3 .res .g{font:700 18px/1.2 SG,sans-serif;color:#3B4152;background:#fff;border-radius:99px;padding:8px 14px;box-shadow:0 8px 20px -14px rgba(27,31,42,.4)}
+/* tarjetas de ejemplo */
+#hv3 .exs{display:grid;gap:12px;width:100%;max-width:400px}
+#hv3 .ex{display:flex;gap:14px;align-items:center;padding:16px 16px;text-align:left}
+#hv3 .ex .em{width:54px;height:54px;flex:none;border-radius:18px;background:var(--c2);display:grid;place-items:center;font-size:30px}
+#hv3 .ex .em img{width:40px;height:40px}
+#hv3 .ex .tx{display:flex;flex-direction:column;gap:4px;min-width:0}
+#hv3 .ex .t{font:800 24px/1.12 BRIC,SG,sans-serif;color:#1B1F2A}
+#hv3 .ex .t em{font-style:normal;color:var(--c)}
+#hv3 .ex .p{font:600 13.5px/1.2 SG,sans-serif;color:#8A90A0;letter-spacing:.01em}
+#hv3 .ex .s{font:700 16px/1.2 SG,sans-serif;color:#3B4152}
+#hv3 .talk{outline:3px solid transparent;transition:outline-color .2s,transform .2s}
+#hv3 .talk.on{outline-color:var(--c3);transform:scale(1.03)}
+/* corregir */
+#hv3 .fx{display:grid;gap:14px;width:100%;max-width:380px}
+#hv3 .fx .row{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px}
+#hv3 .fx .t{font:800 34px/1 BRIC,SG,sans-serif}
+#hv3 .fx .bad .t{color:#A0A5B2}
+#hv3 .fx .bad.cut .t{text-decoration:line-through;text-decoration-color:#E5484D;text-decoration-thickness:5px}
+#hv3 .fx .mk{width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;color:#fff}
+#hv3 .fx .mk svg{width:24px;height:24px}
+#hv3 .fx .bad .mk{background:#E5484D}
+#hv3 .fx .good .mk{background:#30A46C}
+#hv3 .fx .good .t{color:#1B1F2A}
+#hv3 .fx .nt{font:700 16px/1.3 SG,sans-serif;color:#3B4152}
+/* plática */
+#hv3 .cht{display:flex;flex-direction:column;gap:10px;width:100%;max-width:400px}
+#hv3 .bub{display:flex;gap:9px;align-items:flex-end;max-width:88%}
+#hv3 .bub.r{align-self:flex-end;flex-direction:row-reverse}
+#hv3 .bub .av{width:40px;height:40px;flex:none;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:24px;box-shadow:0 6px 14px -10px rgba(27,31,42,.4)}
+#hv3 .bub .av img{width:30px;height:30px}
+#hv3 .bub .bx{background:#fff;border-radius:20px 20px 20px 6px;padding:11px 14px;text-align:left;box-shadow:0 12px 26px -18px rgba(27,31,42,.45)}
+#hv3 .bub.r .bx{border-radius:20px 20px 6px 20px;background:var(--c);color:#fff}
+#hv3 .bub .t{font:800 19.5px/1.2 BRIC,SG,sans-serif}
+#hv3 .bub .s{font:600 13.5px/1.25 SG,sans-serif;opacity:.72;margin-top:3px}
+#hv3 .bub .nm{font:800 11px/1 BRIC,SG,sans-serif;letter-spacing:.06em;text-transform:uppercase;opacity:.6;margin-bottom:4px}
+/* armonía */
+#hv3 .hm{display:grid;gap:10px;width:100%;max-width:410px}
+#hv3 .hm .row{display:grid;grid-template-columns:64px 1fr 22px 1.25fr;align-items:center;gap:8px;padding:11px 12px}
+#hv3 .hm .vw{font:800 18px/1 BRIC,SG,sans-serif;border-radius:12px;background:var(--c2);color:var(--c);padding:9px 4px}
+#hv3 .hm .wd,#hv3 .hm .rs{font:800 21px/1.05 BRIC,SG,sans-serif;text-align:left;overflow-wrap:anywhere}
+#hv3 .hm .lv{position:relative;display:inline-block}
+#hv3 .hm .lv::after{content:"";position:absolute;inset:-5px -4px;border:3px solid var(--c);border-radius:50%;transform:scale(var(--k,0));transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+#hv3 .hm .lv.ring::after{--k:1}
+#hv3 .hm .ar{color:#9AA0AE;font:800 20px/1 BRIC,SG,sans-serif}
+#hv3 .hm .rs em{font-style:normal;color:#fff;background:var(--c);border-radius:8px;padding:1px 5px 2px;margin-left:1px}
+#hv3 .hm .es2{grid-column:2/-1;font:600 13.5px/1.2 SG,sans-serif;color:#6B7183;text-align:left;margin-top:-4px}
+#hv3 .big{font:800 50px/1.04 BRIC,SG,sans-serif;letter-spacing:-.03em}
+#hv3 .big em{font-style:normal;color:var(--c)}
+#hv3 .sub{font:700 19px/1.3 SG,sans-serif;color:#3B4152;max-width:360px}
+/* tú y usted */
+#hv3 .sp{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:410px}
+#hv3 .sp .card{padding:18px 12px;display:flex;flex-direction:column;gap:8px;align-items:center}
+#hv3 .sp .h{font:800 40px/1 BRIC,SG,sans-serif;color:var(--c)}
+#hv3 .sp .s{font:800 17px/1 BRIC,SG,sans-serif}
+#hv3 .sp .em{font-size:34px;line-height:1}
+#hv3 .sp .em img{width:44px;height:44px}
+#hv3 .sp .d{font:600 14px/1.3 SG,sans-serif;color:#5B6172}
+/* número */
+#hv3 .nm{font:800 120px/0.95 BRIC,SG,sans-serif;letter-spacing:-.04em;color:var(--c)}
+/* título de capítulo */
+#hv3 .tt{display:flex;flex-direction:column;align-items:center;gap:12px}
+#hv3 .tt .n{width:74px;height:74px;border-radius:24px;background:var(--c);color:#fff;font:800 40px/74px BRIC,SG,sans-serif;box-shadow:0 18px 34px -16px var(--c)}
+#hv3 .tt h3{margin:0;font:800 38px/1.05 BRIC,SG,sans-serif;letter-spacing:-.02em;max-width:360px}
+/* reto */
+#hv3 .qz{width:100%;max-width:400px;display:flex;flex-direction:column;gap:12px}
+#hv3 .qz .q{font:800 27px/1.15 BRIC,SG,sans-serif;margin-bottom:4px}
+#hv3 .qz .ring{align-self:center;width:58px;height:58px}
+#hv3 .qz .ring circle{fill:none;stroke-width:6}
+#hv3 .qz button.o{border:0;border-radius:20px;background:#fff;padding:17px 16px;font:800 23px/1.1 BRIC,SG,sans-serif;color:#1B1F2A;text-align:left;cursor:pointer;
+  box-shadow:0 2px 0 rgba(27,31,42,.06),0 12px 26px -18px rgba(27,31,42,.45);display:flex;align-items:center;justify-content:space-between;gap:10px}
+#hv3 .qz button.o i{width:30px;height:30px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;opacity:0}
+#hv3 .qz button.o i svg{width:18px;height:18px}
+#hv3 .qz button.o.ok{background:#E9F8EF;box-shadow:inset 0 0 0 3px #30A46C}
+#hv3 .qz button.o.ok i{background:#30A46C;opacity:1}
+#hv3 .qz button.o.no{background:#FFECEC;box-shadow:inset 0 0 0 3px #E5484D}
+#hv3 .qz button.o.no i{background:#E5484D;opacity:1}
+#hv3 .qz button.o.dim{opacity:.45}
+#hv3 .qz .lbl{color:var(--c)}
+/* cierre */
+#hv3 .fin{display:grid;gap:10px;width:100%;max-width:400px}
+#hv3 .fin .row{display:flex;gap:12px;align-items:center;padding:14px 16px;text-align:left}
+#hv3 .fin .row i{width:32px;height:32px;flex:none;border-radius:50%;background:#30A46C;color:#fff;display:grid;place-items:center}
+#hv3 .fin .row i svg{width:18px;height:18px}
+#hv3 .fin .row span{font:700 16.5px/1.3 SG,sans-serif}
+#hv3 .fin .row b{font-family:BRIC,SG,sans-serif;font-weight:800;color:var(--c)}
+#hv3 .flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:4}
+@media (max-height:700px){#hv3 .hook-a{font-size:36px}#hv3 .hook-b{font-size:46px}#hv3 .res .w{font-size:48px}#hv3 .big{font-size:40px}#hv3 .v3-cap{min-height:92px}#hv3 .v3-cap p{font-size:23px}#hv3 .nm{font-size:92px}}
+/* póster en la lección */
+.hv3-post{display:flex;align-items:center;gap:12px;width:100%;margin:12px 0 4px;border:0;border-radius:22px;padding:12px;background:#fff;text-align:left;cursor:pointer;
+  box-shadow:0 1px 2px rgba(27,31,42,.05),0 14px 30px -18px rgba(27,31,42,.4);font-family:SG,Inter,system-ui,sans-serif;color:#1B1F2A}
+.hv3-post .th{position:relative;width:76px;height:76px;flex:none;border-radius:18px;background:var(--c);color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:8px;overflow:hidden}
+.hv3-post .th::before{content:attr(data-w);position:absolute;left:8px;top:7px;font:800 21px/1 BRIC,SG,sans-serif;letter-spacing:-.02em;opacity:.95}
+.hv3-post .th small{font:800 10.5px/1 BRIC,SG,sans-serif;letter-spacing:.04em;opacity:.85}
+.hv3-post .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.hv3-post .tx b{font:800 17px/1.15 BRIC,SG,sans-serif}
+.hv3-post .tx small{font:600 13.5px/1.25 SG,sans-serif;color:#5B6172}
+.hv3-post .pb{width:44px;height:44px;flex:none;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center}
+.hv3-post .pb svg{width:20px;height:20px;margin-left:2px}
+.hv3-post.sm{padding:9px}.hv3-post.sm .th{width:54px;height:54px;border-radius:14px}.hv3-post.sm .th::before{font-size:15px}.hv3-post.sm .pb{width:38px;height:38px}
+`;
+
+/* ---------------- sonidos (hechos con Web Audio, sin archivos) ---------------- */
+function ac(){if(P.ac)return P.ac;try{const C=window.AudioContext||window.webkitAudioContext;if(C)P.ac=new C()}catch(e){}return P.ac}
+function tone(f0,f1,d,type,vol,delay){const c=ac();if(!c||!P.voz)return;try{const t=c.currentTime+(delay||0),o=c.createOscillator(),g=c.createGain();o.type=type||"sine";
+  o.frequency.setValueAtTime(f0,t);if(f1)o.frequency.exponentialRampToValueAtTime(f1,t+d);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol||.12,t+.012);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.02)}catch(e){}}
+function noise(d,f0,f1,vol){const c=ac();if(!c||!P.voz)return;try{const t=c.currentTime,n=Math.floor(c.sampleRate*d),b=c.createBuffer(1,n,c.sampleRate),x=b.getChannelData(0);
+  for(let i=0;i<n;i++)x[i]=(Math.random()*2-1)*(1-i/n);const s=c.createBufferSource();s.buffer=b;const fl=c.createBiquadFilter();fl.type="bandpass";fl.Q.value=1.4;
+  fl.frequency.setValueAtTime(f0,t);fl.frequency.exponentialRampToValueAtTime(f1,t+d);const g=c.createGain();g.gain.setValueAtTime(vol||.12,t);g.gain.exponentialRampToValueAtTime(0.0001,t+d);
+  s.connect(fl);fl.connect(g);g.connect(c.destination);s.start(t)}catch(e){}}
+const SFX={pop:()=>tone(620,1100,.09,"sine",.09),whoosh:()=>noise(.32,700,2600,.07),ding:()=>{tone(1318,0,.5,"sine",.07);tone(1976,0,.42,"sine",.04,.06)},
+  snap:()=>{tone(300,90,.12,"triangle",.14);noise(.06,3000,1500,.05)},buzz:()=>tone(150,110,.28,"square",.05),tick:()=>tone(1800,0,.03,"square",.025),
+  win:()=>{[784,988,1175,1568].forEach((f,i)=>tone(f,0,.28,"sine",.06,i*.08))}};
+
+/* ---------------- voz del maestro ---------------- */
+const LOCAL=new Set(window.HV3L||[]);
+/* marcas en el guion: «^a,b» antes de una palabra lanza esas acciones al decirla; «*palabra*» la subraya */
+function parseL(txt){const at={},hl=[],ws=[];String(txt).split(/\s+/).filter(Boolean).forEach(w=>{const m=w.match(/^\^(\S+)$/);if(m){const i=ws.length;at[i]=(at[i]||[]).concat(m[1].split(","));return}
+  if(/^\*.*\*[.,!?;:…»]*$/.test(w)){w=w.replace(/^\*/,"").replace(/\*(?=[.,!?;:…»]*$)/,"");hl.push(ws.length)}ws.push(w)});
+  /* una acción al final de la frase se lanza con la última palabra */
+  Object.keys(at).forEach(k=>{if(+k>=ws.length&&ws.length){at[ws.length-1]=(at[ws.length-1]||[]).concat(at[k]);delete at[k]}});
+  return {clean:ws.join(" "),at,hl}}
+const lines=v=>{const out=[];const add=t=>{t=parseL(t).clean;if(t&&!out.includes(t))out.push(t)};(v.sc||[]).forEach(s=>{(s.st||[]).forEach(p=>{if(p[0]==="say")add(p[1])});if(s.v&&s.v.k==="quiz")[s.v.ok,s.v.no,s.v.none].forEach(t=>t&&add(t))});return out};
+const tlines=v=>{const out=[];(v.sc||[]).forEach(s=>(s.st||[]).forEach(p=>{if(p[0]==="tr"&&!out.includes(p[1]))out.push(p[1])}));return out};
+function cloudOK(){try{return !!(P.voz&&window.H118&&H118.getAudio&&navigator.onLine!==false)}catch(e){return false}}
+function getNar(t){if(P.nar.has(t))return P.nar.get(t);
+  const pr=(async()=>{let u=null;
+    if(cloudOK()){try{u=await Promise.race([H118.getAudio("es",t),sleep(20000).then(()=>null)])}catch(e){u=null}}
+    if(!u&&LOCAL.has(fnv(t)))u="audio/vid3/"+fnv(t)+".mp3";
+    return u})();
+  pr.then(()=>{P.ready++;prep()});P.nar.set(t,pr);return pr}
+function prefetch(v){const ls=lines(v);P.total=ls.length;P.ready=0;let i=0,j=0;const ts=tlines(v);
+  const nextT=()=>{if(j>=ts.length||!P.el||!cloudOK())return;const t=ts[j++];Promise.race([H118.getAudio(P.l,t),sleep(9000)]).then(nextT,nextT)};
+  const next=()=>{if(i>=ls.length||!P.el){if(i>=ls.length)nextT();return}const t=ls[i++];getNar(t).then(next,next)};next();next();next()}
+function prep(){if(!P.el)return;const b=P.el.querySelector(".v3-prep b"),t=P.el.querySelector(".v3-prept");const k=Math.min(1,P.ready/Math.max(1,Math.min(P.total,6)));
+  if(b)b.style.width=Math.round(k*100)+"%";if(t)t.textContent=k>=1?"Listo. Sube el volumen 🔊":"Preparando la voz del maestro…";
+  const go=P.el.querySelector(".v3-go");if(go&&k>=1)go.removeAttribute("disabled")}
+function auEl(){if(!P.au){P.au=new Audio();P.au.preload="auto"}return P.au}
+function hush(){try{P.au&&P.au.pause()}catch(e){}cancelAnimationFrame(P.raf);try{typeof audStop==="function"?audStop():speechSynthesis.cancel()}catch(e){}}
+function busy(){try{if(speechSynthesis.speaking||speechSynthesis.pending)return true}catch(e){}try{if(typeof AUD!=="undefined"&&AUD&&AUD.playing)return true}catch(e){}
+  try{const V=window.H118&&H118.V;if(V&&V.playing)return true}catch(e){}return false}
+const syl=w=>Math.max(1,(String(w).toLowerCase().match(/[aeiouáéíóúüıöâîû]+/g)||[]).length);
+/* subtítulos: páginas cortas (máx. 5 palabras o hasta una pausa) que se encienden palabra por palabra */
+function capPlan(txt,hl){const ws=String(txt).split(/\s+/).filter(Boolean),hls=(hl||[]).map(x=>x.toLowerCase());let inQ=false;
+  const items=ws.map(w=>{const q0=/^[«"“]/.test(w);if(q0)inQ=true;const it={w,s:syl(w)+(/[,;:]$/.test(w)?1.3:/[.!?…»]$/.test(w)?2:0),hl:inQ||hls.includes(w.toLowerCase().replace(/[^\p{L}-]/gu,""))};if(/[»"”]/.test(w))inQ=false;return it});
+  const tot=items.reduce((a,b)=>a+b.s,0);let c=0;items.forEach(it=>{it.t0=c/tot;c+=it.s;it.t1=c/tot});
+  const pages=[];let cur=[];items.forEach((it,i)=>{cur.push(i);if(cur.length>=5||/[.!?…:;]$/.test(it.w)&&cur.length>=2||(/,$/.test(it.w)&&cur.length>=3)){pages.push(cur);cur=[]}});if(cur.length)pages.push(cur);
+  return {items,pages}}
+function capShow(plan,f){const c=P.el&&P.el.querySelector(".v3-cap p");if(!c)return -1;let wi=-1;plan.items.forEach((it,i)=>{if(f>=it.t0)wi=i});
+  const pg=plan.pages.findIndex(p=>p.includes(Math.max(0,wi)));if(c.dataset.pg!==String(pg)){c.dataset.pg=pg;
+    c.innerHTML=plan.pages[pg].map(i=>`<span class="${plan.items[i].hl?"hl":""}" data-i="${i}">${e_(plan.items[i].w.replace(/[«»"“”]/g,""))}</span>`).join(" ")}
+  c.querySelectorAll("span").forEach(s=>{const i=+s.dataset.i;s.classList.toggle("on",i<=wi);s.classList.toggle("now",i===wi)});return wi}
+function capClear(){const c=P.el&&P.el.querySelector(".v3-cap p");if(c){c.innerHTML="";c.dataset.pg=""}}
+async function say(g,raw,o){o=o||{};const pl=parseL(raw),txt=pl.clean;const plan=capPlan(txt,o.hl);plan.items.forEach((it,i)=>{if(pl.hl.includes(i))it.hl=true});const at=Object.assign({},pl.at,o.at||{}),fired=new Set();
+  const fire=wi=>{Object.keys(at).forEach(k=>{if(+k<=wi&&!fired.has(k)){fired.add(k);[].concat(at[k]).forEach(a=>act(a))}})};
+  const est=Math.max(1400,plan.items.reduce((a,b)=>a+b.s,0)*205+500);
+  let url=null;if(P.voz){const pr=getNar(txt);url=await Promise.race([pr,sleep(4500).then(()=>null)]);if(!live(g))return}
+  if(url){const a=auEl();let done=false,err=false;const fin=new Promise(r=>{a.onended=()=>{done=true;r()};a.onerror=()=>{err=true;done=true;r()}});
+    a.src=url;try{a.playbackRate=1.1}catch(e){}let ok=true;try{await a.play()}catch(e){ok=false}
+    if(ok&&!err){const t0=now();const tick=()=>{if(!live(g))return;const d=isFinite(a.duration)&&a.duration>0?a.duration:est/1000;const f=Math.min(1,(a.currentTime+.12)/d);fire(capShow(plan,f));P.raf=requestAnimationFrame(tick)};tick();
+      while(!done&&live(g)&&now()-t0<est*3+8000)await Promise.race([fin,sleep(100)]);cancelAnimationFrame(P.raf);
+      if(!live(g)){try{a.pause()}catch(e){}return}if(!err){fire(capShow(plan,1));await waitG(g,140);return}}}
+  /* sin voz descargada: voz del celular en español, o solo el texto */
+  let done=!P.voz||typeof SpeechSynthesisUtterance!=="function";
+  if(!done){try{const u=new SpeechSynthesisUtterance(txt.replace(/[«»]/g,""));u.lang="es-MX";try{const v=typeof voiceFor==="function"&&(voiceFor("es-MX")||voiceFor("es-US")||voiceFor("es-ES"));if(v){u.voice=v;u.lang=v.lang}}catch(e){}
+    u.rate=1.05;u.onend=u.onerror=()=>{done=true};speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){done=true}}
+  const t0=now();while(live(g)&&now()-t0<est*2.5){const f=Math.min(1,(now()-t0)/est);fire(capShow(plan,f));if(done&&now()-t0>=est*.9)break;if(!done&&f>=1&&!busy())break;await sleep(60)}
+  if(live(g))fire(capShow(plan,1))}
+/* frase en el idioma con el audio grabado de la app */
+const estT=t=>700+String(t).length*85;
+async function tr(g,text,target){const el=target&&sc().querySelector(`[data-a="${target}"]`);if(el){reveal(el);el.classList.add("talk","on")}
+  if(!P.voz){await waitG(g,estT(text));if(el)el.classList.remove("on");return}
+  try{speak(text)}catch(e){}const t0=now(),mn=Math.max(800,estT(text)*.5),mx=estT(text)*3+5000;let idle=0;
+  while(live(g)&&now()-t0<mx){await sleep(110);if(busy()){idle=0;continue}idle+=110;if(now()-t0>mn&&idle>=330)break}
+  if(el)el.classList.remove("on");if(live(g))await waitG(g,220)}
+async function waitG(g,ms){const t0=now();while(live(g)&&now()-t0<ms)await sleep(Math.min(100,ms))}
+
+/* ---------------- escenas ---------------- */
+const EMO=window.HV3E||{};
+const em=k=>k?(EMO[k]?`<img src="img/emoji/${EMO[k]}.webp" alt="" draggable="false">`:e_(k)):"";
+const hlTg=t=>e_(t).replace(/\{(.*?)\}/g,"<em>$1</em>");
+const A=(a,h,cls)=>`<div class="v3h${cls?" "+cls:""}" data-a="${a}">${h}</div>`;
+const MK={
+  hook:v=>`<div class="flag v3h" data-a="es">🇲🇽 ESPAÑOL</div>${A("a",`<span>${(v.a||"").replace(/\[(.*?)\]/g,"<s>$1</s>")}</span>`,"hook-a")}
+    ${A("tf",`<span class="flag">${e_(v.flag||"")}</span>`)}${A("b",hlTg(v.b),"hook-b")}${v.gl?A("gl",`<div class="es">${e_(v.gl)}</div>`):""}`,
+  title:v=>`<div class="tt">${A("n",e_(v.n),"n")}${A("h",`<h3>${e_(v.t)}</h3>`)}</div>`,
+  big:v=>`${A("a",hlTg(v.t),"big")}${v.s?A("s",e_(v.s),"sub"):""}${v.x?A("x",hlTg(v.x),"big"):""}`,
+  num:v=>`${A("n",e_(v.n),"nm")}<div class="bd">${v.p.map((p,i)=>`${i?`<span class="plus v3h" data-a="p${i}">+</span>`:""}<div class="pc v3h" data-a="p${i}"><div class="ch">${e_(p[0])}</div><div class="g">${e_(p[1])}</div></div>`).join("")}</div>${v.r?A("res",`<div class="res"><div class="w tg">${hlTg(v.r[0])}</div><div class="g">${e_(v.r[1])}</div></div>`):""}`,
+  build:v=>`<div class="bd" data-a="bd">${v.p.map((p,i)=>`${i?`<span class="plus v3h" data-a="p${i}">+</span>`:""}<div class="pc v3h${i&&!v.sp?" sf":""}" data-a="p${i}"><div class="ch tg">${e_(p[0])}</div><div class="g">${e_(p[1])}</div></div>`).join("")}</div>
+    ${A("res",`<div class="res"><div class="w tg">${hlTg(v.r[0])}</div><div class="g">${e_(v.r[1])}</div></div>`)}${v.x?A("x",`<div class="es">${hlTg(v.x)}</div>`):""}`,
+  gloss:v=>`${v.es?A("es",`<div class="es">🇲🇽 ${e_(v.es)}</div>`):""}<div class="gl">${v.w.map((w,i)=>`<div class="v3h" data-a="w${i}"><span class="w">${e_(w[0])}</span><span class="g">${e_(w[1])}</span></div>`).join("")}</div>${v.no?A("no",`<span class="ghost">${e_(v.no)}</span>`):""}${v.x?A("x",`<div class="sub">${hlTg(v.x)}</div>`):""}`,
+  cards:v=>`${v.h?A("h",`<div class="lbl">${e_(v.h)}</div>`):""}<div class="exs">${v.c.map((c,i)=>A("c"+i,`<div class="em">${em(c[3])}</div><div class="tx"><div class="t">${hlTg(c[0])}</div><div class="p">${e_(c[1])}</div><div class="s">${e_(c[2])}</div></div>`,"card ex talk")).join("")}</div>`,
+  fix:v=>`<div class="fx">${A("bad",`<span class="t">${e_(v.bad)}</span><span class="mk">${IC.no}</span>`,"card row bad")}${A("good",`<span class="t">${e_(v.good)}</span><span class="mk">${IC.ok}</span>`,"card row good talk")}${v.n?A("n",`<div class="nt">${hlTg(v.n)}</div>`):""}</div>`,
+  chat:v=>`<div class="cht">${v.m.map((m,i)=>A("m"+i,`<div class="av">${em(v.who[m[0]][1])}</div><div class="bx"><div class="nm">${e_(v.who[m[0]][0])}</div><div class="t">${e_(m[1])}</div><div class="s">${e_(m[2])}</div></div>`,"bub talk"+(m[0]?" r":""))).join("")}</div>`,
+  harm:v=>`${v.h?A("h",`<div class="lbl">${e_(v.h)}</div>`):""}<div class="hm">${v.r.map((r,i)=>A("r"+i,`<div class="vw">${e_(r[0])}</div><div class="wd">${r[1].replace(/\{(.*?)\}/,'<span class="lv">$1</span>')}</div><div class="ar">→</div><div class="rs">${e_(r[2])}<em>${e_(r[3])}</em></div>${r[4]?`<div class="es2">${e_(r[4])}</div>`:""}`,"card row talk")).join("")}</div>`,
+  split:v=>`<div class="sp">${[v.l,v.r].map((s,i)=>A(i?"r":"l",`<div class="em">${em(s.e)}</div><div class="h">${e_(s.h)}</div><div class="s">${e_(s.s)}</div><div class="d">${e_(s.d)}</div>`,"card talk")).join("")}</div>${v.x?A("x",`<div class="sub">${hlTg(v.x)}</div>`):""}`,
+  quiz:v=>`<div class="qz">${A("q",`<div class="lbl">Reto · pausa y contesta</div><div class="q">${e_(v.q)}</div>`)}${A("ring",`<svg class="ring" viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" stroke="rgba(27,31,42,.1)"/><circle class="rg" cx="32" cy="32" r="27" stroke="var(--c)" stroke-linecap="round" stroke-dasharray="170" stroke-dashoffset="0" transform="rotate(-90 32 32)"/></svg>`)}${v.o.map((o,i)=>`<button class="o v3h" data-a="o${i}" data-o="${i}"><span>${e_(o)}</span><i>${i===v.a?IC.ok:IC.no}</i></button>`).join("")}</div>`,
+  fin:v=>`<div class="tt">${A("h",`<h3>${e_(v.t)}</h3>`)}</div><div class="fin">${v.p.map((p,i)=>A("p"+i,`<i>${IC.ok}</i><span>${hlTg(p).replace(/&lt;b&gt;(.*?)&lt;\/b&gt;/g,"<b>$1</b>")}</span>`,"card row")).join("")}</div>`
+};
+const sc=()=>(P.el&&P.el.querySelector(".v3-sc:not(.old)"))||document.createElement("div");
+function reveal(el,o){if(!el||el.dataset.in)return;el.dataset.in=1;el.classList.remove("v3h");o=o||{};
+  if(GS())gsap.fromTo(el,{autoAlpha:0,y:o.y==null?22:o.y,scale:o.s||.86,rotation:o.r||0},{autoAlpha:1,y:0,scale:1,rotation:0,duration:o.d||.5,ease:o.e||"back.out(1.9)"});
+  else{el.style.opacity=1;el.style.visibility="visible"}
+  if(!o.q)SFX.pop()}
+function punch(k){const c=P.el&&P.el.querySelector(".v3-cam");if(!c||!GS())return;gsap.fromTo(c,{scale:k||1.07},{scale:1,duration:.55,ease:"power3.out"})}
+function act(a){const s=sc();if(!a)return;
+  if(a==="punch"){punch();return}
+  if(a==="flash"){const f=P.el.querySelector(".flash");if(f&&GS())gsap.fromTo(f,{opacity:.85},{opacity:0,duration:.5});return}
+  if(a==="cut"){const x=s.querySelector(".hook-a s");if(x)x.classList.add("cut");SFX.buzz();return}
+  if(a==="join"){joinB(s);return}
+  if(a==="x"&&s.querySelector('[data-a="bad"]')){const b=s.querySelector('[data-a="bad"]');reveal(b);if(b){b.classList.add("cut");if(GS())gsap.fromTo(b,{x:-10},{x:0,duration:.4,ease:"elastic.out(1,.3)"})}SFX.buzz();return}
+  if(a==="ok"){const b=s.querySelector('[data-a="good"]');reveal(b,{q:1});SFX.ding();punch(1.04);return}
+  if(/^ring\d$/.test(a)){const r=s.querySelector(`[data-a="r${a.slice(4)}"] .lv`);if(r)r.classList.add("ring");SFX.tick();return}
+  if(/^dim/.test(a)){const el=s.querySelector(`[data-a="${a.slice(3)}"]`);if(el&&GS())gsap.to(el,{opacity:.35,duration:.3});return}
+  const els=s.querySelectorAll(`[data-a="${a}"]`);els.forEach((el,i)=>{reveal(el,i?{q:1}:null);if(el.classList.contains("res")||el.querySelector(".res")){SFX.ding();punch(1.05)}})}
+function joinB(s){const bd=s.querySelector(".bd"),res=s.querySelector('[data-a="res"]');if(!bd||!res)return;
+  if(GS()){const pcs=[...bd.querySelectorAll(".pc,.plus")];const plus=bd.querySelectorAll(".plus");gsap.to(plus,{autoAlpha:0,scale:.3,duration:.18});
+    const ch=[...bd.querySelectorAll(".pc")];if(ch.length>1){const r0=ch[0].getBoundingClientRect();ch.slice(1).forEach(c=>{const r=c.getBoundingClientRect();gsap.to(c,{x:-(r.left-r0.right)+2,duration:.32,ease:"power3.in"})})}
+    SFX.snap();gsap.to(pcs,{y:-8,scale:.82,opacity:.35,duration:.35,delay:.34,ease:"power2.out"});setTimeout(()=>{reveal(res,{s:.6,y:30,e:"back.out(2.4)",q:1});SFX.ding();punch(1.06)},420/hvF())}
+  else reveal(res)}
+function bars(){const b=P.el&&P.el.querySelector(".v3-bars");if(!b)return;const v=P.v,n=v.ch.length,s=v.sc[P.si],cur=s?s.ch:0;
+  b.innerHTML=v.ch.map((c,k)=>{const ix=v.sc.map((x,i)=>x.ch===k?i:-1).filter(i=>i>=0);let w=0;if(k<cur)w=100;else if(k===cur&&ix.length)w=Math.round(100*(ix.indexOf(P.si)+.5)/ix.length);return `<i><b style="width:${w}%"></b></i>`}).join("");
+  const cp=P.el.querySelector(".v3-chap");if(cp){const lab=v.ch[cur]||"";cp.innerHTML=`<b>${cur+1}</b>${e_(lab)}`}}
+function mount(){const s=P.v.sc[P.si];if(!s)return;const cam=P.el.querySelector(".v3-cam");
+  cam.querySelectorAll(".v3-sc").forEach(o=>{if(o.classList.contains("old"))return;o.classList.add("old");
+    if(GS()){gsap.to(o,{autoAlpha:0,y:-40,scale:.94,duration:.28,ease:"power2.in",onComplete:()=>o.remove()});setTimeout(()=>o.remove(),800)}else o.remove()});
+  const h=(MK[s.v.k]||MK.big)(s.v);cam.insertAdjacentHTML("beforeend",`<div class="v3-sc k-${s.v.k}">${h}</div>`);
+  const nw=sc();if(GS()){gsap.fromTo(nw,{autoAlpha:0,y:46,scale:1.04},{autoAlpha:1,y:0,scale:1,duration:.42,delay:.1,ease:"power3.out"});gsap.fromTo(cam,{scale:1},{scale:1.035,duration:14,ease:"none"})}
+  SFX.whoosh();capClear();bars();
+  if(/^(cards|harm)$/.test(s.v.k)){const h=nw.querySelector('[data-a="h"]');if(h)setTimeout(()=>reveal(h,{q:1,y:8}),250/hvF())}}
+async function runStep(g,p){const k=p[0];
+  if(k==="say")return say(g,p[1],p[2]);
+  if(k==="tr")return tr(g,p[1],p[2]);
+  if(k==="do"){[].concat(p[1]).forEach(act);return waitG(g,(p[2]||.35)*1000)}
+  if(k==="wait")return waitG(g,(p[1]||.4)*1000);
+  if(k==="quiz")return quiz(g)}
+async function run(){const g=++P.gen;P.playing=true;ui();
+  while(live(g)&&P.si<P.v.sc.length){mount();const s=P.v.sc[P.si];
+    for(const p of s.st||[]){if(!live(g))return;try{await runStep(g,p)}catch(e){console.warn("v223",e)}}
+    if(!live(g))return;await waitG(g,380);if(!live(g))return;P.si++}
+  if(live(g)){P.playing=false;P.si=P.v.sc.length-1;markSeen(P.l,P.u,2);log("fin",{u:P.u,s:Math.round((now()-P.t0)/1000)});ui(true)}}
+/* reto con cuenta regresiva */
+async function quiz(g){const s=sc(),q=P.v.sc[P.si].v;P.pick=null;act("q");await waitG(g,500);
+  for(let i=0;i<q.o.length;i++){if(!live(g))return;act("o"+i);await waitG(g,260)}
+  act("ring");const rg=s.querySelector(".rg"),T=7000,t0=now();let last=-1;
+  while(live(g)&&P.pick==null&&now()-t0<T){const f=(now()-t0)/T;if(rg)rg.setAttribute("stroke-dashoffset",String(170*f));const sec=Math.floor((now()-t0)/1000);if(sec!==last){last=sec;SFX.tick()}await sleep(80)}
+  if(!live(g))return;const pk=P.pick,okI=q.a;
+  s.querySelectorAll("button.o").forEach((b,i)=>{b.disabled=true;if(i===okI)b.classList.add("ok");else if(i===pk)b.classList.add("no");else b.classList.add("dim")});
+  const right=pk===okI;if(pk!=null){if(right){SFX.win();act("flash")}else SFX.buzz()}else SFX.ding();
+  log("pick",{u:P.u,ok:right?1:0,n:pk==null?1:0});
+  const okB=s.querySelector(`button.o[data-o="${okI}"]`);if(okB&&GS())gsap.fromTo(okB,{scale:1.08},{scale:1,duration:.5,ease:"back.out(2)"});
+  await say(g,pk==null?(q.none||q.no):right?q.ok:q.no,{hl:q.hl})}
+
+/* ---------------- abrir y cerrar ---------------- */
+function ui(end){if(!P.el)return;const pp=P.el.querySelector(".v3-pp");if(pp){pp.innerHTML=P.playing?IC.pause:end?IC.again:IC.play;pp.setAttribute("aria-label",P.playing?"Pausa":end?"Ver otra vez":"Reproducir")}
+  const v=P.el.querySelector(".v3-vz");if(v)v.setAttribute("aria-pressed",P.voz?"true":"false")}
+function stop(){P.gen++;P.playing=false;hush();ui()}
+function go(si){stop();P.si=Math.max(0,Math.min(P.v.sc.length-1,si));run()}
+function unlockAudio(){try{const a=auEl();a.muted=true;a.src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=";const p=a.play();
+  const un=()=>{a.muted=false};if(p&&p.then)p.then(()=>{a.pause();un()},un);else un()}catch(e){}
+  try{const c=ac();c&&c.resume&&c.resume()}catch(e){}try{const u=new SpeechSynthesisUtterance(" ");u.volume=0;speechSynthesis.speak(u)}catch(e){}}
+const mins=v=>Math.max(1,Math.round(lines(v).reduce((a,t)=>a+t.length*.062+1.1,0)/60+v.sc.length*.05));
+function css(){if(!document.getElementById("v223-css")){const st=document.createElement("style");st.id="v223-css";st.textContent=CSS;document.head.appendChild(st)}}
+function open3(l,u,o){o=o||{};if(!has3(l,u)||P.el)return;css();
+  P.l=l;P.u=u;P.v=D[l][u];P.si=0;P.started=false;P.nar=new Map();
+  const c=COL[l]||COL.en,v=P.v;const el=document.createElement("div");el.id="hv3";el.setAttribute("role","dialog");el.setAttribute("aria-label","Video de la clase");
+  el.style.setProperty("--c",c[0]);el.style.setProperty("--c2",c[1]);el.style.setProperty("--c3",c[2]);
+  el.innerHTML=`<div class="v3-bg"><i></i><i></i></div><div class="v3-wrap">
+   <div class="v3-top"><div class="v3-bars"></div><button class="v3-x" data-v="x" aria-label="Cerrar">×</button></div>
+   <div class="v3-chap"></div>
+   <div class="v3-stage" data-v="tap"><div class="v3-cam"></div><div class="flash"></div>
+     <div class="v3-cv"><span class="k">Clase en video · ${mins(v)} min</span><h2>${e_(v.t)}</h2>
+       <ol>${v.ch.slice(0,4).map((t,k)=>`<li><i>${k+1}</i><span>${e_(t)}</span></li>`).join("")}</ol>
+       <div class="v3-prep"><b></b></div><div class="v3-prept">Preparando la voz del maestro…</div>
+       <button class="v3-go" data-v="go" disabled>${IC.play}Dale play</button>${o.auto?`<button class="v3-skip" data-v="x">Ahora no</button>`:""}</div></div>
+   <div class="v3-cap"><p></p></div>
+   <div class="v3-ctl"><button data-v="again" aria-label="Desde el principio">${IC.again}</button><button data-v="prev" aria-label="Atrás">${IC.prev}</button><button class="v3-pp" data-v="pp" aria-label="Reproducir">${IC.play}</button><button data-v="next" aria-label="Adelante">${IC.next}</button><button class="v3-vz" data-v="vz" aria-pressed="${P.voz}" aria-label="Sonido">${IC.voz}</button></div></div>`;
+  document.body.appendChild(el);P.el=el;el.addEventListener("click",onClick);try{document.documentElement.style.overflow="hidden"}catch(e){}
+  bars();ui();markSeen(l,u,1);P.t0=now();log("abre",{u,auto:o.auto?1:0});
+  prefetch(v);prep();setTimeout(()=>{const g=P.el&&P.el.querySelector(".v3-go");if(g)g.removeAttribute("disabled");const t=P.el&&P.el.querySelector(".v3-prept");if(t&&P.ready<Math.min(P.total,6))t.textContent="Sube el volumen 🔊"},7000/hvF())}
+function close3(){if(!P.el)return;stop();log("cierra",{u:P.u,s:P.si,n:P.v.sc.length,seg:Math.round((now()-P.t0)/1000)});
+  try{P.el.remove()}catch(e){}P.el=null;try{document.documentElement.style.overflow=""}catch(e){}try{if(typeof render==="function")render()}catch(e){}}
+function begin(){const cv=P.el.querySelector(".v3-cv");if(cv){if(GS())gsap.to(cv,{autoAlpha:0,y:-30,duration:.3,onComplete:()=>cv.remove()});else cv.remove()}P.started=true;unlockAudio();log("play",{u:P.u});run()}
+function onClick(e){const t=e.target.closest("button,[data-v=tap]");if(!t||!P.el)return;e.stopPropagation();
+  if(t.matches("button.o")){if(P.pick==null&&!t.disabled){P.pick=+t.dataset.o;t.classList.add("sel")}return}
+  const a=t.dataset.v;
+  if(a==="x"){close3();return}
+  if(a==="go"){begin();return}
+  if(a==="tap"){if(!P.started)return;if(P.playing)stop();else{unlockAudio();go(P.si)}return}
+  if(a==="pp"){if(!P.started){begin();return}if(P.playing){stop();return}if(P.si>=P.v.sc.length-1&&!P.playing&&seen()[P.l+":"+P.u]>=2&&P.si===P.v.sc.length-1){unlockAudio();go(0);return}unlockAudio();go(P.si);return}
+  if(a==="again"){if(!P.started){begin();return}unlockAudio();go(0);return}
+  if(a==="prev"){if(!P.started)return;unlockAudio();go(P.si-1);return}
+  if(a==="next"){if(!P.started)return;unlockAudio();go(P.si+1);return}
+  if(a==="vz"){P.voz=!P.voz;try{localStorage.setItem("harf-vid-voz",P.voz?"1":"0")}catch(_){}if(!P.voz)hush();ui();return}}
+
+/* ---------------- enganche con el reproductor anterior ---------------- */
+const has0=HV.has,open0=HV.open,close0=HV.close;
+HV.has=(l,u)=>has3(l,u)||(has0?has0(l,u):false);
+HV.open=(l,u,o)=>{if(has3(l,u))return open3(l,u,o);if(open0)return open0(l,u,o)};
+HV.close=()=>{if(P.el)return close3();if(close0)return close0()};
+HV.v3={open:open3,close:close3,P,has:has3,lines,fnv};
+/* el póster de la lección: en las unidades con guion nuevo se reemplaza el de v216 */
+const okLes=()=>{try{return typeof lesson!=="undefined"&&lesson&&tab==="path"&&!lesson.exam&&!lesson.syn&&!lesson.review&&!lesson.warm&&(lesson.lang||S.lang)===S.lang}catch(e){return false}};
+const autoDone={};
+const _r=render;
+render=function(){_r.apply(this,arguments);
+  try{if(!okLes())return;const s=lesson.steps[lesson.i];const sceneStep=s&&s.k==="scene"&&lesson.i<=2;if(!s||(s.k!=="intro"&&!sceneStep)||!has3(S.lang,lesson.u))return;
+    const stg=document.querySelector(".lesson .stage");if(!stg)return;stg.querySelectorAll(".hv-post").forEach(x=>x.remove());if(stg.querySelector(".hv3-post"))return;css();
+    const v=D[S.lang][lesson.u],part=lesson.part|0,sn=seen()[S.lang+":"+lesson.u]|0,c=COL[S.lang]||COL.en,sm=part>0||sn>=2||sceneStep;
+    const h=`<button class="hv3-post${sm?" sm":""}" data-hv3post="1" style="--c:${c[0]}"><span class="th" data-w="${e_(v.w||"")}"><small>${mins(v)} MIN</small></span><span class="tx"><b>${sn>=2?"Ver la clase en video otra vez":"La clase en video"}</b><small>${e_(v.ch.slice(0,3).join(" · "))}</small></span><span class="pb">${IC.play}</span></button>`;
+    const h1=sceneStep?null:stg.querySelector("h1");
+    if(h1&&h1.parentElement===stg)h1.insertAdjacentHTML("afterend",h);else if(h1&&h1.closest(".lh"))h1.closest(".lh").insertAdjacentHTML("afterend",h);else stg.insertAdjacentHTML("afterbegin",h);
+    const k=S.lang+":"+lesson.u;
+    if(part===0&&!sn&&!autoDone[k]){autoDone[k]=1;try{window.HV&&HV.P&&(HV.P.__noauto=1)}catch(e){}setTimeout(()=>{try{if(okLes()&&/^(intro|scene)$/.test(lesson.steps[lesson.i].k)&&!document.getElementById("hv"))open3(S.lang,lesson.u,{auto:true})}catch(e){}},450)}
+  }catch(e){console.warn("v223 póster",e)}};
+document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("[data-hv3post]");if(!b)return;e.stopPropagation();e.preventDefault();try{open3(S.lang,lesson.u,{})}catch(x){}},true);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&P.el)close3()});
 })();
