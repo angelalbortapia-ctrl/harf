@@ -34,7 +34,7 @@ zh:{0:{d:"2 minutos",s:[
  {k:"hook",say:["¡Hola! Soy {mz}. Antes de hablar chino tienes que conocer su secreto: los tonos.","La misma sílaba, dicha con otra melodía, es otra palabra. Mira."]},
  {k:"tones",v:[0,1,2,3],say:"Estas son las cuatro formas de decir ma. Fíjate cómo se mueve la línea.",
   n:["Primer tono: la voz va alta y plana.","Segundo tono: sube, como cuando preguntas ¿qué?","Tercer tono: baja y luego sube un poco.","Cuarto tono: cae fuerte, como cuando das una orden."]},
- {k:"pick",say:"Tu turno. Escucha y elige qué tono es.",play:"马",q:"¿Qué escuchaste?",o:["mā","mǎ","mà"],a:1,t:9000,why:"Es mǎ, caballo: la voz baja y sube."},
+ {k:"pick",say:"Tu turno. Escucha y elige qué tono es.",play:"马",q:"¿Qué escuchaste?",o:["mā","mǎ","mà"],a:1,sa:"马",t:9000,why:"Es mǎ, caballo: la voz baja y sube."},
  {k:"build",say:"Ahora una frase famosa para practicar: casi todo es ma, y solo cambian los tonos.",
   rows:[{x:"妈妈骂马吗？",r:"māma mà mǎ ma?",es:"¿Mamá regaña al caballo?"},{x:"你好",r:"nǐ hǎo",es:"Hola",n:"Y un truco: cuando van dos terceros tonos seguidos, el primero sube. Por eso nǐ hǎo se dice ní hǎo."}]},
  {k:"words",v:[6,7,8],e:["🚶","🐭","☀️"],rep:0,say:"Ojo con el pinyin: la q suena parecido a «ch», la x es una «sh» suave y la r se parece a la r del inglés."},
@@ -48,6 +48,108 @@ ar:{0:{d:"2 minutos",s:[
  {k:"words",v:[10,11],e:["👧","🏠"],say:"Con esto ya lees tus primeras palabras. Escucha y repite."},
  {k:"end",pts:["Se lee de derecha a izquierda","Los puntos cambian la letra: ب ت ث ن ي","Vocales cortas: rayita arriba a, abajo i, gancho u"],say:"¡Muy bien! Ya sabes leer tus primeras palabras. Vamos a la clase."}]}}
 };
+
+/* v213 · guiones de las unidades 2 y 3 de cada idioma (se suman a window.HVD) */
+(function(D){const add=(l,u,o)=>{(D[l]=D[l]||{})[u]=o};
+add("tr",1,{d:"2 minutos",s:[
+ {k:"hook",say:["¡Hola otra vez! Hoy aprendes a decir de dónde eres en turco, a preguntar y a decir que no.","Vas a ver que el turco pega pedacitos a las palabras, como piezas de Lego."]},
+ {k:"words",v:[5,4,8,11],e:["🌎","🇲🇽","🙅","✨"],say:"Primero, cuatro palabras clave. Escucha y repite."},
+ {k:"chat",l:[0,1,2,3],say:"Mira: Carlos toma un taxi en Estambul y el taxista le pregunta de dónde es."},
+ {k:"build",say:"Para preguntar sí o no, el turco agrega una palabrita: mi.",
+  rows:[{x:"Meksikalı {mısın}?",r:"mek-si-ka-lı́ mı-sın",es:"¿Eres mexicano?"},{x:"İstanbul güzel {mi}?",r:"is-tán-bul gü-zél mi",es:"¿Estambul es bonito?",n:"Su vocal cambia para combinar con la palabra de antes: mi, mı, mu o mü."}]},
+ {k:"build",say:"Para decir que no eres algo, usas değil.",
+  rows:[{x:"Ben Türk {değilim}, Meksikalıyım.",r:"ben türk de-í-lim mek-si-ka-lı́-yım",es:"No soy turco, soy mexicano."},{x:"Ben Guadalajara{lı}yım.",r:"ben gua-da-la-ja-ra-lı́-yım",es:"Soy de Guadalajara.",n:"Y para decir de qué ciudad eres, pegas -lı al nombre del lugar."}]},
+ {k:"pick",say:"Tu turno. ¿Cómo dices «No soy turista»?",q:"¿Cómo dices «No soy turista»?",o:["Turist değilim.","Turist mi değil."],a:0,why:"Değilim es «no soy». Mi solo sirve para preguntar."},
+ {k:"end",pts:["Preguntar sí o no: … mi?","Negar: değilim","De dónde eres: Meksikalıyım, Guadalajaralıyım"],say:"¡Muy bien! Ahora vamos a practicarlo en la clase."}]});
+add("tr",2,{d:"2 minutos",s:[
+ {k:"hook",say:["¡Hola! Hoy aprendes los números en turco, a decir tu edad y a regatear en un bazar.","Los números turcos son súper lógicos. Te va a gustar."]},
+ {k:"words",v:[0,1,2,3,4],e:["1️⃣","2️⃣","3️⃣","4️⃣","5️⃣"],rep:0,say:"Primero, del uno al cinco. Escucha y repite."},
+ {k:"words",v:[9,10,11],e:["🔟","2️⃣0️⃣","💯"],say:"Ahora diez, veinte y cien."},
+ {k:"build",say:"Los números grandes se arman como bloques: primero las decenas y luego las unidades, sin «y» en medio.",
+  rows:[{x:"{otuz} {beş}",r:"o-túz besh",es:"30 + 5 = 35"},{x:"{kırk} {iki}",r:"kırk i-kí",es:"40 + 2 = 42"},{x:"{yüz} {elli}",r:"yüz el-lí",es:"100 + 50 = 150"}]},
+ {k:"chat",l:[0,1,2,3],say:"Mira: Ana compra una lámpara en el Gran Bazar. Fíjate cómo regatea."},
+ {k:"build",say:"Dos preguntas que vas a usar mucho.",
+  rows:[{x:"Bu {ne kadar}?",r:"bu ne ka-dár",es:"¿Cuánto cuesta esto?"},{x:"{Kaç} yaşındasın?",r:"kach ya-shın-dá-sın",es:"¿Cuántos años tienes?",n:"Para contar cosas o años, se usa kaç."}]},
+ {k:"pick",say:"Tu turno. ¿Cómo preguntas el precio?",q:"¿Cómo dices «¿Cuánto cuesta esto?»?",o:["Bu ne kadar?","Kaç yaşındasın?"],a:0,why:"La otra pregunta tu edad."},
+ {k:"end",pts:["Números: bir, iki, üç… on, yirmi, yüz","Se arman en bloques: otuz beş = 35","Precio: Bu ne kadar? · Edad: Kaç yaşındasın?"],say:"¡Listo para el bazar! Vamos a practicarlo en la clase."}]});
+add("en",1,{d:"2 minutos",s:[
+ {k:"hook",say:["¡Hola otra vez! Hoy aprendes a decir de dónde eres en inglés, a hacer preguntas y a negar.","Y un truco con los adjetivos que confunde a casi todos."]},
+ {k:"words",v:[0,3,10,11],e:["🇲🇽","🌮","✨","🏙️"],say:"Primero, cuatro palabras. Escucha y repite."},
+ {k:"chat",l:[0,1,2,3,4,5],say:"Mira: Carlos toma un taxi en Nueva York y platica con el taxista."},
+ {k:"build",say:"Para preguntar con to be, el verbo se pasa al principio.",
+  rows:[{x:"Where {are} you from?",r:"uér ar iu from",es:"¿De dónde eres?"},{x:"{Is} he from Spain?",r:"is ji from spéin",es:"¿Él es de España?"}]},
+ {k:"build",say:"Para negar, agregas not después del verbo.",
+  rows:[{x:"I'm {not} American.",r:"áim not a-mé-ri-kan",es:"No soy estadounidense."},{x:"She {isn't} from Spain.",r:"shi í-sent from spéin",es:"Ella no es de España.",n:"Is not se junta y queda isn't."},{x:"It's a {beautiful} country.",r:"its a biú-ti-ful kán-tri",es:"Es un país bonito.",n:"Y ojo: el adjetivo va antes del sustantivo, al revés que en español."}]},
+ {k:"pick",say:"Tu turno. ¿Cómo dices «Es una ciudad grande»?",q:"¿Cómo dices «Es una ciudad grande»?",o:["It's a big city.","It's a city big."],a:0,why:"Big va antes de city."},
+ {k:"end",pts:["Preguntar: Where are you from? · Is he…?","Negar: I'm not · she isn't","Adjetivo antes: a big city"],say:"¡Excelente! Vamos a practicarlo en la clase."}]});
+add("en",2,{d:"2 minutos",s:[
+ {k:"hook",say:["¡Hola! Hoy aprendes los números en inglés, a decir tu edad y a preguntar precios.","Hay una trampa con la edad que vas a evitar desde hoy."]},
+ {k:"words",v:[0,1,2,3,4],e:["1️⃣","2️⃣","3️⃣","4️⃣","5️⃣"],rep:0,say:"Primero, del uno al cinco. Escucha y repite."},
+ {k:"words",v:[9,10,11],e:["🔟","2️⃣0️⃣","💯"],say:"Ahora diez, veinte y cien."},
+ {k:"build",say:"Los números se arman con piezas. Fíjate en teen y ty.",
+  rows:[{x:"{thirty}-{five}",r:"thér-ti fáiv",es:"30 + 5 = 35"},{x:"six{teen}",r:"siks-tíin",es:"16",n:"Teen es del trece al diecinueve, y se acentúa al final."},{x:"six{ty}",r:"síks-ti",es:"60",n:"Ty son las decenas, y se acentúan al principio."}]},
+ {k:"chat",l:[0,1,2,3],say:"Mira: Ana compra café en Londres."},
+ {k:"build",say:"En inglés la edad no se tiene: se es.",
+  rows:[{x:"How {old} are you?",r:"jáu óuld ar iu",es:"¿Cuántos años tienes?"},{x:"I'm twenty-five {years old}.",r:"áim tuén-ti fáiv íiers óuld",es:"Tengo veinticinco años."}],after:"Nunca digas I have twenty-five years: suena muy raro."},
+ {k:"pick",say:"Tu turno. ¿Cómo dices «Tengo veinte años»?",q:"¿Cómo dices «Tengo veinte años»?",o:["I'm twenty years old.","I have twenty years."],a:0,why:"La edad va con to be: I'm."},
+ {k:"end",pts:["Números: one… ten, twenty, one hundred","-teen (16) y -ty (60) suenan distinto","Edad: I'm twenty years old · Precio: How much is it?"],say:"¡Muy bien! Vamos a practicarlo en la clase."}]});
+add("fr",1,{d:"2 minutos",s:[
+ {k:"hook",say:["¡Hola otra vez! Hoy aprendes a decir de dónde eres en francés, qué idiomas hablas y dónde vives.","Y conoces los verbos en -er, los más comunes del francés."]},
+ {k:"words",v:[0,1,7,8],e:["🇲🇽","🇫🇷","🗣️","🏠"],say:"Primero, cuatro palabras. Escucha y repite."},
+ {k:"chat",l:[0,1,2,3],say:"Mira: Ana platica con Hugo en un café de Lyon."},
+ {k:"build",say:"Los verbos en -er cambian el final según la persona. Lo bueno: casi todas las formas suenan igual.",
+  rows:[{x:"Je {parle} espagnol.",r:"zhe parl es-pa-ñól",es:"Hablo español."},{x:"Vous {parlez} anglais ?",r:"vu par-lé an-glé",es:"¿Habla usted inglés?"},{x:"Nous {habitons} à Paris.",r:"nu-za-bi-tón a pa-rí",es:"Vivimos en París."}]},
+ {k:"build",say:"Para decir de dónde eres y dónde vives:",
+  rows:[{x:"Tu {viens d'où} ?",r:"tü vián du",es:"¿De dónde eres?"},{x:"J'habite {au} Mexique.",r:"zha-bít o mek-sík",es:"Vivo en México.",n:"Con países masculinos se dice au."},{x:"Elle habite {en} France.",r:"el a-bít an frans",es:"Ella vive en Francia.",n:"Y con países femeninos, en."}]},
+ {k:"pick",say:"Tu turno. ¿Cómo preguntas «¿Hablas español?»?",q:"¿Cómo dices «¿Hablas español?»?",o:["Tu parles espagnol ?","Tu es espagnol ?"],a:0,why:"Tu es espagnol significa «¿eres español?»."},
+ {k:"end",pts:["Verbos en -er: je parle, vous parlez","De dónde: Tu viens d'où ?","Países: au Mexique, en France"],say:"¡Bravo! Vamos a practicarlo en la clase."}]});
+add("fr",2,{d:"2 minutos",s:[
+ {k:"hook",say:["¡Hola! Hoy aprendes los números en francés, a decir tu edad y a comprar en una panadería.","Prepárate para pedir tus croissants."]},
+ {k:"words",v:[0,1,2,3,4],e:["1️⃣","2️⃣","3️⃣","4️⃣","5️⃣"],rep:0,say:"Primero, del uno al cinco. Escucha y repite."},
+ {k:"words",v:[9,11],e:["🔟","💶"],say:"Ahora diez, y combien, que significa cuánto."},
+ {k:"chat",l:[0,1,2,3,4],say:"Mira: Ana compra en una panadería de París."},
+ {k:"build",say:"En francés, igual que en español, la edad se tiene. Se usa el verbo avoir.",
+  rows:[{x:"J'{ai} vingt ans.",r:"zhe van-tán",es:"Tengo veinte años."},{x:"Tu {as} quel âge ?",r:"tü a kel azh",es:"¿Cuántos años tienes?"},{x:"Il {a} dix ans.",r:"il a di-zán",es:"Él tiene diez años."}]},
+ {k:"build",say:"Y para preguntar el precio:",
+  rows:[{x:"C'est {combien} ?",r:"se kom-bián",es:"¿Cuánto es?"},{x:"Ça fait {douze} euros.",r:"sa fe du-zö-ró",es:"Son doce euros."}]},
+ {k:"pick",say:"Tu turno. ¿Cómo dices «Tengo veinte años»?",q:"¿Cómo dices «Tengo veinte años»?",o:["J'ai vingt ans.","Je suis vingt ans."],a:0,why:"La edad va con avoir: j'ai."},
+ {k:"end",pts:["Números: un, deux, trois… dix","Edad: J'ai vingt ans","Precio: C'est combien ?"],say:"¡Muy bien! Vamos a practicarlo en la clase."}]});
+add("zh",1,{d:"2 minutos",s:[
+ {k:"hook",say:["¡Hola otra vez! Ya conoces los tonos. Hoy saludas en chino y dices cómo te llamas.","Buena noticia: los verbos chinos no se conjugan. Nunca."]},
+ {k:"words",v:[0,3,4],e:["👋","🙏","😊"],say:"Primero, tres palabras de todos los días. Escucha y repite."},
+ {k:"chat",l:[0,1,2,3,4,5],say:"Mira: Ana conoce a Wang Ming en la universidad."},
+ {k:"build",say:"Para decir tu nombre, usas 叫, jiào, que significa llamarse.",
+  rows:[{x:"我{叫}卡洛斯。",r:"wǒ jiào Kǎluòsī.",es:"Me llamo Carlos."},{x:"你叫{什么}名字？",r:"nǐ jiào shénme míngzi?",es:"¿Cómo te llamas?",n:"Para preguntar, pones 什么, shénme, que es «qué», justo donde iría la respuesta."}]},
+ {k:"build",say:"Para decir «soy» usas 是, shì. Es igual para todos: yo, tú, ella.",
+  rows:[{x:"我{是}学生。",r:"wǒ shì xuésheng.",es:"Soy estudiante."},{x:"她{是}老师。",r:"tā shì lǎoshī.",es:"Ella es maestra."},{x:"我{很}好。",r:"wǒ hěn hǎo.",es:"Estoy bien.",n:"Pero con adjetivos como bien o contento no se usa 是, se usa 很."}]},
+ {k:"pick",say:"Tu turno. ¿Cómo dices «Soy estudiante»?",q:"¿Cómo dices «Soy estudiante»?",o:["我是学生。","我很学生。"],a:0,why:"Estudiante es un sustantivo, por eso va 是."},
+ {k:"end",pts:["Saludar: 你好, 您好","Tu nombre: 我叫…","Ser: 是 con sustantivos, 很 con adjetivos"],say:"¡Excelente! Vamos a practicarlo en la clase."}]});
+add("zh",2,{d:"2 minutos",s:[
+ {k:"hook",say:["¡Hola! Hoy dices de dónde eres en chino y aprendes a preguntar sí o no.","Vas a ver que es más fácil que en español."]},
+ {k:"words",v:[0,1,3],e:["🇨🇳","🇲🇽","🧑"],say:"Primero, tres palabras. Escucha y repite."},
+ {k:"build",say:"La nacionalidad es el país más 人, rén, que significa persona.",
+  rows:[{x:"我是墨西哥{人}。",r:"wǒ shì Mòxīgē rén.",es:"Soy mexicano."},{x:"你是西班牙人{吗}？",r:"nǐ shì Xībānyá rén ma?",es:"¿Eres español?",n:"Para preguntar sí o no, solo agregas 吗 al final."},{x:"我{不}是学生。",r:"wǒ bú shì xuésheng.",es:"No soy estudiante.",n:"Y para negar, pones 不 antes del verbo."}]},
+ {k:"build",say:"Dos palabritas muy útiles: 也, también, y 呢, para devolver la pregunta.",
+  rows:[{x:"我{也}是墨西哥人。",r:"wǒ yě shì Mòxīgē rén.",es:"Yo también soy mexicano."},{x:"我很好，你{呢}？",r:"wǒ hěn hǎo, nǐ ne?",es:"Estoy bien, ¿y tú?"}]},
+ {k:"chat",l:[0,1,2,3],say:"Mira: Carlos toma un taxi en Pekín."},
+ {k:"pick",say:"Tu turno. ¿Cómo preguntas «¿Eres chino?»?",q:"¿Cómo dices «¿Eres chino?»?",o:["你是中国人吗？","你是吗中国人？"],a:0,why:"吗 siempre va al final."},
+ {k:"end",pts:["Nacionalidad: país + 人","Pregunta sí o no: … 吗？ · Negar: 不","También: 也 · ¿Y tú?: 你呢"],say:"¡Muy bien! Vamos a practicarlo en la clase."}]});
+add("ar",1,{d:"2 minutos",s:[
+ {k:"hook",say:["¡Hola otra vez! Hoy conoces seis letras rebeldes que nunca se unen a la siguiente.","Y aprendes a alargar las vocales."]},
+ {k:"letters",v:[0,1,2,3,4,5],say:"Estas seis letras se unen con la de antes, pero nunca con la de después.",
+  n:["Alif: una a larga.","Wāw: suena w, o u larga.","Dāl: suena d.","Dhāl: la misma forma con un punto, suena como la th de this.","Rāʾ: una r como la de pero.","Zāy: la misma forma con un punto, una z que zumba."]},
+ {k:"rtl",w:9,L:[["ب","b"],["ا","ā"],["ب","b"]],say:"Mira esta palabra. Lee de derecha a izquierda.",after:"Después de la alif hay un hueco, porque la alif no se une. Bāb: puerta."},
+ {k:"letters",v:[6,7,8],say:"Para alargar una vocal, se agrega una letra después.",n:["Con alif, la a se alarga: bā.","Con wāw, la u se alarga: bū.","Con yāʾ, la i se alarga: bī."]},
+ {k:"words",v:[10,11],e:["💡","🏡"],say:"Ya puedes leer estas palabras. Escucha y repite."},
+ {k:"end",pts:["6 letras que no se unen: ا و د ذ ر ز","Vocales largas: بَا · بُو · بِي","Palabras: بَاب puerta, نُور luz"],say:"¡Muy bien! Vamos a practicarlo en la clase."}]});
+add("ar",2,{d:"2 minutos",s:[
+ {k:"hook",say:["¡Hola! Hoy conoces los sonidos del árabe que no existen en español.","Unos salen de la garganta y otros son más graves. Vamos poco a poco."]},
+ {k:"letters",v:[0,1,2],say:"Primero, tres letras con la misma forma. Solo cambian los puntos.",n:["Con punto abajo: jīm, una y fuerte.","Sin punto: ḥāʾ, una h áspera desde la garganta.","Con punto arriba: khāʾ, como nuestra j."]},
+ {k:"letters",v:[3,4],say:"Ahora s y sh: la sh tiene tres puntos.",n:["Sīn: s.","Shīn: sh."]},
+ {k:"letters",v:[5,6,7,8],say:"Y las cuatro enfáticas: se dicen con la lengua hacia atrás y suenan más graves.",n:["Ṣād: una s grave.","Ḍād: una d grave.","Ṭāʾ: una t grave.","Ẓāʾ: una dh grave."]},
+ {k:"words",v:[9,10,11],e:["🍞","❤️","⏳"],say:"Con estas letras ya lees palabras reales. Escucha y repite."},
+ {k:"end",pts:["Garganta: ج ح خ (solo cambian los puntos)","S y sh: س ش","Enfáticas, más graves: ص ض ط ظ"],say:"¡Excelente! Vamos a practicarlo en la clase."}]});
+})(window.HVD);
 
 /* v212 · videos animados de la clase: cada una de las primeras unidades abre con un video corto hecho en la app.
    La mascota narra en español (voz de Google de harf-voz si ya está lista, si no la voz del celular), los personajes
@@ -352,7 +454,7 @@ function scPick(s){
     const tm=st.querySelector(".hv-tm");if(tm)tm.style.visibility="hidden";hop(P.mzEl);
     log("pick",{ok:pk===s.a?1:pk==null?-1:0});
     await narr(g,pk===s.a?"¡Eso! Muy bien.":pk==null?"Es esta:":"Casi. La correcta es esta:");if(!live(g))return;
-    await say(g,s.o[s.a]);if(s.why&&live(g))await narr(g,s.why)});
+    await say(g,s.sa||s.o[s.a]);if(s.why&&live(g))await narr(g,s.why)});
   return{html:`<p class="hv-q">${e_(s.q)}</p>${s.play?`<button class="hv-lis" data-hv="lis">${IC.spk}Escuchar</button>`:""}<div class="hv-os">${s.o.map((o,i)=>`<button data-hvo="${i}" class="${sc_(o)}" disabled>${e_(o)}</button>`).join("")}</div><div class="hv-tm"><b></b></div>`,beats,
    onClick(t){if(t.dataset.hv==="lis"&&s.play){try{speak(plain(s.play))}catch(e){}return true}
      if(t.dataset.hvo!=null&&P.pick==null&&!t.disabled){P.pick=+t.dataset.hvo;t.classList.add("sel");return true}}}}
