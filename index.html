@@ -4243,7 +4243,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v211",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v212",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -16118,7 +16118,7 @@ html.th-brut body .btn.sec[disabled],html.th-brut body .btn.soft[disabled]{opaci
   if(typeof speechSynthesis==="undefined"||!speechSynthesis||typeof Audio!=="function")return;
   const FN="https://amloxigjxnyhikfyoqae.supabase.co/functions/v1/harf-voz",FNK="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t";
   const SS=speechSynthesis,oSpeak=SS.speak.bind(SS),oCancel=SS.cancel.bind(SS);
-  const V={off:0,fail:0,seq:0,q:[],playing:false,mem:new Map(),el:null,unlocked:false,n:0};
+  const V={off:0,fail:0,seq:0,q:[],playing:false,mem:new Map(),el:null,unlocked:false,n:0,badM:0};
   const log=(e,o)=>{try{window.H82&&H82.log(e,o)}catch(_){}};
   const me=()=>{try{const m=typeof HSB!=="undefined"&&HSB&&HSB.me&&HSB.me();return m&&m.id&&m.key?m:null}catch(e){return null}};
   const TO=ms=>{try{return AbortSignal.timeout(ms)}catch(e){return undefined}};
@@ -16140,18 +16140,29 @@ html.th-brut body .btn.sec[disabled],html.th-brut body .btn.soft[disabled]{opaci
     const ks=await c.keys();if(ks.length>400)for(const x of ks.slice(0,ks.length-400))await c.delete(x)}catch(e){}}
   function b2blob(b64){const s=atob(b64),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return new Blob([u],{type:"audio/wav"})}
   /* la promesa vive aunque se corte la reproducción: así la siguiente vez ya está guardada */
+  /* v212 · algunos modelos de voz de Google leen en voz alta, en inglés, la instrucción que acompaña a la frase
+     (una palabra de 1 s llegaba como audio de 10 a 15 s). Si el audio dura mucho más de lo que tarda en decirse
+     el texto, no se usa: suena el audio grabado o la voz del celular en el idioma correcto. */
+  const RJK="harf-voz-rej",rej=new Set((()=>{try{return JSON.parse(localStorage.getItem(RJK)||"[]")}catch(e){return []}})());
+  const maxSec=(lang,text)=>{const n=String(text).replace(/[\s.,!?¿¡،؟。！？…"'«»“”\u064B-\u0652]/g,"").length;return 1.5+n*(lang==="zh"?.45:.14)};
+  const secOf=b=>Math.max(0,((b&&b.size)||0)-44)/48000;
+  const tooLong=(lang,text,b)=>secOf(b)>maxSec(lang,text);
+  function reject(id,lang,text,b,from){rej.add(hash(id));
+    /* si el modelo nuevo falla tres veces seguidas, la voz en la nube descansa una hora (no gasta cupo ni hace esperar) */
+    if(from!=="cel"&&from!=="guardada"&&++V.badM>=3){V.off=Date.now()+60*60e3;V.badM=0}try{localStorage.setItem(RJK,JSON.stringify([...rej].slice(-600)))}catch(e){}
+    log("voz_nube",{ok:false,why:"largo",s:+secOf(b).toFixed(2),max:+maxSec(lang,text).toFixed(2),de:from,l:lang});return null}
   function getAudio(lang,text){
-    const id=lang+"|"+text;if(V.mem.has(id))return V.mem.get(id);
+    const id=lang+"|"+text;if(rej.has(hash(id)))return Promise.resolve(null);if(V.mem.has(id))return V.mem.get(id);
     const k="https://harf.voz/"+lang+"/"+hash(text);
     const p=(async()=>{
-      let b=await fromCache(k);if(b)return URL.createObjectURL(b);
+      let b=await fromCache(k);if(b){if(tooLong(lang,text,b)){try{const c=await caches.open(CN);await c.delete(k)}catch(e){}return reject(id,lang,text,b,"cel")}return URL.createObjectURL(b)}
       const m=me();if(!m)return null;const t0=Date.now();
       try{const r=await fetch(FN,{method:"POST",headers:{"Content-Type":"application/json",apikey:FNK},body:JSON.stringify({id:m.id,key:m.key,text,lang}),signal:TO(25000)});
         const d=await r.json().catch(()=>({}));
         if(!r.ok||!d.ok||!d.b64){const why=(d&&d.why)||String(r.status);
           if(/cupo|clave|sin_clave|datos/.test(why))V.off=Date.now()+30*60e3;else if(++V.fail>=2){V.off=Date.now()+10*60e3;V.fail=0}
           log("voz_nube",{ok:false,why:why.slice(0,20),m:String(d&&d.msg||"").slice(0,80)});return null}
-        V.fail=0;b=b2blob(d.b64);toCache(k,b);if(V.n++<3)log("voz_nube",{ok:true,ms:Date.now()-t0,s:d.sec||0,mo:String(d.model||"").slice(0,30)});
+        V.fail=0;b=b2blob(d.b64);if(tooLong(lang,text,b))return reject(id,lang,text,b,String(d.model||"").slice(0,30));if(d.model!=="guardada")V.badM=0;toCache(k,b);if(V.n++<3)log("voz_nube",{ok:true,ms:Date.now()-t0,s:d.sec||0,mo:String(d.model||"").slice(0,30)});
         return URL.createObjectURL(b)}
       catch(e){if(++V.fail>=2){V.off=Date.now()+10*60e3;V.fail=0}log("voz_nube",{ok:false,why:"red"});return null}
     })();
