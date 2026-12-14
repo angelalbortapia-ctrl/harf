@@ -532,6 +532,10 @@ document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.targ
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&P.el)close()});
 })();
 
+/* v224 · voz del maestro grabada en la app (Supertonic 3, sherpa-onnx) */
+window.HV3L=["b02ad078", "519aeb59", "2d9086a7", "f63640da", "984cc86e", "0c1c55df", "68de654d", "15b0d33b", "f2d681c3", "ed80b62d", "6d4d9230", "2eb9a947", "322adee1", "9c723f96", "e989e83b", "377d886b", "101fdb29", "02c72538", "47403c56", "8fa304d6", "9630a177", "71760885", "74e45148", "f302e85a", "02d5262e", "7c3070c3", "05f2099d", "f6907628", "c4f85435", "a3c26d23", "4776cdb2", "fc227980", "639894cb", "33fba2dd", "4c77f228", "e8253e6c", "8a13db3f", "710eed92", "1be86791", "43301885", "3dc4c0f3", "e881955f", "1065c846", "b8c3c72d", "fc397d36", "76a3481d", "da28e677", "bada761e", "436c5b9c", "a63743ab", "bac9449e", "d7057777", "c7cc94d3", "7a4f79ce", "bb9593f9", "d698d004", "a0fcd4b9", "a142b769", "4699433a", "7f4aef12", "3b2484dc", "0ec577f5", "c98677d8", "dcd1b011", "c7bde07a", "27a3ca95", "65d3317c", "53a78d4f", "fde0b887", "9adc11b3", "0fd60d50", "b47e4e47", "b3c237ec", "28ddb42e", "2cd48a21", "8ff6ed80", "d8ab17ab", "b7f11be0", "b774f5f4", "00d9d93e", "b93cd1ed", "2b156d8f", "3207a9b4", "09d238e7", "7ff65584", "d3d961bf", "62221505", "51a5a846", "faa739bf", "d5490e77", "e80c229f", "5c873be8", "edb25205", "be03ecb1", "f49d796e", "3e6c12ae", "3cd06582", "252b2775", "5944dd39", "07fa6fde", "ea21dd3a", "933e408e", "c1707af4", "dc08ff6d", "e899faec", "09b00988", "e2fae654", "f354c02a", "9035d1a8", "24957fb0", "1f1b21ce", "6852f6f6", "8ee18ddb", "727da69a"];
+window.HV3T={"ad": "t4724fc58", "Ben öğretmenim.": "tcdb1cd40", "Türküm.": "t265c89f1", "O öğrenci.": "tbf09b7ac", "nasıl": "te5418c1c", "Nasılsın?": "t3dfdc433", "Nasılsınız?": "t7f65fb8e", "Merhaba, nasılsınız?": "t3bf9ad6e", "İyiyim, teşekkür ederim. Siz nasılsınız?": "te7a0253c", "Ben de iyiyim.": "td6f6b251", "İstanbullu": "t8f04a1e1", "Biz Meksikalıyız.": "tdb864a64", "Türküz.": "t44727f7a", "Siz öğrencisiniz.": "t99e2f7c0", "Onlar öğrenci.": "te5c098ef", "Merhaba! Türk müsünüz?": "t5b3f8cda", "Hayır, Türk değiliz. Meksikalıyız.": "t43c996b9", "Hoş geldiniz!": "t91fe41d2", "on bir": "tb2e08a6d", "yirmi beş": "t07776d03", "bin dokuz yüz seksen beş": "t7c19d475", "biraz": "t311ae739", "Daha ucuz var mı?": "t851bf6e2"};
+
 /* Harf · v223 · guiones de los videos de turco, unidades 1 a 3 (maestro que da la clase; la voz dice el español y el turco suena con su audio) */
 window.HV3D=window.HV3D||{};
 window.HV3D.tr={
@@ -608,7 +612,7 @@ window.HV3D.tr={
   ["say","Con esto ya te puedes presentar en turco. Ahora ve a la lección y dilo con tu propia voz. ^punch ¡Nos vemos en el siguiente video!"]]}
 ]},
 1:{t:"¿De dónde eres?",w:"mı?",ch:["Preguntar sí o no","No soy… / Soy de…","Nosotros, ustedes, ellos"],sc:[
- {ch:0,v:{k:"hook",a:"¿[Eres] mexicano?",flag:"🇹🇷 TURCO",b:"Meksikalı {mısın}?",gl:"mexicano · ¿tú?"},st:[
+ {ch:0,v:{k:"hook",a:"[¿]Eres mexicano[?]",flag:"🇹🇷 TURCO",b:"Meksikalı {mısın}?",gl:"mexicano · ¿tú?"},st:[
   ["do","es",.2],["say","En español, para preguntar ^a solo subes el tono. ^cut En turco no basta."],
   ["say","Tienes que pegar una palabrita de pregunta. ^tf ^b Es como poner signos de interrogación hablados. ^gl"],
   ["tr","Meksikalı mısın?","b"],
@@ -802,6 +806,7 @@ const CSS=`
 #hv3 .hook-a s.cut::after{--k:1}
 #hv3 .flag{font:800 13px/1 BRIC,SG,sans-serif;letter-spacing:.06em;display:inline-flex;gap:6px;align-items:center;padding:6px 10px;border-radius:99px;background:#fff;color:#6B7183}
 #hv3 .hook-b{font:800 58px/1 BRIC,SG,sans-serif;letter-spacing:-.03em;color:var(--c)}
+#hv3 .hook-b em{font-style:normal;color:#fff;background:var(--c);border-radius:.28em;padding:0 .16em .04em;margin-left:.04em;display:inline-block}
 #hv3 .gl{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 #hv3 .gl>div{display:flex;flex-direction:column;align-items:center;gap:6px}
 #hv3 .gl .w{font:800 34px/1.05 BRIC,SG,sans-serif;color:var(--c);padding:6px 12px;border-radius:16px;background:#fff;box-shadow:0 10px 24px -16px rgba(27,31,42,.4)}
@@ -936,7 +941,7 @@ const SFX={pop:()=>tone(620,1100,.09,"sine",.09),whoosh:()=>noise(.32,700,2600,.
   win:()=>{[784,988,1175,1568].forEach((f,i)=>tone(f,0,.28,"sine",.06,i*.08))}};
 
 /* ---------------- voz del maestro ---------------- */
-const LOCAL=new Set(window.HV3L||[]);
+const LOCAL={has:h=>(window.HV3L||[]).indexOf(h)>=0};
 /* marcas en el guion: «^a,b» antes de una palabra lanza esas acciones al decirla; «*palabra*» la subraya */
 function parseL(txt){const at={},hl=[],ws=[];String(txt).split(/\s+/).filter(Boolean).forEach(w=>{const m=w.match(/^\^(\S+)$/);if(m){const i=ws.length;at[i]=(at[i]||[]).concat(m[1].split(","));return}
   if(/^\*.*\*[.,!?;:…»]*$/.test(w)){w=w.replace(/^\*/,"").replace(/\*(?=[.,!?;:…»]*$)/,"");hl.push(ws.length)}ws.push(w)});
@@ -948,12 +953,14 @@ const tlines=v=>{const out=[];(v.sc||[]).forEach(s=>(s.st||[]).forEach(p=>{if(p[
 function cloudOK(){try{return !!(P.voz&&window.H118&&H118.getAudio&&navigator.onLine!==false)}catch(e){return false}}
 function getNar(t){if(P.nar.has(t))return P.nar.get(t);
   const pr=(async()=>{let u=null;
-    if(cloudOK()){try{u=await Promise.race([H118.getAudio("es",t),sleep(20000).then(()=>null)])}catch(e){u=null}}
-    if(!u&&LOCAL.has(fnv(t)))u="audio/vid3/"+fnv(t)+".mp3";
+    if(LOCAL.has(fnv(t))){u="audio/vid3/"+fnv(t)+".mp3";try{await Promise.race([fetch(u).then(r=>r.ok&&r.blob()),sleep(5000)])}catch(e){}}
+    else if(cloudOK()){try{u=await Promise.race([H118.getAudio("es",t),sleep(6000).then(()=>null)])}catch(e){u=null}}
     return u})();
   pr.then(()=>{P.ready++;prep()});P.nar.set(t,pr);return pr}
 function prefetch(v){const ls=lines(v);P.total=ls.length;P.ready=0;let i=0,j=0;const ts=tlines(v);
-  const nextT=()=>{if(j>=ts.length||!P.el||!cloudOK())return;const t=ts[j++];Promise.race([H118.getAudio(P.l,t),sleep(9000)]).then(nextT,nextT)};
+  const nextT=()=>{if(j>=ts.length||!P.el)return;const t=ts[j++],lh=(window.HV3T||{})[t];
+    if(lh){Promise.race([fetch("audio/vid3/"+lh+".mp3"),sleep(6000)]).then(nextT,nextT);return}
+    if(!cloudOK()){nextT();return}Promise.race([H118.getAudio(P.l,t),sleep(9000)]).then(nextT,nextT)};
   const next=()=>{if(i>=ls.length||!P.el){if(i>=ls.length)nextT();return}const t=ls[i++];getNar(t).then(next,next)};next();next();next()}
 function prep(){if(!P.el)return;const b=P.el.querySelector(".v3-prep b"),t=P.el.querySelector(".v3-prept");const k=Math.min(1,P.ready/Math.max(1,Math.min(P.total,6)));
   if(b)b.style.width=Math.round(k*100)+"%";if(t)t.textContent=k>=1?"Listo. Sube el volumen 🔊":"Preparando la voz del maestro…";
@@ -993,6 +1000,9 @@ async function say(g,raw,o){o=o||{};const pl=parseL(raw),txt=pl.clean;const plan
 const estT=t=>700+String(t).length*85;
 async function tr(g,text,target){const el=target&&sc().querySelector(`[data-a="${target}"]`);if(el){reveal(el);el.classList.add("talk","on")}
   if(!P.voz){await waitG(g,estT(text));if(el)el.classList.remove("on");return}
+  const lh=(window.HV3T||{})[text];
+  if(lh){const a=auEl();let done=false;a.onended=a.onerror=()=>{done=true};a.src="audio/vid3/"+lh+".mp3";try{a.playbackRate=1}catch(e){}let ok=true;try{await a.play()}catch(e){ok=false}
+    if(ok){const t0=now();while(!done&&live(g)&&now()-t0<estT(text)*3+6000)await sleep(100);if(!live(g)){try{a.pause()}catch(e){}return}if(el)el.classList.remove("on");await waitG(g,220);return}}
   try{speak(text)}catch(e){}const t0=now(),mn=Math.max(800,estT(text)*.5),mx=estT(text)*3+5000;let idle=0;
   while(live(g)&&now()-t0<mx){await sleep(110);if(busy()){idle=0;continue}idle+=110;if(now()-t0>mn&&idle>=330)break}
   if(el)el.classList.remove("on");if(live(g))await waitG(g,220)}
@@ -1029,7 +1039,7 @@ function punch(k){const c=P.el&&P.el.querySelector(".v3-cam");if(!c||!GS())retur
 function act(a){const s=sc();if(!a)return;
   if(a==="punch"){punch();return}
   if(a==="flash"){const f=P.el.querySelector(".flash");if(f&&GS())gsap.fromTo(f,{opacity:.85},{opacity:0,duration:.5});return}
-  if(a==="cut"){const x=s.querySelector(".hook-a s");if(x)x.classList.add("cut");SFX.buzz();return}
+  if(a==="cut"){s.querySelectorAll(".hook-a s").forEach(x=>x.classList.add("cut"));SFX.buzz();return}
   if(a==="join"){joinB(s);return}
   if(a==="x"&&s.querySelector('[data-a="bad"]')){const b=s.querySelector('[data-a="bad"]');reveal(b);if(b){b.classList.add("cut");if(GS())gsap.fromTo(b,{x:-10},{x:0,duration:.4,ease:"elastic.out(1,.3)"})}SFX.buzz();return}
   if(a==="ok"){const b=s.querySelector('[data-a="good"]');reveal(b,{q:1});SFX.ding();punch(1.04);return}
