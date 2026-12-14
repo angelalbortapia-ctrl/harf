@@ -1916,11 +1916,11 @@ function open(l,u,o){o=o||{};if(!has(l,u))return;if(P)close();css();
   var S=D4.S[l],el=document.createElement('div');el.id='hv4';
   el.innerHTML='<div class="cv"><canvas></canvas></div>'+
    '<div class="tp"><div class="ttl"><small>'+(LN[l]||'')+' · Unidad '+((u|0)+1)+'</small><b></b></div><button class="rb x" aria-label="Cerrar">'+IC.x+'</button></div>'+
-   '<div class="bt"><button class="pp" aria-label="Pausa">'+IC.pause+'</button><button class="rb rw" aria-label="Atrás 10 segundos" style="width:38px;height:38px;box-shadow:none;background:transparent">'+IC.back+'</button><div class="bar"><i><b></b></i></div><span class="tm">0:00</span></div>'+
+   '<div class="bt"><button class="pp" aria-label="Reproducir">'+IC.play+'</button><button class="rb rw" aria-label="Atrás 10 segundos" style="width:38px;height:38px;box-shadow:none;background:transparent">'+IC.back+'</button><div class="bar"><i><b></b></i></div><span class="tm">0:00</span></div>'+
    '<div class="ld"><b>Preparando la clase…</b><div class="rg"><i></i></div><small>Un momento</small></div>';
   el.querySelector('.ttl b').textContent=S.t;document.body.appendChild(el);
   P={l:l,u:u,el:el,cv:el.querySelector('canvas'),t:0,base:0,playing:false,src:[],raf:0,ui:0,auto:!!o.auto,ended:false};
-  P.ov=document.body.style.overflow;document.body.style.overflow='hidden';
+  P.ov=document.body.style.overflow;P.ovh=document.documentElement.style.overflow;document.body.style.overflow='hidden';document.documentElement.style.overflow='hidden';
   actx();log('v4_open',{l:l,u:u,auto:P.auto?1:0});
   el.querySelector('.x').onclick=function(e){e.stopPropagation();close()};
   el.querySelector('.pp').onclick=function(e){e.stopPropagation();toggle()};
@@ -1962,7 +1962,7 @@ function endCard(){log('v4_fin',{l:P.l,u:P.u});var e=document.createElement('div
   e.innerHTML='<h2>¡Clase lista!</h2><p>Ahora practícala en la lección.</p><button class="b1">Ir a practicar</button><button class="b2">'+IC.again+'Ver otra vez</button>';
   P.el.appendChild(e);P.el.classList.remove('hide');P.el.querySelector('.pp').innerHTML=IC.play;
   e.querySelector('.b1').onclick=function(x){x.stopPropagation();close()};e.querySelector('.b2').onclick=function(x){x.stopPropagation();e.remove();P.ended=false;P.t=0;play()}}
-function close(){if(!P)return;var p=P;try{log('v4_cierra',{l:p.l,u:p.u,t:Math.round(now()),d:p.TL?Math.round(p.TL.dur):0})}catch(e){}stopSrc();cancelAnimationFrame(p.raf);clearTimeout(p.ui);p.el.remove();document.body.style.overflow=p.ov||'';P=null}
+function close(){if(!P)return;var p=P;try{log('v4_cierra',{l:p.l,u:p.u,t:Math.round(now()),d:p.TL?Math.round(p.TL.dur):0})}catch(e){}stopSrc();cancelAnimationFrame(p.raf);clearTimeout(p.ui);p.el.remove();document.body.style.overflow=p.ov||'';document.documentElement.style.overflow=p.ovh||'';P=null}
 window.addEventListener('resize',function(){P&&size()});
 document.addEventListener('visibilitychange',function(){if(document.hidden&&P)pause()});
 document.addEventListener('keydown',function(e){if(!P)return;if(e.key==='Escape')close();else if(e.key===' '){e.preventDefault();toggle()}});
@@ -1974,7 +1974,7 @@ function thumb(cv,l){try{var S=D4.S[l],TL=H4.build(S,D4.dur,A),d=Math.min(window
 
 /* ---------- el póster en la lección ---------- */
 var okLes=function(){try{return typeof lesson!=='undefined'&&lesson&&tab==='path'&&!lesson.exam&&!lesson.syn&&!lesson.review&&!lesson.warm&&(lesson.lang||S.lang)===S.lang}catch(e){return false}};
-var autoDone={};
+var autoDone={},autoT=0;
 if(typeof render==='function'){var _r=render;render=function(){_r.apply(this,arguments);
   try{if(!okLes()||!has(S.lang,lesson.u))return;var st=lesson.steps[lesson.i];var sceneStep=st&&st.k==='scene'&&lesson.i<=2;if(!st||(st.k!=='intro'&&!sceneStep))return;
     var stg=document.querySelector('.lesson .stage');if(!stg)return;stg.querySelectorAll('.hv-post,.hv3-post').forEach(function(x){x.remove()});if(stg.querySelector('.hv4-post'))return;css();
@@ -1983,7 +1983,7 @@ if(typeof render==='function'){var _r=render;render=function(){_r.apply(this,arg
     var h1=sceneStep?null:stg.querySelector('h1');
     if(h1&&h1.parentElement===stg)h1.insertAdjacentHTML('afterend',h);else if(h1&&h1.closest('.lh'))h1.closest('.lh').insertAdjacentHTML('afterend',h);else stg.insertAdjacentHTML('afterbegin',h);
     var pc=stg.querySelector('.hv4-post canvas');pc&&fontsReady().then(function(){thumb(pc,S.lang)});
-    if(part===0&&!sn&&!autoDone[k]){autoDone[k]=1;setTimeout(function(){try{if(okLes()&&/^(intro|scene)$/.test(lesson.steps[lesson.i].k)&&!document.getElementById('hv4'))open(S.lang,lesson.u,{auto:true})}catch(e){}},450)}
+    if(part===0&&!sn&&!autoDone[k]){clearTimeout(autoT);autoT=setTimeout(function(){try{if(!autoDone[k]&&okLes()&&S.lang+':'+lesson.u===k&&(lesson.part|0)===0&&/^(intro|scene)$/.test(lesson.steps[lesson.i].k)&&document.querySelector('.lesson .stage .hv4-post')&&!document.getElementById('hv4')){autoDone[k]=1;open(S.lang,lesson.u,{auto:true})}}catch(e){}},700)}
   }catch(e){console.warn('v4 póster',e)}}}
 document.addEventListener('click',function(e){var b=e.target&&e.target.closest&&e.target.closest('[data-hv4post]');if(!b)return;e.stopPropagation();e.preventDefault();try{open(S.lang,lesson.u,{})}catch(x){}},true);
 
