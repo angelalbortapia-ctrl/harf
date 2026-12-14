@@ -806,6 +806,7 @@ const CSS=`
 #hv3 .hook-a s.cut::after{--k:1}
 #hv3 .flag{font:800 13px/1 BRIC,SG,sans-serif;letter-spacing:.06em;display:inline-flex;gap:6px;align-items:center;padding:6px 10px;border-radius:99px;background:#fff;color:#6B7183}
 #hv3 .hook-b{font:800 58px/1 BRIC,SG,sans-serif;letter-spacing:-.03em;color:var(--c)}
+#hv3 .nw{white-space:nowrap}
 #hv3 .hook-b em{font-style:normal;color:#fff;background:var(--c);border-radius:.28em;padding:0 .16em .04em;margin-left:.04em;display:inline-block}
 #hv3 .gl{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 #hv3 .gl>div{display:flex;flex-direction:column;align-items:center;gap:6px}
@@ -817,17 +818,17 @@ const CSS=`
 #hv3 .ghost::after{content:"";position:absolute;left:0;right:0;top:50%;height:5px;border-radius:9px;background:#E5484D;transform:rotate(-8deg)}
 /* armar palabra */
 #hv3 .bd{display:flex;align-items:flex-end;justify-content:center;gap:12px;position:relative}
-#hv3 .bd .pc{display:flex;flex-direction:column;align-items:center;gap:7px}
-#hv3 .bd .ch{font:800 42px/1 BRIC,SG,sans-serif;padding:14px 18px 15px;border-radius:20px;background:#fff;color:#1B1F2A;box-shadow:0 2px 0 rgba(27,31,42,.06),0 14px 30px -18px rgba(27,31,42,.45)}
-#hv3 .bd .pc.sf .ch{background:var(--c);color:#fff;box-shadow:0 14px 28px -14px var(--c)}
+#hv3 .bd .v3pc{display:flex;flex-direction:column;align-items:center;gap:7px}
+#hv3 .bd .ch{font:800 var(--fs,42px)/1 BRIC,SG,sans-serif;padding:.33em .43em .36em;border-radius:.48em;white-space:nowrap;background:#fff;color:#1B1F2A;box-shadow:0 2px 0 rgba(27,31,42,.06),0 14px 30px -18px rgba(27,31,42,.45)}
+#hv3 .bd .v3pc.sf .ch{background:var(--c);color:#fff;box-shadow:0 14px 28px -14px var(--c)}
 #hv3 .bd .g{font:700 15px/1 SG,sans-serif;color:#5B6172}
-#hv3 .bd .plus{font:800 32px/1 BRIC,SG,sans-serif;color:#9AA0AE;align-self:center;margin-bottom:24px}
+#hv3 .bd .plus{font:800 calc(var(--fs,42px)*.76)/1 BRIC,SG,sans-serif;color:#9AA0AE;align-self:center;margin-bottom:24px}
 #hv3 .res{display:flex;flex-direction:column;align-items:center;gap:8px}
 #hv3 .res .w{font:800 60px/1 BRIC,SG,sans-serif;letter-spacing:-.025em}
 #hv3 .res .w em{font-style:normal;color:var(--c)}
 #hv3 .res .g{font:700 18px/1.2 SG,sans-serif;color:#3B4152;background:#fff;border-radius:99px;padding:8px 14px;box-shadow:0 8px 20px -14px rgba(27,31,42,.4)}
 /* tarjetas de ejemplo */
-#hv3 .exs{display:grid;gap:12px;width:100%;max-width:400px}
+#hv3 .v3exs{display:grid;gap:12px;width:100%;max-width:400px}
 #hv3 .ex{display:flex;gap:14px;align-items:center;padding:16px 16px;text-align:left}
 #hv3 .ex .em{width:54px;height:54px;flex:none;border-radius:18px;background:var(--c2);display:grid;place-items:center;font-size:30px}
 #hv3 .ex .em img{width:40px;height:40px}
@@ -852,26 +853,26 @@ const CSS=`
 #hv3 .fx .nt{font:700 16px/1.3 SG,sans-serif;color:#3B4152}
 /* plática */
 #hv3 .cht{display:flex;flex-direction:column;gap:10px;width:100%;max-width:400px}
-#hv3 .bub{display:flex;gap:9px;align-items:flex-end;max-width:88%}
-#hv3 .bub.r{align-self:flex-end;flex-direction:row-reverse}
-#hv3 .bub .av{width:40px;height:40px;flex:none;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:24px;box-shadow:0 6px 14px -10px rgba(27,31,42,.4)}
-#hv3 .bub .av img{width:30px;height:30px}
-#hv3 .bub .bx{background:#fff;border-radius:20px 20px 20px 6px;padding:11px 14px;text-align:left;box-shadow:0 12px 26px -18px rgba(27,31,42,.45)}
-#hv3 .bub.r .bx{border-radius:20px 20px 6px 20px;background:var(--c);color:#fff}
-#hv3 .bub .t{font:800 19.5px/1.2 BRIC,SG,sans-serif}
-#hv3 .bub .s{font:600 13.5px/1.25 SG,sans-serif;opacity:.72;margin-top:3px}
-#hv3 .bub .nm{font:800 11px/1 BRIC,SG,sans-serif;letter-spacing:.06em;text-transform:uppercase;opacity:.6;margin-bottom:4px}
+#hv3 .v3bub{display:flex;gap:9px;align-items:flex-end;max-width:88%}
+#hv3 .v3bub.r{align-self:flex-end;flex-direction:row-reverse}
+#hv3 .v3bub .av{width:40px;height:40px;flex:none;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:24px;box-shadow:0 6px 14px -10px rgba(27,31,42,.4)}
+#hv3 .v3bub .av img{width:30px;height:30px}
+#hv3 .v3bub .bx{background:#fff;border-radius:20px 20px 20px 6px;padding:11px 14px;text-align:left;box-shadow:0 12px 26px -18px rgba(27,31,42,.45)}
+#hv3 .v3bub.r .bx{border-radius:20px 20px 6px 20px;background:var(--c);color:#fff}
+#hv3 .v3bub .t{font:800 19.5px/1.2 BRIC,SG,sans-serif}
+#hv3 .v3bub .s{font:600 13.5px/1.25 SG,sans-serif;opacity:.72;margin-top:3px}
+#hv3 .v3bub .nm{font:800 11px/1 BRIC,SG,sans-serif;letter-spacing:.06em;text-transform:uppercase;opacity:.6;margin-bottom:4px}
 /* armonía */
-#hv3 .hm{display:grid;gap:10px;width:100%;max-width:410px}
-#hv3 .hm .row{display:grid;grid-template-columns:64px 1fr 22px 1.25fr;align-items:center;gap:8px;padding:11px 12px}
-#hv3 .hm .vw{font:800 18px/1 BRIC,SG,sans-serif;border-radius:12px;background:var(--c2);color:var(--c);padding:9px 4px}
-#hv3 .hm .wd,#hv3 .hm .rs{font:800 21px/1.05 BRIC,SG,sans-serif;text-align:left;overflow-wrap:anywhere}
-#hv3 .hm .lv{position:relative;display:inline-block}
-#hv3 .hm .lv::after{content:"";position:absolute;inset:-5px -4px;border:3px solid var(--c);border-radius:50%;transform:scale(var(--k,0));transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
-#hv3 .hm .lv.ring::after{--k:1}
-#hv3 .hm .ar{color:#9AA0AE;font:800 20px/1 BRIC,SG,sans-serif}
-#hv3 .hm .rs em{font-style:normal;color:#fff;background:var(--c);border-radius:8px;padding:1px 5px 2px;margin-left:1px}
-#hv3 .hm .es2{grid-column:2/-1;font:600 13.5px/1.2 SG,sans-serif;color:#6B7183;text-align:left;margin-top:-4px}
+#hv3 .v3hm{display:grid;gap:10px;width:100%;max-width:410px}
+#hv3 .v3hm .row{display:grid;grid-template-columns:64px 1fr 22px 1.25fr;align-items:center;gap:8px;padding:11px 12px}
+#hv3 .v3hm .vw{font:800 18px/1 BRIC,SG,sans-serif;border-radius:12px;background:var(--c2);color:var(--c);padding:9px 4px}
+#hv3 .v3hm .wd,#hv3 .v3hm .rs{font:800 21px/1.05 BRIC,SG,sans-serif;text-align:left;overflow-wrap:anywhere}
+#hv3 .v3hm .lv{position:relative;display:inline-block}
+#hv3 .v3hm .lv::after{content:"";position:absolute;inset:-5px -4px;border:3px solid var(--c);border-radius:50%;transform:scale(var(--k,0));transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+#hv3 .v3hm .lv.ring::after{--k:1}
+#hv3 .v3hm .v3ar{color:#9AA0AE;font:800 20px/1 BRIC,SG,sans-serif}
+#hv3 .v3hm .rs em{font-style:normal;color:#fff;background:var(--c);border-radius:8px;padding:1px 5px 2px;margin-left:1px}
+#hv3 .v3hm .es2{grid-column:2/-1;font:600 13.5px/1.2 SG,sans-serif;color:#6B7183;text-align:left;margin-top:-4px}
 #hv3 .big{font:800 50px/1.04 BRIC,SG,sans-serif;letter-spacing:-.03em}
 #hv3 .big em{font-style:normal;color:var(--c)}
 #hv3 .sub{font:700 19px/1.3 SG,sans-serif;color:#3B4152;max-width:360px}
@@ -1011,21 +1012,21 @@ async function waitG(g,ms){const t0=now();while(live(g)&&now()-t0<ms)await sleep
 /* ---------------- escenas ---------------- */
 const EMO=window.HV3E||{};
 const em=k=>k?(EMO[k]?`<img src="img/emoji/${EMO[k]}.webp" alt="" draggable="false">`:e_(k)):"";
-const hlTg=t=>e_(t).replace(/\{(.*?)\}/g,"<em>$1</em>");
+const hlTg=t=>e_(t).replace(/\{(.*?)\}([?!.,…]*)/g,'<span class="nw"><em>$1</em>$2</span>');
 const A=(a,h,cls)=>`<div class="v3h${cls?" "+cls:""}" data-a="${a}">${h}</div>`;
 const MK={
   hook:v=>`<div class="flag v3h" data-a="es">🇲🇽 ESPAÑOL</div>${A("a",`<span>${(v.a||"").replace(/\[(.*?)\]/g,"<s>$1</s>")}</span>`,"hook-a")}
     ${A("tf",`<span class="flag">${e_(v.flag||"")}</span>`)}${A("b",hlTg(v.b),"hook-b")}${v.gl?A("gl",`<div class="es">${e_(v.gl)}</div>`):""}`,
   title:v=>`<div class="tt">${A("n",e_(v.n),"n")}${A("h",`<h3>${e_(v.t)}</h3>`)}</div>`,
   big:v=>`${A("a",hlTg(v.t),"big")}${v.s?A("s",e_(v.s),"sub"):""}${v.x?A("x",hlTg(v.x),"big"):""}`,
-  num:v=>`${A("n",e_(v.n),"nm")}<div class="bd">${v.p.map((p,i)=>`${i?`<span class="plus v3h" data-a="p${i}">+</span>`:""}<div class="pc v3h" data-a="p${i}"><div class="ch">${e_(p[0])}</div><div class="g">${e_(p[1])}</div></div>`).join("")}</div>${v.r?A("res",`<div class="res"><div class="w tg">${hlTg(v.r[0])}</div><div class="g">${e_(v.r[1])}</div></div>`):""}`,
-  build:v=>`<div class="bd" data-a="bd">${v.p.map((p,i)=>`${i?`<span class="plus v3h" data-a="p${i}">+</span>`:""}<div class="pc v3h${i&&!v.sp?" sf":""}" data-a="p${i}"><div class="ch tg">${e_(p[0])}</div><div class="g">${e_(p[1])}</div></div>`).join("")}</div>
+  num:v=>`${A("n",e_(v.n),"nm")}<div class="bd">${v.p.map((p,i)=>`${i?`<span class="plus v3h" data-a="p${i}">+</span>`:""}<div class="v3pc v3h" data-a="p${i}"><div class="ch">${e_(p[0])}</div><div class="g">${e_(p[1])}</div></div>`).join("")}</div>${v.r?A("res",`<div class="res"><div class="w tg">${hlTg(v.r[0])}</div><div class="g">${e_(v.r[1])}</div></div>`):""}`,
+  build:v=>`<div class="bd" data-a="bd"${v.sp?' data-sp="1"':""}>${v.p.map((p,i)=>`${i?`<span class="plus v3h" data-a="p${i}">+</span>`:""}<div class="v3pc v3h${i&&!v.sp?" sf":""}" data-a="p${i}"><div class="ch tg">${e_(p[0])}</div><div class="g">${e_(p[1])}</div></div>`).join("")}</div>
     ${A("res",`<div class="res"><div class="w tg">${hlTg(v.r[0])}</div><div class="g">${e_(v.r[1])}</div></div>`)}${v.x?A("x",`<div class="es">${hlTg(v.x)}</div>`):""}`,
   gloss:v=>`${v.es?A("es",`<div class="es">🇲🇽 ${e_(v.es)}</div>`):""}<div class="gl">${v.w.map((w,i)=>`<div class="v3h" data-a="w${i}"><span class="w">${e_(w[0])}</span><span class="g">${e_(w[1])}</span></div>`).join("")}</div>${v.no?A("no",`<span class="ghost">${e_(v.no)}</span>`):""}${v.x?A("x",`<div class="sub">${hlTg(v.x)}</div>`):""}`,
-  cards:v=>`${v.h?A("h",`<div class="lbl">${e_(v.h)}</div>`):""}<div class="exs">${v.c.map((c,i)=>A("c"+i,`<div class="em">${em(c[3])}</div><div class="tx"><div class="t">${hlTg(c[0])}</div><div class="p">${e_(c[1])}</div><div class="s">${e_(c[2])}</div></div>`,"card ex talk")).join("")}</div>`,
+  cards:v=>`${v.h?A("h",`<div class="lbl">${e_(v.h)}</div>`):""}<div class="v3exs">${v.c.map((c,i)=>A("c"+i,`<div class="em">${em(c[3])}</div><div class="tx"><div class="t">${hlTg(c[0])}</div><div class="p">${e_(c[1])}</div><div class="s">${e_(c[2])}</div></div>`,"card ex talk")).join("")}</div>`,
   fix:v=>`<div class="fx">${A("bad",`<span class="t">${e_(v.bad)}</span><span class="mk">${IC.no}</span>`,"card row bad")}${A("good",`<span class="t">${e_(v.good)}</span><span class="mk">${IC.ok}</span>`,"card row good talk")}${v.n?A("n",`<div class="nt">${hlTg(v.n)}</div>`):""}</div>`,
-  chat:v=>`<div class="cht">${v.m.map((m,i)=>A("m"+i,`<div class="av">${em(v.who[m[0]][1])}</div><div class="bx"><div class="nm">${e_(v.who[m[0]][0])}</div><div class="t">${e_(m[1])}</div><div class="s">${e_(m[2])}</div></div>`,"bub talk"+(m[0]?" r":""))).join("")}</div>`,
-  harm:v=>`${v.h?A("h",`<div class="lbl">${e_(v.h)}</div>`):""}<div class="hm">${v.r.map((r,i)=>A("r"+i,`<div class="vw">${e_(r[0])}</div><div class="wd">${r[1].replace(/\{(.*?)\}/,'<span class="lv">$1</span>')}</div><div class="ar">→</div><div class="rs">${e_(r[2])}<em>${e_(r[3])}</em></div>${r[4]?`<div class="es2">${e_(r[4])}</div>`:""}`,"card row talk")).join("")}</div>`,
+  chat:v=>`<div class="cht">${v.m.map((m,i)=>A("m"+i,`<div class="av">${em(v.who[m[0]][1])}</div><div class="bx"><div class="nm">${e_(v.who[m[0]][0])}</div><div class="t">${e_(m[1])}</div><div class="s">${e_(m[2])}</div></div>`,"v3bub talk"+(m[0]?" r":""))).join("")}</div>`,
+  harm:v=>`${v.h?A("h",`<div class="lbl">${e_(v.h)}</div>`):""}<div class="v3hm">${v.r.map((r,i)=>A("r"+i,`<div class="vw">${e_(r[0])}</div><div class="wd">${r[1].replace(/\{(.*?)\}/,'<span class="lv">$1</span>')}</div><div class="v3ar">→</div><div class="rs">${e_(r[2])}<em>${e_(r[3])}</em></div>${r[4]?`<div class="es2">${e_(r[4])}</div>`:""}`,"card row talk")).join("")}</div>`,
   split:v=>`<div class="sp">${[v.l,v.r].map((s,i)=>A(i?"r":"l",`<div class="em">${em(s.e)}</div><div class="h">${e_(s.h)}</div><div class="s">${e_(s.s)}</div><div class="d">${e_(s.d)}</div>`,"card talk")).join("")}</div>${v.x?A("x",`<div class="sub">${hlTg(v.x)}</div>`):""}`,
   quiz:v=>`<div class="qz">${A("q",`<div class="lbl">Reto · pausa y contesta</div><div class="q">${e_(v.q)}</div>`)}${A("ring",`<svg class="ring" viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" stroke="rgba(27,31,42,.1)"/><circle class="rg" cx="32" cy="32" r="27" stroke="var(--c)" stroke-linecap="round" stroke-dasharray="170" stroke-dashoffset="0" transform="rotate(-90 32 32)"/></svg>`)}${v.o.map((o,i)=>`<button class="o v3h" data-a="o${i}" data-o="${i}"><span>${e_(o)}</span><i>${i===v.a?IC.ok:IC.no}</i></button>`).join("")}</div>`,
   fin:v=>`<div class="tt">${A("h",`<h3>${e_(v.t)}</h3>`)}</div><div class="fin">${v.p.map((p,i)=>A("p"+i,`<i>${IC.ok}</i><span>${hlTg(p).replace(/&lt;b&gt;(.*?)&lt;\/b&gt;/g,"<b>$1</b>")}</span>`,"card row")).join("")}</div>`
@@ -1046,9 +1047,12 @@ function act(a){const s=sc();if(!a)return;
   if(/^ring\d$/.test(a)){const r=s.querySelector(`[data-a="r${a.slice(4)}"] .lv`);if(r)r.classList.add("ring");SFX.tick();return}
   if(/^dim/.test(a)){const el=s.querySelector(`[data-a="${a.slice(3)}"]`);if(el&&GS())gsap.to(el,{opacity:.35,duration:.3});return}
   const els=s.querySelectorAll(`[data-a="${a}"]`);els.forEach((el,i)=>{reveal(el,i?{q:1}:null);if(el.classList.contains("res")||el.querySelector(".res")){SFX.ding();punch(1.05)}})}
+function fitBd(sc){const bd=sc&&sc.querySelector(".bd");if(!bd)return;const W=sc.clientWidth-40;if(W<=0)return;
+  const kids=[...bd.children];const tot=kids.reduce((a,k)=>a+k.offsetWidth,0)+12*Math.max(0,kids.length-1);
+  if(tot>W)bd.style.setProperty("--fs",Math.max(22,Math.floor(42*W/tot))+"px")}
 function joinB(s){const bd=s.querySelector(".bd"),res=s.querySelector('[data-a="res"]');if(!bd||!res)return;
-  if(GS()){const pcs=[...bd.querySelectorAll(".pc,.plus")];const plus=bd.querySelectorAll(".plus");gsap.to(plus,{autoAlpha:0,scale:.3,duration:.18});
-    const ch=[...bd.querySelectorAll(".pc")];if(ch.length>1){const r0=ch[0].getBoundingClientRect();ch.slice(1).forEach(c=>{const r=c.getBoundingClientRect();gsap.to(c,{x:-(r.left-r0.right)+2,duration:.32,ease:"power3.in"})})}
+  if(GS()){const pcs=[...bd.querySelectorAll(".v3pc,.plus")];const plus=bd.querySelectorAll(".plus");gsap.to(plus,{autoAlpha:0,scale:.3,duration:.18});
+    const ch=[...bd.querySelectorAll(".v3pc")],st=bd.dataset.sp?2:1;if(ch.length>st){let acc=0;for(let i=st;i<ch.length;i++){const a=ch[i-1].getBoundingClientRect(),b=ch[i].getBoundingClientRect();acc+=b.left-a.right-2;gsap.to(ch[i],{x:-acc,duration:.32,ease:"power3.in"})}}
     SFX.snap();gsap.to(pcs,{y:-8,scale:.82,opacity:.35,duration:.35,delay:.34,ease:"power2.out"});setTimeout(()=>{reveal(res,{s:.6,y:30,e:"back.out(2.4)",q:1});SFX.ding();punch(1.06)},420/hvF())}
   else reveal(res)}
 function bars(){const b=P.el&&P.el.querySelector(".v3-bars");if(!b)return;const v=P.v,n=v.ch.length,s=v.sc[P.si],cur=s?s.ch:0;
@@ -1058,7 +1062,7 @@ function mount(){const s=P.v.sc[P.si];if(!s)return;const cam=P.el.querySelector(
   cam.querySelectorAll(".v3-sc").forEach(o=>{if(o.classList.contains("old"))return;o.classList.add("old");
     if(GS()){gsap.to(o,{autoAlpha:0,y:-40,scale:.94,duration:.28,ease:"power2.in",onComplete:()=>o.remove()});setTimeout(()=>o.remove(),800)}else o.remove()});
   const h=(MK[s.v.k]||MK.big)(s.v);cam.insertAdjacentHTML("beforeend",`<div class="v3-sc k-${s.v.k}">${h}</div>`);
-  const nw=sc();if(GS()){gsap.fromTo(nw,{autoAlpha:0,y:46,scale:1.04},{autoAlpha:1,y:0,scale:1,duration:.42,delay:.1,ease:"power3.out"});gsap.fromTo(cam,{scale:1},{scale:1.035,duration:14,ease:"none"})}
+  const nw=sc();fitBd(nw);if(GS()){gsap.fromTo(nw,{autoAlpha:0,y:46,scale:1.04},{autoAlpha:1,y:0,scale:1,duration:.42,delay:.1,ease:"power3.out"});gsap.fromTo(cam,{scale:1},{scale:1.035,duration:14,ease:"none"})}
   SFX.whoosh();capClear();bars();
   if(/^(cards|harm)$/.test(s.v.k)){const h=nw.querySelector('[data-a="h"]');if(h)setTimeout(()=>reveal(h,{q:1,y:8}),250/hvF())}}
 async function runStep(g,p){const k=p[0];
