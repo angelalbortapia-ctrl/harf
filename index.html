@@ -4255,7 +4255,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v276",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v277",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -18212,6 +18212,71 @@ function pracHub(){if(typeof tab==="undefined"||tab!=="lib"||typeof libTab!=="fu
 const _r=render;render=function(){_r.apply(this,arguments);try{pracHub();homeBits()}catch(e){}};
 try{new MutationObserver(()=>{if(document.querySelector("#view .v180s")&&!document.querySelector("#view .e5wk"))homeBits();const h=document.querySelector(".phome");if(h&&!h.querySelector(".e5hub"))pracHub()}).observe(document.getElementById("view")||document.body,{childList:true,subtree:true})}catch(e){}
 })();
+</script>
+<script id="x7-clase">/* v277 · clase 2.0 (todas las lenguas)
+   1) Cada palabra nueva se recuerda tres veces dentro de la misma clase, cada vez más separado y cada vez más difícil:
+      la ves (tarjeta) → la reconoces dos pasos después (oyéndola si hay voz) → la produces en el idioma un bloque después
+      → al final la escribes o la armas de memoria. Antes se preguntaba justo después de verla y se olvidaba.
+   2) Un mini juego con las palabras de hoy dentro de la clase (memorama después del vocabulario, lluvia al cerrar la parte 3).
+   No cambia el avance guardado: solo el orden y el tipo de los pasos de una clase nueva. */
+(function(){try{
+if(typeof buildLesson!=="function"||window.__x7)return;window.__x7=1;
+const logE=(k,o)=>{try{window.H82&&H82.log(k,o)}catch(_){}};
+const VOC=new Set(["card","match","mc","spell","type"]);
+function chk(U,vi,tts){return {k:"mc",vi,type:tts?"listen":"meaning",opts:vOpts(U.v,vi,false),x7:1}}
+function prod(U,vi,l,n){return (l.typing&&n%2===1&&typeof canTypeW==="function"&&canTypeW(U.v[vi]))?{k:"type",vi,x7:1}:{k:"mc",vi,type:"word",opts:vOpts(U.v,vi,false),x7:1}}
+function x7(les,ui,part){
+  if(!les||les.syn||les.exam||les.review||les.warm||les.x7||les.lang!==S.lang)return;
+  const l=HARF[S.lang],U=l.units[ui];if(!U||U.read||!U.v||!U.v.length)return;
+  const st=les.steps,a=st.findIndex(s=>s.k==="card");if(a<0)return;
+  let b=a;while(b<st.length&&VOC.has(st[b].k)&&!st[b].retry)b++;
+  const reg=st.slice(a,b),cards=reg.filter(s=>s.k==="card");if(cards.length<3)return;
+  const tts=typeof hasVoice==="function"&&hasVoice(l.tts),zh=S.lang==="zh";
+  /* bloques en el orden en que venían */
+  const B=[];cards.forEach(c=>{const k=c.blk||1;let g=B.find(x=>x.k===k);if(!g){g={k,c:[]};B.push(g)}g.c.push(c)});
+  const out=[];let prev=[],n=0;
+  B.forEach(g=>{const ids=g.c.map(c=>c.i);
+    /* ver → reconocer dos pasos después */
+    /* entre las tarjetas nuevas se producen las del bloque anterior (ya pasó un rato) */
+    const pv=shuffle(prev);
+    g.c.forEach((c,k)=>{out.push(c);if(pv.length)out.push(prod(U,pv.shift(),l,n++));if(k>=1)out.push(chk(U,ids[k-1],tts))});
+    out.push(chk(U,ids[ids.length-1],tts));pv.forEach(vi=>out.push(prod(U,vi,l,n++)));
+    if(ids.length>=2&&typeof mkMatch==="function")out.push(mkMatch(ids));
+    prev=ids.slice()});
+  shuffle(prev).forEach(vi=>out.push(prod(U,vi,l,n++)));
+  /* mini juego con lo de hoy */
+  if(window.H45&&typeof H45.open==="function")out.push({k:"x7g",g:"mem"});
+  /* de memoria: escribir o armar 3 o 4 palabras del día */
+  const all=cards.map(c=>c.i),sp=zh?[]:shuffle(all).filter(vi=>typeof spellOk==="function"&&spellOk(U.v[vi])).slice(0,3);
+  sp.forEach(vi=>out.push(typeof mkSpell==="function"?Object.assign(mkSpell(U,vi),{x7:1}):prod(U,vi,l,1)));
+  st.splice(a,b-a,...out);
+  /* parte 3 (sin tarjetas): lluvia de palabras antes de cerrar */
+  les.x7=1;logE("x7",{l:S.lang,u:ui,p:part==null?-1:part,n:out.length,w:all.length})}
+function x7end(les,ui){try{if(!les||les.syn||les.exam||les.review||les.warm||les.x7)return;const U=HARF[S.lang].units[ui];if(!U||U.read)return;
+  if(les.steps.some(s=>s.k==="card"))return;const w=les.steps.findIndex(s=>s.k==="wrap");if(w<0||!(window.H45&&H45.open))return;
+  les.steps.splice(w,0,{k:"x7g",g:"rain"});les.x7=1}catch(_){}}
+const _b=buildLesson;
+buildLesson=function(ui,part){const les=_b.apply(this,arguments);try{x7(les,ui,part);x7end(les,ui)}catch(e){logE("x7_err",{m:String(e&&e.message||e).slice(0,120)})}return les};
+
+/* ---------- el paso del juego ---------- */
+const GN={mem:["Memorama","Encuentra las parejas con las palabras de hoy. Cada pareja que encuentras se te queda."],
+  rain:["Lluvia de palabras","Atrapa la traducción correcta antes de que caiga. Es lo de toda la unidad."]};
+if(typeof renderLesson==="function"){const _rl=renderLesson;renderLesson=function(){const s=lesson&&lesson.steps&&lesson.steps[lesson.i];
+  if(!s||s.k!=="x7g")return _rl.apply(this,arguments);
+  const g=GN[s.g]||GN.mem,done=!!(lesson.x&&lesson.x.g7);
+  return `<div class="lhead"><button class="x" data-act="quit" aria-label="Salir de la lección">${XI}</button>${segBar()+lcount()}</div>
+   <div class="stage x7g"><p class="steplab">Mini juego</p><div class="x7card"><div class="x7ic" aria-hidden="true">${s.g==="rain"?"☔":"🃏"}</div>
+   <h1>${g[0]}</h1><p class="sub">${g[1]}</p>
+   ${done?`<p class="x7ok">¡Listo! Ya jugaste. Sigue con la clase.</p>`:`<button class="btn wide x7play" data-x7play="${s.g}">Jugar</button>`}</div></div>
+   ${dock(`<button class="btn wide ${done?"":"sec"}" data-act="next">${done?"Seguir con la clase":"Saltar el juego"}</button>`)}`}}
+document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("[data-x7play]");if(!b)return;e.preventDefault();e.stopPropagation();
+  const g=b.getAttribute("data-x7play");try{lesson.x=lesson.x||{};lesson.x.g7=1;H45.focus=lesson.u;H45.open();
+    let k=0;const t=setInterval(()=>{const gb=H45.el&&H45.el.querySelector('[data-gm="play"][data-g="'+g+'"]');if(gb||++k>20){clearInterval(t);gb&&gb.click()}},50);
+    logE("x7_juego",{l:S.lang,u:lesson.u,g})}catch(_){}},true);
+const css=document.createElement("style");css.textContent=`.x7g .x7card{background:var(--card,#fff);border-radius:22px;padding:26px 20px;text-align:center;box-shadow:0 6px 22px rgba(30,40,70,.08);margin-top:8px}
+.x7g .x7ic{font-size:54px;line-height:1;margin-bottom:10px}.x7g h1{font-size:26px;margin:0 0 6px}.x7g .sub{margin:0 0 18px;color:var(--mut,#5b6270)}
+.x7g .x7ok{font-weight:700;color:var(--ok,#1f9e5a);margin:8px 0 0}`;document.head.appendChild(css);
+}catch(e){}})();
 </script>
 <script>/* arranque: valida el estado guardado contra los datos ya cargados y pinta una sola vez */
 try{sanitizeState()}catch(e){}
