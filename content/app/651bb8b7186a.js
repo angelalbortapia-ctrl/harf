@@ -70,7 +70,7 @@ function fb(ok,sol,why){var t=ok?["Bien","Correcto","Exacto"][lesson.i%3]:["Casi
 function nextDock(t,dis){return '<div class="dock"><div class="dockin"><button class="btn wide" data-act="next"'+(dis?' disabled data-g2wait="1"':"")+'>'+e(t)+'</button></div></div>'}
 function playB(w,big){return '<button class="abtn'+(big?" big":" round")+'" data-say="'+e(w)+'" aria-label="Escuchar '+e(w)+'">'+SAYI+'</button>'}
 function slowB(w){try{return say(w,true,"Más lento",true)}catch(_){return ""}}
-function wcard(w,hl){return '<div class="g2w"><div class="word tr" lang="tr">'+hlw(w[0],hl)+'</div>'+(S.rom&&w[1]?'<div class="rom">'+e(w[1])+'</div>':"")+'<div class="mean">'+e(w[2])+'</div>'+playB(w[0])+'</div>'}
+function wcard(w,hl){return '<div class="g2w"><div class="word tr" lang="tr">'+hlw(w[0],hl)+'</div>'+(S.rom&&w[1]&&w[1]!==w[0]?'<div class="rom">'+e(w[1])+'</div>':"")+'<div class="mean">'+e(w[2])+'</div>'+playB(w[0])+'</div>'}
 function renderStep(s){var a=lesson.ans,u=LU(),b="";
   if(s.k==="g2look"){b='<div class="stage g2">'+lab(s.gen?"Antes de elegir · solo escucha":"Mira · solo escucha")+brH(s)+'<div class="lh"><h2>'+e(s.h)+'</h2></div>'+(s.tip?'<p class="g2-tip">'+e(s.tip)+'</p>':"")+
       '<div class="g2pair">'+wcard(s.pair[0],s.hl[0])+'<span class="g2vs">·</span>'+wcard(s.pair[1],s.hl[1])+'</div>'+

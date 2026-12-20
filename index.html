@@ -4255,7 +4255,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v301",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v302",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -19670,7 +19670,8 @@ function weekChip(){const s=document.getElementById("streak");if(!s)return;const
 .g2pair.sm .g2w .word{font-size:24px}
 .g2w .rom{font:14px/1.2 var(--f-mono,monospace);opacity:.65}
 .g2w .mean{font:15px/1.3 var(--f);opacity:.8}
-mark.g2m{background:none;color:var(--acc);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+mark.g2m{background:rgba(15,92,153,.12);color:var(--acc);border-radius:5px;padding:0 2px;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+.g2opts .opt .t{font-size:24px;font-weight:600;line-height:1.25}
 .g2o{display:flex;align-items:stretch;gap:8px}
 .g2o .opt{flex:1}
 .g2c{flex:0 0 52px;border:0;border-radius:14px;background:var(--surface,#FFFDF8);color:var(--acc);box-shadow:0 1px 3px rgba(28,25,21,.1);display:flex;align-items:center;justify-content:center}
@@ -19758,7 +19759,7 @@ function fb(ok,sol,why){var t=ok?["Bien","Correcto","Exacto"][lesson.i%3]:["Casi
 function nextDock(t,dis){return '<div class="dock"><div class="dockin"><button class="btn wide" data-act="next"'+(dis?' disabled data-g2wait="1"':"")+'>'+e(t)+'</button></div></div>'}
 function playB(w,big){return '<button class="abtn'+(big?" big":" round")+'" data-say="'+e(w)+'" aria-label="Escuchar '+e(w)+'">'+SAYI+'</button>'}
 function slowB(w){try{return say(w,true,"Más lento",true)}catch(_){return ""}}
-function wcard(w,hl){return '<div class="g2w"><div class="word tr" lang="tr">'+hlw(w[0],hl)+'</div>'+(S.rom&&w[1]?'<div class="rom">'+e(w[1])+'</div>':"")+'<div class="mean">'+e(w[2])+'</div>'+playB(w[0])+'</div>'}
+function wcard(w,hl){return '<div class="g2w"><div class="word tr" lang="tr">'+hlw(w[0],hl)+'</div>'+(S.rom&&w[1]&&w[1]!==w[0]?'<div class="rom">'+e(w[1])+'</div>':"")+'<div class="mean">'+e(w[2])+'</div>'+playB(w[0])+'</div>'}
 function renderStep(s){var a=lesson.ans,u=LU(),b="";
   if(s.k==="g2look"){b='<div class="stage g2">'+lab(s.gen?"Antes de elegir · solo escucha":"Mira · solo escucha")+brH(s)+'<div class="lh"><h2>'+e(s.h)+'</h2></div>'+(s.tip?'<p class="g2-tip">'+e(s.tip)+'</p>':"")+
       '<div class="g2pair">'+wcard(s.pair[0],s.hl[0])+'<span class="g2vs">·</span>'+wcard(s.pair[1],s.hl[1])+'</div>'+
