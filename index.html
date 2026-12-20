@@ -742,7 +742,7 @@ name:"Turco", nat:"Türkçe", tts:"tr-TR", cls:"", typing:true, keys:["ç","ğ",
 proper:["Meksika","Türkiye","İspanya","İstanbul","Ankara","İzmir","Ayasofya","Ana","Mehmet","Carlos","Elif","Ayşe","Türk","Türkçe","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi","Pazar"],
 units:[
 {t:"Saludos y presentarte", goal:"Saludar, decir tu nombre, preguntar el de otra persona y decir quién eres.",
- v:[["Merhaba","mer-ja-bá","Hola"],["Günaydın","gün-ai-dı́n","Buenos días","La ı (sin punto) suena como una «e» apagada, sin abrir la boca."],["İyi akşamlar","i-yí ak-sham-lár","Buenas tardes / noches"],["Teşekkür ederim","te-shek-kǘr e-dé-rim","Gracias","Informal: Sağ ol."],["Lütfen","lǘt-fen","Por favor"],["Evet","é-vet","Sí"],["Hayır","já-yır","No"],["ben","ben","yo"],["sen","sen","tú"],["öğrenci","öö-ren-yí","estudiante","La ğ no suena: alarga la ö. La c se pronuncia como «y» firme."],["öğretmen","öö-ret-mén","maestro/a"],["Memnun oldum","mem-nún ol-dúm","Mucho gusto"]],
+ v:[["Merhaba","mer-ja-bá","Hola"],["Günaydın","gün-ai-dı́n","Buenos días","La ı (sin punto) es una «u» dicha con los labios estirados, sin redondearlos."],["İyi akşamlar","i-yí ak-sham-lár","Buenas tardes / noches"],["Teşekkür ederim","te-shek-kǘr e-dé-rim","Gracias","Informal: Sağ ol."],["Lütfen","lǘt-fen","Por favor"],["Evet","é-vet","Sí"],["Hayır","já-yır","No"],["ben","ben","yo"],["sen","sen","tú"],["öğrenci","öö-ren-yí","estudiante","La ğ no suena: alarga la ö. La c se pronuncia como «y» firme."],["öğretmen","öö-ret-mén","maestro/a"],["Memnun oldum","mem-nún ol-dúm","Mucho gusto"]],
  g:[
   {h:"«Me llamo…»: Benim adım…", b:"En esta frase no hay verbo. <b>Benim adım Ana</b> es literalmente «mi nombre Ana». <b>ad</b> = nombre y el sufijo <b>-ım</b> = «mi». Para preguntar: <b>Senin adın ne?</b> = «¿tu nombre qué?» (<b>-ın</b> = tu). En la conversación diaria se omiten benim y senin: <b>Adım Ana. Adın ne?</b>",
    ex:[["Benim adım Carlos.","bé-nim a-dı́m kar-lós","Me llamo Carlos."],["Senin adın ne?","sé-nin a-dı́n ne","¿Cómo te llamas?"],["Adım Elif.","a-dı́m e-líf","Me llamo Elif."]],
@@ -909,7 +909,7 @@ units:[
  c:"El turco tiene muchas palabras compartidas con el español por vía del árabe y el persa: «kahve» (café), «şeker» (azúcar), «limon». Y la palabra española «chacal» viene del turco «çakal»."}
 ],
 script:{title:"Alfabeto y armonía vocálica", intro:["El turco usa alfabeto latino desde 1928 y se lee exactamente como se escribe: cada letra tiene un solo sonido.","Estas ocho letras son las que cambian respecto al español. Toca cada tarjeta para oír la palabra de ejemplo."],
- items:[["C c","«y» firme, como en «yo»","cami · mezquita","cami"],["Ç ç","«ch» de chocolate","çay · té","çay"],["Ğ ğ","muda: alarga la vocal","dağ · montaña","dağ"],["I ı","«e» apagada, sin redondear","kız · chica","kız"],["İ i","«i» normal (con punto también en mayúscula)","İstanbul","İstanbul"],["Ö ö","«e» con labios de «o»","göz · ojo","göz"],["Ş ş","«sh» inglesa","şeker · azúcar","şeker"],["Ü ü","«i» con labios de «u»","üç · tres","üç"]],
+ items:[["C c","«y» firme, como en «yo»","cami · mezquita","cami"],["Ç ç","«ch» de chocolate","çay · té","çay"],["Ğ ğ","muda: alarga la vocal","dağ · montaña","dağ"],["I ı","«u» con labios estirados","kız · chica","kız"],["İ i","«i» normal (con punto también en mayúscula)","İstanbul","İstanbul"],["Ö ö","«e» con labios de «o»","göz · ojo","göz"],["Ş ş","«sh» inglesa","şeker · azúcar","şeker"],["Ü ü","«i» con labios de «u»","üç · tres","üç"]],
  extra:{h:"Armonía vocálica: la clave de todos los sufijos",b:"Los sufijos cambian su vocal para parecerse a la última vocal de la palabra. Hay dos patrones. El de dos formas (e/a) se usa en el plural, en «en» (-de/-da) y en «hacia» (-e/-a). El de cuatro formas (i/ı/u/ü) se usa en «soy», «mi», «tu» y en la pregunta mi.",tb:[["Última vocal","2 formas","4 formas","Ejemplo"],["a, ı","a","ı","kız → kızlar, kızım"],["o, u","a","u","okul → okullar, okulum"],["e, i","e","i","ev → evler, evim"],["ö, ü","e","ü","göz → gözler, gözüm"]]}}
 };
 
@@ -1984,9 +1984,10 @@ const AR_MARK=/[\u064B-\u0652\u0670]/g,AR_HAR=/[\u064B-\u0652\u0670]/;
 function vcat(w,read){const t=String(w[0]).trim();
   if(scr(t)==="ar"){const base=t.replace(AR_MARK,"").replace(/\s+/g,"");if(base.length===1)return AR_HAR.test(t)?"lv":"l";if(base.length===2&&/[اوي]$/.test(base)&&AR_HAR.test(t))return "lv";if(read)return "w"}
   if(scr(t)==="zh")return "z"+Math.min(t.length,3);
-  return "n"+Math.min(t.split(/\s+/).length,3)}
+  return "n"+Math.min(t.split(/\s+/).length,3)+(/^[A-ZÇĞİÖŞÜÁÉÍÓÚÑÀ-Ý]/.test(t)?"U":"l")}
 function vOpts(v,vi,read){const c=vcat(v[vi],read),same=v.map((w,i)=>vcat(w,read)===c?i:-1).filter(i=>i>=0);
   const sub=same.map(i=>v[i]),pos=same.indexOf(vi);let o=pickDistinct(sub,pos,3,w=>w[0],w=>w[2]).map(k=>same[k]);
+  if(o.length<3){const c2=String(c).replace(/[Ul]$/,""),more=shuffle(v.map((w,i)=>i).filter(i=>i!==vi&&!o.includes(i)&&String(vcat(v[i],read)).replace(/[Ul]$/,"")===c2&&v[i][0]!==v[vi][0]&&v[i][2]!==v[vi][2]));o=o.concat(more.slice(0,3-o.length))}
   if(!o.length)o=pickDistinct(v,vi,1,w=>w[0],w=>w[2]);
   return shuffle([vi,...o])}
 const dOpts=(l,li)=>shuffle([li,...pickDistinct(l,li,3,x=>x[1],x=>x[3])]);
@@ -4254,7 +4255,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v268",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v269",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -15092,7 +15093,7 @@ function pj(t){t=String(t||"").replace(/```(?:json)?/gi,"");const a=t.indexOf("{
   return {_raw:t.trim()}}
 async function ask(prompt,keys,max,sys){
   const full=prompt+`\nAnswer with ONLY one JSON object with the keys: ${keys}. No other text.`;
-  if(C.st==="on"){try{return pj(await cloudAsk(full,Math.max(500,(max||260)*2),sys))}
+  if(C.st==="on"){try{return pj(await cloudAsk(full,Math.max(500,(max||260)*2),(sys||"")+(window.E2lvl?E2lvl():"")))}
     catch(e){C.fails++;if(e.why==="cupo")toast("Llegaste al límite de hoy de la IA en la nube.");if(C.fails>=3&&e.why!=="cupo")C.st="off";if(A.st!=="ready")throw e}}
   if(!A.eng)throw new Error("sin motor");
   let to;setLs({gen:Date.now(),cm:A.m.id});
@@ -17066,7 +17067,7 @@ html.th-brut body .nm-big:active{transform:translateY(2px)!important}
 (function(){
 if(!window.H54)return;
 const OLDCLOSE=H54.close;
-const LN={A1:"Primeros pasos",A2:"Lo básico",B1:"Intermedio",B2:"Intermedio alto",C1:"Avanzado",C2:"Dominio"};
+const LN={A1:"Primeros pasos",A2:"Lo básico",B1:"Intermedio: primeros temas",B2:"Intermedio alto: primeros temas",C1:"Avanzado: una muestra",C2:"Dominio: una muestra"};
 const LC={A1:["#16A34A","#DCFCE7"],A2:["#0D9488","#CCFBF1"],B1:["#2563EB","#DBEAFE"],B2:["#7C3AED","#EDE9FE"],C1:["#DB2777","#FCE7F3"],C2:["#D97706","#FEF3C7"]};
 const col=lv=>LC[lv]||LC.B1;
 const E=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -18112,6 +18113,58 @@ if(typeof renderSheet==="function"){const _rs=renderSheet;renderSheet=function()
   box.querySelectorAll(".sgh").forEach(p=>{if(p.textContent.trim()==="Recordatorio diario")p.textContent="Recordatorio en tu calendario"})}catch(_){}return r}}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest('[data-e1="tap"]');if(!b)return;e.preventDefault();e.stopPropagation();
   S.tap1=S.tap1===false;save();b.setAttribute("aria-pressed",S.tap1!==false)},true);
+})();
+</script>
+<style id="e2-metodo">
+/* e2 · etapa 2 del diagnóstico: escuchar antes de leer, pistas donde la gramática aún no se explicó, traducción del tutor a un toque */
+html.th-brut body .lesson .stage.e2-blur .sca-b>span,html.th-brut body .lesson .stage.e2-blur .lines .bub{filter:blur(6px);user-select:none}
+html.th-brut body .e2-ask{margin:6px 0 12px;padding:12px 14px;border-radius:16px;background:#EEF4FF;color:#1E3A8A;font-size:15px;line-height:1.4;display:flex;gap:10px;align-items:center;justify-content:space-between}
+html.th-brut body .e2-ask button{flex:0 0 auto;border:0;border-radius:999px;padding:8px 14px;background:#fff;color:#1E3A8A;font-weight:700;font-size:14px;box-shadow:0 1px 2px rgba(20,30,60,.12)}
+html.th-brut body .e2-gl{margin:6px 0 0;padding:8px 12px;border-radius:12px;background:#FFF7E0;color:#7A4B00;font-size:14px;line-height:1.4}
+html.th-brut body .v89-b>em{filter:blur(4px);cursor:pointer;transition:filter .2s}
+html.th-brut body .v89-b>em.e2-on{filter:none}
+@media (prefers-reduced-motion: reduce){html.th-brut body .v89-b>em{transition:none}}
+</style>
+<script id="e2-js">
+/* e2 · método: más escucha, reintentos que no son la misma pregunta, pistas en frases difíciles y tutor a tu nivel */
+(function(){if(window.__e2)return;window.__e2=1;
+const lv=()=>{try{const l=S.lang,U=HARF[l].units,p=prog(l);let c=U.findIndex((u,i)=>!(p[i]&&p[i].done));if(c<0)c=U.length-1;return {l,U,c}}catch(_){return null}};
+/* 1 · el tutor usa lo que ya viste */
+window.E2lvl=function(){try{const z=lv();if(!z)return "";const {l,U,c}=z,W=new Set(),T=[];
+  for(let i=0;i<=c&&i<U.length;i++){const u=U[i];if(u.read)continue;(u.v||[]).forEach(w=>{if(W.size<320)W.add(String(w[0]).split("/")[0].trim())});(u.g||[]).forEach(g=>{if(T.length<40)T.push(String(g.h).replace(/<[^>]+>/g,""))})}
+  const nm=(HARF[l]&&HARF[l].name)||l;
+  return `\n\nNIVEL DEL ALUMNO: va en la unidad ${c+1} del curso de ${nm}. En tus frases en ${nm} usa casi solo (90 % o más) estas palabras y la gramática de estos temas. Frases cortas. Si necesitas una palabra que no está, que sea muy común. No uses tiempos verbales ni sufijos que no estén en los temas.\nPalabras que ya conoce: ${[...W].join(", ")}\nTemas que ya vio: ${T.join("; ")}`}catch(_){return ""}};
+/* 2 · más escucha dentro de cada lección */
+if(typeof buildLesson==="function"){const _b=buildLesson;buildLesson=function(ui,part){const les=_b.apply(this,arguments);try{
+  if(!les||les.syn||les.exam||les.review||les.warm)return les;const U=HARF[S.lang].units[ui];if(!U||U.read)return les;
+  const tts=typeof hasVoice==="function"&&hasVoice(HARF[S.lang].tts);if(!tts)return les;
+  let n=0;les.steps.forEach(s=>{if(s.k==="mc"&&s.type==="word"&&!s.retry&&!s.sim&&s.xu==null){n++;if(n%3===0)s.type="listen"}});
+}catch(_){}return les}}
+/* 3 · un reintento que no es la misma pregunta */
+if(typeof answer==="function"){const _a=answer;answer=function(ok,extra){const les=lesson,i=les&&les.i,n0=les&&les.steps.length;const r=_a.apply(this,arguments);try{
+  if(ok||!les||lesson!==les)return r;const c=les.steps.find(x=>x&&x.retry&&x.of===i&&!x._e2);if(!c)return r;c._e2=1;
+  const u=typeof LU==="function"?LU():null;
+  if(c.k==="mc"&&c.type!=="pic"){c.type=c.type==="word"?"meaning":c.type==="meaning"?"word":c.type}
+  else if(c.k==="check"&&u&&u.g&&u.g[c.gi]&&u.g[c.gi].q.length>1){const q=u.g[c.gi].q,alt=q.map((x,k)=>k).filter(k=>k!==c.qi);c.qi=alt[Math.floor(Math.random()*alt.length)];c.perm=shuffle(range(q[c.qi].o.length))}
+  if(!les.syn)S.cur[S.lang]=les;save()}catch(_){}return r}}
+/* 4 · pistas en frases que usan algo que todavía no se explica a fondo */
+const GL={tr:{"Ablanın adı ne":"Pista: abla-n-ın = de tu hermana mayor (abla + n «tu» + ın «de»).","İstanbul büyük bir şehir":"Pista: en turco el adjetivo va antes de bir: büyük bir şehir = una ciudad grande.","Saat kaç":"Pista: saat = hora, kaç = cuánto(s). Literal: «¿hora cuánto?».","Tuzu alabilir miyim":"Pista: tuz-u = la sal (la -u marca la cosa concreta); alabilir miyim = ¿puedo tomar?","Yarın görüşürüz":"Pista: yarın = mañana; görüşürüz = nos vemos."}};
+const nrm=t=>String(t||"").replace(/[.!?¿¡,]/g,"").trim();
+/* 5 · escuchar la escena antes de leerla (desde la unidad 3) */
+let seen=new WeakMap();
+function after(){try{if(typeof lesson==="undefined"||!lesson||tab!=="path")return;const s=lesson.steps[lesson.i];if(!s)return;const st=document.querySelector(".lesson .stage");if(!st)return;
+  if((s.k==="order"||s.k==="listen")&&!st.querySelector(".e2-gl")){const u=LU(),txt=u&&u.s&&u.s[s.si]&&u.s[s.si][0];const g=GL[S.lang]&&GL[S.lang][nrm(txt)];
+    if(g){const lh=st.querySelector(".lh");if(lh)lh.insertAdjacentHTML("beforeend",`<p class="e2-gl">${esc(g)}</p>`)}}
+  if(s.k==="scene"&&!lesson.syn&&(lesson.u|0)>=2){const m=seen.get(lesson)||{};
+    if(!m[lesson.i]&&!st.querySelector(".e2-ask")&&st.querySelector(".sca,.lines")){st.classList.add("e2-blur");const lh=st.querySelector(".lh");
+      const h=`<div class="e2-ask"><span>Escúchala primero sin leer. Fíjate en quién habla y qué quiere.</span><button type="button" data-e2="txt">Ver el texto</button></div>`;lh?lh.insertAdjacentHTML("afterend",h):st.insertAdjacentHTML("afterbegin",h)}}
+}catch(_){}}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest('[data-e2="txt"]');if(b){e.preventDefault();e.stopPropagation();
+  const m=seen.get(lesson)||{};m[lesson.i]=1;seen.set(lesson,m);const sg=document.querySelector(".lesson .stage");if(sg)sg.classList.remove("e2-blur");b.closest(".e2-ask").remove();return}
+  const em=e.target.closest&&e.target.closest(".v89-b>em");if(em)em.classList.toggle("e2-on")},true);
+if(typeof render==="function"){const _r=render;render=function(){const x=_r.apply(this,arguments);after();setTimeout(after,0);return x}}
+/* 6 · tú y usted en la escena del taxi */
+try{const u=HARF.tr&&HARF.tr.units[1];if(u&&u.c&&!/Nerelisiniz/.test(u.c))u.c+=" Ojo con el trato: entre jóvenes se dice «Nerelisin?» (de tú); a una persona mayor o a un cliente se le dice «Nerelisiniz?» (de usted)."}catch(_){}
 })();
 </script>
 <script>/* arranque: valida el estado guardado contra los datos ya cargados y pinta una sola vez */
