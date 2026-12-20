@@ -573,9 +573,9 @@ function rain(){const P=pool();const st=G.st={g:"rain",P,score:0,lives:3,combo:0
   setTimeout(()=>next(),500);
   function next(){if(st.dead)return;const w=pick(st.P.filter(x=>!st.cur||x!==st.cur.w));const others=[];while(others.length<2){const o=pick(st.P);if(o!==w&&!others.includes(o))others.push(o)}
     const opts=shuffle([w,...others]);st.cur={w,opts,y:0,t0:performance.now(),dur:st.speed,done:false};
-    const d=$(".gm-drop");d.className="gm-drop in";d.style.left=(10+Math.random()*50)+"%";d.innerHTML=`${W(w)}${romOn()&&w.r?`<small>${esc(w.r)}</small>`:""}`;
+    const d=$(".gm-drop");d.className="gm-drop in";d.style.left=(10+Math.random()*50)+"%";d.innerHTML=S.gmAud?`<span class="gm-aud">${SPKs}</span>`:`${W(w)}${romOn()&&w.r?`<small>${esc(w.r)}</small>`:""}`;
     $(".gm-opts").innerHTML=opts.map((o,i)=>`<button class="gm-o" data-gm="rain" data-i="${i}">${esc(o.es)}</button>`).join("");
-    if(st.n<3)say(w.t);
+    if(st.n<3||S.gmAud)say(w.t);
     cancelAnimationFrame(st.raf);const sky=$(".gm-sky");
     const loop=now=>{if(st.dead||!st.cur||st.cur.done)return;const k=(now-st.cur.t0)/st.cur.dur,h=sky.clientHeight-d.offsetHeight-14;d.style.transform=`translateY(${Math.min(k,1)*h}px)`;
       if(k>=1){land();return}st.raf=requestAnimationFrame(loop)};st.raf=requestAnimationFrame(loop)}
@@ -619,7 +619,7 @@ function tf(){const P=pool();const st=G.st={g:"tf",P,score:0,combo:0,n:0,t:60,mi
     if(left<=0){clearInterval(st.iv);results("tf",st.score,`${st.n} respuestas correctas en 60 segundos.`,uniq(st.missed))}},100);
   function next(){const w=pick(P),ok=Math.random()<.5;let e=w;if(!ok){do{e=pick(P)}while(e===w)}st.q={w,e,ok};
     const c=$(".gm-tfc");c.classList.remove("in");void c.offsetWidth;c.classList.add("in");
-    $(".gm-tfw").innerHTML=`${W(w)}${romOn()&&w.r?`<small>${esc(w.r)}</small>`:""}`;$(".gm-tfe").textContent=e.es}
+    $(".gm-tfw").innerHTML=S.gmAud?`<button class="abtn big" data-gm="say" data-t="${esc(w.t)}" aria-label="Escuchar otra vez">${SPKs}</button>`:`${W(w)}${romOn()&&w.r?`<small>${esc(w.r)}</small>`:""}`;$(".gm-tfe").textContent=e.es;if(S.gmAud)say(w.t)}
   st.ans=v=>{const q=st.q;if(!q)return;const right=(v===1)===q.ok,c=$(".gm-tfc"),[x,y]=center(c);
     if(right){st.n++;st.combo++;const pts=5+Math.min(st.combo,10);st.score+=pts;SND.hit(st.combo);{const [hx,hy]=center($(".gm-sc")||c);floatTxt(hx+34,hy+4,"+"+pts)}c.classList.add("good");setTimeout(()=>c.classList.remove("good"),200)}
     else{st.combo=0;st.missed.push(q.w);SND.miss();st.end-=3000;{const [hx,hy]=center($(".gm-tm")||c);floatTxt(hx-30,hy+4,"−3 s","bad")}c.classList.add("bad");setTimeout(()=>c.classList.remove("bad"),300)}
@@ -716,7 +716,7 @@ function cw(){const l=S.lang;let lay=null,ws_=[];
 }
 
 /* ---------- eventos ---------- */
-const PLAY={rain,mem,tf,ws,cw};
+const PLAY={rain,mem,tf,ws,cw};Object.assign(G,{PLAY,GAMES,shell,results,pool,stop,SND,burst,floatTxt,center,party,W,say,uniq});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-gm]");if(!b)return;e.preventDefault();e.stopPropagation();const a=b.dataset.gm,st=G.st;
   if(a==="open")return G.open();if(a==="x")return close();if(a==="hub")return hub();if(a==="hjmode"){try{window.HJG&&HJG.setMode(b.dataset.v)}catch(e){}return hub()}
   if(a==="play"){stop();SND.go();return PLAY[b.dataset.g]()}

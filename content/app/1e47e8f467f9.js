@@ -62,7 +62,7 @@ function decorProfile(){const g=document.querySelector("#profov .avgrid");if(!g|
   const ps=document.querySelectorAll("#profov .pfl");if(ps.length>1){ps[1].textContent="Elige a tu compañero (te acompaña en todos los idiomas)"}}
 
 /* ---------- 2 · inicio «Misión del día» ---------- */
-const GAMES=[["rain","Lluvia de palabras"],["mem","Memorama"],["tf","Contrarreloj"],["ws","Sopa de letras"]];
+const GAMES=new Proxy([],{get(t,k){const a=S.lang==="tr"?[["rain","Lluvia de palabras"],["e11suf","Cadena de sufijos"],["rain","Lluvia de palabras"],["e11bomb","Bomba de respuesta rápida"]]:[["rain","Lluvia de palabras"],["e11bomb","Bomba de respuesta rápida"],["rain","Lluvia de palabras"],["e11tren","Ordena el tren"]];const v=a[k];return typeof v==="function"?v.bind(a):v}});
 function tasks(l){const t=today(),du=doneUnits(l),U=HARF[l].units,ui=curUnit(l),u=U[ui],p=prog(l);
   const unitToday=Object.values(p).some(x=>x&&x.at&&dayStr(new Date(x.at))===t);
   const g=GAMES[(new Date().getDate()+ui)%GAMES.length];

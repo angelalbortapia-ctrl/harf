@@ -61,7 +61,7 @@ document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.c
   }
 },true);
 /* ================= Biblioteca dentro de las lecciones ================= */
-const GN={rain:"Lluvia de palabras",mem:"Memorama",tf:"Contrarreloj",ws:"Sopa de letras"};
+const GN={rain:"Lluvia de palabras",mem:"Memorama",tf:"Contrarreloj",ws:"Sopa de letras",e11suf:"Cadena de sufijos",e11imp:"El Impostor",e11duel:"Duelo de sonidos",e11tren:"Ordena el tren",e11bomb:"Bomba de respuesta rápida"};
 function errCount(){try{const e=(S.e48||{})[S.lang];return e?Object.keys(e).length:0}catch(x){return 0}}
 function extras(){if(!lesson||lesson.part==null||lesson.exam||lesson.review||lesson.warm||lesson.place||lesson.syn)return[];
   const ui=lesson.u,pt=lesson.part|0,u=HARF[S.lang].units[ui];if(!u)return[];const out=[];
