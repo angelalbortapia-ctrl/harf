@@ -1,0 +1,60 @@
+{
+ "unidad": "Sonidos del turco",
+ "nivel": "A1",
+ "regla": "Mira → Prueba → Solo → En vivo. Nada se pregunta antes de mostrarlo y hacerlo oír. Frases puente de 12 palabras o menos. Tras 2 fallos seguidos: 10 s oyendo el par pegado y se repite el reactivo con el par resaltado.",
+ "partes": [
+  {
+   "titulo": "Sonidos del turco · ı / i y u / ü",
+   "goal_line": "En 5 minutos vas a oír la diferencia entre ı / i y u / ü sin adivinar.",
+   "video": null,
+   "tramos": [
+    {"fase":"mira","bridge":"Primero solo escucha. No hay pregunta todavía.","h":"ı sin punto contra i con punto","tip":"ı: di «i» con la lengua hacia atrás, sin sonreír. i: como en español.","pair":[["kır","kır","campo"],["kir","kir","mugre"]],"extra":[["kız","kız","chica"],["biz","biz","nosotros"]],"hl":[[1],[1]]},
+    {"fase":"prueba","bridge":"Ahora tú, con pista. Puedes comparar los dos.","items":[[["kır","campo"],["kir","mugre"],[1]],[["kız","chica"],["biz","nosotros"],[1]],[["kıl","pelo"],["kil","barro"],[1]]],"tip":"ı suena atrás, entre «i» y «u». i suena como en español."},
+    {"fase":"mira","bridge":"Otro par: u y ü. Solo escucha.","h":"u contra ü","tip":"ü: di «i» con los labios redondos, como para decir «u».","pair":[["uç","uch","punta"],["üç","üch","tres"]],"extra":[["su","su","agua"],["süt","süt","leche"]],"hl":[[0],[0]]},
+    {"fase":"prueba","bridge":"Con pista otra vez. Compara si dudas.","items":[[["uç","punta"],["üç","tres"],[0]],[["su","agua"],["süt","leche"],[1]],[["kul","siervo"],["kül","ceniza"],[1]]],"tip":"u: labios redondos y la lengua atrás. ü: labios redondos y la lengua adelante."},
+    {"fase":"solo","bridge":"Ahora sin pistas. Confía solo en tu oído.","items":[[["kır","campo"],["kir","mugre"],[1]],[["üç","tres"],["uç","punta"],[0]],[["biz","nosotros"],["kız","chica"],[1]],[["kül","ceniza"],["kul","siervo"],[1]],[["süt","leche"],["su","agua"],[1]]]},
+    {"fase":"vivo","bridge":"En vivo: estás en un café de Estambul.","set":"Un café en Karaköy, Estambul. Quieres leche.","q":[
+      {"who":"Mesero","line":["Su mu, süt mü?","su mu, süt mü","¿Agua o leche?"],"q":"Quieres leche. ¿Qué le contestas?","o":[["Süt, lütfen.","Leche, por favor."],["Su, lütfen.","Agua, por favor."]],"a":0,"audio_opts":true},
+      {"who":"Mesero","line":["Buyurun, süt.","bu-yu-rún, süt","Aquí tiene, leche."],"q":"¿Te trajo lo que pediste?","o":[["Sí, leche.",""],["No, me trajo agua.",""]],"a":0}]}
+   ],
+   "cierre":"Ya distingues ı / i y u / ü de oído.",
+   "next_cta":"Ir a la parte 2 (ö, ğ, ç, ş)"
+  },
+  {
+   "titulo": "Sonidos del turco · ö, ğ, ç, ş",
+   "goal_line": "En 5 minutos vas a oír ö, ç, ş, c y la ğ muda sin adivinar.",
+   "video": null,
+   "tramos": [
+    {"fase":"mira","bridge":"Primero solo escucha. Hoy son ö, ç, ş y ğ.","h":"o contra ö","tip":"ö: di «e» con los labios redondos, como para decir «o».","pair":[["on","on","diez"],["ön","ön","frente"]],"extra":[["kor","kor","brasa"],["kör","kör","ciego"]],"hl":[[0],[0]]},
+    {"fase":"prueba","bridge":"Ahora tú, con pista. Puedes comparar los dos.","items":[[["on","diez"],["ön","frente"],[0]],[["kor","brasa"],["kör","ciego"],[1]]],"tip":"o: labios redondos, lengua atrás. ö: labios redondos, lengua adelante."},
+    {"fase":"mira","bridge":"Tres letras nuevas: c, ç y ş. Solo escucha.","h":"c, ç y ş","tip":"c suena como una «y» fuerte. ç suena «ch». ş suena «sh».","pair":[["cam","yam","vidrio"],["çam","cham","pino"]],"extra":[["su","su","agua"],["şu","shu","ese"]],"hl":[[0],[0]]},
+    {"fase":"prueba","bridge":"Con pista otra vez. Compara si dudas.","items":[[["cam","vidrio"],["çam","pino"],[0]],[["su","agua"],["şu","ese"],[0]],[["çam","pino"],["Şam","Damasco"],[0]]],"tip":"c = «y» fuerte · ç = «ch» · ş = «sh»."},
+    {"fase":"mira","bridge":"La ğ no suena. Escucha cómo alarga la vocal.","h":"La ğ muda","tip":"ğ no se dice como g: alarga la vocal de antes. dağ se dice «daa».","pair":[["da","da","también"],["dağ","daa","montaña"]],"extra":[["ağaç","a-ách","árbol"],["yağ","yaa","aceite"]],"hl":[[],[2]]},
+    {"fase":"prueba","bridge":"¿La vocal se alarga o no? Con pista.","items":[[["da","también"],["dağ","montaña"],[2]],[["ya","o, pues"],["yağ","aceite"],[2]]],"tip":"Si la vocal dura el doble, ahí hay una ğ."},
+    {"fase":"solo","bridge":"Ahora sin pistas. Confía solo en tu oído.","items":[[["ön","frente"],["on","diez"],[0]],[["çam","pino"],["cam","vidrio"],[0]],[["şu","ese"],["su","agua"],[0]],[["dağ","montaña"],["da","también"],[2]],[["kör","ciego"],["kor","brasa"],[1]]]},
+    {"fase":"vivo","bridge":"En vivo: un jardín de té en Estambul.","set":"Un jardín de té junto al Bósforo. Quieres tu té con azúcar.","q":[
+      {"who":"Mesero","line":["Çay, şekerli mi?","chai, she-ker-lí mi","¿El té, con azúcar?"],"q":"¿Qué te pregunta el mesero?","o":[["¿El té, con azúcar?",""],["¿El té, con leche?",""],["¿Agua o té?",""]],"a":0},
+      {"who":"Mesero","line":["Buyurun, şekerli çay.","bu-yu-rún, she-ker-lí chai","Aquí tiene, té con azúcar."],"q":"¿Te trajo lo que pediste?","o":[["Sí, té con azúcar.",""],["No, me trajo té sin azúcar.",""]],"a":0}]}
+   ],
+   "cierre":"Ya oyes ö, ç, ş, c y la ğ muda.",
+   "next_cta":"Ir a la parte 3 (leer y la fuerza de la voz)"
+  },
+  {
+   "titulo": "Sonidos del turco · leer y la fuerza de la voz",
+   "goal_line": "En 5 minutos vas a leer en voz alta cualquier palabra turca.",
+   "video": null,
+   "tramos": [
+    {"fase":"mira","bridge":"Primero solo escucha. Se lee letra por letra.","h":"Una letra, un sonido","tip":"En turco no hay letras mudas: si sabes las letras, lees cualquier palabra.","pair":[["şeker","she-kér","azúcar"],["çiçek","chi-chék","flor"]],"extra":[["teşekkürler","te-shek-kür-lér","gracias"],["Merhaba","mér-ja-ba","hola"]],"hl":[[0],[0,2]]},
+    {"fase":"prueba","bridge":"Ahora tú, con pista. ¿Cuál se escribe así?","items":[[["şeker","azúcar"],["çeker","jala"],[0]],[["çiçek","flor"],["şişek","no existe"],[0,2]],[["cam","vidrio"],["can","alma"],[2]]],"tip":"Escucha la primera letra: ş = «sh», ç = «ch»."},
+    {"fase":"mira","bridge":"Ahora la fuerza de la voz. Solo escucha.","h":"La fuerza va casi siempre al final","tip":"ki-TÁP, a-ra-BÁ. Los nombres de lugares la llevan antes: ÁN-ka-ra.","pair":[["kitap","ki-táp","libro"],["Ankara","án-ka-ra","Ankara"]],"extra":[["araba","a-ra-bá","coche"],["İstanbul","ís-tan-bul","Estambul"]],"hl":[[],[]]},
+    {"fase":"prueba","bridge":"¿Dónde cae la fuerza? Con pista.","stress":true,"items":[["kitap",["ki-TÁP","KÍ-tap"],0],["Ankara",["ÁN-ka-ra","an-ka-RÁ"],0],["araba",["a-ra-BÁ","A-ra-ba"],0]],"tip":"Casi siempre al final. Lugares, al principio."},
+    {"fase":"solo","bridge":"Ahora sin pistas. Confía solo en tu oído.","items":[[["şeker","azúcar"],["çeker","jala"],[0]],[["dağ","montaña"],["da","también"],[2]],[["çiçek","flor"],["şişek","no existe"],[0,2]],[["kır","campo"],["kir","mugre"],[1]]],"stress_items":[["öğretmen",["öğ-ret-MÉN","ÖĞ-ret-men"],0]]},
+    {"fase":"vivo","bridge":"En vivo: pides un té en un jardín de té.","set":"Un jardín de té en Estambul. Pediste un té con dos de azúcar.","q":[
+      {"who":"Mesero","line":["Şeker?","she-kér","¿Azúcar?"],"q":"Quieres dos de azúcar. ¿Qué le contestas?","o":[["Evet, iki şeker.","Sí, dos de azúcar."],["Hayır, teşekkürler.","No, gracias."]],"a":0,"audio_opts":true},
+      {"who":"Mesero","line":["Buyurun, çay. İki şeker.","bu-yu-rún, chai. i-kí she-kér","Aquí tiene, su té. Dos de azúcar."],"q":"¿Te trajo lo que pediste?","o":[["Sí, té con dos de azúcar.",""],["No, me trajo agua.",""]],"a":0}]}
+   ],
+   "cierre":"Ya lees en voz alta cualquier palabra turca.",
+   "next_cta":"Ir a la unidad 2"
+  }
+ ]
+}

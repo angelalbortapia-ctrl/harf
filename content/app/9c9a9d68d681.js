@@ -7,8 +7,10 @@ const SPK='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="c
 const T=t=>`<span class="${scr(t)}" lang="${S.lang}"${scr(t)==="ar"?' dir="rtl"':""}>${esc(t)}</span>`;
 const cap=t=>t?t.charAt(0).toUpperCase()+t.slice(1):t;
 function goals(g){g=String(g||"").replace(/[.。]\s*$/,"");
-  let a=g.split(/,\s+|;\s+|\s+y\s+(?=[a-záéíóúñ]+(?:ar|er|ir)(?:te|se|lo|la|le|las|los)?\b)/i).map(x=>x.trim()).filter(Boolean);
-  if(a.length<2)a=[g];return a.slice(0,4).map(cap)}
+  const pc=g.split(/(,\s+y\s+|;\s+|,\s+|\s+y\s+)/),vb=/^[a-záéíóúñ]+(?:ar|er|ir|ír)(?:te|se|lo|la|le|las|los|me|nos)?$/i;let a=[pc[0]];
+  for(let i=1;i<pc.length;i+=2){const d=pc[i],c=pc[i+1]||"",f=(c.trim().split(/\s+/)[0]||""),cur=a[a.length-1];
+    if(vb.test(f)&&(cur.trim().split(/\s+/).length>=2||vb.test(cur.trim())&&!/^\s+y\s+$/.test(d)))a.push(c);else a[a.length-1]=cur+d+c}
+  a=a.map(x=>x.trim()).filter(Boolean);if(a.length<2)a=[g];return a.slice(0,4).map(cap)}
 function keyPhrases(u){const out=[],seen=new Set();for(const s of (u.s||[])){const k=String(s[0]).toLowerCase();if(seen.has(k))continue;seen.add(k);out.push(s);if(out.length===3)break}return out}
 function why(u,part){const set=(u.d&&u.d.set)||"",V=(u.v||[]).slice(0,3).map(w=>`«${esc(w[0])}»`),G=(u.g||[]);
   const n=(u.v||[]).length,B=typeof blocksOf==="function"?blocksOf(n):[],n0=B.length?[].concat(...B.slice(0,Math.ceil(B.length/2))).length:n;
