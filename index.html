@@ -4255,7 +4255,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v293",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v294",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -19267,6 +19267,7 @@ button,[role="button"],.opt,.abtn{touch-action:manipulation}
 .e15-diff div:last-child mark{background:rgba(46,140,87,.18)}
 :focus-visible{outline:2px solid var(--acc,#2a6fdb);outline-offset:2px}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+.e15-cmp{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 </style>
 <script id="e15-js">/* e15 · interacción: salir sin aviso (el avance ya se guarda), candado contra toques dobles, «Deshacer» 1.5 s tras un error
    de opción, atajos R y L, audio lento al mantener presionado, letra que falló resaltada, aviso para lector de pantalla
@@ -19319,7 +19320,11 @@ function paintDiff(){try{if(typeof lesson==="undefined"||!lesson||!lesson.ans||l
   var fb=$q(".dock.fb .dockin");if(!fb||$q(".e15-diff",fb))return;var lc=function(x){return String(x).trim().replace(/[.!?¿¡,،。？！]+$/,"")};
   var a=lc(v),b=lc(want);if(a.length>60||b.length>60||a.toLocaleLowerCase(S.lang)===b.toLocaleLowerCase(S.lang))return;var d=diff(a,b);
   fb.insertAdjacentHTML("beforeend",'<div class="e15-diff" lang="'+S.lang+'"><div><span>Escribiste</span><b dir="auto">'+mk(d[0])+'</b></div><div><span>Es</span><b dir="auto">'+mk(d[1])+'</b></div></div>')}catch(_){}}
-if(typeof render==="function"){var _r=render;render=function(){var x=_r.apply(this,arguments);try{paintDiff();if(UNDO)paintUndo()}catch(_){}return x}}
+/* 9. en un error de vocabulario se oyen las dos: la que elegiste y la correcta */
+function paintCmp(){try{if(typeof lesson==="undefined"||!lesson||!lesson.ans||lesson.ans.ok)return;var s=lesson.steps[lesson.i];if(!s||s.k!=="mc"||s.type==="meaning"||lesson.ans.pick==null)return;
+  var u=LU(),a=u.v[lesson.ans.pick],c=u.v[s.vi];if(!a||!c||a[0]===c[0])return;var fb=$q(".dock.fb .dockin");if(!fb||$q(".e15-cmp",fb))return;
+  fb.insertAdjacentHTML("beforeend",'<div class="e15-cmp">'+say(a[0],false,"Tu opción")+say(c[0],false,"La correcta")+'</div>')}catch(_){}}
+if(typeof render==="function"){var _r=render;render=function(){var x=_r.apply(this,arguments);try{paintDiff();paintCmp();if(UNDO)paintUndo()}catch(_){}return x}}
 /* 7. ajuste «Avanzar solo al acertar» (apagado por defecto) */
 if(typeof renderSheet==="function"){var _rs=renderSheet;renderSheet=function(){var x=_rs.apply(this,arguments);try{if(sheet!=="settings")return x;var box=$q("#sheet .sbox");if(!box||$q('[data-e15="auto"]'))return x;
   box.insertAdjacentHTML("beforeend",'<button class="toggle" data-e15="auto" aria-pressed="'+(!!S.e15auto)+'" style="width:100%">Avanzar solo al acertar<span class="sw"></span></button>')}catch(_){}return x}}
