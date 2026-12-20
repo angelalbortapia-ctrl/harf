@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- VER="v306" -->
+<!-- VER="v307" -->
 <html data-app="1" lang="es">
 <meta charset="utf-8">
 <script>/* v216 · guarda los errores que pasan antes de que exista el registro */window.__eb=[];window.addEventListener("error",function(e){try{if(window.__eb&&window.__eb.length<8)window.__eb.push([String(e.message||"").slice(0,200),String(e.filename||"").split("/").pop().slice(0,40),e.lineno|0])}catch(_){}});</script>
@@ -995,7 +995,7 @@ if(typeof nowState==="function"){const _nw=nowState;nowState=function(){const N=
 .pstats b{display:block;font-size:22px}.pstats small{color:var(--ink2);font-size:12px}
 .plrow{display:flex;justify-content:space-between;padding:10px 4px;border-bottom:1px solid var(--line);font-size:15px}.plrow:last-child{border-bottom:0}
 </style>
-<script src="content/app/f2269ec0effe.js"></script>
+<script src="content/app/49cc900dfeae.js"></script>
 <style>.avc{display:inline-grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;box-shadow:0 1px 2px rgba(60,30,10,.18)}
 .avc svg{width:100%;height:100%;display:block}
 .avc.hdr{width:32px;height:32px}.avc.big{width:56px;height:56px}.avc.huge{width:76px;height:76px;box-shadow:0 3px 10px rgba(60,30,10,.16)}
@@ -2212,7 +2212,7 @@ const _ah=audHit;audHit=function(l,t){const r=_ah(l,t);if(r)return r;
 @keyframes gmPulse{to{opacity:.55}}
 @media (prefers-reduced-motion:reduce){.gm *{animation:none!important;transition:none!important}}
 </style>
-<script src="content/app/304fa1e3d5c0.js"></script>
+<script src="content/app/a8e067aa5ce1.js"></script>
 <style>.rp-u{background:#FFFDF8;border:2.5px solid var(--ol);border-radius:16px;box-shadow:var(--e1);padding:12px 14px;display:flex;flex-direction:column;gap:4px}
 .rp-u b{font:800 17px var(--fh,inherit)}.rp-u small{color:#555}.rp-who{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
 .rp-set{margin:0;font-size:14px;color:#444}
@@ -2637,7 +2637,7 @@ window.H60={state};
 .v58-note{font:600 13px/1.4 var(--f);color:#8a7a66;margin:4px 2px}
 .v58-story{display:flex;align-items:center;gap:12px;width:100%;margin:12px 0 0;border:0;text-align:left;background:#FFFDF8;border-radius:20px;padding:12px 14px;box-shadow:0 6px 18px rgba(80,55,20,.07);color:var(--ink)}
 .v58-story>span:nth-child(2){flex:1;min-width:0}.v58-story b{display:block;font:800 17px var(--fh);margin:2px 0}.v58-story small{display:block;font:700 12px var(--f);color:#8a7a66}.v58-story i{font-style:normal;font-size:24px;color:#8a7a66}
-</style><script src="content/app/3e012b6beb4b.js"></script>
+</style><script src="content/app/2f73f0bd8886.js"></script>
 <style></style><script>/* v61 · sonidos confiables en iPhone: todo pasa por <audio> (suena con el interruptor de silencio), con varias copias para que no se corten */
 (function(){
 /* 1 · sesión de audio de iPhone en modo reproducción (iOS 17+): ignora el interruptor de silencio */
@@ -6074,7 +6074,7 @@ bdi[dir=rtl]{unicode-bidi:isolate}
 .gm-audt.on{border-color:var(--acc);background:#EEF2FF}.gm-audt b{font-size:13px;color:var(--ink2,#5B6275)}
 .gm-aud{font-size:30px}
 </style>
-<script id="e11-js" src="content/app/ceaf916e7818.js"></script>
+<script id="e11-js" src="content/app/6ffdd6b1bdfe.js"></script>
 <style id="e12-css">/* e12 · cuarto por idioma, tienda, su día y postales */
 .h60-win .e12-sky{position:absolute;left:0;right:0;bottom:0;height:58%;z-index:0;pointer-events:none}
 .h60-win .e12-sky svg{width:100%;height:100%;display:block}
@@ -6441,6 +6441,27 @@ mark.g2m{background:rgba(15,92,153,.12);color:var(--acc);border-radius:5px;paddi
 .g2-sum{margin:0 0 10px;font:600 17px/1.4 var(--f)}
 </style>
 <script id="e22-js" src="content/app/0a5fbb87b7f5.js"></script>
+<style id="e24-css">bdi.e24{unicode-bidi:isolate;font-family:var(--f-ar,"HPlexAr",serif)}
+#view bdi.e24,#view bdi[data-n72]{margin-inline:.14em}
+</style>
+<script id="e24-js">/* e24 · árabe dentro de texto en español: cada tramo árabe va aislado (<bdi>) para que «ـِي, ـُكَ, ـُكِ» se lea en orden. Solo con el curso de árabe. */
+(function(){
+var AR="\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF";
+var RUN=new RegExp("["+AR+"]+(?:[ \\u00A0]+["+AR+"]+)*","g"),HAS=new RegExp("["+AR+"]"),LAT=/[A-Za-zÀ-ÿ0-9«»¿?:+=()]/;
+var SKIP=/^(SCRIPT|STYLE|TEXTAREA|INPUT|BDI|SVG|svg|MARK)$/;
+function inRtl(el){for(var e=el;e&&e.nodeType===1;e=e.parentElement){if(SKIP.test(e.tagName))return true;var d=e.getAttribute("dir"),l=e.getAttribute("lang");if(d==="rtl"||d==="auto"||l==="ar"||e.isContentEditable)return true;if(e.id==="view")return false}return false}
+function fix(t){var s=t.nodeValue;if(!HAS.test(s))return;var rest=s.replace(RUN,"");if(!LAT.test(rest))return;if(inRtl(t.parentElement))return;
+  var f=document.createDocumentFragment(),i=0,m;RUN.lastIndex=0;
+  while((m=RUN.exec(s))){if(m.index>i)f.appendChild(document.createTextNode(s.slice(i,m.index)));var b=document.createElement("bdi");b.setAttribute("dir","rtl");b.setAttribute("lang","ar");b.className="e24";b.textContent=m[0];f.appendChild(b);i=m.index+m[0].length}
+  if(i<s.length)f.appendChild(document.createTextNode(s.slice(i)));t.parentNode.replaceChild(f,t)}
+function pass(){q=0;try{if(typeof S==="undefined"||S.lang!=="ar")return;var V=document.getElementById("view");if(!V)return;
+  var w=document.createTreeWalker(V,4,null),a=[],n;while((n=w.nextNode()))if(HAS.test(n.nodeValue))a.push(n);for(var k=0;k<a.length;k++)fix(a[k])}catch(_){}}
+var q=0;function soon(){if(q)return;q=1;(window.requestAnimationFrame||setTimeout)(pass)}
+function start(){var V=document.getElementById("view");if(!V)return setTimeout(start,300);new MutationObserver(soon).observe(V,{childList:true,subtree:true,characterData:true});soon()}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
+window.E24={pass:pass};
+})();
+</script>
 <style id="e23-css">.e23-hero{margin:4px 0 18px;padding:18px 16px 14px;border-radius:24px;background:var(--surface,#FFFDF8);box-shadow:0 1px 3px rgba(28,25,21,.08),0 10px 28px rgba(28,25,21,.06)}
 .e23-k{margin:0 0 8px;font:600 12px/1 var(--f);letter-spacing:.06em;text-transform:uppercase;opacity:.6}
 .e23-go{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;border:0;border-radius:18px;padding:16px 18px;background:var(--acc);color:#FFFDF8;text-align:left;box-shadow:0 4px 0 var(--accd,rgba(0,0,0,.25))}
@@ -6495,27 +6516,48 @@ bdi:not([dir="ltr"]),[lang="ar"],.ar-text,:lang(ar){font-family:var(--f-ar,"HPle
 .top #streak,.top .v70-frz{display:none!important}
 /* en el mapa, el botón de la unidad no compite con «Continuar» */
 .hm .nm-go{background:transparent!important;color:var(--acc)!important;box-shadow:inset 0 0 0 2px var(--acc)!important;border:0!important}
+.e23-pts{display:grid;grid-template-columns:repeat(var(--n,3),1fr);gap:8px;margin:10px 0 2px}
+.e23-pt{border:0;border-radius:14px;padding:10px 6px;background:var(--page,#F4EFE6);color:var(--ink);font:600 14px/1.2 var(--f);box-shadow:inset 0 0 0 1px rgba(28,25,21,.08)}
+.e23-pt.mid{box-shadow:inset 0 0 0 2px var(--acc)}
+.e23-pt.ok i{color:var(--ok,#2E7D4F);font-style:normal}
+.e23-pt.mid i{font-style:normal;font-weight:900;color:var(--acc)}
+.h60 .e23-hero{margin:14px 0 8px}
 </style>
-<script id="e23-js" src="content/app/29920e9ebe72.js"></script>
-<style id="e24-css">bdi.e24{unicode-bidi:isolate;font-family:var(--f-ar,"HPlexAr",serif)}
-#view bdi.e24,#view bdi[data-n72]{margin-inline:.14em}
+<script id="e23-js" src="content/app/1b53a1a87f11.js"></script>
+<style id="e25-css">@font-face{font-family:"HNunLogo";src:url(fonts/nunito-900-logo.woff2) format("woff2");font-weight:900;font-style:normal;font-display:block}
+html body .v72-brand{font-family:"HNunLogo","Nunito",var(--fh)!important;font-weight:900!important;font-variation-settings:normal!important;letter-spacing:-.04em!important}
+html body .v72-brand:after{background:#2F6BFF!important}
+/* marcador de los juegos: ronda | puntos | racha o reloj */
+html body .gm-hud.e11hud{display:grid!important;grid-template-columns:1fr auto 1fr;align-items:center}
+.gm-hud.e11hud>.e11h1{justify-self:start}
+.gm-hud.e11hud>.gm-sc{justify-self:center}
+.gm-hud.e11hud>.e11h3{justify-self:end;display:inline-flex;align-items:center;gap:8px}
+.gm-hud.e11hud .gm-cb:empty{display:none}
+/* Ordena el tren: sin locomotora vacía */
+.e11train .e11ph{color:var(--ink2,#8A8F9C);font-size:15px;font-weight:600}
+.e11loco{display:none!important}
+/* Duelo de sonidos */
+html body .e11d{min-height:56px;padding:14px 18px;display:grid;place-items:center;text-align:center;line-height:1.2}
+/* Lluvia con solo audio */
+.gm-drop .e25aud{display:grid;place-items:center;min-width:64px;min-height:48px;border:0;background:none;padding:0;color:var(--acc,#2F6BFF);cursor:pointer;pointer-events:auto}
+.gm-drop .e25aud svg{width:30px;height:30px;display:block}
+/* cero scroll horizontal */
+html,body{overflow-x:clip}
+#view,.lesson,.dock,.dock .dockin,.gm,.gm-p{overflow-x:clip}
+.dock.fb{animation:e25up 220ms cubic-bezier(.22,1,.36,1) both}
+@keyframes e25up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){
+  .dock.fb,.dock.fb *,.gm-drop,.e11d,.e11s,.e11b,.e23-ov,.e23-sh{animation:none!important;transition:none!important}
+}
 </style>
-<script id="e24-js">/* e24 · árabe dentro de texto en español: cada tramo árabe va aislado (<bdi>) para que «ـِي, ـُكَ, ـُكِ» se lea en orden. Solo con el curso de árabe. */
+<script id="e25-js">/* e25 · cambios puntuales de Angel (20 dic): logros solo tras una acción real, bocina visible en Lluvia con solo audio. */
 (function(){
-var AR="\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF";
-var RUN=new RegExp("["+AR+"]+(?:[ \\u00A0]+["+AR+"]+)*","g"),HAS=new RegExp("["+AR+"]"),LAT=/[A-Za-zÀ-ÿ0-9«»¿?:+=()]/;
-var SKIP=/^(SCRIPT|STYLE|TEXTAREA|INPUT|BDI|SVG|svg|MARK)$/;
-function inRtl(el){for(var e=el;e&&e.nodeType===1;e=e.parentElement){if(SKIP.test(e.tagName))return true;var d=e.getAttribute("dir"),l=e.getAttribute("lang");if(d==="rtl"||d==="auto"||l==="ar"||e.isContentEditable)return true;if(e.id==="view")return false}return false}
-function fix(t){var s=t.nodeValue;if(!HAS.test(s))return;var rest=s.replace(RUN,"");if(!LAT.test(rest))return;if(inRtl(t.parentElement))return;
-  var f=document.createDocumentFragment(),i=0,m;RUN.lastIndex=0;
-  while((m=RUN.exec(s))){if(m.index>i)f.appendChild(document.createTextNode(s.slice(i,m.index)));var b=document.createElement("bdi");b.setAttribute("dir","rtl");b.setAttribute("lang","ar");b.className="e24";b.textContent=m[0];f.appendChild(b);i=m.index+m[0].length}
-  if(i<s.length)f.appendChild(document.createTextNode(s.slice(i)));t.parentNode.replaceChild(f,t)}
-function pass(){q=0;try{if(typeof S==="undefined"||S.lang!=="ar")return;var V=document.getElementById("view");if(!V)return;
-  var w=document.createTreeWalker(V,4,null),a=[],n;while((n=w.nextNode()))if(HAS.test(n.nodeValue))a.push(n);for(var k=0;k<a.length;k++)fix(a[k])}catch(_){}}
-var q=0;function soon(){if(q)return;q=1;(window.requestAnimationFrame||setTimeout)(pass)}
-function start(){var V=document.getElementById("view");if(!V)return setTimeout(start,300);new MutationObserver(soon).observe(V,{childList:true,subtree:true,characterData:true});soon()}
-if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
-window.E24={pass:pass};
+window.E25SPK='<svg class="e25spk" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg>';
+/* los logros que ya se cumplían al abrir se guardan sin avisar; el aviso sale solo después de que la persona toca algo */
+function live(){if(window.__achLive)return;setTimeout(function(){window.__achLive=true},150)}
+["pointerdown","keydown"].forEach(function(t){document.addEventListener(t,live,{capture:true,passive:true})});
+/* Lluvia con solo audio: tocar la pastilla que cae vuelve a sonar la palabra */
+document.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest(".gm-drop .e25aud");if(!b)return;e.preventDefault();e.stopPropagation();try{speak(b.dataset.t)}catch(_){}},true);
 })();
 </script>
 <script id="e15-js" src="content/app/f46895b8fcf4.js"></script>

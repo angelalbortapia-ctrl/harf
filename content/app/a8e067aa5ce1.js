@@ -573,7 +573,7 @@ function rain(){const P=pool();const st=G.st={g:"rain",P,score:0,lives:3,combo:0
   setTimeout(()=>next(),500);
   function next(){if(st.dead)return;const w=pick(st.P.filter(x=>!st.cur||x!==st.cur.w));const others=[];while(others.length<2){const o=pick(st.P);if(o!==w&&!others.includes(o))others.push(o)}
     const opts=shuffle([w,...others]);st.cur={w,opts,y:0,t0:performance.now(),dur:st.speed,done:false};
-    const d=$(".gm-drop");d.className="gm-drop in";d.style.left=(10+Math.random()*50)+"%";d.innerHTML=S.gmAud?`<span class="gm-aud">${SPKs}</span>`:`${W(w)}${romOn()&&w.r?`<small>${esc(w.r)}</small>`:""}`;
+    const d=$(".gm-drop");d.className="gm-drop in";d.style.left=(10+Math.random()*50)+"%";d.innerHTML=S.gmAud?`<button type="button" class="e25aud" data-t="${esc(w.t)}" aria-label="Escuchar otra vez">${window.E25SPK||"▶"}</button>`:`${W(w)}${romOn()&&w.r?`<small>${esc(w.r)}</small>`:""}`;
     $(".gm-opts").innerHTML=opts.map((o,i)=>`<button class="gm-o" data-gm="rain" data-i="${i}">${esc(o.es)}</button>`).join("");
     if(st.n<3||S.gmAud)say(w.t);
     cancelAnimationFrame(st.raf);const sky=$(".gm-sky");

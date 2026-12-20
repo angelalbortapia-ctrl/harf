@@ -11,10 +11,10 @@ function mzName(){try{return MZ_SPECIES.list[((S.profile&&S.profile.av)|0)%4].na
 function $(s){return G.el&&G.el.querySelector(s)}
 function curIdx(){var U=HARF[S.lang].units,p=prog(S.lang),i=U.findIndex(function(u,k){return !(p[k]&&p[k].done)});return i<0?U.length-1:i}
 function seenUnits(){var U=HARF[S.lang].units,c=curIdx(),out=[];for(var i=0;i<=c&&i<U.length;i++)if(!U[i].read)out.push(i);if(!out.length)out.push(U.findIndex(function(u){return !u.read}));return out}
-function tokz(t){return String(t).replace(/[.,!?¿¡؟،…«»"。，！？]/g," ").split(/\s+/).filter(Boolean)}
+function tokz(t){return String(t).replace(/[.,!?¿¡؟،…«»"。，！？·•]/g," ").split(/\s+/).filter(Boolean)}
 function fin(g,sc,info,missed){try{G.results(g,sc,info,missed)}catch(e){lg("e11_err",{g:g,m:String(e&&e.message).slice(0,80)})}lg("e11_fin",{g:g,sc:sc,m:(missed||[]).length})}
-function hud(extra){return '<div class="gm-hud"><span>Ronda <b class="e11r">1</b>/8</span><b class="gm-sc">0</b><span class="gm-cb"></span>'+(extra||"")+'</div>'}
-function setHud(st){var r=$(".e11r");if(r)r.textContent=Math.min(8,st.i+1);var s=$(".gm-sc");if(s)s.textContent=st.score;var c=$(".gm-cb");if(c)c.textContent=st.combo>=3?"Racha ×"+st.combo:""}
+function hud(extra){return '<div class="gm-hud e11hud"><span class="e11h1">Ronda <b class="e11r">1</b>/<b class="e11n">8</b></span><b class="gm-sc">0</b><span class="e11h3"><span class="gm-cb"></span>'+(extra||"")+'</span></div>'}
+function setHud(st){var N=st.n||8,r=$(".e11r");if(r)r.textContent=Math.min(N,st.i+1);var nn=$(".e11n");if(nn)nn.textContent=N;var s=$(".gm-sc");if(s)s.textContent=st.score;var c=$(".gm-cb");if(c)c.textContent=st.combo>=3?"Racha ×"+st.combo:""}
 function good(st,el,t){st.combo++;var p=10+Math.min(st.combo,10)*2;st.score+=p;try{G.SND.hit(st.combo);var c=G.center(el||$(".gm-b"));G.burst(c[0],c[1]);G.floatTxt(c[0],c[1],"+"+p)}catch(_){}if(t)try{speak(t)}catch(_){}setHud(st)}
 function bad(st){st.combo=0;try{G.SND.miss()}catch(_){}setHud(st)}
 /* ======================= 1 · Cadena de sufijos (turco) ======================= */
@@ -79,7 +79,7 @@ function gDuel(){var MP=(window.H42&&H42.MP||{})[S.lang]||[];var st=G.st={g:"e11
   G.shell("Duelo de sonidos",hud('<span class="e11st">Racha 0</span>')+'<p class="e11q">Escucha y toca la que sonó.</p><div class="e11rep"><button class="abtn big" data-e11="rep" aria-label="Escuchar otra vez">'+(typeof SPK!=="undefined"?SPK:"▶")+'</button></div><div class="e11duo"></div><p class="e11why"></p>',true);
   if(!MP.length){$(".e11q").textContent="Este idioma todavía no tiene pares de sonidos.";return}
   function round(){if(st.dead)return;if(st.i>=8){fin("e11duel",st.score,"Mejor racha: "+st.best+".",st.missed);return}var p=pick(MP),w=Math.random()<.5?1:2;st.cur={p:p,w:w,done:false,t0:Date.now()};
-    $(".e11duo").innerHTML=sh([1,2]).map(function(k){return '<button class="e11d" data-e11="d" data-k="'+k+'">'+TX(p[k][0])+'</button>'}).join("");$(".e11why").innerHTML="";setHud(st);
+    $(".e11duo").innerHTML=sh([1,2]).map(function(k){return '<button class="e11d" data-e11="d" data-k="'+k+'">'+TX(String(p[k][0]).replace(/\s*[(\[].*$/,""))+'</button>'}).join("");$(".e11why").innerHTML="";setHud(st);
     setTimeout(function(){try{speak(p[w][0])}catch(_){}},250)}
   st.rep=function(){if(st.cur)try{speak(st.cur.p[st.cur.w][0])}catch(_){}};
   st.pick=function(k){var c=st.cur;if(!c||c.done)return;c.done=true;var ok=k===c.w,bs=G.el.querySelectorAll(".e11d");bs.forEach(function(b){b.disabled=true;if(+b.dataset.k===c.w)b.classList.add("ok");else if(+b.dataset.k===k)b.classList.add("no")});
@@ -87,14 +87,15 @@ function gDuel(){var MP=(window.H42&&H42.MP||{})[S.lang]||[];var st=G.st={g:"e11
     $(".e11why").innerHTML="Sonó <b>"+TX(c.p[c.w][0])+"</b> ("+E_(c.p[c.w][1])+"). La otra era "+TX(c.p[3-c.w][0])+" ("+E_(c.p[3-c.w][1])+"). Diferencia: "+E_(c.p[0]);st.i++;st.to=setTimeout(round,ok?1200:2400)};
   round()}
 /* ======================= 4 · Ordena el tren ======================= */
-function gTren(){var st=G.st={g:"e11tren",i:0,score:0,combo:0,missed:[],dead:false};var P=sents(3,6);var ar=S.lang==="ar",dir=ar?' dir="rtl"':"";
+function realS(x){var t=String(x.t);return !/[·•\/|]/.test(t)&&!/(^|\s)-|-(\s|$)/.test(t)&&!/[·•]/.test(String(x.es||""))&&/[\p{L}]/u.test(t)&&tokz(t).every(function(w){return w.length>1||/^[\p{L}]$/u.test(w)&&!/^[\-–]$/.test(w)})}
+function gTren(){var st=G.st={g:"e11tren",i:0,score:0,combo:0,missed:[],dead:false};var P=sents(3,6).filter(realS);if(P.length<3)P=sents(2,6).filter(realS);if(P.length<3){var U0=HARF[S.lang].units,sn={};P=[];for(var ui=0;ui<U0.length&&P.length<12;ui++){if(U0[ui].read)continue;(U0[ui].s||[]).forEach(function(x){var o={t:x[0],es:x[2]||x[1],u:ui},n=tokz(o.t).length;if(n>=2&&n<=6&&!sn[o.t]&&realS(o)){sn[o.t]=1;P.push(o)}})}}var ar=S.lang==="ar",dir=ar?' dir="rtl"':"";
   G.shell("Ordena el tren",hud('<span class="gm-tm">0</span>')+'<div class="gm-bar"><i></i></div><p class="e11q"></p><div class="e11train"'+dir+'></div><div class="e11bank"'+dir+'></div><p class="e11why"></p>',true);
   if(P.length<3){$(".e11q").textContent="Todavía no hay frases suficientes. Termina una parte de tu unidad.";return}
   function round(){if(st.dead)return;if(st.i>=8){fin("e11tren",st.score,"Pusiste las frases en orden"+(S.lang==="tr"?", con el verbo al final.":"."),st.missed);return}
-    var s=pick(P),tk=tokz(s.t);st.cur={s:s,tk:tk,bank:sh(tk.map(function(t,i){return i})),p:[],done:false};var T=4+2.5*tk.length,t0=Date.now();paint();setHud(st);
+    if(!st.q||!st.q.length)st.q=sh(P);var s=st.q.pop(),tk=tokz(s.t);$(".e11why").innerHTML="";st.cur={s:s,tk:tk,bank:sh(tk.map(function(t,i){return i})),p:[],done:false};var T=4+2.5*tk.length,t0=Date.now();paint();setHud(st);
     clearInterval(st.iv);st.iv=setInterval(function(){var left=Math.max(0,T-(Date.now()-t0)/1000),e=$(".gm-tm"),b=$(".gm-bar i");if(e)e.textContent=Math.ceil(left);if(b)b.style.width=(left/T*100)+"%";if(left<=0){clearInterval(st.iv);check(true)}},100)}
   function paint(){var c=st.cur;$(".e11q").innerHTML="Ordena: <b>«"+E_(c.s.es)+"»</b>";
-    $(".e11train").innerHTML='<span class="e11loco" aria-hidden="true"></span>'+c.p.map(function(bi){return '<span class="e11wag">'+TX(c.tk[bi])+'</span>'}).join("");
+    $(".e11train").innerHTML=(c.p.length?"":'<span class="e11ph">Toca las palabras en orden</span>')+c.p.map(function(bi){return '<span class="e11wag">'+TX(c.tk[bi])+'</span>'}).join("");
     $(".e11bank").innerHTML=c.bank.map(function(bi){return '<button class="e11b" data-e11="w" data-i="'+bi+'" '+(c.p.indexOf(bi)>=0||c.done?"disabled":"")+'>'+TX(c.tk[bi])+'</button>'}).join("")}
   st.tap=function(bi){var c=st.cur;if(!c||c.done||c.p.indexOf(bi)>=0)return;c.p.push(bi);paint();if(c.p.length===c.tk.length)check(false)};
   function check(to){var c=st.cur;if(c.done)return;c.done=true;clearInterval(st.iv);var ok=!to&&c.p.map(function(i){return lo(c.tk[i])}).join(" ")===c.tk.map(lo).join(" ");
@@ -108,12 +109,12 @@ function personTrap(t){var L=PSW[S.lang]||[],x=t;if(S.lang==="tr"){x=t.split(" "
       if(/y?[ıiuü]m$/.test(lo(b))&&b.length>4&&!/^(benim)$/i.test(b)){var v=lastV(b.replace(/y?[ıiuü]m$/,""));return b.replace(/y?[ıiuü]m$/,"s"+I4(v)+"n")+(p?p[0]:"")}return w}).join(" ");return x!==t?x:null}
   L.forEach(function(r){if(x===t)x=t.replace(r[0],function(m){return /^[A-Z]/.test(m)?r[1].charAt(0).toUpperCase()+r[1].slice(1):r[1]})});return x!==t?x:null}
 function qa(){var U=HARF[S.lang].units,out=[],ans=[];seenUnits().forEach(function(i){var L=U[i].d&&U[i].d.l||[];for(var j=0;j+1<L.length;j++){var q=L[j],a=L[j+1];ans.push(a);if(/[?؟？]\s*$/.test(q[1])&&a[0]!==q[0]&&tokz(a[1]).length<=8)out.push({q:q,a:a,u:i})}});return {qs:out,ans:ans}}
-function gBomb(){var D=qa(),st=G.st={g:"e11bomb",i:0,score:0,combo:0,missed:[],dead:false};var nm=mzName();
+function gBomb(){var D=qa(),st=G.st={g:"e11bomb",i:0,score:0,combo:0,missed:[],dead:false};(function(){var seen={};D.qs=D.qs.filter(function(x){var k=lo(x.q[1]).trim();if(seen[k])return false;seen[k]=1;return true})})();var QS={};D.qs.forEach(function(x){QS[lo(x.q[1]).trim()]=1});D.ans=D.ans.filter(function(a){return !QS[lo(a[1]).trim()]&&!/[?؟？]\s*$/.test(a[1])});st.q=sh(D.qs);st.n=Math.min(8,D.qs.length);var nm=mzName();
   G.shell("Bomba de respuesta rápida",hud('<span class="gm-tm">7</span>')+'<div class="gm-bar e11fuse"><i></i></div><div class="e11bq"><b>'+E_(nm)+'</b> te pregunta: <button class="abtn" data-e11="rep" aria-label="Escuchar otra vez">'+(typeof SPK!=="undefined"?SPK:"▶")+'</button><div class="e11qt"></div></div><div class="e11list"></div><p class="e11why"></p>',true);
   if(D.qs.length<2){$(".e11qt").textContent="Todavía no hay preguntas suficientes en tus unidades.";return}
-  function round(){if(st.dead)return;if(st.i>=8){fin("e11bomb",st.score,"Contestaste sin traducir en la cabeza.",st.missed);return}
-    var it=pick(D.qs),trap=personTrap(it.a[1]),off=pick(D.ans.filter(function(a){return a[1]!==it.a[1]&&a[1]!==trap&&!/[?؟？]\s*$/.test(a[1])}))||pick(D.ans);
-    var ops=[{t:it.a[1],k:"ok"},{t:off[1],k:"off"}];if(trap)ops.push({t:trap,k:"trap"});else{var o2=pick(D.ans.filter(function(a){return a[1]!==it.a[1]&&a[1]!==off[1]}));if(o2)ops.push({t:o2[1],k:"off"})}
+  function round(){if(st.dead)return;if(st.i>=st.n){fin("e11bomb",st.score,"Contestaste sin traducir en la cabeza.",st.missed);return}
+    var it=st.q.pop();st.last=it;var qk=lo(it.q[1]).trim(),trap=personTrap(it.a[1]);if(trap&&lo(trap).trim()===qk)trap=null;var pool=D.ans.filter(function(a){return a[1]!==it.a[1]&&a[1]!==trap&&lo(a[1]).trim()!==qk}),off=pick(pool)||pick(D.ans);
+    var ops=[{t:it.a[1],k:"ok"},{t:off[1],k:"off"}];if(trap)ops.push({t:trap,k:"trap"});else{var o2=pick(pool.filter(function(a){return a[1]!==off[1]}));if(o2)ops.push({t:o2[1],k:"off"})}
     st.cur={it:it,ops:sh(ops),done:false};$(".e11qt").innerHTML="";$(".e11list").innerHTML=st.cur.ops.map(function(o,i){return '<button class="e11s" data-e11="s" data-i="'+i+'">'+TX(o.t)+'</button>'}).join("");$(".e11why").innerHTML="";setHud(st);
     setTimeout(function(){try{speak(it.q[1])}catch(_){}},200);var t0=Date.now()+700;clearInterval(st.iv);st.iv=setInterval(function(){var left=Math.max(0,7-(Date.now()-t0)/1000),e=$(".gm-tm"),b=$(".gm-bar i");if(e)e.textContent=Math.ceil(left);if(b)b.style.width=(left/7*100)+"%";if(left<=0){clearInterval(st.iv);st.pick(-1)}},100)}
   st.rep=function(){if(st.cur)try{speak(st.cur.it.q[1])}catch(_){}};

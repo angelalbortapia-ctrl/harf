@@ -70,22 +70,23 @@ document.addEventListener("click",function(ev){var b=ev.target&&ev.target.closes
     if(w==="seguir"){var c=S.cur&&S.cur[S.lang];if(c&&curMid(c.u)){startPart(c.u,c.part|0,true)}else{var n=nxt();openParts(n.c)}}
     else if(w==="nuevo"){tab="path";lesson=null;render();setTimeout(function(){var m=document.querySelector(".m55-map");if(m)m.scrollIntoView({behavior:"smooth",block:"start"})},80)}
     else if(w==="repaso"){daily()}return}
-  if(b.dataset.e23h){var a=b.dataset.e23h;if(a==="go"){openParts(nxt().c)}else if(a==="rep"){daily()}else if(a==="map"){var m=document.querySelector(".m55-map");if(m)m.scrollIntoView({behavior:"smooth",block:"start"})}}},true);
+  if(b.dataset.e23h){var a=b.dataset.e23h;if(a==="go"){openParts(nxt().c)}else if(a==="part"){var nn=nxt(),pp=+b.dataset.p,cc=curMid(nn.c);startPart(nn.c,pp,!!(cc&&(cc.part|0)===pp))}else if(a==="rep"){daily()}else if(a==="map"){var m=document.querySelector(".m55-map");if(m)m.scrollIntoView({behavior:"smooth",block:"start"})}}},true);
 function daily(){var x=document.createElement("button");x.dataset.lr="daily";x.hidden=true;document.body.appendChild(x);x.click();x.remove()}
 
-/* ---------- Aprender: 1 protagonista arriba ---------- */
+/* ---------- Aprender: tarjeta de continuar ---------- */
+function partsRow(ui,c){var n=np(ui);if(!(n>1))return "";var pp=(prog(S.lang)[ui]&&prog(S.lang)[ui].parts)||[],b="";
+  for(var p=0;p<n;p++){var mid=c&&(c.part|0)===p,done=!!pp[p];b+='<button class="e23-pt'+(done?" ok":"")+(mid?" mid":"")+'" data-e23h="part" data-p="'+p+'">Parte '+(p+1)+(done?' <i>✓</i>':mid?' <i>·</i>':'')+'</button>'}
+  return '<div class="e23-pts" style="--n:'+n+'">'+b+'</div>'}
 function hero(hm){if(!hm||hm.querySelector(".e23-hero"))return;var n=nxt(),u=U()[n.c],c=curMid(n.c),d=due(),fresh=!hasHistory();
   var h=document.createElement("section");h.className="e23-hero";
   var sub=c?"Parte "+((c.part|0)+1)+" · vas en el paso "+progOf(c).pos+" de "+progOf(c).tot:"Parte "+(n.k+1)+" de "+np(n.c)+" · unos 5 min";
   h.innerHTML='<p class="e23-k">'+e((L().name||"")+" · "+lv(n.c,u))+'</p>'+
     '<button class="e23-go" data-e23h="go"><span>'+(fresh?"Empezar":"Continuar")+' Unidad '+(n.c+1)+'</span><b>'+e(u.t)+'</b><small>'+sub+'</small></button>'+
+    partsRow(n.c,c)+
     (d?'<button class="e23-rep" data-e23h="rep">Repaso rápido · 2 min · '+d+' listas</button>':"")+
     '<button class="e23-map" data-e23h="map">Ver mapa o elegir unidad</button>';
-  hm.prepend(h);
-  var h60=hm.querySelector(".h60");if(h60){var g=h60.querySelector(".h60-go");if(g)g.remove();var sec=h60.querySelector(".h60-sec");if(sec)sec.remove();
-    var dt=document.createElement("details");dt.className="e23-more";if(st.open)dt.open=true;dt.innerHTML='<summary>Tu cuarto y lo de hoy</summary>';
-    var map=hm.querySelector(".m55-map");(map||h60).after(dt);dt.appendChild(h60);dt.addEventListener("toggle",function(){st.open=dt.open?1:0;sv()})}
-  var pick=hm.querySelector(".m48-pick");if(pick)h.after(pick);
+  /* el cuarto de Lady se queda arriba como estaba; la tarjeta va donde estaba el botón «Sigue» del cuarto */
+  var h60=hm.querySelector(".h60");if(h60){var g=h60.querySelector(".h60-go");if(g){g.replaceWith(h)}else{var sec=h60.querySelector(".h60-sec");if(sec)sec.before(h);else h60.after(h)}}else hm.prepend(h);
   var map2=hm.querySelector(".m55-map");if(map2&&!map2.querySelector(".e23-mt")){map2.insertAdjacentHTML("afterbegin","")}}
 var _r=render;var booted=0;render=function(){var r=_r.apply(this,arguments);
   try{if(typeof tab!=="undefined"&&tab==="path"&&!lesson&&!(typeof review!=="undefined"&&review)){var hm=document.querySelector("#view .hm");if(hm)hero(hm)}

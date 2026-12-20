@@ -51,7 +51,7 @@ const ACH=[["u1","Primera unidad","Terminaste tu primera unidad",()=>units()>=1]
  ["l2","Políglota","Empezaste un segundo idioma",()=>Object.keys(S.prog||{}).filter(l=>Object.keys(S.prog[l]||{}).length).length>=2],["a1","Nivel A1","Aprobaste el A1 de un idioma",()=>!!(S.cert&&Object.values(S.cert).some(c=>c&&c.A1))]];
 const MED='<svg viewBox="0 0 40 40"><path d="M13 3h6l3 9h-6zM27 3h-6l-3 9h6z" fill="#7FB2FF" stroke="#1C2033" stroke-width="2"/><circle cx="20" cy="24" r="11" fill="#FFD43B" stroke="#1C2033" stroke-width="2.4"/><path d="M20 18l1.8 3.7 4 .6-2.9 2.8.7 4L20 27.2 16.4 29l.7-4-2.9-2.8 4-.6z" fill="#FFFDF8" stroke="#1C2033" stroke-width="1.4" stroke-linejoin="round"/></svg>';
 function checkAch(){S.ach58=S.ach58||{};let nw=null;ACH.forEach(([id,t,,ok])=>{try{if(!S.ach58[id]&&ok()){S.ach58[id]=today_();nw=[id,t]}}catch(e){}});
-  if(nw){save();P("fanfare");showToastAch(nw[1])}}
+  if(nw){save();if(window.__achLive){P("fanfare");showToastAch(nw[1])}}}
 function showToastAch(t){const d=document.createElement("div");d.className="v58-ach";d.innerHTML=`<span>${MED}</span><span><small>Logro nuevo</small><b>${esc(t)}</b></span>`;document.body.appendChild(d);setTimeout(()=>d.classList.add("in"),20);setTimeout(()=>{d.classList.remove("in");setTimeout(()=>d.remove(),400)},3200)}
 function achSheet(){S.ach58=S.ach58||{};const n=ACH.filter(a=>S.ach58[a[0]]).length;
   showSheet(`<p class="v58-k">Tus logros · ${n} de ${ACH.length}</p><div class="v58-al">${ACH.map(([id,t,s])=>`<div class="${S.ach58[id]?"on":""}"><span>${MED}</span><b>${t}</b><small>${s}</small></div>`).join("")}</div>`,"Listo")}
