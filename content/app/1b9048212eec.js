@@ -144,7 +144,7 @@ function episode(l){const U=units(l);if(!U.length)return null;const dn=doneIdx(l
 /* ---------- burbuja: una carta corta en el idioma, sin regaños ---------- */
 function bubble(){const b=document.querySelector(".h60-bub");if(!b)return;const l=LG(),t=today(l),key=l+"|"+dayKey();
   if(b.dataset.e12===key&&b.querySelector(".e12-let"))return;
-  const head=b.querySelector(":scope>b");b.innerHTML=(head?head.outerHTML:"")+`<span class="e12-let"><button type="button" class="e12-say" data-e12say="${E(t[1])}">${T(l,t[1])}</button><small>${E(t[3])}</small><button type="button" class="e12-lnk" data-e12="ep">Ver mi día ›</button></span>`;
+  const head=b.querySelector(":scope>b");b.innerHTML=(head?head.outerHTML:"")+`<span class="e12-let"><button type="button" class="e12-say" data-e12say="${E(t[1])}">${T(l,t[1])}</button><span class="e12-r2"><small>${E(t[3])}</small><button type="button" class="e12-lnk" data-e12="ep">Ver mi día ›</button></span></span>`;
   b.dataset.e12=key;const m=b.querySelector(".v75-meter");if(m)m.remove()}
 
 /* ---------- ventana con la ciudad ---------- */
@@ -198,12 +198,12 @@ function openEp(){const l=LG(),ep=episode(l);const name=nm();
 function play(o,ep,first){timers.forEach(clearTimeout);timers=[];const L=o.querySelectorAll(".e12-ln");L.forEach(x=>x.classList.remove("on","said"));o.querySelector(".e12-q").hidden=true;
   let t=500;const pl=ep.pl;timers.push(setTimeout(()=>talk(pl[1]),t));t+=Math.min(4200,1400+pl[1].length*70);
   ep.lines.forEach((x,i)=>{timers.push(setTimeout(()=>{L.forEach(y=>y.classList.remove("on"));const li=L[i];if(li){li.classList.add("on","said");try{li.scrollIntoView({block:"nearest",behavior:"smooth"})}catch(_){}}talk(x[1])},t));
-    t+=Math.max(3000,Math.min(6500,1500+String(x[1]).length*(LG()==="zh"?260:75)))});
+    t+=Math.max(4200,Math.min(7000,1500+String(x[1]).length*(LG()==="zh"?260:75)))});
   timers.push(setTimeout(()=>{L.forEach(y=>y.classList.remove("on"));quiz(o,ep,first)},t))}
 function quiz(o,ep,first){const q=o.querySelector(".e12-q");if(!q||ep.lines.length<2)return;const d=dayN(),k=d%ep.lines.length,x=ep.lines[k];
   const others=ep.lines.filter((_,i)=>i!==k).map(y=>y[3]).filter(y=>y!==x[3]);const ops=[x[3]].concat(others.slice(0,2));
   for(let i=ops.length-1;i>0;i--){const j=(d+i*7)%(i+1);[ops[i],ops[j]]=[ops[j],ops[i]]}
-  q.hidden=false;q.innerHTML=`<p>¿Qué quiere decir esta frase?</p><button type="button" class="e12-say e12-qt" data-e12say="${E(x[1])}">${T(LG(),x[1])}</button>${ops.map(y=>`<button type="button" class="e12-op" data-e12a="${y===x[3]?1:0}">${E(y)}</button>`).join("")}`;q.dataset.first=first?1:0}
+  q.hidden=false;q.innerHTML=`<p>¿Qué quiere decir esta frase?</p><button type="button" class="e12-say e12-qt" data-e12say="${E(x[1])}">${T(LG(),x[1])}</button>${ops.map(y=>`<button type="button" class="e12-op" data-e12a="${y===x[3]?1:0}">${E(y)}</button>`).join("")}`;q.dataset.first=first?1:0;try{q.scrollIntoView({block:"nearest",behavior:"smooth"})}catch(_){}}
 function answer(b){const q=b.closest(".e12-q");if(!q||q.dataset.done)return;q.dataset.done=1;const ok=b.dataset.e12a==="1";
   q.querySelectorAll(".e12-op").forEach(x=>{x.disabled=true;if(x.dataset.e12a==="1")x.classList.add("ok")});if(!ok)b.classList.add("no");
   const l=LG();if(ok&&q.dataset.first==="1"){const s=st();s.w[l]=(s.w[l]||0)+10;persist()}
