@@ -4255,7 +4255,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v307",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v308",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -19872,6 +19872,42 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 window.E24={pass:pass};
 })();
 </script>
+<style id="e25-css">@font-face{font-family:"HNunLogo";src:url(fonts/nunito-900-logo.woff2) format("woff2");font-weight:900;font-style:normal;font-display:block}
+html body .v72-brand{font-family:"HNunLogo","Nunito",var(--fh)!important;font-weight:900!important;font-variation-settings:normal!important;letter-spacing:-.04em!important}
+html body .v72-brand:after{background:#2F6BFF!important}
+/* marcador de los juegos: ronda | puntos | racha o reloj */
+html body .gm-hud.e11hud{display:grid!important;grid-template-columns:1fr auto 1fr;align-items:center}
+.gm-hud.e11hud>.e11h1{justify-self:start}
+.gm-hud.e11hud>.gm-sc{justify-self:center}
+.gm-hud.e11hud>.e11h3{justify-self:end;display:inline-flex;align-items:center;gap:8px}
+.gm-hud.e11hud .gm-cb:empty{display:none}
+/* Ordena el tren: sin locomotora vacía */
+.e11train .e11ph{color:var(--ink2,#8A8F9C);font-size:15px;font-weight:600}
+.e11loco{display:none!important}
+/* Duelo de sonidos */
+html body .e11d{min-height:56px;padding:14px 18px;display:grid;place-items:center;text-align:center;line-height:1.2}
+/* Lluvia con solo audio */
+.gm-drop .e25aud{display:grid;place-items:center;min-width:64px;min-height:48px;border:0;background:none;padding:0;color:var(--acc,#2F6BFF);cursor:pointer;pointer-events:auto}
+.gm-drop .e25aud svg{width:30px;height:30px;display:block}
+/* cero scroll horizontal */
+html,body{overflow-x:clip}
+#view,.lesson,.dock,.dock .dockin,.gm,.gm-p{overflow-x:clip}
+.dock.fb{animation:e25up 220ms cubic-bezier(.22,1,.36,1) both}
+@keyframes e25up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){
+  .dock.fb,.dock.fb *,.gm-drop,.e11d,.e11s,.e11b,.e23-ov,.e23-sh{animation:none!important;transition:none!important}
+}
+</style>
+<script id="e25-js">/* e25 · cambios puntuales de Angel (20 dic): logros solo tras una acción real, bocina visible en Lluvia con solo audio. */
+(function(){
+window.E25SPK='<svg class="e25spk" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg>';
+/* los logros que ya se cumplían al abrir se guardan sin avisar; el aviso sale solo después de que la persona toca algo */
+function live(){if(window.__achLive)return;setTimeout(function(){window.__achLive=true},150)}
+["pointerdown","keydown"].forEach(function(t){document.addEventListener(t,live,{capture:true,passive:true})});
+/* Lluvia con solo audio: tocar la pastilla que cae vuelve a sonar la palabra */
+document.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest(".gm-drop .e25aud");if(!b)return;e.preventDefault();e.stopPropagation();try{speak(b.dataset.t)}catch(_){}},true);
+})();
+</script>
 <style id="e23-css">.e23-hero{margin:4px 0 18px;padding:18px 16px 14px;border-radius:24px;background:var(--surface,#FFFDF8);box-shadow:0 1px 3px rgba(28,25,21,.08),0 10px 28px rgba(28,25,21,.06)}
 .e23-k{margin:0 0 8px;font:600 12px/1 var(--f);letter-spacing:.06em;text-transform:uppercase;opacity:.6}
 .e23-go{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;border:0;border-radius:18px;padding:16px 18px;background:var(--acc);color:#FFFDF8;text-align:left;box-shadow:0 4px 0 var(--accd,rgba(0,0,0,.25))}
@@ -19932,6 +19968,7 @@ bdi:not([dir="ltr"]),[lang="ar"],.ar-text,:lang(ar){font-family:var(--f-ar,"HPle
 .e23-pt.ok i{color:var(--ok,#2E7D4F);font-style:normal}
 .e23-pt.mid i{font-style:normal;font-weight:900;color:var(--acc)}
 .h60 .e23-hero{margin:14px 0 8px}
+html.th-brut body .h60on .h60>.e23-hero,html body .h60on .h60>.e23-hero{order:2}
 </style>
 <script id="e23-js">/* e23 · arranque limpio: 1 acción principal en Aprender, repaso solo si quieres, selector de partes al entrar a una unidad,
    «¿Qué quieres hacer hoy?» al volver, sin calentamiento forzado ni reanudar a mitad sin avisar. */
@@ -20028,42 +20065,6 @@ var _r=render;var booted=0;render=function(){var r=_r.apply(this,arguments);
     if(!booted&&S&&HARF&&HARF[S.lang]){booted=1;setTimeout(function(){checkAway(1)},600)}}catch(_){}
   return r};
 try{render()}catch(_){}
-})();
-</script>
-<style id="e25-css">@font-face{font-family:"HNunLogo";src:url(fonts/nunito-900-logo.woff2) format("woff2");font-weight:900;font-style:normal;font-display:block}
-html body .v72-brand{font-family:"HNunLogo","Nunito",var(--fh)!important;font-weight:900!important;font-variation-settings:normal!important;letter-spacing:-.04em!important}
-html body .v72-brand:after{background:#2F6BFF!important}
-/* marcador de los juegos: ronda | puntos | racha o reloj */
-html body .gm-hud.e11hud{display:grid!important;grid-template-columns:1fr auto 1fr;align-items:center}
-.gm-hud.e11hud>.e11h1{justify-self:start}
-.gm-hud.e11hud>.gm-sc{justify-self:center}
-.gm-hud.e11hud>.e11h3{justify-self:end;display:inline-flex;align-items:center;gap:8px}
-.gm-hud.e11hud .gm-cb:empty{display:none}
-/* Ordena el tren: sin locomotora vacía */
-.e11train .e11ph{color:var(--ink2,#8A8F9C);font-size:15px;font-weight:600}
-.e11loco{display:none!important}
-/* Duelo de sonidos */
-html body .e11d{min-height:56px;padding:14px 18px;display:grid;place-items:center;text-align:center;line-height:1.2}
-/* Lluvia con solo audio */
-.gm-drop .e25aud{display:grid;place-items:center;min-width:64px;min-height:48px;border:0;background:none;padding:0;color:var(--acc,#2F6BFF);cursor:pointer;pointer-events:auto}
-.gm-drop .e25aud svg{width:30px;height:30px;display:block}
-/* cero scroll horizontal */
-html,body{overflow-x:clip}
-#view,.lesson,.dock,.dock .dockin,.gm,.gm-p{overflow-x:clip}
-.dock.fb{animation:e25up 220ms cubic-bezier(.22,1,.36,1) both}
-@keyframes e25up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion: reduce){
-  .dock.fb,.dock.fb *,.gm-drop,.e11d,.e11s,.e11b,.e23-ov,.e23-sh{animation:none!important;transition:none!important}
-}
-</style>
-<script id="e25-js">/* e25 · cambios puntuales de Angel (20 dic): logros solo tras una acción real, bocina visible en Lluvia con solo audio. */
-(function(){
-window.E25SPK='<svg class="e25spk" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg>';
-/* los logros que ya se cumplían al abrir se guardan sin avisar; el aviso sale solo después de que la persona toca algo */
-function live(){if(window.__achLive)return;setTimeout(function(){window.__achLive=true},150)}
-["pointerdown","keydown"].forEach(function(t){document.addEventListener(t,live,{capture:true,passive:true})});
-/* Lluvia con solo audio: tocar la pastilla que cae vuelve a sonar la palabra */
-document.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest(".gm-drop .e25aud");if(!b)return;e.preventDefault();e.stopPropagation();try{speak(b.dataset.t)}catch(_){}},true);
 })();
 </script>
 <script id="e15-js">/* e15 · interacción: salir sin aviso (el avance ya se guarda), candado contra toques dobles, «Deshacer» 1.5 s tras un error
