@@ -4255,7 +4255,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v270",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v271",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -18036,7 +18036,7 @@ const _r=render;render=function(){const r=_r.apply(this,arguments);deco();return
 .lesson .v203g .v203s{display:block;font-weight:600;font-size:15px;color:var(--ink2,#4A5068);margin-top:3px}
 .lesson .stage:has(.v203g) .foot{font-size:12.5px;opacity:.8}
 </style>
-<script src="content/video.js"></script>
+
 <script src="content/rva.js"></script>
 <script src="content/mx.js"></script>
 <script src="content/juegos.js"></script>
@@ -18168,6 +18168,10 @@ if(typeof render==="function"){const _r=render;render=function(){const x=_r.appl
 try{const u=HARF.tr&&HARF.tr.units[1];if(u&&u.c&&!/Nerelisiniz/.test(u.c))u.c+=" Ojo con el trato: entre jóvenes se dice «Nerelisin?» (de tú); a una persona mayor o a un cliente se le dice «Nerelisiniz?» (de usted)."}catch(_){}
 })();
 </script>
+<script>/* e3 · video sin frenar el arranque: content/video.js (1.3 MB) se carga cuando la app ya se pintó, o antes si abres una lección */
+(function(){var on=0;function go(){if(on)return;on=1;var x=document.createElement("script");x.src="content/video.js";x.onload=function(){try{if(typeof lesson!=="undefined"&&lesson&&typeof render==="function")render()}catch(e){}};document.body.appendChild(x)}
+window.HVload=go;if(typeof startLesson==="function"){var _s=startLesson;startLesson=function(){go();return _s.apply(this,arguments)}}
+var t=function(){(window.requestIdleCallback||function(f){setTimeout(f,1)})(go,{timeout:4000})};if(document.readyState==="complete")setTimeout(t,1500);else addEventListener("load",function(){setTimeout(t,1500)})})();</script>
 <script>/* arranque: valida el estado guardado contra los datos ya cargados y pinta una sola vez */
 try{sanitizeState()}catch(e){}
 window.__boot1=0;render();</script>
