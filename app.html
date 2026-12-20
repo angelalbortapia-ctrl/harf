@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- VER="v305" -->
+<!-- VER="v306" -->
 <html data-app="1" lang="es">
 <meta charset="utf-8">
 <script>/* v216 · guarda los errores que pasan antes de que exista el registro */window.__eb=[];window.addEventListener("error",function(e){try{if(window.__eb&&window.__eb.length<8)window.__eb.push([String(e.message||"").slice(0,200),String(e.filename||"").split("/").pop().slice(0,40),e.lineno|0])}catch(_){}});</script>
@@ -995,7 +995,7 @@ if(typeof nowState==="function"){const _nw=nowState;nowState=function(){const N=
 .pstats b{display:block;font-size:22px}.pstats small{color:var(--ink2);font-size:12px}
 .plrow{display:flex;justify-content:space-between;padding:10px 4px;border-bottom:1px solid var(--line);font-size:15px}.plrow:last-child{border-bottom:0}
 </style>
-<script src="content/app/77596cc0ebc1.js"></script>
+<script src="content/app/f2269ec0effe.js"></script>
 <style>.avc{display:inline-grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;box-shadow:0 1px 2px rgba(60,30,10,.18)}
 .avc svg{width:100%;height:100%;display:block}
 .avc.hdr{width:32px;height:32px}.avc.big{width:56px;height:56px}.avc.huge{width:76px;height:76px;box-shadow:0 3px 10px rgba(60,30,10,.16)}
@@ -6497,6 +6497,27 @@ bdi:not([dir="ltr"]),[lang="ar"],.ar-text,:lang(ar){font-family:var(--f-ar,"HPle
 .hm .nm-go{background:transparent!important;color:var(--acc)!important;box-shadow:inset 0 0 0 2px var(--acc)!important;border:0!important}
 </style>
 <script id="e23-js" src="content/app/29920e9ebe72.js"></script>
+<style id="e24-css">bdi.e24{unicode-bidi:isolate;font-family:var(--f-ar,"HPlexAr",serif)}
+#view bdi.e24,#view bdi[data-n72]{margin-inline:.14em}
+</style>
+<script id="e24-js">/* e24 · árabe dentro de texto en español: cada tramo árabe va aislado (<bdi>) para que «ـِي, ـُكَ, ـُكِ» se lea en orden. Solo con el curso de árabe. */
+(function(){
+var AR="\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF";
+var RUN=new RegExp("["+AR+"]+(?:[ \\u00A0]+["+AR+"]+)*","g"),HAS=new RegExp("["+AR+"]"),LAT=/[A-Za-zÀ-ÿ0-9«»¿?:+=()]/;
+var SKIP=/^(SCRIPT|STYLE|TEXTAREA|INPUT|BDI|SVG|svg|MARK)$/;
+function inRtl(el){for(var e=el;e&&e.nodeType===1;e=e.parentElement){if(SKIP.test(e.tagName))return true;var d=e.getAttribute("dir"),l=e.getAttribute("lang");if(d==="rtl"||d==="auto"||l==="ar"||e.isContentEditable)return true;if(e.id==="view")return false}return false}
+function fix(t){var s=t.nodeValue;if(!HAS.test(s))return;var rest=s.replace(RUN,"");if(!LAT.test(rest))return;if(inRtl(t.parentElement))return;
+  var f=document.createDocumentFragment(),i=0,m;RUN.lastIndex=0;
+  while((m=RUN.exec(s))){if(m.index>i)f.appendChild(document.createTextNode(s.slice(i,m.index)));var b=document.createElement("bdi");b.setAttribute("dir","rtl");b.setAttribute("lang","ar");b.className="e24";b.textContent=m[0];f.appendChild(b);i=m.index+m[0].length}
+  if(i<s.length)f.appendChild(document.createTextNode(s.slice(i)));t.parentNode.replaceChild(f,t)}
+function pass(){q=0;try{if(typeof S==="undefined"||S.lang!=="ar")return;var V=document.getElementById("view");if(!V)return;
+  var w=document.createTreeWalker(V,4,null),a=[],n;while((n=w.nextNode()))if(HAS.test(n.nodeValue))a.push(n);for(var k=0;k<a.length;k++)fix(a[k])}catch(_){}}
+var q=0;function soon(){if(q)return;q=1;(window.requestAnimationFrame||setTimeout)(pass)}
+function start(){var V=document.getElementById("view");if(!V)return setTimeout(start,300);new MutationObserver(soon).observe(V,{childList:true,subtree:true,characterData:true});soon()}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
+window.E24={pass:pass};
+})();
+</script>
 <script id="e15-js" src="content/app/f46895b8fcf4.js"></script>
 <script>/* arranque: valida el estado guardado contra los datos ya cargados y pinta una sola vez */
 try{sanitizeState()}catch(e){}

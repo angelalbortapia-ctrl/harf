@@ -4255,7 +4255,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v305",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v306",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -19999,6 +19999,27 @@ var _r=render;var booted=0;render=function(){var r=_r.apply(this,arguments);
     if(!booted&&S&&HARF&&HARF[S.lang]){booted=1;setTimeout(function(){checkAway(1)},600)}}catch(_){}
   return r};
 try{render()}catch(_){}
+})();
+</script>
+<style id="e24-css">bdi.e24{unicode-bidi:isolate;font-family:var(--f-ar,"HPlexAr",serif)}
+#view bdi.e24,#view bdi[data-n72]{margin-inline:.14em}
+</style>
+<script id="e24-js">/* e24 · árabe dentro de texto en español: cada tramo árabe va aislado (<bdi>) para que «ـِي, ـُكَ, ـُكِ» se lea en orden. Solo con el curso de árabe. */
+(function(){
+var AR="\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF";
+var RUN=new RegExp("["+AR+"]+(?:[ \\u00A0]+["+AR+"]+)*","g"),HAS=new RegExp("["+AR+"]"),LAT=/[A-Za-zÀ-ÿ0-9«»¿?:+=()]/;
+var SKIP=/^(SCRIPT|STYLE|TEXTAREA|INPUT|BDI|SVG|svg|MARK)$/;
+function inRtl(el){for(var e=el;e&&e.nodeType===1;e=e.parentElement){if(SKIP.test(e.tagName))return true;var d=e.getAttribute("dir"),l=e.getAttribute("lang");if(d==="rtl"||d==="auto"||l==="ar"||e.isContentEditable)return true;if(e.id==="view")return false}return false}
+function fix(t){var s=t.nodeValue;if(!HAS.test(s))return;var rest=s.replace(RUN,"");if(!LAT.test(rest))return;if(inRtl(t.parentElement))return;
+  var f=document.createDocumentFragment(),i=0,m;RUN.lastIndex=0;
+  while((m=RUN.exec(s))){if(m.index>i)f.appendChild(document.createTextNode(s.slice(i,m.index)));var b=document.createElement("bdi");b.setAttribute("dir","rtl");b.setAttribute("lang","ar");b.className="e24";b.textContent=m[0];f.appendChild(b);i=m.index+m[0].length}
+  if(i<s.length)f.appendChild(document.createTextNode(s.slice(i)));t.parentNode.replaceChild(f,t)}
+function pass(){q=0;try{if(typeof S==="undefined"||S.lang!=="ar")return;var V=document.getElementById("view");if(!V)return;
+  var w=document.createTreeWalker(V,4,null),a=[],n;while((n=w.nextNode()))if(HAS.test(n.nodeValue))a.push(n);for(var k=0;k<a.length;k++)fix(a[k])}catch(_){}}
+var q=0;function soon(){if(q)return;q=1;(window.requestAnimationFrame||setTimeout)(pass)}
+function start(){var V=document.getElementById("view");if(!V)return setTimeout(start,300);new MutationObserver(soon).observe(V,{childList:true,subtree:true,characterData:true});soon()}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
+window.E24={pass:pass};
 })();
 </script>
 <script id="e15-js">/* e15 · interacción: salir sin aviso (el avance ya se guarda), candado contra toques dobles, «Deshacer» 1.5 s tras un error
