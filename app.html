@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- VER="v294" -->
+<!-- VER="v295" -->
 <html data-app="1" lang="es">
 <meta charset="utf-8">
 <script>/* v216 · guarda los errores que pasan antes de que exista el registro */window.__eb=[];window.addEventListener("error",function(e){try{if(window.__eb&&window.__eb.length<8)window.__eb.push([String(e.message||"").slice(0,200),String(e.filename||"").split("/").pop().slice(0,40),e.lineno|0])}catch(_){}});</script>
@@ -995,7 +995,7 @@ if(typeof nowState==="function"){const _nw=nowState;nowState=function(){const N=
 .pstats b{display:block;font-size:22px}.pstats small{color:var(--ink2);font-size:12px}
 .plrow{display:flex;justify-content:space-between;padding:10px 4px;border-bottom:1px solid var(--line);font-size:15px}.plrow:last-child{border-bottom:0}
 </style>
-<script src="content/app/74aa06c72c6a.js"></script>
+<script src="content/app/9c9504b4705c.js"></script>
 <style>.avc{display:inline-grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;box-shadow:0 1px 2px rgba(60,30,10,.18)}
 .avc svg{width:100%;height:100%;display:block}
 .avc.hdr{width:32px;height:32px}.avc.big{width:56px;height:56px}.avc.huge{width:76px;height:76px;box-shadow:0 3px 10px rgba(60,30,10,.16)}
@@ -6242,6 +6242,32 @@ button,[role="button"],.opt,.abtn{touch-action:manipulation}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 .e15-cmp{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 </style>
+<script id="e16-js" src="content/app/65d076057bab.js"></script>
+<script id="e17-js">/* e17 · parte 11: cada respuesta de repaso se guarda como evento (cola sin conexión) y se manda en lotes a
+   harf_sync_review_batch, que la agrega una sola vez (idempotente) en una transacción. No cambia cómo califica la app. */
+(function(){if(window.__e17)return;window.__e17=1;
+const QK="harf-rq",MAX=3000;let busy=false,timer=0;
+const rd=()=>{try{const a=JSON.parse(localStorage.getItem(QK)||"[]");return Array.isArray(a)?a:[]}catch(_){return []}};
+const wr=a=>{try{localStorage.setItem(QK,JSON.stringify(a.slice(-MAX)))}catch(_){}};
+const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+function langOf(Q){try{for(const l in S.srs)if(S.srs[l]===Q)return l}catch(_){}try{return (lesson&&lesson.lang)||S.lang}catch(_){return ""}}
+if(typeof srsPut==="function"){const _p=srsPut;srsPut=function(Q,k,box,due){let prev=null;try{prev=Q&&Q[k]?Object.assign({},Q[k]):null}catch(_){}
+  const r=_p.apply(this,arguments);
+  try{const now=Date.now();let ok=null;if(prev){if(box>(prev.box||1))ok=true;else if(box<(prev.box||1)||due<=now+60000)ok=false}else if(due<=now+60000)ok=false;
+    const a=rd();a.push({eid:rid(),l:langOf(Q),k:String(k).slice(0,160),b:box|0,due:Math.round(due||0),t:now,ok});wr(a);sched(4000)}catch(_){}
+  return r}}
+function sched(ms){clearTimeout(timer);timer=setTimeout(flush,ms)}
+async function flush(){if(busy)return;const H=typeof HSB!=="undefined"?HSB:null;if(!H||!H.on||!H.rpc||typeof H.me!=="function")return;const me=H.me();if(!me||!me.id||!me.key)return;
+  let a=rd();if(!a.length)return;if(typeof navigator!=="undefined"&&navigator.onLine===false)return;busy=true;
+  try{while(a.length){const lote=a.slice(0,400);const r=await H.rpc("harf_sync_review_batch",{p_id:me.id,p_key:me.key,p_dev:me.dev||"",p_batch:lote},20000);
+      if(!r||r.ok!==true)break;const sent=new Set(lote.map(x=>x.eid));a=rd().filter(x=>!sent.has(x.eid));wr(a)}}
+  catch(e){sched(60000)}finally{busy=false}}
+window.E17={flush,queue:rd};
+try{document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")flush();else sched(3000)})}catch(_){}
+try{window.addEventListener("online",()=>sched(1500))}catch(_){}
+sched(8000);
+})();
+</script>
 <script id="e15-js" src="content/app/f46895b8fcf4.js"></script>
 <script>/* arranque: valida el estado guardado contra los datos ya cargados y pinta una sola vez */
 try{sanitizeState()}catch(e){}
