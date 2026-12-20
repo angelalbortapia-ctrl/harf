@@ -6014,7 +6014,7 @@ window.HV4D={S:window.U4,g:{" ":{"a":378,"p":[]},"!":{"a":88,"p":[[122,684,118,2
 (function(){
 'use strict';
 var D4=window.HV4D;if(!D4||!window.H4)return;
-function EN(S){return S&&S.e==5&&window.H5?H5:H4} /* v232: guiones con e:5 usan el motor de papel y cartón */
+function EN(S){return S&&S.e==6&&window.H6?H6:S&&S.e==5&&window.H5?H5:H4} /* v232: guiones con e:5 usan el motor de papel y cartón */
 var LN={tr:'Turco',ar:'Árabe',en:'Inglés',fr:'Francés',zh:'Chino'};
 var LSK='harf-hv4-seen',AU='audio/vid4/';
 function scr(l,u){u=u|0;var s=D4.S[u?l+'_'+u:l];return s&&s.u===u?s:null}
@@ -6176,7 +6176,7 @@ if(typeof render==='function'){var _r=render;render=function(){_r.apply(this,arg
   try{if(!okLes()||!has(S.lang,lesson.u))return;var st=lesson.steps[lesson.i];var sceneStep=st&&st.k==='scene'&&lesson.i<=2;if(!st||(st.k!=='intro'&&!sceneStep))return;
     var stg=document.querySelector('.lesson .stage');if(!stg)return;stg.querySelectorAll('.hv-post,.hv3-post').forEach(function(x){x.remove()});if(stg.querySelector('.hv4-post'))return;css();
     var part=lesson.part|0,k=S.lang+':'+lesson.u,sn=seen()[k]|0,sm=part>0||sn>=2||sceneStep,TLd=0;try{TLd=EN(scr(S.lang,lesson.u)).build(scr(S.lang,lesson.u),D4.dur,A).dur}catch(e){}
-    var h='<button class="hv4-post'+(sm?' sm':'')+'" data-hv4post="1"><span class="th"><canvas></canvas><small>'+Math.max(1,Math.round(TLd/60))+' MIN</small></span><span class="tx"><b>'+(sn?'Ver la clase en video otra vez':'La clase en video')+'</b><small>'+(scr(S.lang,lesson.u).e==5?'Con historia, ejemplos y errores comunes':'Con personajes, ejemplos y el pizarrón')+'</small></span><span class="pb">'+IC.play+'</span></button>';
+    var h='<button class="hv4-post'+(sm?' sm':'')+'" data-hv4post="1"><span class="th"><canvas></canvas><small>'+Math.max(1,Math.round(TLd/60))+' MIN</small></span><span class="tx"><b>'+(sn?'Ver la clase en video otra vez':'La clase en video')+'</b><small>'+(scr(S.lang,lesson.u).e==6?'Guía completa: sonidos, historia, saludos y retos':scr(S.lang,lesson.u).e==5?'Con historia, ejemplos y errores comunes':'Con personajes, ejemplos y el pizarrón')+'</small></span><span class="pb">'+IC.play+'</span></button>';
     var h1=sceneStep?null:stg.querySelector('h1');
     if(h1&&h1.parentElement===stg)h1.insertAdjacentHTML('afterend',h);else if(h1&&h1.closest('.lh'))h1.closest('.lh').insertAdjacentHTML('afterend',h);else stg.insertAdjacentHTML('afterbegin',h);
     if(!postLog[k]){postLog[k]=1;log('v4_post',{l:S.lang,u:lesson.u,sn:sn})}var pc=stg.querySelector('.hv4-post canvas');pc&&fontsReady().then(function(){thumb(pc,S.lang,lesson.u)});
@@ -6189,3 +6189,438 @@ var HV=window.HV=window.HV||{};var h0=HV.has,o0=HV.open;
 HV.has=function(l,u){return has(l,u)||(h0?h0(l,u):false)};HV.open=function(l,u,o){return has(l,u)?open(l,u,o):(o0&&o0(l,u,o))};
 HV.v4={open:open,close:close,has:has,get P(){return P}};
 })();
+
+/* v272 · motor 6 (monitos de palitos) y video nuevo de turco unidad 1 */
+/* Harf · v6 · motor de videos "monitos de palitos": papel blanco, trazo negro que tiembla (dibujado a mano),
+   un color de acento por capítulo, monitos que hablan, gesticulan y caminan. Todo se dibuja en código al ritmo del audio.
+   Mismo contrato que H4/H5: build(S,D,A) -> TL {aud:[{t,id,d,s,k,n}],subs,dur,e:6,shots}; render(g,TL,t,W,H,A). */
+(function(root){
+'use strict';
+var LW0=540,LH0=960;
+var FONT='BRIC,"Helvetica Neue",Arial,sans-serif',HAND='"DM Serif Display",Georgia,serif';
+var INK='#1f1d1a',SOFT='#8a857c',PAPER='#fdfcf8',LINE='#e9e5dc';
+var ACC={1:'#e8674a',2:'#2a9d8f',3:'#e0a21b',4:'#7b61c9',5:'#3d6fd6',6:'#d9578a',7:'#5e9e3a',8:'#e8674a',9:'#2a9d8f'};
+function clamp(v,a,b){return v<a?a:v>b?b:v}
+function lerp(a,b,t){return a+(b-a)*t}
+function eo(t){t=clamp(t,0,1);return 1-Math.pow(1-t,3)}
+function back(t){t=clamp(t,0,1);var c=1.7;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)}
+function hs(s){var h=2166136261;s=String(s);for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function hid(s){return('0000000'+hs(s).toString(16)).slice(-8)}
+function scriptOf(s){if(/[؀-ۿ]/.test(s))return'ar';if(/[㐀-鿿]/.test(s))return'zh';return'la'}
+function tint(hex,a){var n=parseInt(hex.slice(1),16);return'rgba('+(n>>16&255)+','+(n>>8&255)+','+(n&255)+','+a+')'}
+
+/* ---------- línea de tiempo ---------- */
+function build(S,D){
+  var TL={S:S,shots:[],aud:[],subs:[],dur:0,e:6},cur=.2;
+  function vk(it){return it[0]=='n'?(S.nk||'es-6'):S.L+'-'+(it[2]||'X')+(S.vx||'')}
+  function dur(k,txt){var id=hid(k+'|'+txt),d=D&&D[id];if(d==null)d=.35+txt.replace(/[{}]/g,'').length*.062;return{id:id,d:d}}
+  S.shots.forEach(function(sh,si){
+    var o={i:si,ch:sh.ch||1,tag:sh.tag||'',t0:cur,say:[],els:[],figs:{},sh:sh,seed:hs(S.L+'6'+si)};
+    (sh.say||[]).forEach(function(it,k){
+      if(it[0]=='p'||it[0]=='r'){o.say.push({k:it[0],t:cur,d:it[1],txt:it[2]||''});cur+=it[1]+.25;return}
+      var r=dur(vk(it),it[1]);var x={k:it[0],t:cur,d:r.d,raw:it[1],txt:it[1].replace(/[{}]/g,''),who:it[0]=='v'?(it[2]||null):null,gl:it[0]=='v'?it[3]||'':''};
+      o.say.push(x);TL.aud.push({t:cur,id:r.id,d:r.d,s:si,k:k,n:it[0]=='n'?1:0});
+      if(it[0]=='n')subsFor(TL,x,o);
+      var nx=(sh.say||[])[k+1];cur+=r.d+(it[0]=='v'?.75:(nx&&nx[0]=='v'?.35:.28))});
+    o.t1=cur+.5;cur=o.t1;
+    var nAuto=0;
+    (sh.show||[]).forEach(function(e,j){var op=e[e.length-1];op=(op&&typeof op=='object'&&!Array.isArray(op))?op:{};
+      var at=op.at!=null?(o.say[op.at]?o.say[op.at].t:o.t0):o.t0+.1+(nAuto++)*.14;if(op.dt)at+=op.dt;
+      var el={k:e[0],a:e,o:op,t:at,j:j,seed:hs(S.L+si+':'+j)};
+      if(op.poses)el.pz=op.poses.map(function(p){return[o.say[p[0]]?o.say[p[0]].t:o.t0,p[1]]});
+      if(op.rev!=null)el.tr=o.say[op.rev]?o.say[op.rev].t:o.t1;
+      if(op.out!=null)el.to=o.say[op.out]?o.say[op.out].t:o.t1;
+      o.els.push(el);if(e[0]=='fig')o.figs[e[1]]=el});
+    TL.shots.push(o)});
+  TL.dur=cur+.6;return TL}
+function subsFor(TL,x,o){
+  /* palabras con marca de turco ({…}); grupos cortos para leer de un vistazo */
+  var toks=[],inT=false;x.raw.replace(/\s+/g,' ').trim().split(' ').forEach(function(w){
+    var st=w.indexOf('{')>=0,en=w.indexOf('}')>=0,tr=inT||st;if(st)inT=true;if(en)inT=false;toks.push({w:w.replace(/[{}]/g,''),tr:tr})});
+  var grp=[],g=[],len=0;
+  toks.forEach(function(w){if(g.length&&(g.length>=5||len+w.w.length>26)){grp.push(g);g=[];len=0}g.push(w);len+=w.w.length+1;if(/[.?!:;]$/.test(w.w)){grp.push(g);g=[];len=0}});
+  if(g.length)grp.push(g);
+  var tot=0;toks.forEach(function(w){tot+=w.w.length+2});var t=x.t+.02,span=x.d-.05;
+  grp.forEach(function(gg){var s={t0:t,words:[],shot:o.i};gg.forEach(function(w){var d=span*(w.w.length+2)/tot;s.words.push({w:w.w,tr:w.tr,t0:t,t1:t+d});t+=d});s.t1=t;TL.subs.push(s)});
+  var last=TL.subs[TL.subs.length-1];if(last)last.t1+=.25}
+
+/* ---------- trazo a mano (tiembla 8 veces por segundo) ---------- */
+var FR=0;
+function J(seed,i,a){var h=hs(seed+':'+i+':'+FR);return((h&1023)/1023-.5)*2*(a==null?1.3:a)}
+function ln(g,x1,y1,x2,y2,seed,a){if(a==null)a=1.2;g.beginPath();g.moveTo(x1+J(seed,1,a),y1+J(seed,2,a));
+  g.quadraticCurveTo((x1+x2)/2+J(seed,3,a*1.4),(y1+y2)/2+J(seed,4,a*1.4),x2+J(seed,5,a),y2+J(seed,6,a));g.stroke()}
+function pth(g,pts,seed,a,close){/* pts=[x,y,...] curva suave con temblor */var n=pts.length/2,q=[];
+  for(var i=0;i<n;i++)q.push(pts[2*i]+J(seed,i*2,a),pts[2*i+1]+J(seed,i*2+1,a));
+  g.beginPath();g.moveTo(q[0],q[1]);
+  for(i=1;i<n-(close?0:1);i++){var mx=(q[2*i]+q[2*((i+1)%n)])/2,my=(q[2*i+1]+q[2*((i+1)%n)+1])/2;g.quadraticCurveTo(q[2*i],q[2*i+1],mx,my)}
+  if(close){g.quadraticCurveTo(q[0],q[1],(q[0]+q[2])/2,(q[1]+q[3])/2);g.closePath()}else g.lineTo(q[2*n-2],q[2*n-1])}
+function circ(g,x,y,r,seed,a){var p=[],n=12;for(var i=0;i<n;i++){var an=i/n*6.283;p.push(x+Math.cos(an)*r,y+Math.sin(an)*r)}pth(g,p,seed,a==null?.9:a,true)}
+function rbox(g,x,y,w,h,seed,a){var r=Math.min(14,h/3),p=[x+r,y,x+w/2,y,x+w-r,y,x+w,y+r,x+w,y+h/2,x+w,y+h-r,x+w-r,y+h,x+w/2,y+h,x+r,y+h,x,y+h-r,x,y+h/2,x,y+r];pth(g,p,seed,a==null?1.1:a,true)}
+function stroke(g,w,c){g.lineWidth=w;g.strokeStyle=c||INK;g.lineCap='round';g.lineJoin='round';g.stroke()}
+
+/* ---------- texto ---------- */
+function font(g,px,w,fam){g.font=(w||700)+' '+px+'px '+(fam||FONT)}
+function wrap(g,txt,maxW){var out=[],line='';String(txt).split(' ').forEach(function(w){var tt=line?line+' '+w:w;if(g.measureText(tt).width>maxW&&line){out.push(line);line=w}else line=tt});if(line)out.push(line);return out}
+function fit(g,txt,px,maxW,w,fam){font(g,px,w,fam);var m=g.measureText(txt).width;if(m>maxW){px=Math.max(14,px*maxW/m);font(g,px,w,fam)}return px}
+function txt(g,s,x,y,px,c,al,w,fam){font(g,px,w,fam);g.fillStyle=c||INK;g.textAlign=al||'center';g.textBaseline='middle';g.fillText(s,x,y)}
+
+/* ---------- monitos ---------- */
+var POSE={
+  idle:{a:[[.22,.12],[-.22,-.12]],l:[.16,-.16]},
+  wave:{a:[[.22,.12],[-2.5,-.5]],l:[.16,-.16],w:1},
+  point:{a:[[.22,.12],[-1.45,-.05]],l:[.16,-.16]},
+  shrug:{a:[[.9,1.5],[-.9,-1.5]],l:[.16,-.16]},
+  think:{a:[[.22,.12],[-.4,-2.7]],l:[.16,-.16]},
+  cheer:{a:[[2.6,.3],[-2.6,-.3]],l:[.3,-.3]},
+  chest:{a:[[.22,.12],[-.3,2.7]],l:[.16,-.16]},
+  bow:{a:[[.1,.05],[-.1,-.05]],l:[.12,-.12],bow:1},
+  no:{a:[[.22,.12],[-.22,-.12]],l:[.16,-.16],up:1},
+  nod:{a:[[.22,.12],[-.22,-.12]],l:[.16,-.16],nod:1},
+  walk:{a:[[.4,.1],[-.4,-.1]],l:[.4,-.4],walk:1},
+  sip:{a:[[.22,.12],[-.25,-2.6]],l:[.16,-.16],cup:1},
+  give:{a:[[.22,.12],[-1.2,-.6]],l:[.16,-.16],cup:1},
+  hands:{a:[[1.1,.4],[-1.1,-.4]],l:[.16,-.16]},
+  bye:{a:[[.22,.12],[-2.4,-.7]],l:[.16,-.16],w:1},
+  sit:{a:[[.6,.9],[-.6,-.9]],l:[1.4,-1.4],sit:1}};
+function poseAt(el,t){var p=(el.o.pose||'idle');if(el.pz)el.pz.forEach(function(q){if(t>=q[0])p=q[1]});return p}
+function talking(sh,id,t){for(var i=0;i<sh.say.length;i++){var x=sh.say[i];if(x.k=='v'&&x.who==id&&t>=x.t&&t<=x.t+x.d)return true}return false}
+function drawFig(g,TL,sh,el,t,L,acc){
+  var c=TL.S.cast[el.a[1]]||{},op=el.o,s=(op.s||1)*1.05,face=op.face||(op.x>.5?'l':'r'),fd=face=='l'?-1:1;
+  var k=back((t-el.t)/.45);if(k<=0)return;
+  var x=op.x*L.W,y=(op.y||.62)*L.H;
+  if(op.from!=null){var wk=eo((t-el.t)/(op.wd||1.6));x=lerp(op.from*L.W,x,wk)}
+  if(el.to!=null&&t>el.to){var ok=eo((t-el.to)/1.4);x=lerp(x,(op.exit!=null?op.exit:(face=='l'?-.25:1.25))*L.W,ok)}
+  var pn=poseAt(el,t),P=POSE[pn]||POSE.idle,walking=(op.from!=null&&t<el.t+(op.wd||1.6))||(el.to!=null&&t>el.to)||P.walk;
+  if(walking&&!P.walk)P={a:POSE.walk.a,l:POSE.walk.l,walk:1};
+  var tk=talking(sh,el.a[1],t),br=Math.sin(t*2.1+el.seed%7)*1.6,ph=t*7.5;
+  g.save();g.translate(x,y);g.scale(s*Math.min(1,k),s*Math.min(1,k));
+  var seed=el.seed,lw=4.2,hip=-62,neck=-140,hr=25,bow=P.bow?Math.sin(clamp((t-el.t)*2,0,3.14))*.0+.18:0;
+  /* sombra */g.fillStyle='rgba(31,29,26,.08)';g.beginPath();g.ellipse(0,4,34,6,0,0,6.283);g.fill();
+  /* piernas */
+  var la=P.l,sw=walking?Math.sin(ph)*.45:0;
+  if(P.sit){ln(g,0,hip,24,hip+4,seed+'lt1');stroke(g,lw);ln(g,24,hip+4,26,0,seed+'ll1');stroke(g,lw);ln(g,0,hip,18,hip+8,seed+'lt2');stroke(g,lw);ln(g,18,hip+8,16,0,seed+'ll2');stroke(g,lw)}
+  else{[la[0]+sw,la[1]-sw].forEach(function(a,i){var kx=Math.sin(a)*34,ky=hip+Math.cos(a)*32,fx=kx+Math.sin(a*.7)*30,fy=hip+62;
+    ln(g,0,hip,kx,ky,seed+'l'+i);stroke(g,lw);ln(g,kx,ky,fx,fy,seed+'k'+i);stroke(g,lw);ln(g,fx,fy,fx+fd*9,fy,seed+'f'+i,.6);stroke(g,lw)})}
+  /* cuerpo */g.save();g.translate(0,hip);g.rotate(bow*fd);
+  var ny=neck-hip+br;ln(g,0,0,0,ny,seed+'b');stroke(g,lw);
+  /* ropa o detalle de color */
+  if(c.wear=='scarf'){g.fillStyle=c.col||acc;g.beginPath();g.moveTo(-12,ny+6);g.lineTo(12,ny+6);g.lineTo(fd*10,ny+40);g.lineTo(fd*2,ny+42);g.closePath();g.fill()}
+  if(c.wear=='apron'){g.fillStyle=tint(c.col||acc,.85);rbox(g,-17,ny+22,34,56,seed+'ap',.8);g.fill()}
+  if(c.wear=='bag'){g.strokeStyle=c.col||acc;g.lineWidth=3;ln(g,-10,ny+4,14,ny+44,seed+'bg',.5);g.stroke();g.fillStyle=c.col||acc;rbox(g,8,ny+38,20,18,seed+'bb',.6);g.fill()}
+  /* brazos */
+  var arm=P.a,wv=P.w?Math.sin(t*9)*.35:0,swA=walking?Math.sin(ph)*.5:0;
+  [[arm[0][0]-swA,arm[0][1]],[arm[1][0]+swA,arm[1][1]+wv]].forEach(function(a,i){var sx=i?fd*3:-fd*3,sy=ny+14;
+    var A1=-a[0]*fd,A2=-(a[0]+a[1])*fd,ex=sx+Math.sin(A1)*30,ey=sy+Math.cos(A1)*30,hx=ex+Math.sin(A2)*28,hy=ey+Math.cos(A2)*28;
+    ln(g,sx,sy,ex,ey,seed+'a'+i);stroke(g,lw);ln(g,ex,ey,hx,hy,seed+'h'+i);stroke(g,lw);
+    if(P.cup&&i==1)tulip(g,hx,hy-4,.55,seed+'cup');
+});
+  /* cabeza */
+  var tilt=P.up?-.32:0,nod=P.nod?Math.sin(t*6)*.12:0;g.save();g.translate(0,ny-hr+2);g.rotate((tilt+nod)*fd*(P.up?-1:1)*-1);
+  g.fillStyle=PAPER;circ(g,0,0,hr,seed+'hd');g.fill();stroke(g,lw);
+  /* pelo, gorra, bigote */
+  if(c.hat=='cap'){g.fillStyle=c.col||acc;g.beginPath();g.moveTo(-hr+2,-6);g.quadraticCurveTo(0,-hr*1.55,hr-2,-6);g.closePath();g.fill();ln(g,fd*4,-6,fd*(hr+16),-4,seed+'vis',.5);stroke(g,5,c.col||acc)}
+  if(c.hair=='tuft'){g.strokeStyle=c.hc||INK;g.lineWidth=3;for(var hh=-2;hh<=2;hh++){ln(g,hh*5,-hr+1,hh*7,-hr-9,seed+'hr'+hh,.6);g.stroke()}}
+  if(c.hair=='gray'){g.strokeStyle='#9c968c';g.lineWidth=3.5;ln(g,-hr+3,-8,-hr+7,-20,seed+'g1',.5);g.stroke();ln(g,hr-3,-8,hr-7,-20,seed+'g2',.5);g.stroke()}
+  if(c.hair=='bun'){g.fillStyle=c.hc||INK;circ(g,-fd*8,-hr-6,9,seed+'bun',.4);g.fill()}
+  /* cara */
+  var ex2=fd*8,blink=((t+el.seed%5)%3.4)<.12;g.fillStyle=INK;
+  if(blink){g.lineWidth=2.5;g.beginPath();g.moveTo(ex2-11,-3);g.lineTo(ex2-5,-3);g.moveTo(ex2+5,-3);g.lineTo(ex2+11,-3);g.stroke()}
+  else{g.beginPath();g.arc(ex2-8,-3,2.8,0,6.283);g.arc(ex2+8,-3,2.8,0,6.283);g.fill()}
+  if(P.up){g.lineWidth=2.4;g.beginPath();g.moveTo(ex2-12,-12);g.lineTo(ex2-4,-14);g.moveTo(ex2+4,-14);g.lineTo(ex2+12,-12);g.stroke()}
+  if(c.must){g.lineWidth=3.4;g.beginPath();g.moveTo(ex2-9,9);g.quadraticCurveTo(ex2,4,ex2+9,9);g.stroke()}
+  var mo=tk?Math.abs(Math.sin(t*15+Math.sin(t*5)*1.5)):0;
+  if(mo>.08){g.fillStyle=INK;g.beginPath();g.ellipse(ex2,12,5+mo*2,1.5+mo*5,0,0,6.283);g.fill()}
+  else{g.lineWidth=2.6;g.beginPath();var smile=(pn=='cheer'||pn=='wave'||pn=='bye'||pn=='hands')?5:2.5;g.moveTo(ex2-7,11);g.quadraticCurveTo(ex2,11+smile,ex2+7,11);g.stroke()}
+  g.restore();g.restore();g.restore();
+  /* nombre debajo, una vez */
+  if(op.name&&c.n){var nk=eo((t-el.t-.3)/.4);g.globalAlpha=nk;txt(g,c.n,x,y+26,15,SOFT,'center',700);g.globalAlpha=1}
+  el._x=x;el._y=y;el._s=s}
+
+/* ---------- utilería ---------- */
+function tulip(g,x,y,s,seed){g.save();g.translate(x,y);g.scale(s,s);
+  g.fillStyle='rgba(176,70,40,.85)';g.beginPath();g.moveTo(-11,-10);g.quadraticCurveTo(-6,2,-9,16);g.lineTo(9,16);g.quadraticCurveTo(6,2,11,-10);g.closePath();g.fill();
+  g.beginPath();g.moveTo(-13,-26);g.quadraticCurveTo(-4,-6,-10,18);g.lineTo(10,18);g.quadraticCurveTo(4,-6,13,-26);stroke(g,3);
+  g.beginPath();g.ellipse(0,22,16,4,0,0,6.283);stroke(g,3);g.restore()}
+function city(g,L,a,seed,acc){/* Estambul en línea: mezquita, minaretes, torre de Gálata, agua */
+  g.save();g.globalAlpha=a;var y=L.H*.66,W=L.W;g.strokeStyle=INK;
+  ln(g,0,y,W,y,seed+'h',1);stroke(g,3);
+  for(var i=0;i<7;i++){var wx=40+i*72;ln(g,wx,y+22+(i%2)*10,wx+36,y+22+(i%2)*10,seed+'w'+i,.8);stroke(g,2.2,tint(acc,.6))}
+  /* mezquita */var mx=W*.3;pth(g,[mx-90,y,mx-90,y-40,mx-50,y-40,mx-50,y-56],seed+'m0',1);stroke(g,3);
+  g.beginPath();g.arc(mx,y-60,52,Math.PI,0);stroke(g,3.2);ln(g,mx,y-112,mx,y-128,seed+'al');stroke(g,3);
+  pth(g,[mx+50,y-56,mx+50,y-40,mx+90,y-40,mx+90,y],seed+'m1',1);stroke(g,3);
+  g.beginPath();g.arc(mx-70,y-40,20,Math.PI,0);g.arc(mx+70,y-40,20,Math.PI,0);stroke(g,2.6);
+  [mx-120,mx+120].forEach(function(px,j){ln(g,px,y,px,y-150,seed+'mn'+j);stroke(g,3);ln(g,px-6,y-110,px+6,y-110,seed+'mb'+j,.4);stroke(g,2.4);g.beginPath();g.moveTo(px-5,y-150);g.lineTo(px,y-172);g.lineTo(px+5,y-150);stroke(g,2.6)});
+  /* Gálata */var gx=W*.78;pth(g,[gx-22,y,gx-18,y-130,gx+18,y-130,gx+22,y],seed+'gt',1);stroke(g,3);g.beginPath();g.moveTo(gx-24,y-130);g.lineTo(gx,y-170);g.lineTo(gx+24,y-130);stroke(g,3);
+  for(i=0;i<3;i++){ln(g,gx-8,y-100+i*30,gx+8,y-100+i*30,seed+'gw'+i,.5);stroke(g,2)}
+  /* gaviotas */for(i=0;i<3;i++){var bx=(W*.1+i*110+((Date.now?0:0)))%W,by=L.H*.16+i*26;g.beginPath();g.moveTo(bx-10,by);g.quadraticCurveTo(bx-5,by-7,bx,by);g.quadraticCurveTo(bx+5,by-7,bx+10,by);stroke(g,2.4)}
+  g.restore()}
+function stall(g,L,x,seed,acc,front){var y=L.H*.62,w=230,X=x*L.W-w/2;
+  if(front){g.fillStyle='#e3f1ee';g.fillRect(X,y-110,w,110);rbox(g,X,y-110,w,110,seed+'c',1);stroke(g,3.4);
+  var tx=X+60,ty=y-110;g.fillStyle=PAPER;circ(g,tx,ty-24,22,seed+'t1',.6);g.fill();stroke(g,3);circ(g,tx,ty-58,14,seed+'t2',.6);g.fill();stroke(g,3);ln(g,tx+20,ty-28,tx+36,ty-40,seed+'sp',.5);stroke(g,3);
+  tulip(g,X+130,y-128,.7,seed+'g1');tulip(g,X+170,y-128,.7,seed+'g2');txt(g,'ÇAY',X+w/2,y-55,30,INK,'center',800);return}
+  for(var i=0;i<6;i++){g.fillStyle=i%2?PAPER:acc;g.beginPath();g.moveTo(X-10+i*(w+20)/6,y-200);g.lineTo(X-10+(i+1)*(w+20)/6,y-200);g.lineTo(X-10+(i+1)*(w+20)/6,y-176);g.quadraticCurveTo(X-10+(i+.5)*(w+20)/6,y-160,X-10+i*(w+20)/6,y-176);g.closePath();g.fill()}
+  ln(g,X-10,y-200,X+w+10,y-200,seed+'aw');stroke(g,3.2);ln(g,X,y-176,X,y-110,seed+'p1');stroke(g,3);ln(g,X+w,y-176,X+w,y-110,seed+'p2');stroke(g,3)}
+function doorway(g,L,x,seed,acc){var y=L.H*.62,X=x*L.W;g.fillStyle=tint(acc,.12);g.fillRect(X-55,y-190,110,190);
+  pth(g,[X-55,y,X-55,y-190,X+55,y-190,X+55,y],seed+'d',1);stroke(g,3.4);circ(g,X+38,y-90,4,seed+'k',.3);stroke(g,3);
+  txt(g,'LOKANTA',X,y-215,20,INK,'center',800)}
+
+/* ---------- elementos ---------- */
+function popK(el,t){return back((t-el.t)/.5)}
+function outK(el,t){return el.to!=null?1-eo((t-el.to)/.35):1}
+function drawEl(g,TL,sh,el,t,L,acc,A){
+  if(t<el.t)return;var a=el.a,op=el.o,k=popK(el,t),ok=outK(el,t);if(ok<=0)return;g.save();g.globalAlpha=Math.min(1,ok);
+  var W=L.W,H=L.H,cx=(op.x!=null?op.x:.5)*W,cy=(op.y!=null?op.y:.3)*H;
+  switch(a[0]){
+  case'title':{var px=fit(g,a[1],op.px||88,W-70,800);g.save();g.translate(cx,cy);g.scale(k,k);g.rotate(-.03);txt(g,a[1],0,0,px,INK,'center',800);
+    var tw=g.measureText(a[1]).width;g.strokeStyle=acc;g.lineWidth=7;ln(g,-tw/2,px*.58,-tw/2+tw*eo((t-el.t-.2)/.5),px*.58,el.seed+'u',1.4);g.stroke();
+    if(a[2])txt(g,a[2],0,px*.58+40,26,SOFT,'center',600);g.restore();break}
+  case'chaps':{/* índice de capítulos */var items=a[1],gap=op.gap||.45,top=cy;font(g,23,700);
+    items.forEach(function(it,i){var ti=el.t+i*gap;if(t<ti)return;var kk=back((t-ti)/.4),yy=top+i*50;g.save();g.translate(70,yy);g.scale(kk,kk);
+      g.fillStyle=ACC[i+1]||acc;circ(g,0,0,16,el.seed+'c'+i,.5);g.fill();txt(g,String(i+1),0,1,17,PAPER,'center',800);txt(g,it,30,1,23,INK,'left',700);g.restore()});break}
+  case'card':{var pw=W-90,ph=op.pr?150:124;g.save();g.translate(cx,cy);g.scale(k,k);g.rotate((el.seed%5-2)*.006);
+    g.fillStyle='#fff';rbox(g,-pw/2,-ph/2,pw,ph,el.seed,1.2);g.fill();stroke(g,3.4);
+    g.fillStyle=acc;g.fillRect(-pw/2+16,-ph/2+14,8,ph-28);
+    var tp=fit(g,a[1],op.px||50,pw-80,800);txt(g,a[1],10,-ph/2+(op.pr?44:46),tp,INK,'center',800);
+    if(op.pr)txt(g,'«'+op.pr+'»',10,4,22,acc,'center',700);
+    var gp3=fit(g,a[2],24,pw-60,600);txt(g,a[2],10,ph/2-30,gp3,SOFT,'center',600);g.restore();break}
+  case'parts':{var ps=a[1],gp=op.gap||.55,bxW=[],tot=0;var ppx=op.px||46;font(g,ppx,800);
+    ps.forEach(function(p){var w=Math.max(g.measureText(p[0]).width+30,70);bxW.push(w);tot+=w});tot+=(ps.length-1)*34;
+    var sc=Math.min(1,(W-50)/tot);g.save();g.translate(cx,cy);g.scale(sc,sc);var xx=-tot/2;
+    ps.forEach(function(p,i){var ti=el.t+i*gp;var bw=bxW[i];if(t>=ti){var kk=back((t-ti)/.45);g.save();g.translate(xx+bw/2,0);g.scale(kk,kk);
+      var hi=op.hi!=null?(Array.isArray(op.hi)?op.hi.indexOf(i)>=0:op.hi==i):i>0;
+      g.fillStyle=hi?tint(acc,.18):'#fff';rbox(g,-bw/2,-40,bw,80,el.seed+'p'+i,1);g.fill();stroke(g,3.2,hi?acc:INK);
+      txt(g,p[0],0,0,ppx,hi?acc:INK,'center',800);txt(g,p[1],0,64,22,SOFT,'center',600);g.restore();
+      if(i<ps.length-1)txt(g,'+',xx+bw+17,0,30,SOFT,'center',700)}xx+=bw+34});
+    if(op.eq){var te=el.t+ps.length*gp+.1;if(t>=te){var ke=back((t-te)/.5);g.save();g.translate(0,140);g.scale(ke,ke);txt(g,'= '+op.eq,0,0,44,INK,'center',800);if(op.eqs)txt(g,op.eqs,0,42,24,acc,'center',700);g.restore()}}
+    g.restore();break}
+  case'day':{/* el sol cruza el día; cada saludo en su hora */var ds=a[1],y0=cy+120,x0=60,x1=W-60;
+    g.strokeStyle=INK;ln(g,x0,y0,x1,y0,el.seed+'h',1);stroke(g,3);
+    var gp2=op.gap||1,last=-1;ds.forEach(function(d,i){var ti=d[3]!=null?(sh.say[d[3]]?sh.say[d[3]].t:el.t):el.t+i*gp2;if(t>=ti)last=i});
+    var f=last<0?0:(last+.5)/ds.length,sf=f;var sx=lerp(x0,x1,sf),sy=y0-Math.sin(sf*Math.PI)*200;
+    var night=sf>.62;g.fillStyle=night?'#f3efe3':'#f6c445';circ(g,sx,sy,26,el.seed+'s',.6);g.fill();stroke(g,3);
+    if(!night){for(var r=0;r<8;r++){var an=r/8*6.283+t*.6;ln(g,sx+Math.cos(an)*36,sy+Math.sin(an)*36,sx+Math.cos(an)*48,sy+Math.sin(an)*48,el.seed+'r'+r,.4);stroke(g,3)}}
+    else{g.fillStyle=PAPER;circ(g,sx+11,sy-8,22,el.seed+'mo',.3);g.fill()}
+    ds.forEach(function(d,i){var ti=d[3]!=null?(sh.say[d[3]]?sh.say[d[3]].t:el.t):el.t+i*gp2;if(t<ti)return;var kk=back((t-ti)/.45),xx=lerp(x0,x1,(i+.5)/ds.length);
+      g.save();g.translate(xx,y0);g.scale(kk,kk);ln(g,0,-8,0,8,el.seed+'t'+i,.4);stroke(g,3);
+      var cur=i==last;var fs=fit(g,d[0],cur?27:22,(x1-x0)/ds.length+18,800);
+      txt(g,d[0],0,40+(i%2)*56,fs,cur?acc:INK,'center',800);txt(g,d[1],0,68+(i%2)*56,17,SOFT,'center',600);g.restore()});break}
+  case'sound':{/* letra grande + cómo suena + ejemplo */g.save();g.translate(cx,cy);g.scale(k,k);
+    g.fillStyle=tint(acc,.16);circ(g,-160,0,70,el.seed+'c',1.2);g.fill();stroke(g,3.6,acc);
+    txt(g,a[1],-160,4,a[1].length>2?60:92,INK,'center',800);
+    txt(g,'suena',-56,-56,20,SOFT,'left',600);var lp=fit(g,a[2],34,300,800);txt(g,a[2],-56,-22,lp,acc,'left',800);
+    if(a[3]){var ke2=eo((t-el.t-.6)/.4);g.globalAlpha=Math.min(1,ok)*ke2;var ep=fit(g,a[3],40,300,800);txt(g,a[3],-56,32,ep,INK,'left',800);if(a[4])txt(g,a[4],-56,66,21,SOFT,'left',600)}
+    g.restore();break}
+  case'year':{g.save();g.translate(cx,cy);g.scale(k,k);g.rotate(-.04);txt(g,a[1],0,0,op.px||130,INK,'center',800);
+    var yw=g.measureText(a[1]).width;g.strokeStyle=acc;g.lineWidth=6;g.save();g.scale(1,.55);circ(g,0,0,yw*.62,el.seed+'yc',3);g.restore();g.stroke();if(a[2])txt(g,a[2],0,yw*.62*.55+30,24,SOFT,'center',600);g.restore();break}
+  case'board':{/* pizarrón con letras */var bw2=W-120,bh=210;g.save();g.translate(cx,cy);g.scale(k,k);g.fillStyle='#2f4a3f';rbox(g,-bw2/2,-bh/2,bw2,bh,el.seed,1);g.fill();stroke(g,5,'#6b5236');
+    var ab=a[1],nn=Math.min(ab.length,Math.floor((t-el.t)*5));font(g,46,400,HAND);g.fillStyle='#f4f1e6';g.textAlign='center';g.textBaseline='middle';
+    font(g,40,400,HAND);var per=Math.ceil(ab.length/3);for(var q=0;q<nn;q++){var row=Math.floor(q/per),col=q-row*per;g.fillText(ab[q],-bw2/2+34+col*((bw2-50)/per),-62+row*62)}g.restore();break}
+  case'fact':{var fw=W-80;font(g,25,600);var lines=wrap(g,a[2],fw-60),fh=86+lines.length*34;g.save();g.translate(cx,cy);g.scale(k,k);g.rotate((el.seed%3-1)*.01);
+    g.fillStyle='#fffdf3';rbox(g,-fw/2,-fh/2,fw,fh,el.seed,1.2);g.fill();stroke(g,3.2);
+    g.fillStyle=acc;rbox(g,-fw/2+20,-fh/2-18,200,36,el.seed+'t',.8);g.fill();txt(g,a[1]||'¿Sabías que…?',-fw/2+120,-fh/2,19,'#fff','center',800);
+    lines.forEach(function(l,i){txt(g,l,-fw/2+30,-fh/2+56+i*34,25,INK,'left',600)});g.restore();break}
+  case'list':{var it=a[1],gpl=op.gap||.7,y1=cy,tt=a[2];if(tt){txt(g,tt,W/2,y1-56,30,INK,'center',800)}
+    it.forEach(function(s,i){var ti;if(op.atl&&op.atl[i]!=null){var nb=0;for(var z=0;z<i;z++)if(op.atl[z]==op.atl[i])nb++;ti=(sh.say[op.atl[i]]?sh.say[op.atl[i]].t:el.t)+nb*gpl}else ti=el.t+i*gpl;if(t<ti)return;var kk=eo((t-ti)/.35),yy=y1+i*62;
+      g.save();g.globalAlpha=Math.min(1,ok)*kk;g.translate((1-kk)*30,0);rbox(g,48,yy-17,34,34,el.seed+'b'+i,.8);stroke(g,3);
+      var tk2=eo((t-ti-.25)/.3);if(tk2>0){g.strokeStyle=acc;g.lineWidth=6;g.beginPath();g.moveTo(54,yy);g.lineTo(54+10*Math.min(1,tk2*2),yy+10*Math.min(1,tk2*2));if(tk2>.5)g.lineTo(64+(tk2-.5)*2*22,yy+10-(tk2-.5)*2*28);g.stroke()}
+      var fs2=fit(g,s,27,W-150,700);txt(g,s,100,yy,fs2,INK,'left',700);g.restore()});break}
+  case'quiz':{var q=a[1],os=a[2],ans=a[3],rv=el.tr!=null&&t>=el.tr;g.save();g.translate(0,cy);
+    font(g,30,800);var ql=wrap(g,q,W-80);ql.forEach(function(l,i){txt(g,l,W/2,-40-(ql.length-1-i)*38,30,INK,'center',800)});
+    os.forEach(function(o,i){var ti=el.t+.4+i*.25;if(t<ti)return;var kk=back((t-ti)/.4),yy=40+i*92,good=rv&&i==ans,bad=rv&&i!=ans;
+      g.save();g.translate(W/2,yy);g.scale(kk,kk);g.globalAlpha=Math.min(1,ok)*(bad?.35:1);g.fillStyle=good?tint(acc,.22):'#fff';rbox(g,-200,-34,400,68,el.seed+'o'+i,1);g.fill();stroke(g,3.2,good?acc:INK);
+      txt(g,String.fromCharCode(65+i),-170,0,22,SOFT,'center',800);var fs3=fit(g,o,32,320,800);txt(g,o,10,0,fs3,good?acc:INK,'center',800);
+      if(good){var gk=eo((t-el.tr-.1)/.35);g.strokeStyle=acc;g.lineWidth=7;g.beginPath();g.moveTo(160,0);g.lineTo(160+12*gk,12*gk);if(gk>.4)g.lineTo(172+20*(gk-.4)/.6,12-30*(gk-.4)/.6);g.stroke()}
+      g.restore()});g.restore();break}
+  case'map':{/* Guadalajara → Estambul */var ax=W*.18,ay=H*.5,bx=W*.82,by=H*.34;g.strokeStyle=SOFT;g.lineWidth=2;
+    g.setLineDash([10,10]);g.strokeStyle=acc;g.lineWidth=4;var pk=eo((t-el.t-.3)/2.2);g.beginPath();g.moveTo(ax,ay);
+    var steps=30;for(var s2=1;s2<=steps*pk;s2++){var u=s2/steps;g.lineTo(lerp(ax,bx,u),lerp(ay,by,u)-Math.sin(u*Math.PI)*170)}g.stroke();g.setLineDash([]);
+    var pu=pk;plane(g,lerp(ax,bx,pu),lerp(ay,by,pu)-Math.sin(pu*Math.PI)*170,Math.atan2((by-ay)-Math.cos(pu*Math.PI)*170*Math.PI,bx-ax),acc,el.seed);
+    g.fillStyle=INK;circ(g,ax,ay,7,el.seed+'a',.3);g.fill();circ(g,bx,by,7,el.seed+'b',.3);g.fill();
+    txt(g,'Guadalajara',ax+4,ay+34,22,INK,'center',700);txt(g,'Estambul',bx-6,by+34,22,INK,'center',700);
+    if(op.km){var kk3=eo((t-el.t-2.4)/.5);g.globalAlpha=kk3;txt(g,op.km,W/2,H*.68,24,SOFT,'center',600)}break}
+  case'city':city(g,L,op.a||.9,el.seed,acc);break;
+  case'stall':stall(g,L,op.x!=null?op.x:.5,el.seed,acc,el._front);break;
+  case'door':doorway(g,L,op.x!=null?op.x:.5,el.seed,acc);break;
+  case'big':{/* palabra grande sola, con su sílaba marcada */g.save();g.translate(cx,cy);g.scale(k,k);var bp=fit(g,a[1],op.px||76,W-60,800);txt(g,a[1],0,0,bp,op.c?acc:INK,'center',800);if(a[2])txt(g,a[2],0,bp*.75,24,SOFT,'center',600);g.restore();break}
+  case'strike':{g.save();g.translate(cx,cy);txt(g,a[1],0,0,op.px||40,SOFT,'center',800);var sw2=g.measureText(a[1]).width,sk=eo((t-el.t-.3)/.3);g.strokeStyle='#d8473a';g.lineWidth=6;ln(g,-sw2/2-8,4,-sw2/2-8+(sw2+16)*sk,-4,el.seed,1);g.stroke();g.restore();break}
+  case'mouth':{/* perfil de labios: estirados (ı) o redondos (ü/ö) */g.save();g.translate(cx,cy);g.scale(k,k);var rd=a[1]=='round';
+    g.fillStyle='#fff';rbox(g,-110,-80,220,160,el.seed,1);g.fill();stroke(g,3);g.fillStyle='#e8a093';
+    if(rd){g.beginPath();g.ellipse(0,0,30,34,0,0,6.283);g.fill();g.fillStyle=INK;g.beginPath();g.ellipse(0,0,13,17,0,0,6.283);g.fill()}
+    else{g.beginPath();g.ellipse(0,0,74,22,0,0,6.283);g.fill();g.fillStyle=INK;g.beginPath();g.ellipse(0,0,58,8,0,0,6.283);g.fill()}
+    txt(g,a[2],0,108,22,SOFT,'center',600);g.restore();break}
+  case'arrow':{var ak=eo((t-el.t)/.5),x1=a[1]*W,y1=a[2]*H,x2=a[3]*W,y2=a[4]*H,xe=lerp(x1,x2,ak),ye=lerp(y1,y2,ak);g.strokeStyle=acc;ln(g,x1,y1,xe,ye,el.seed,1.2);stroke(g,4.5,acc);
+    if(ak>.95){var an2=Math.atan2(y2-y1,x2-x1);g.beginPath();g.moveTo(x2,y2);g.lineTo(x2-16*Math.cos(an2-.5),y2-16*Math.sin(an2-.5));g.moveTo(x2,y2);g.lineTo(x2-16*Math.cos(an2+.5),y2-16*Math.sin(an2+.5));stroke(g,4.5,acc)}break}
+  case'label':{txt(g,a[1],cx,cy,op.px||24,op.c?acc:SOFT,'center',700);break}
+  case'tsk':{/* el «no» turco: cejas arriba y chasquido */var tk3=eo((t-el.t)/.3);g.save();g.translate(cx,cy);g.scale(tk3,tk3);txt(g,'tsk!',0,0,34,acc,'center',800);g.restore();break}
+  case'kiss':{var hk=(t-el.t);for(var m2=0;m2<2;m2++){var hp=((hk*0.8+m2*.5)%1);g.globalAlpha=Math.min(1,ok)*(1-hp);heart(g,cx+(m2?18:-18),cy-hp*60,10,acc)}break}
+  }
+  g.restore()}
+function plane(g,x,y,an,acc,seed){g.save();g.translate(x,y);g.rotate(an);g.fillStyle='#fff';g.beginPath();g.moveTo(22,0);g.lineTo(-18,-5);g.lineTo(-18,5);g.closePath();g.fill();stroke(g,3);
+  g.beginPath();g.moveTo(2,0);g.lineTo(-8,-16);g.moveTo(2,0);g.lineTo(-8,16);g.moveTo(-14,0);g.lineTo(-20,-8);g.moveTo(-14,0);g.lineTo(-20,8);stroke(g,3);g.restore()}
+function heart(g,x,y,r,c){g.fillStyle=c;g.beginPath();g.moveTo(x,y+r);g.bezierCurveTo(x-r*1.6,y-r*.2,x-r*.6,y-r*1.4,x,y-r*.4);g.bezierCurveTo(x+r*.6,y-r*1.4,x+r*1.6,y-r*.2,x,y+r);g.fill()}
+
+/* ---------- globo del que habla (turco) ---------- */
+function bubble(g,TL,sh,t,L,acc){var cur=null;sh.say.forEach(function(x){if(x.k=='v'&&t>=x.t-.05)cur=x});if(!cur)return;
+  var el=cur.who&&sh.figs[cur.who],k=back((t-cur.t+.05)/.35);if(k<=0)return;
+  var fw=Math.min(L.W-60,440),x=el&&el._x!=null?el._x:L.W/2,top=el&&el._y!=null?el._y-(el._s||1)*250:L.H*.3;
+  font(g,38,800);var tl=wrap(g,cur.txt,fw-50),gl=cur.gl;var bh=26+tl.length*46+(gl?40:0),bw=0;tl.forEach(function(l){bw=Math.max(bw,g.measureText(l).width)});bw=Math.min(fw,Math.max(bw+60,180));
+  var bx=clamp(x,bw/2+16,L.W-bw/2-16),by=top-bh;
+  g.save();g.translate(bx,by+bh);g.scale(k,k);g.translate(0,-bh);
+  g.fillStyle='#fff';rbox(g,-bw/2,0,bw,bh,cur.t*10|0,1);g.fill();stroke(g,3.4);
+  var tx=clamp(x-bx,-bw/2+30,bw/2-30);g.fillStyle='#fff';g.beginPath();g.moveTo(tx-12,bh-2);g.lineTo(tx+4,bh+22);g.lineTo(tx+16,bh-2);g.closePath();g.fill();
+  g.beginPath();g.moveTo(tx-12,bh);g.lineTo(tx+4,bh+22);g.lineTo(tx+16,bh);stroke(g,3.4);
+  var sp=talkingAny(sh,t,cur);tl.forEach(function(l,i){txt(g,l,0,36+i*46,38,sp?acc:INK,'center',800)});
+  if(gl)txt(g,gl,0,bh-26,21,SOFT,'center',600);
+  g.restore()}
+function talkingAny(sh,t,x){return t>=x.t&&t<=x.t+x.d}
+
+/* ---------- subtítulos (narración) ---------- */
+function subs(g,L,TL,t,acc){var s=null;for(var i=0;i<TL.subs.length;i++){var q=TL.subs[i];if(t>=q.t0-.03&&t<=q.t1){s=q;break}}if(!s)return;
+  var px=29;font(g,px,700);var ws=s.words,tot=0;ws.forEach(function(w){tot+=g.measureText(w.w+' ').width});
+  var y=L.H-118,maxW=L.W-56;if(tot>maxW){px=px*maxW/tot;font(g,px,700);tot=0;ws.forEach(function(w){tot+=g.measureText(w.w+' ').width})}
+  g.fillStyle='rgba(253,252,248,.94)';g.fillRect(0,y-34,L.W,70);
+  var x=L.W/2-tot/2;g.textAlign='left';g.textBaseline='middle';
+  ws.forEach(function(w){var on=t>=w.t0,now=t>=w.t0&&t<w.t1;g.fillStyle=w.tr?acc:(on?INK:'#b9b3a8');font(g,px,w.tr||now?800:700);
+    var ww=g.measureText(w.w+' ').width;if(now&&!w.tr){g.fillStyle=INK}g.fillText(w.w,x,y);if(w.tr&&on){g.fillRect(x,y+px*.55,g.measureText(w.w).width,3)}x+=ww})}
+
+/* ---------- pausas: repite / piensa ---------- */
+function pauses(g,L,sh,t,acc){sh.say.forEach(function(x){if((x.k=='r'||x.k=='p')&&t>=x.t&&t<=x.t+x.d+.2){
+  var f=clamp((t-x.t)/x.d,0,1),y=L.H-118;g.fillStyle='rgba(253,252,248,.96)';g.fillRect(0,y-40,L.W,80);
+  g.strokeStyle=LINE;g.lineWidth=6;g.beginPath();g.arc(70,y,22,0,6.283);g.stroke();g.strokeStyle=acc;g.beginPath();g.arc(70,y,22,-1.571,-1.571+6.283*(1-f));g.stroke();
+  var lab=x.k=='r'?'Repite en voz alta':'Piensa tu respuesta';txt(g,x.txt||lab,108,y,28,INK,'left',800);
+  if(x.k=='r'){var m=Math.abs(Math.sin(t*9));g.fillStyle=acc;g.beginPath();g.ellipse(70,y,5+m*3,2+m*7,0,0,6.283);g.fill()}}})}
+
+/* ---------- cabecera: capítulo ---------- */
+function head(g,L,TL,sh,t,acc){var C=TL.S.chaps||[],n=C.length,ci=sh.ch;if(!n||sh.sh.nohead)return;
+  var k=eo((t-sh.t0-.05)/.4);g.save();g.globalAlpha=k;
+  g.fillStyle=acc;circ(g,44,58,19,sh.seed+'hc',.6);g.fill();txt(g,String(ci),44,59,19,'#fff','center',800);
+  txt(g,C[ci-1]||'',74,58,22,INK,'left',800);
+  for(var i=0;i<n;i++){g.fillStyle=i<ci-1?INK:(i==ci-1?acc:LINE);g.beginPath();g.arc(L.W-30-(n-1-i)*15,58,i==ci-1?5.5:4,0,6.283);g.fill()}
+  if(sh.tag){txt(g,sh.tag,74,86,16,SOFT,'left',700)}
+  g.restore()}
+
+/* ---------- toma ---------- */
+function shotContent(g,TL,sh,t,L,A){var acc=ACC[sh.ch]||ACC[1];
+  g.fillStyle=PAPER;g.fillRect(0,0,L.W,L.H);
+  /* renglones tenues de cuaderno */g.strokeStyle='rgba(120,110,95,.06)';g.lineWidth=1;for(var y=130;y<L.H;y+=48){g.beginPath();g.moveTo(0,y);g.lineTo(L.W,y);g.stroke()}
+  var back2=[],front=[];sh.els.forEach(function(e){(e.k=='city'||e.k=='stall'||e.k=='door'||e.k=='map'?back2:front).push(e)});
+  back2.forEach(function(e){drawEl(g,TL,sh,e,t,L,acc,A)});
+  sh.els.forEach(function(e){if(e.k=='fig'&&t>=e.t)drawFig(g,TL,sh,e,t,L,acc)});
+  back2.forEach(function(e){if(e.k=='stall'){e._front=1;drawEl(g,TL,sh,e,t,L,acc,A);e._front=0}});
+  front.forEach(function(e){if(e.k!='fig')drawEl(g,TL,sh,e,t,L,acc,A)});
+  bubble(g,TL,sh,t,L,acc);
+  head(g,L,TL,sh,t,acc)}
+function render(g,TL,t,W,H,A){var s=Math.min(W/LW0,H/LH0),L={W:W/s,H:H/s},S=TL.shots,N=S.length;if(!N)return;
+  FR=Math.floor(t*8);var i=0;while(i<N-1&&t>=S[i+1].t0)i++;var sh=S[i],u=t-sh.t0,tr=.42;
+  g.save();g.scale(s,s);
+  if(i>0&&u<tr){var k=eo(u/tr),pv=S[i-1];
+    shotContent(g,TL,pv,pv.t1-.001,L,A);
+    g.save();var ex=L.W*k;g.beginPath();g.moveTo(0,0);g.lineTo(ex,0);for(var yy=0;yy<=L.H;yy+=60)g.lineTo(ex+Math.sin(yy*.05+sh.i)*14,yy);g.lineTo(0,L.H);g.closePath();g.clip();
+    shotContent(g,TL,sh,t,L,A);g.restore();
+    g.strokeStyle=ACC[sh.ch]||INK;g.lineWidth=5;g.beginPath();for(yy=0;yy<=L.H;yy+=60){var xx=ex+Math.sin(yy*.05+sh.i)*14;yy?g.lineTo(xx,yy):g.moveTo(xx,yy)}g.stroke()}
+  else shotContent(g,TL,sh,t,L,A);
+  var acc=ACC[sh.ch]||ACC[1];subs(g,L,TL,t,acc);pauses(g,L,sh,t,acc);
+  g.restore()}
+
+var H6={build:build,render:render,hid:hid,scriptOf:scriptOf,FONT:{la:FONT}};
+if(typeof module!='undefined'&&module.exports)module.exports=H6;else root.H6=H6;
+})(typeof window!='undefined'?window:this);
+
+(function(){var U4=window.U4;if(!U4||!window.HV4D)return;
+/* Unidad 1 de turco · Saludos y presentarte · video v6 (monitos de palitos)
+   Guía completa de la unidad: sonidos, saludos por hora, los dos adioses, cortesía, nombre, «soy…», mucho gusto, escena final y retos.
+   No repite nada de los videos de otras unidades (nada de Nerelisin / Meksikalıyım / preguntas con mi). */
+U4.tr={L:'tr',u:0,e:6,vx:'6',nk:'es-6',t:'Saludos y presentarte',
+chaps:['Llegas a Estambul','Cómo suena','Saludar según la hora','Los dos adioses','Gracias y por favor','Tu nombre','Decir quién eres','Mucho gusto','Todo junto'],
+cast:{P:{n:'Leo',hat:'cap',col:'#e8674a',wear:'bag'},M:{n:'Mehmet',must:1,hair:'tuft',wear:'scarf',col:'#3d6fd6'},H:{n:'Hasan amca',must:1,hair:'gray',wear:'apron',col:'#c0503a'}},
+shots:[
+/* 1 · Llegas a Estambul */
+{ch:1,nohead:1,say:[['n','Él es Leo. Es de Guadalajara y acaba de aterrizar en Estambul.'],['n','No habla nada de turco. En diez minutos va a poder saludar, despedirse, dar las gracias y presentarse.'],['v','Merhaba!','P','¡Hola!']],
+ show:[['title','Merhaba!','Turco · unidad 1 · saludos y presentarte',{y:.2}],['fig','P',{x:.5,y:.66,pose:'idle',name:1,poses:[[2,'wave']]}]]},
+{ch:1,tag:'DÓNDE ESTÁS',say:[['n','Estambul es la única gran ciudad del mundo que está en dos continentes.'],['n','Una orilla es Europa y la otra es Asia. En medio corre el Bósforo, y la gente lo cruza en barco para ir a trabajar, como quien toma el metro.']],
+ show:[['map',{km:'Guadalajara → Estambul · unos 12,000 km'}]]},
+{ch:1,tag:'ASÍ VA LA CLASE',say:[['n','Así va a ir: primero cómo suena el turco, luego saludar según la hora, los dos adioses, gracias y por favor, tu nombre, decir quién eres y mucho gusto.'],['n','Al final, una plática completa en un puesto de té y tres retos. No te los saltes: ahí se te queda.']],
+ show:[['chaps',['Cómo suena','Saludar según la hora','Los dos adioses','Gracias y por favor','Tu nombre','Decir quién eres','Mucho gusto','Todo junto'],{y:.2,gap:.55,dt:.3}]]},
+
+/* 2 · Cómo suena */
+{ch:2,tag:'UN POCO DE HISTORIA',say:[['n','Primero, una buena noticia: el turco se lee casi como se escribe.'],['n','Hasta 1928 se escribía con letras árabes. Ese año Turquía cambió al alfabeto latino, el mismo que usamos nosotros.'],['n','Fue de un día para otro: hubo clases de lectura en plazas y parques, y Atatürk salió con un pizarrón a enseñar las letras nuevas.'],['n','A ese cambio le llamaron la revolución de las letras. Y {harf}, el nombre de esta app, quiere decir eso: letra.']],
+ show:[['year','1928','la revolución de las letras',{y:.25,at:1}],['board','ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ',{y:.52,at:2}],['big','harf = letra',null,{y:.74,at:3,px:54,c:1}]]},
+{ch:2,tag:'SEIS SONIDOS QUE CUIDAR',say:[['n','Casi todo suena como en español. Solo cuida seis letras.'],['n','La {c} turca no suena como ce: suena como una ye firme. {cami}, mezquita.'],['r',1.8,'Repite: cami']],
+ show:[['sound','c','como «y» firme','cami','mezquita',{y:.36,at:1}]]},
+{ch:2,tag:'CON COLITA',say:[['n','Con colita abajo, cambian. La {ç} suena che, como en {çay}, té.'],['n','Y la {ş} suena sh, como cuando pides silencio: {şeker}, azúcar.'],['r',1.8,'Repite: çay, şeker']],
+ show:[['sound','ç','como «ch»','çay','té',{y:.27,at:0}],['sound','ş','como «sh»','şeker','azúcar',{y:.6,at:1}]]},
+{ch:2,tag:'LA MÁS RARA',say:[['n','La {ı} sin punto es la más rara. Di u, pero con los labios estirados, como si sonrieras.'],['n','La vas a oír en {Hayır}, que quiere decir no.'],['r',1.8,'Repite: hayır']],
+ show:[['mouth','flat','labios estirados, como sonrisa',{y:.3}],['sound','ı','«u» con sonrisa','Hayır','no',{y:.62,at:1}]]},
+{ch:2,tag:'CON PUNTITOS',say:[['n','La {ü} y la {ö} llevan puntitos. Pon la boca redonda, como para decir u, y adentro di i.'],['n','{Lütfen}, por favor. {Günaydın}, buenos días.'],['r',2,'Repite: lütfen, günaydın']],
+ show:[['mouth','round','boca redonda, sonido de «i»',{y:.3}],['sound','ü','«i» con boca de «u»','Lütfen','por favor',{y:.62,at:1}]]},
+{ch:2,tag:'LA QUE NO SUENA',say:[['n','La {ğ}, la ge con gorrito, casi no suena: solo alarga la vocal de antes. {Öğretmen}, maestro, se dice öö-retmen.'],['n','Y la {h} sí se pronuncia, suave, como una jota ligera: {Merhaba}.']],
+ show:[['sound','ğ','alarga la vocal','Öğretmen','maestro',{y:.3}],['sound','h','«j» suave','Merhaba','hola',{y:.62,at:1}]]},
+
+/* 3 · Saludar según la hora */
+{ch:3,tag:'EL COMODÍN',say:[['n','{Merhaba} sirve a cualquier hora y con cualquier persona.'],['n','Viene del árabe y su idea es algo como: estás en un lugar amplio, ponte cómodo.'],['v','Merhaba!','M','¡Hola!'],['v','Merhaba!','P','¡Hola!'],['r',1.8,'Repite: merhaba']],
+ show:[['card','Merhaba','hola · a cualquier hora',{y:.2,pr:'mer-ja-bá'}],['fig','P',{x:.27,y:.8,pose:'idle',poses:[[3,'wave']]}],['fig','M',{x:.73,y:.8,pose:'idle',poses:[[2,'wave']],name:1}]]},
+{ch:3,tag:'SEGÚN LA HORA',say:[['n','Para sonar más natural, saluda según la hora.'],['n','{Günaydın} es buenos días. Literal: día luminoso. Úsalo en la mañana, más o menos hasta las once.'],['n','De día, {İyi günler}: que tengas buen día. Sirve para saludar y para despedirte.'],['n','Cuando empieza a oscurecer: {İyi akşamlar}, buenas tardes o buenas noches.'],['n','Ojo con {İyi geceler}: esa no es para saludar. Es para despedirte cuando ya te vas a dormir.']],
+ show:[['day',[['Günaydın','mañana',0,1],['İyi günler','de día',0,2],['İyi akşamlar','al oscurecer',0,3],['İyi geceler','a dormir',0,4]],{y:.22}]]},
+{ch:3,tag:'EN LA NOCHE',say:[['n','Son las ocho de la noche. Leo entra a una lokanta, una fonda de comida casera.'],['v','İyi akşamlar!','P','¡Buenas noches!'],['v','İyi akşamlar!','M','¡Buenas noches!'],['n','La respuesta más fácil a cualquier saludo: repite lo mismo.'],['r',2,'Repite: iyi akşamlar']],
+ show:[['door',{x:.72}],['fig','P',{x:.3,y:.66,from:-.2,pose:'idle',poses:[[1,'wave']]}],['fig','M',{x:.72,y:.66,pose:'idle',poses:[[2,'hands']]}]]},
+
+/* 4 · Los dos adioses */
+{ch:4,tag:'LO QUE CASI NADIE TE EXPLICA',say:[['n','Aquí viene el detalle que casi nadie te explica: en turco hay dos adioses.'],['n','El que se va dice {Hoşça kal}: quédate bien.'],['n','Y el que se queda contesta {Güle güle}. Literal: ve sonriendo.']],
+ show:[['card','Hoşça kal','lo dice el que se va · «quédate bien»',{y:.3,pr:'josh-chá kal',at:1}],['card','Güle güle','lo dice el que se queda · «ve sonriendo»',{y:.56,pr:'gü-lé gü-lé',at:2}]]},
+{ch:4,tag:'MÍRALO',say:[['n','Leo termina de cenar y se va.'],['v','Hoşça kal!','P','¡Adiós! (me voy)'],['v','Güle güle!','M','¡Adiós! (me quedo)'],['r',2.2,'Repite los dos']],
+ show:[['door',{x:.2}],['fig','M',{x:.72,y:.66,pose:'idle',poses:[[2,'bye']]}],['fig','P',{x:.42,y:.66,pose:'idle',face:'r',poses:[[1,'bye']],out:3,exit:-.2}]]},
+{ch:4,tag:'RETO RÁPIDO',say:[['n','Tú te quedas en casa y tu amigo se va. ¿Qué le dices?'],['p',3],['n','{Güle güle}. Él dice {Hoşça kal} porque es el que se va.'],['n','Entre amigos hay versiones cortas: {Selam} para saludar y {Görüşürüz}, nos vemos, para despedirte.']],
+ show:[['quiz','Tu amigo se va. Tú te quedas.',['Hoşça kal','Güle güle','İyi geceler'],1,{y:.32,rev:2}],['label','Selam = hola · Görüşürüz = nos vemos',{y:.78,at:3,c:1,px:26}]]},
+
+/* 5 · Gracias y por favor */
+{ch:5,tag:'GRACIAS',say:[['n','{Teşekkür ederim} es gracias. Suena largo, pero por partes sale: te-shek-kür e-de-rim.'],['r',2.4,'Repite: teşekkür ederim'],['n','Entre amigos, más corto: {Sağ ol}. Literal: que estés sano.']],
+ show:[['card','Teşekkür ederim','gracias',{y:.24,pr:'te-shek-kǘr e-dé-rim'}],['card','Sağ ol','gracias, entre amigos · «que estés sano»',{y:.5,pr:'sáa ol',at:2}],['fig','P',{x:.5,y:.8,s:.75,pose:'chest'}]]},
+{ch:5,tag:'POR FAVOR',say:[['n','{Lütfen} es por favor, y casi siempre va al final.'],['v','Bir çay, lütfen.','P','Un té, por favor.'],['n','Y una frase que los turcos aman: {Kolay gelsin}. Que tu trabajo sea ligero.'],['n','Se la dices a quien está trabajando: al que te vende el pan, al taxista cuando le pagas.']],
+ show:[['card','Kolay gelsin','«que tu trabajo sea ligero»',{y:.24,pr:'ko-lái guel-sín',at:2}],['fig','P',{x:.5,y:.8,pose:'idle',poses:[[1,'point'],[2,'chest']]}]]},
+{ch:5,tag:'SÍ Y NO',say:[['n','{Evet} es sí. {Hayır} es no.'],['n','Pero fíjate en el gesto: muchos turcos dicen que no echando la cabeza hacia atrás y subiendo las cejas, a veces con un chasquido: tsk.'],['n','Si te hacen esa cara, no te están ignorando. Te están diciendo que no.']],
+ show:[['big','Evet = sí · Hayır = no',null,{y:.2,px:44}],['fig','M',{x:.5,y:.72,s:1.3,pose:'idle',poses:[[1,'no']]}],['tsk',{x:.72,y:.36,at:1,dt:1.6}]]},
+
+/* 6 · Tu nombre */
+{ch:6,tag:'NO HAY VERBO «LLAMARSE»',say:[['n','Ahora preséntate. En turco no existe el verbo llamarse.'],['n','{ad} es nombre. Le pegas {ım} y queda {adım}: mi nombre. Y ya: mi nombre, Leo.'],['v','Benim adım Leo.','P','Me llamo Leo.'],['r',2.2,'Repite con tu nombre']],
+ show:[['parts',[['ad','nombre'],['ım','mi']],{y:.26,at:1,hi:1,eq:'adım',eqs:'mi nombre'}],['fig','P',{x:.5,y:.8,s:.8,pose:'idle',poses:[[2,'chest']]}]]},
+{ch:6,tag:'PREGUNTAR',say:[['n','Para preguntar: tu nombre, ¿qué?'],['v','Senin adın ne?','M','¿Cómo te llamas?'],['n','La palabra de pregunta, {ne}, va al final. En la calle lo acortan: {Adın ne?}'],['v','Adım Leo.','P','Me llamo Leo.']],
+ show:[['fig','M',{x:.72,y:.72,pose:'idle',poses:[[1,'point']]}],['fig','P',{x:.28,y:.72,pose:'idle',poses:[[3,'chest']]}],['big','ne = qué · va al final',null,{y:.2,at:2,px:34,c:1}]]},
+{ch:6,tag:'DATO CURIOSO',say:[['n','Hasta 1934 casi nadie en Turquía tenía apellido. Una ley obligó a todos a escoger uno.'],['n','Muchas familias eligieron palabras bonitas: {Yılmaz}, el que no se rinde; {Demir}, hierro; {Çelik}, acero.'],['n','Y a una persona mayor o a alguien que no conoces lo llamas por su nombre con {Bey} o {Hanım}: Mehmet Bey, Ayşe Hanım.']],
+ show:[['fact','¿Sabías que…?','En 1934 una ley obligó a todos a tener apellido. Yılmaz, «el que no se rinde», es hoy el más común.',{y:.3}],['card','Mehmet Bey · Ayşe Hanım','señor Mehmet · señora Ayşe',{y:.66,at:2,px:40}]]},
+
+/* 7 · Decir quién eres */
+{ch:7,tag:'TAMPOCO HAY VERBO «SER»',say:[['n','Ahora: decir quién eres. En turco tampoco hay verbo ser. Se pega un pedacito al final.'],['n','{Öğretmen} es maestro. {Öğretmenim}: soy maestro.'],['r',2,'Repite: öğretmenim']],
+ show:[['parts',[['öğretmen','maestro'],['im','soy']],{y:.3,at:1,hi:1,eq:'öğretmenim',eqs:'soy maestro'}]]},
+{ch:7,tag:'LA VOCAL SE ACOMODA',say:[['n','Ese pedacito cambia su vocal para combinar con la palabra. A eso le llaman armonía vocálica.'],['n','{Doktor} termina en o, entonces: {Doktorum}, soy doctor.'],['n','{Öğrenci} termina en vocal, así que se mete una ye para unir: {Öğrenciyim}, soy estudiante.'],['n','Para decir tú eres, el pedacito es {sin}: {Öğrencisin}, eres estudiante.']],
+ show:[['parts',[['doktor','doctor'],['um','soy']],{y:.2,at:1,hi:1}],['parts',[['öğrenci','estudiante'],['yim','soy']],{y:.46,at:2,hi:1}],['parts',[['öğrenci','estudiante'],['sin','eres']],{y:.72,at:3,hi:1}]]},
+{ch:7,tag:'DATO CURIOSO',say:[['n','Por la campaña de las letras, a Atatürk le dieron un título: {Başöğretmen}, el maestro principal.'],['n','Fue un 24 de noviembre. Por eso en Turquía el Día del Maestro es el 24 de noviembre.']],
+ show:[['parts',[['Baş','principal'],['öğretmen','maestro']],{y:.3,hi:0}],['year','24 nov','Día del Maestro en Turquía',{y:.64,at:1,px:90}]]},
+
+/* 8 · Mucho gusto */
+{ch:8,tag:'MUCHO GUSTO',say:[['v','Memnun oldum.','M','Mucho gusto.'],['n','Cuando alguien se presenta, contestas {Memnun oldum}: me dio gusto.'],['v','Ben de memnun oldum.','P','Igualmente.'],['n','{Ben de} es yo también. Con eso cierras la presentación.']],
+ show:[['fig','M',{x:.72,y:.72,pose:'hands'}],['fig','P',{x:.28,y:.72,pose:'idle',poses:[[2,'chest']]}],['card','Memnun oldum','mucho gusto',{y:.15,at:1,pr:'mem-nún ol-dúm',px:40}]]},
+{ch:8,tag:'¿CÓMO ESTÁS?',say:[['n','Para preguntar cómo está: {Nasılsın?} con un amigo, y {Nasılsınız?} con usted, con alguien mayor o un cliente.'],['v','Nasılsın?','M','¿Cómo estás?'],['v','İyiyim, teşekkürler.','P','Bien, gracias.']],
+ show:[['card','Nasılsın? · Nasılsınız?','¿cómo estás? · ¿cómo está usted?',{y:.18,px:38}],['fig','M',{x:.72,y:.8,pose:'idle',poses:[[1,'point']]}],['fig','P',{x:.28,y:.8,pose:'idle',poses:[[2,'cheer']]}]]},
+{ch:8,tag:'CON EL CUERPO',say:[['n','Con la gente cercana, un beso en cada mejilla. Con un desconocido, apretón de manos.'],['n','Y a una persona mayor, sobre todo en días de fiesta, se le besa la mano y luego se la lleva uno a la frente. Es una forma de respeto.']],
+ show:[['fig','P',{x:.4,y:.7,pose:'hands'}],['fig','M',{x:.6,y:.7,pose:'hands'}],['kiss',{x:.5,y:.34}],['label','beso en cada mejilla · mano a la frente con los mayores',{y:.78,at:1,px:21}]]},
+
+/* 9 · Todo junto */
+{ch:9,tag:'TODO JUNTO',say:[['n','Ahora todo junto. Leo llega a un puesto de té en Kadıköy, en la orilla de Asia. Son las nueve de la mañana.'],['n','Escucha primero, a ver cuánto entiendes.']],
+ show:[['city',{a:.32}],['stall',{x:.68}],['fig','P',{x:.2,y:.66,from:-.2,wd:2}],['fig','H',{x:.66,y:.66,pose:'idle',name:1}]]},
+{ch:9,tag:'ESCUCHA',say:[['v','Günaydın!','P','¡Buenos días!'],['v','Günaydın! Hoş geldin.','H','¡Buenos días! Bienvenido.'],['v','Bir çay, lütfen.','P','Un té, por favor.'],['v','Buyurun.','H','Aquí tiene.'],['v','Teşekkür ederim. Kolay gelsin!','P','Gracias. ¡Que le sea ligero!'],['v','Sağ ol. Adın ne?','H','Gracias. ¿Cómo te llamas?']],
+ show:[['stall',{x:.66}],['fig','P',{x:.24,y:.66,pose:'idle',poses:[[0,'wave'],[2,'point'],[4,'sip']]}],['fig','H',{x:.66,y:.66,pose:'idle',poses:[[1,'hands'],[3,'give'],[5,'chest']]}]]},
+{ch:9,tag:'ESCUCHA',say:[['v','Benim adım Leo. Ben öğrenciyim.','P','Me llamo Leo. Soy estudiante.'],['v','Memnun oldum. Benim adım Hasan.','H','Mucho gusto. Me llamo Hasan.'],['v','Ben de memnun oldum.','P','Igualmente.'],['v','Hoşça kal!','P','¡Adiós!'],['v','Güle güle!','H','¡Adiós!'],['n','¿Notaste? Leo dijo {Hoşça kal} porque él se fue. Hasan se quedó en su puesto: {Güle güle}.']],
+ show:[['stall',{x:.66}],['fig','H',{x:.66,y:.66,pose:'idle',poses:[[1,'hands'],[4,'bye']]}],['fig','P',{x:.24,y:.66,pose:'sip',poses:[[0,'chest'],[3,'bye']],face:'r',out:4,exit:-.25}]]},
+{ch:9,tag:'DATO CURIOSO',say:[['n','El té turco se sirve sin leche, en un vasito de cristal con forma de tulipán, y se toma a cualquier hora.'],['n','Turquía es de los países que más té toman por persona en el mundo. Si te ofrecen uno, acéptalo: así empiezan las amistades.']],
+ show:[['fact','¿Sabías que…?','El çay va en vasito de tulipán, sin leche. Turquía es de los países que más té toman por persona.',{y:.28}],['fig','H',{x:.5,y:.8,s:.9,pose:'give'}]]},
+{ch:9,tag:'RETO 1 DE 3',say:[['n','Son las nueve de la mañana. ¿Cómo saludas?'],['p',3],['n','{Günaydın}. {İyi geceler} es para irte a dormir, y {Güle güle} para despedir al que se va.']],
+ show:[['quiz','9 de la mañana. ¿Cómo saludas?',['İyi geceler','Günaydın','Güle güle'],1,{y:.36,rev:2}]]},
+{ch:9,tag:'RETO 2 DE 3',say:[['n','Tú te vas del puesto de té. ¿Qué dices?'],['p',3],['n','{Hoşça kal}, porque tú eres el que se va.']],
+ show:[['quiz','Tú te vas. ¿Qué dices?',['Güle güle','Ben de','Hoşça kal'],2,{y:.36,rev:2}]]},
+{ch:9,tag:'RETO 3 DE 3',say:[['n','¿Cómo dices: soy doctor?'],['p',3],['n','{Doktorum}. Doktor termina en o, así que el pedacito es {um}.']],
+ show:[['quiz','«Soy doctor»',['Doktorim','Doktorum','Doktorsun'],1,{y:.36,rev:2}]]},
+{ch:9,tag:'YA PUEDES',say:[['n','Repasemos lo que ya puedes hacer.'],['n','Saludar según la hora. Despedirte bien, te vayas o te quedes. Dar las gracias y pedir por favor.'],['n','Decir tu nombre y preguntar el de otro. Decir quién eres. Y contestar mucho gusto.'],['n','Ahora entra a la lección y practícalo. {Hoşça kal}!'],['v','Güle güle!','M','¡Adiós!']],
+ show:[['list',['Saludar según la hora','Despedirte: Hoşça kal / Güle güle','Gracias y por favor','Decir tu nombre y preguntar','Decir quién eres: öğrenciyim','Memnun oldum / Ben de'],'Ya puedes…',{y:.24,atl:[1,1,1,2,2,2],gap:.8}],['fig','M',{x:.84,y:.8,s:.6,pose:'idle',poses:[[4,'bye']]}]]}
+]};
+
+var D=window.HV4D.dur||(window.HV4D.dur={});var N={"16317804":7.54,"49923465":9.77,"50504856":4.22,"6aa83d13":4.03,"f92661f9":6.43,"6d20331d":0.6,"b3a1a775":10.03,"0dfdbd2b":6.38,"0a5dcdb9":4.51,"72a45d1e":8.86,"47ced423":7.78,"3bddffe1":7.13,"1aaac762":3.86,"ce863f95":5.95,"e3e178d3":4.99,"4edfcc80":5.11,"7986c884":6.05,"e473761e":3.14,"5ec95e8f":6.05,"db0e8077":3.58,"3766721d":8.38,"bdd4e4f7":5.02,"d4de8ad3":3.34,"1efd0e30":5.88,"bda03f9a":0.62,"926c067d":3.1,"7fbe0534":6.91,"95edc761":5.14,"8e95bffd":4.9,"8510d0f5":6.38,"e8856cda":5.21,"a489e847":1.03,"eecb4b9a":1.03,"89a8b046":3.89,"a96b6916":4.87,"7b043b9d":3.1,"685f8209":4.2,"3f182cf4":1.97,"61d3f679":0.89,"087f9d40":0.7,"33723f71":3.29,"fac2dc89":3.84,"a4db5588":6.91,"0262fbc2":5.06,"9df28505":4.34,"f7fee31c":3.58,"2e297567":1.32,"7bbca8dc":5.54,"8b1a7eb6":5.4,"66d9bc26":2.33,"2e662a26":8.28,"c7089f8f":4.25,"12c3fa89":3.65,"dc885d3a":6.05,"273e1e7c":1.01,"d1300e5d":2.14,"40226a70":0.98,"5721ae8a":5.16,"bf2158ab":0.62,"fbbdfc61":6.58,"d5e0ac9f":7.9,"a97261d8":5.76,"94a38c2f":3.58,"1e866ef0":6.46,"d0358683":4.37,"ab5df56b":6.5,"e3193de1":5.33,"eb75fe04":6.17,"d88760ff":5.86,"26d59238":0.94,"bf2f8914":4.34,"c4fe1951":1.32,"a8d2b57e":3.53,"d1c67f83":7.15,"ed7c3c45":0.82,"04ca1943":1.3,"cd2ffdf6":5.71,"2cab1084":8.26,"b9d2be06":6.89,"6aec9fa5":2.78,"bf6742bb":0.79,"4a507d2a":1.75,"921a240e":0.67,"c45625b8":2.02,"c903b6d6":1.27,"79413f6c":2.04,"a56ac90c":2.11,"c13f6d17":0.82,"0567ad3d":6.0,"f7ca500f":6.53,"9af4f0d2":7.9,"1b6e4a3f":2.59,"b0f38663":5.76,"166e4f5d":2.3,"b5abb868":2.62,"a124b780":1.68,"57069c2a":4.22,"d622d8b2":2.23,"0a258506":5.74,"f3a16d1e":5.64,"70fba424":3.36};for(var k in N)D[k]=N[k]})();
