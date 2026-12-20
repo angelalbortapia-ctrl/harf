@@ -6099,6 +6099,28 @@ function gApply(S,segs){var D2=Object.assign({},D4.dur),m={},skip={};
       if(j==0)m[key]={b:g.b,gain:gGain(g.b)};else skip[key]=1})});
   return{D:D2,m:m,skip:skip}}
 
+/* ---------- v276 · voz de mujer en los videos sitcom (e:7): los personajes con cast.voz piden su frase a harf-voz con esa voz
+   de Google (Kore). Cada frase se guarda en Supabase para todos y en el celular. Si falta alguna frase de un personaje,
+   ese personaje usa en esta función su voz de respaldo (incluida en la app) para que no cambie de voz a media clase. ---------- */
+var FV={FN:'https://amloxigjxnyhikfyoqae.supabase.co/functions/v1/harf-voz',K:'sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t',off:0};
+function fItems(S){var C=S.cast||{},out=[],seen={};S.shots.forEach(function(sh){(sh.say||[]).forEach(function(it){var c=it[0]=='v'&&C[it[2]];
+  if(c&&c.voz){var id=H7.hid(S.L+'-'+it[2]+(S.vx||'')+'|'+it[1]);if(!seen[id]){seen[id]=1;out.push({id:id,txt:String(it[1]).replace(/[{}]/g,'').trim(),who:it[2],voz:c.voz})}}})});return out}
+function fOne(x,me){var k='https://harf.voz/'+x.voz+'/'+x.id,cs=null;
+  return (window.caches?caches.open('harf-voz-1').then(function(c){cs=c;return c.match(k)}).catch(function(){return null}):Promise.resolve(null)).then(function(r){
+    if(r)return r.arrayBuffer();if(!me)throw 0;
+    return fetch(FV.FN,{method:'POST',headers:{'Content-Type':'application/json',apikey:FV.K},body:JSON.stringify({id:me.id,key:me.key,text:x.txt,lang:'tr',voz:x.voz})})
+      .then(function(r){return r.json()}).then(function(d){if(!d||!d.ok||!d.b64)throw (d&&d.why)||'x';var s=atob(d.b64),u=new Uint8Array(s.length);for(var i=0;i<s.length;i++)u[i]=s.charCodeAt(i);
+        try{cs&&cs.put(k,new Response(u.slice(0),{headers:{'Content-Type':'audio/wav'}}))}catch(e){}return u.buffer})})
+    .then(decode)}
+function fPrep(S,ms){var it=fItems(S);if(!it.length||!actx()||Date.now()<FV.off)return Promise.resolve(null);
+  var me=null;try{me=typeof HSB!=='undefined'&&HSB&&HSB.me&&HSB.me();if(!me||!me.id||!me.key)me=null}catch(e){me=null}
+  return new Promise(function(fin){var over=false,i=0,done=0,got={},bad=0,to=setTimeout(function(){over=true;fin(got)},ms);
+    function next(){if(i>=it.length)return;var x=it[i++];fOne(x,navigator.onLine===false?null:me).then(function(b){got[x.id]=b},function(w){bad++;if(/cupo|clave|sin_clave/.test(String(w)))FV.off=Date.now()+30*60e3})
+      .then(function(){done++;if(done>=it.length&&!over){over=true;clearTimeout(to);fin(got)}else next()})}
+    next();next()}).then(function(got){var by={},n=0;it.forEach(function(x){(by[x.who]=by[x.who]||[]).push(x)});
+    for(var w in by){if(by[w].every(function(x){return got&&got[x.id]})){by[w].forEach(function(x){var b=got[x.id];BUF[x.id]=b;D4.dur[x.id]=+(b.duration+.05).toFixed(2);n++})}}
+    log('v4_voz7',{l:S.L,u:S.u,n:n,de:it.length});return n})}
+
 /* ---------- reproductor ---------- */
 var P=null;
 function ppI(on){var b=P&&P.el.querySelector('.pp');if(b){b.innerHTML=on?IC.pause:IC.play;b.setAttribute('aria-label',on?'Pausa':'Reproducir')}}
@@ -6122,7 +6144,7 @@ function open(l,u,o){o=o||{};if(!has(l,u))return;if(P)close();css();
     var ids=[],m={};P.TL.aud.forEach(function(a){if(!m[a.id]){m[a.id]=1;ids.push(a.id)}});
     var rg=el.querySelector('.ld .rg i');
     var gv=S.e==5&&window.H118&&H118.getAudio,lw=gv?.4:1;
-    return loadAll(ids,function(f){rg.style.width=Math.round(f*lw*100)+'%'}).then(function(){if(!gv||!P||P.el!==el)return;
+    return loadAll(ids,function(f){rg.style.width=Math.round(f*lw*100)+'%'}).then(function(){if(S.e==7&&P&&P.el===el)return fPrep(S,P.auto?8000:12000).then(function(n){if(n&&P&&P.el===el)P.TL=EN(S).build(S,D4.dur,A)})}).then(function(){if(!gv||!P||P.el!==el)return;
       var sm=el.querySelector('.ld small');sm&&(sm.textContent='Preparando la voz');var t0=Date.now();
       return gPrep(S,function(f){rg.style.width=Math.round((lw+f*(1-lw))*100)+'%'},P.auto?9000:14000).then(function(segs){if(!P||P.el!==el)return;
         if(segs){var r=gApply(S,segs);P.G={m:r.m,skip:r.skip};P.TL=EN(S).build(S,r.D,A)}
@@ -7159,11 +7181,11 @@ shots:[
    No repite lo de otros videos. */
 U4.tr_3={L:'tr',u:3,e:7,vx:'6',nk:'es-6',t:'Familia y posesivos',
 chaps:['Fotos de familia','Mi, tu, su','Tener: var y yok','Hermanos','Los cuatro tíos','De alguien','Todo junto'],
-cast:{P:{n:'Leo',hat:'cap',col:'#e8674a',wear:'bag'},M:{n:'Mehmet',must:1,hair:'tuft',wear:'scarf',col:'#3d6fd6'},A:{n:'Ana, su hermana',hair:'bun',col:'#2f9e8f',sk:'#e4ae84'},N:{n:'su mamá',hair:'bun',col:'#d94f8a',sk:'#f2c9a0'},B:{n:'su papá',must:1,hair:'gray',col:'#5b6b7a',sk:'#e4ae84'}},
+cast:{P:{n:'Leo',hat:'cap',col:'#e8674a',wear:'bag'},F:{n:'Elif',hair:'bun',col:'#e0447f',sk:'#f2c9a0',voz:'Kore'},A:{n:'Ana, su hermana',hair:'bun',col:'#2f9e8f',sk:'#e4ae84'},N:{n:'su mamá',hair:'bun',col:'#d94f8a',sk:'#f2c9a0'},B:{n:'su papá',must:1,hair:'gray',col:'#5b6b7a',sk:'#e4ae84'}},
 shots:[
 /* 1 · Fotos de familia */
-{ch:1,nohead:1,say:[['n','Leo y Mehmet toman té en un café. Leo saca el celular para enseñarle fotos de su familia.'],['n','Hoy aprendes a hablar de tu familia y a decir mi, tu y su. Y algo que el español hace con un verbo y el turco no: tener.'],['v','Bu kim?','M','¿Quién es?']],
- show:[['title','Bu kim?','Turco · unidad 4 · familia y posesivos',{y:.09}],['fig','M',{x:.7,y:.7,pose:'idle',name:1,poses:[[2,'point']]}],['fig','P',{x:.3,y:.7,pose:'idle',poses:[[0,'give']]}]]},
+{ch:1,nohead:1,say:[['n','Leo y su amiga Elif toman té en un café. Leo saca el celular para enseñarle fotos de su familia.'],['n','Hoy aprendes a hablar de tu familia y a decir mi, tu y su. Y algo que el español hace con un verbo y el turco no: tener.'],['v','Bu kim?','F','¿Quién es?']],
+ show:[['title','Bu kim?','Turco · unidad 4 · familia y posesivos',{y:.09}],['fig','F',{x:.7,y:.7,pose:'idle',name:1,poses:[[2,'point']]}],['fig','P',{x:.3,y:.7,pose:'idle',poses:[[0,'give']]}]]},
 {ch:1,tag:'ASÍ VA LA CLASE',say:[['n','Primero mi, tu y su. Luego tener, con dos palabras muy cortas. Después hermanos, los cuatro tíos y cómo decir la mamá de alguien.'],['n','Al final, la plática completa y tres retos.']],
  show:[['chaps',['Mi, tu, su','Tener: var y yok','Hermanos','Los cuatro tíos','De alguien','Todo junto'],{y:.22,gap:.55,dt:.3}]]},
 
@@ -7180,8 +7202,8 @@ shots:[
 /* 3 · Tener: var y yok */
 {ch:3,tag:'NO HAY VERBO TENER',say:[['n','En turco no hay verbo tener. Se dice: mi hermano existe.'],['n','{var} quiere decir hay, existe. {Kardeşim var}: tengo un hermano.'],['n','{yok} es lo contrario: no hay. {Kardeşim yok}: no tengo hermanos.'],['r',2.4,'Repite: var, yok']],
  show:[['card','var · yok','hay · no hay',{y:.18,px:48}],['parts',[['kardeşim','mi hermano'],['var','existe']],{y:.46,at:1,hi:1,eq:'Kardeşim var',eqs:'tengo un hermano'}]]},
-{ch:3,tag:'PREGUNTAR',say:[['n','Para preguntar, le pones la palabrita mi: {var mı?}'],['v','Kardeşin var mı?','M','¿Tienes hermanos?'],['v','Evet, var.','P','Sí, tengo.'],['n','Fíjate: para contestar basta con {Var} o {Yok}. No hace falta repetir todo.']],
- show:[['card','… var mı?','¿tienes…? ¿hay…?',{y:.18,px:44}],['fig','M',{x:.7,y:.8,pose:'idle',poses:[[1,'point']]}],['fig','P',{x:.3,y:.8,pose:'idle',poses:[[2,'nod']]}]]},
+{ch:3,tag:'PREGUNTAR',say:[['n','Para preguntar, le pones la palabrita mi: {var mı?}'],['v','Kardeşin var mı?','F','¿Tienes hermanos?'],['v','Evet, var.','P','Sí, tengo.'],['n','Fíjate: para contestar basta con {Var} o {Yok}. No hace falta repetir todo.']],
+ show:[['card','… var mı?','¿tienes…? ¿hay…?',{y:.18,px:44}],['fig','F',{x:.7,y:.8,pose:'idle',poses:[[1,'point']]}],['fig','P',{x:.3,y:.8,pose:'idle',poses:[[2,'nod']]}]]},
 {ch:3,tag:'EN LA CALLE',say:[['n','{yok} lo vas a oír todo el día. En la tienda: {Ekmek yok}, no hay pan.'],['n','Y una de las frases más útiles del turco: {Sorun yok}. No hay problema.'],['r',2,'Repite: sorun yok']],
  show:[['card','Ekmek yok','no hay pan',{y:.22,px:42}],['card','Sorun yok','no hay problema',{y:.52,at:1,px:46}]]},
 
@@ -7206,18 +7228,18 @@ shots:[
  show:[['fact','¿Sabías que…?','En el Şeker Bayramı los niños van de casa en casa y reciben dulces.',{y:.26}],['card','Şeker Bayramı','la fiesta del azúcar',{y:.62,at:0,px:40}]]},
 
 /* 7 · Todo junto */
-{ch:7,tag:'ESCUCHA',say:[['v','Bu kim?','M','¿Quién es?'],['v','Bu annem, bu da babam.','P','Esta es mi mamá, y este es mi papá.'],['v','Kardeşin var mı?','M','¿Tienes hermanos?'],['v','Evet, bir ablam var. Ya sen?','P','Sí, una hermana mayor. ¿Y tú?'],['v','Benim iki erkek kardeşim var.','M','Yo tengo dos hermanos.']],
- show:[['fig','M',{x:.7,y:.66,pose:'idle',poses:[[0,'point'],[2,'point'],[4,'chest']]}],['fig','P',{x:.3,y:.66,pose:'idle',poses:[[1,'give'],[3,'point']]}]]},
-{ch:7,tag:'ESCUCHA',say:[['v','Ablamın adı Ana. İki çocuğu var.','P','Mi hermana se llama Ana. Tiene dos hijos.'],['v','Yani sen dayısın!','M','¡O sea que eres tío!'],['v','Evet, ben dayıyım!','P','¡Sí, soy tío!'],['v','Çok güzel bir aile!','M','¡Qué bonita familia!'],['n','{Ya sen?} quiere decir ¿y tú? Sirve para devolver cualquier pregunta.']],
- show:[['fig','M',{x:.7,y:.66,pose:'idle',poses:[[1,'point'],[3,'cheer']]}],['fig','P',{x:.3,y:.66,pose:'idle',poses:[[0,'give'],[2,'chest']]}],['label','Ya sen? = ¿y tú?',{y:.17,at:4,c:1,px:32}]]},
+{ch:7,tag:'ESCUCHA',say:[['v','Bu kim?','F','¿Quién es?'],['v','Bu annem, bu da babam.','P','Esta es mi mamá, y este es mi papá.'],['v','Kardeşin var mı?','F','¿Tienes hermanos?'],['v','Evet, bir ablam var. Ya sen?','P','Sí, una hermana mayor. ¿Y tú?'],['v','Benim iki erkek kardeşim var.','F','Yo tengo dos hermanos.']],
+ show:[['fig','F',{x:.7,y:.66,pose:'idle',poses:[[0,'point'],[2,'point'],[4,'chest']]}],['fig','P',{x:.3,y:.66,pose:'idle',poses:[[1,'give'],[3,'point']]}]]},
+{ch:7,tag:'ESCUCHA',say:[['v','Ablamın adı Ana. İki çocuğu var.','P','Mi hermana se llama Ana. Tiene dos hijos.'],['v','Yani sen dayısın!','F','¡O sea que eres tío!'],['v','Evet, ben dayıyım!','P','¡Sí, soy tío!'],['v','Çok güzel bir aile!','F','¡Qué bonita familia!'],['n','{Ya sen?} quiere decir ¿y tú? Sirve para devolver cualquier pregunta.']],
+ show:[['fig','F',{x:.7,y:.66,pose:'idle',poses:[[1,'point'],[3,'cheer']]}],['fig','P',{x:.3,y:.66,pose:'idle',poses:[[0,'give'],[2,'chest']]}],['label','Ya sen? = ¿y tú?',{y:.17,at:4,c:1,px:32}]]},
 {ch:7,tag:'RETO 1 DE 3',say:[['n','¿Cómo dices: mi papá?'],['p',3],['n','{babam}. El mi va al final.']],
  show:[['quiz','«mi papá»',['ben baba','babam','baban'],1,{y:.36,rev:2}]]},
 {ch:7,tag:'RETO 2 DE 3',say:[['n','No tienes hermanos. ¿Qué dices?'],['p',3],['n','{Kardeşim yok}. No hay verbo tener: mi hermano no existe.']],
  show:[['quiz','«No tengo hermanos»',['Kardeşim var','Kardeşim yok','Kardeşin yok'],1,{y:.36,rev:2}]]},
 {ch:7,tag:'RETO 3 DE 3',say:[['n','La hermana de tu mamá es tu…'],['p',3],['n','{teyze}. La hermana de tu papá sería {hala}.']],
  show:[['quiz','La hermana de tu mamá',['hala','teyze','abla'],1,{y:.36,rev:2}]]},
-{ch:7,tag:'YA PUEDES',say:[['n','Ya puedes hablar de tu familia y decir mi, tu y su.'],['n','Decir que tienes o no tienes algo con var y yok, nombrar a los tíos y decir la mamá de alguien.'],['n','Entra a la lección y practícalo. {Görüşürüz}, nos vemos.'],['v','Görüşürüz!','M','¡Nos vemos!']],
- show:[['list',['annem · annen · annesi','Kardeşim var · yok · var mı?','abla · abi · kardeş','amca · dayı · hala · teyze','Leo\'nun annesi'],'Ya puedes…',{y:.24,atl:[0,1,1,1,1],gap:.8}],['fig','M',{x:.84,y:.8,s:.6,pose:'idle',poses:[[3,'bye']]}]]}
+{ch:7,tag:'YA PUEDES',say:[['n','Ya puedes hablar de tu familia y decir mi, tu y su.'],['n','Decir que tienes o no tienes algo con var y yok, nombrar a los tíos y decir la mamá de alguien.'],['n','Entra a la lección y practícalo. {Görüşürüz}, nos vemos.'],['v','Görüşürüz!','F','¡Nos vemos!']],
+ show:[['list',['annem · annen · annesi','Kardeşim var · yok · var mı?','abla · abi · kardeş','amca · dayı · hala · teyze','Leo\'nun annesi'],'Ya puedes…',{y:.24,atl:[0,1,1,1,1],gap:.8}],['fig','F',{x:.84,y:.8,s:.6,pose:'idle',poses:[[3,'bye']]}]]}
 ]};
 /* Unidad 5 de turco · En el restaurante · video sitcom (v7)
    Guía: la lokanta, istiyorum y alabilir miyim, la carta, plural -ler/-lar (y sin plural tras número), la cuenta y hesabı, Alman usulü, Afiyet olsun, Elinize sağlık, café turco.
@@ -7284,5 +7306,118 @@ shots:[
 {ch:7,tag:'YA PUEDES',say:[['n','Ya puedes pedir con istiyorum o con alabilir miyim, y entender lo que te pregunta el mesero.'],['n','Nombrar lo de la carta, hacer plurales, pedir la cuenta y decir las frases de la mesa.'],['n','Entra a la lección y practícalo. {Afiyet olsun}!'],['v','Afiyet olsun!','E','¡Buen provecho!']],
  show:[['list',['Bir çorba istiyorum','Bir çay alabilir miyim?','tatlılar · sebzeler · iki çay','Hesap, lütfen · hesabı','Afiyet olsun · Elinize sağlık'],'Ya puedes…',{y:.24,atl:[0,0,1,1,1],gap:.8}],['fig','E',{x:.84,y:.8,s:.6,pose:'idle',poses:[[3,'wave']]}]]}
 ]};
-var D=window.HV4D.dur||(window.HV4D.dur={});var N={"a5dd5a0b":5.76,"55465d2d":4.99,"5d3c9b14":0.86,"aee014de":4.68,"3dfe7fa0":8.54,"b3660589":7.18,"74e6e216":3.67,"0ba5f415":5.11,"7d73d895":3.77,"63de186a":3.98,"884dce3a":7.08,"0e9b6845":3.6,"696ce6b6":7.9,"01dd01d1":9.07,"27bd6a79":5.9,"450a1105":5.47,"ec522721":0.91,"909cdc19":1.1,"5f572bcd":6.46,"dbfa7bb3":6.48,"4827001e":4.39,"b7de12f5":4.44,"fd356a60":4.58,"dae50f92":0.86,"57e3a20e":5.86,"003d7620":5.09,"dcf74e0f":4.54,"186646c9":4.49,"2280c495":5.83,"25406484":3.6,"a6cc70e9":1.94,"144a58c0":6.5,"8fc281f7":4.99,"806d1977":2.86,"2e217fdd":2.38,"b5718ff6":5.18,"89daac76":6.36,"0bbc9112":5.62,"cfc5a692":4.3,"98adecf5":7.03,"15d249eb":8.71,"a1f33252":1.27,"17c9bb01":7.2,"11bd29b2":6.79,"1fbbd149":3.46,"3cd5dc3a":1.37,"9c399e68":1.63,"2cc76979":1.37,"714faf6b":1.56,"551a0d62":2.16,"5de30188":1.82,"d57db8dc":7.03,"538e67e3":3.41,"b4cf079f":4.85,"111e7647":1.97,"debd1fa5":3.62,"8c9a2cca":1.9,"059b522d":4.42,"b2f9ed4b":3.79,"d94edae6":4.92,"d8996b9c":4.2,"2a3862db":0.74,"729d5688":5.4,"03253630":5.3,"17ace5d2":0.84,"a3d33057":10.7,"b5c3f4cb":6.98,"83d46677":5.23,"f80c9540":5.64,"92fc2acf":5.76,"6e8db53b":6.53,"b9dd68cf":5.23,"cc8052ea":7.8,"4fe746eb":4.1,"ea69126f":4.66,"46265183":4.8,"8f992973":8.69,"d57ae3fa":9.84,"67edf020":5.88,"a7823468":5.54,"1bbb023d":3.96,"871f6f66":5.18,"deee06ae":4.34,"bf5160bc":1.78,"bf5b9d3d":3.58,"b443f32c":5.23,"6badd624":2.88,"13900bd6":1.06,"57732092":1.42,"1e305f23":4.1,"8c1c8361":5.9,"122a3d0b":6.1,"a987d5aa":2.88,"2b304e7e":0.79,"cb6fe827":6.67,"56b93681":3.22,"9dfaaa62":7.03,"67a02299":5.57,"cfeb1e60":5.16,"423d9bc4":5.93,"543acec3":3.36,"61416181":4.63,"daa6e66a":6.29,"55d16a76":6.55,"953ca9ac":1.39,"96e20529":1.78,"cc418a3c":1.85,"e68befb4":1.25,"1c7a673a":1.34,"0f851c58":7.63,"3ea92a2b":2.74,"d82c0edc":1.44,"0ea1cc86":2.4,"202ad626":2.35,"4acb88fe":3.34,"9064889c":2.06,"6018a37a":1.34,"86e4a1cb":3.46,"6b069663":3.67,"459ed382":4.27,"fc581e72":0.77,"c174d5ce":6.24,"85935d46":8.02,"fc51eeda":0.7,"549efb47":8.5,"b81c46b3":3.14,"eda144fe":4.82,"356f9500":6.05,"c650c3db":1.25,"08c76299":5.54,"a1c9cac3":6.26,"f6088777":5.64,"c8ba492a":3.74,"0bbe03a9":5.02,"edc42fca":7.99,"020a26b2":3.79,"b7d5afb0":4.82,"00d6c7ca":4.8,"86fd7e09":3.24,"54a85440":1.1,"bc7002db":0.74,"1f300249":5.74,"ebb31795":5.06,"2376d261":5.14,"717cf0ec":6.22,"2bf980a5":1.25,"a632171d":2.09,"bd92e79c":4.92,"84496fcb":6.53,"72c9ab54":5.76,"82f96db7":4.63,"299405c9":5.06,"bc361f9a":4.8,"4e4a8888":7.66,"fdfad70b":4.85,"c02f1b59":3.02,"b93f869d":4.99,"0c78df99":4.87,"e8e0d921":3.86,"1fb32771":7.68,"829d940d":4.92,"4eca90cc":1.9,"127e8c78":1.8,"28385f93":1.94,"cc36f646":1.32,"61661cb0":1.27,"6eca8a01":1.22,"c9f8209f":4.32,"9e79f6ec":1.56,"f80b1fa8":1.97,"54e8aeab":1.97,"fbbb1a3d":4.22,"40dd40c4":1.97,"f68edb98":3.22,"591e8913":3.72,"96d758c2":6.26,"e91b8cba":3.72,"01421d90":0.77,"88b991e6":6.1,"e1a3fbcd":4.22,"aaa84f24":1.87,"5e38dea7":7.75,"7ab74dfb":6.34,"b03ac184":6.43,"bb6e71a2":2.88,"1342cdbb":5.38,"02bc1b35":1.32,"9bd89330":3.55,"a7f29b26":1.27,"d0eba44f":0.55,"bd018bc0":3.74,"529d8b0a":6.96,"ebbfc3ed":5.78,"781789ce":8.71,"89529cfb":5.83,"d641e5e9":7.51,"657caadd":5.59,"575f2686":6.72,"ae42ee86":4.63,"a7d01066":5.93,"720874ff":5.71,"690773c3":5.09,"678459fb":4.01,"3ea801ca":4.54,"768a46ad":3.98,"379972cd":4.82,"b337079f":6.94,"0680ca44":6.0,"3f046096":6.26,"02e7fb1a":7.73,"7e3b2260":4.92,"a851364b":5.9,"3f459226":6.31,"0f65ce66":4.9,"b5b1a590":7.8,"10b2357e":1.97,"22b4fae3":0.72,"91808e19":1.73,"e4240d05":1.3,"efd2d6ba":1.22,"a5bdb67f":1.54,"010d17a0":1.68,"d7bdcb07":0.94,"cc647a3c":6.74,"5daa78ab":1.27,"104105a9":3.31,"0cc23993":3.74,"e68a1374":3.5,"d5b49dcb":2.38,"e8ec3c2a":4.7,"5a995252":5.26,"8be3471b":5.4,"11dd278c":3.19};for(var k in N)D[k]=N[k]})();
+/* Unidad 6 de turco · La ciudad: ¿dónde está? · video sitcom (v7)
+   Guía: lugares (havalimanı = puerto del aire), «en» con -de/-da/-te/-ta, nerede, izquierda/derecha/derecho, cerca y lejos, Affedersiniz y Rica ederim, Santa Sofía, la mezquita.
+   No repite lo de otros videos. */
+U4.tr_5={L:'tr',u:5,e:7,vx:'6',nk:'es-6',t:'La ciudad: ¿dónde está?',
+chaps:['Perdido en Sultanahmet','Los lugares','Decir en','¿Dónde está?','Izquierda y derecha','Cerca y lejos','En la mezquita','Todo junto'],
+cast:{P:{n:'Leo',hat:'cap',col:'#e8674a',wear:'bag'},S:{n:'Selim',must:1,hat:'flat',col:'#4f9e2a',sk:'#c98c62'}},
+shots:[
+/* 1 */
+{ch:1,nohead:1,say:[['n','Leo está en el barrio de Sultanahmet, el centro antiguo de Estambul. Busca Santa Sofía y no la encuentra.'],['n','Hoy aprendes a preguntar dónde está algo y a entender la respuesta.'],['v','Affedersiniz, Ayasofya nerede?','P','Disculpe, ¿dónde está Santa Sofía?']],
+ show:[['title','Nerede?','Turco · unidad 6 · la ciudad',{y:.09}],['city',{a:.45}],['fig','S',{x:.7,y:.7,pose:'idle',name:1}],['fig','P',{x:.3,y:.7,pose:'idle',poses:[[2,'think']]}]]},
+{ch:1,tag:'DÓNDE ESTÁS',say:[['n','{Ayasofya} se construyó como iglesia en el año 537. En 1453 se volvió mezquita, en 1934 museo, y desde 2020 vuelve a ser mezquita.'],['n','Casi mil quinientos años de historia en un solo edificio.']],
+ show:[['table',[['537','iglesia'],['1453','mezquita'],['1934','museo'],['2020','mezquita otra vez']],{y:.24,head:['año','fue'],atl:[0,0,0,0],gap:1.6,cw:[.35,.65],hi:[1,0],px:32}]]},
+{ch:1,tag:'ASÍ VA LA CLASE',say:[['n','Primero los lugares. Luego cómo decir en, cómo preguntar dónde, y las direcciones.'],['n','Después cerca y lejos, cómo portarte en una mezquita, la plática completa y tres retos.']],
+ show:[['chaps',['Los lugares','Decir en','¿Dónde está?','Izquierda y derecha','Cerca y lejos','En la mezquita','Todo junto'],{y:.2,gap:.5,dt:.3}]]},
+/* 2 · Los lugares */
+{ch:2,tag:'EN LA CIUDAD',say:[['n','{otel}, hotel. {istasyon}, estación. {müze}, museo. {cami}, mezquita. {çarşı}, mercado.'],['n','Y el que más vas a buscar: {tuvalet}, baño. Muchos baños públicos cobran unas cuantas liras.']],
+ show:[['table',[['otel','hotel'],['istasyon','estación'],['müze','museo'],['cami','mezquita'],['çarşı','mercado'],['tuvalet','baño']],{y:.16,atl:[0,0,0,0,0,1],gap:1.1,hi:[1,0]}]]},
+{ch:2,tag:'DATO CURIOSO',say:[['n','Aeropuerto se dice {havalimanı}. Se arma con {hava}, aire, y {liman}, puerto.'],['n','Literal: el puerto del aire.']],
+ show:[['parts',[['hava','aire'],['liman','puerto'],['ı','su']],{y:.3,hi:0,eq:'havalimanı',eqs:'aeropuerto · «puerto del aire»'}]]},
+/* 3 · Decir en */
+{ch:3,tag:'EN',say:[['n','En turco, en no va antes: se pega al final. {de} o {da}.'],['n','{otel}, {otelde}: en el hotel. {İstanbul}, {İstanbul\'da}: en Estambul.'],['n','Dos opciones: después de a, ı, o, u va {da}. Después de e, i, ö, ü, va {de}.']],
+ show:[['parts',[['otel','hotel'],['de','en']],{y:.22,hi:1,eq:'otelde',eqs:'en el hotel'}],['parts',[['İstanbul\'','Estambul'],['da','en']],{y:.55,at:1,hi:1,eq:'İstanbul\'da',eqs:'en Estambul'}]]},
+{ch:3,tag:'CON SONIDO DURO',say:[['n','Un detalle: si la palabra termina en un sonido duro, como te, ka, pe, che o ese, la de se vuelve te.'],['n','{park}, parque: {parkta}, en el parque. {sokak}, calle: {sokakta}, en la calle.']],
+ show:[['table',[['park → parkta','en el parque'],['sokak → sokakta','en la calle'],['otel → otelde','en el hotel']],{y:.26,atl:[1,1,1],gap:1.3,cw:[.56,.44],hi:[1,0]}]]},
+{ch:3,tag:'DÓNDE ESTOY',say:[['n','Si le pegas el soy, dices dónde estás: {Oteldeyim}, estoy en el hotel. {Müzedeyim}, estoy en el museo.'],['v','Ben Sultanahmet\'teyim.','P','Estoy en Sultanahmet.'],['r',2.4,'Repite: oteldeyim']],
+ show:[['parts',[['otel','hotel'],['de','en'],['yim','estoy']],{y:.24,hi:2,eq:'Oteldeyim',eqs:'estoy en el hotel'}],['fig','P',{x:.5,y:.84,s:.8,pose:'idle',poses:[[1,'chest']]}]]},
+/* 4 · ¿Dónde está? */
+{ch:4,tag:'NEREDE',say:[['n','¿Te acuerdas de {nere}, dónde, de la unidad dos? Con el en pegado queda {nerede}: ¿en dónde?'],['n','Pones el lugar y al final nerede: {Tuvalet nerede?}, ¿dónde está el baño?'],['r',2.4,'Repite: tuvalet nerede?']],
+ show:[['parts',[['nere','dónde'],['de','en']],{y:.22,hi:1,eq:'nerede?',eqs:'¿dónde está?'}],['card','Tuvalet nerede?','¿dónde está el baño?',{y:.6,at:1,px:44}]]},
+{ch:4,tag:'CON CORTESÍA',say:[['n','Antes de preguntar a un desconocido, di {Affedersiniz}: disculpe.'],['n','Y cuando te den las gracias, contesta {Rica ederim}: de nada.'],['r',3,'Repite: affedersiniz, rica ederim']],
+ show:[['card','Affedersiniz','disculpe',{y:.22,pr:'af-fe-dér-si-niz'}],['card','Rica ederim','de nada',{y:.52,at:1,pr:'ri-yá e-de-rím'}]]},
+/* 5 · Izquierda y derecha */
+{ch:5,tag:'LAS DIRECCIONES',say:[['n','{sağ} es derecha y {sol} es izquierda. {düz} es derecho, recto.'],['n','Para indicar te dirán {sağa dönün}, gire a la derecha, {sola dönün}, a la izquierda, y {düz gidin}, siga derecho.']],
+ show:[['table',[['sağ','derecha'],['sol','izquierda'],['düz','derecho']],{y:.16,atl:[0,0,0],gap:1,hi:[1,0]}],['table',[['sağa dönün','gire a la derecha'],['sola dönün','gire a la izquierda'],['düz gidin','siga derecho']],{y:.5,atl:[1,1,1],gap:1.5,hi:[1,0]}]]},
+{ch:5,tag:'UN TRUCO',say:[['n','Ojo: {sol}, izquierda, se parece al sol de español, pero no tiene nada que ver.'],['n','Y {sağ} es la misma palabra de {sağ ol}, gracias. Sağ quiere decir derecho y también sano.']],
+ show:[['big','sol = izquierda',null,{y:.26,px:56,c:1}],['big','sağ = derecha · sano',null,{y:.56,at:1,px:48}]]},
+/* 6 · Cerca y lejos */
+{ch:6,tag:'CERCA Y LEJOS',say:[['n','{yakın} es cerca. {uzak} es lejos.'],['v','Uzak mı?','P','¿Está lejos?'],['v','Hayır, çok yakın. Beş dakika.','S','No, muy cerca. Cinco minutos.']],
+ show:[['card','yakın · uzak','cerca · lejos',{y:.18,px:46}],['fig','S',{x:.7,y:.8,pose:'idle',poses:[[2,'point']]}],['fig','P',{x:.3,y:.8,pose:'idle',poses:[[1,'think']]}]]},
+{ch:6,tag:'CERCA DE QUÉ',say:[['n','Cerca de algo: el lugar lleva {a} o {e}. {Otele yakın}: cerca del hotel.'],['n','Lejos de algo: lleva {dan} o {den}. {Otelden uzak}: lejos del hotel.']],
+ show:[['table',[['otele yakın','cerca del hotel'],['otelden uzak','lejos del hotel']],{y:.3,atl:[0,1],gap:1,cw:[.5,.5],hi:[1,0],px:32}]]},
+/* 7 · En la mezquita */
+{ch:7,tag:'AL ENTRAR',say:[['n','Para entrar a una mezquita te quitas los zapatos. Las mujeres se cubren el cabello; en las grandes prestan pañuelos en la entrada.'],['n','Cinco veces al día se oye el {ezan}, el llamado a la oración, desde los minaretes. En esos ratos es mejor no visitar.']],
+ show:[['fact','¿Sabías que…?','En la mezquita te quitas los zapatos. Si suena el ezan, espera a que termine la oración.',{y:.24}],['card','ezan','el llamado a la oración · 5 veces al día',{y:.6,at:1,px:44}]]},
+/* 8 · Todo junto */
+{ch:8,tag:'ESCUCHA',say:[['v','Affedersiniz, Ayasofya nerede?','P','Disculpe, ¿dónde está Santa Sofía?'],['v','Düz gidin, sonra sola dönün.','S','Siga derecho y luego gire a la izquierda.'],['v','Uzak mı?','P','¿Está lejos?'],['v','Hayır, çok yakın. Beş dakika.','S','No, muy cerca. Cinco minutos.'],['v','Çok teşekkür ederim!','P','¡Muchas gracias!'],['v','Rica ederim.','S','De nada.']],
+ show:[['city',{a:.45}],['fig','S',{x:.7,y:.66,pose:'idle',poses:[[1,'point'],[3,'hands'],[5,'nod']]}],['fig','P',{x:.3,y:.66,pose:'idle',poses:[[0,'think'],[4,'chest']]}]]},
+{ch:8,tag:'¿ENTENDISTE?',say:[['n','{sonra} quiere decir después, luego. Y {dakika}, minuto. Selim le dijo: derecho, luego a la izquierda, cinco minutos.']],
+ show:[['table',[['sonra','después, luego'],['dakika','minuto']],{y:.3,atl:[0,0],gap:1.6,hi:[1,0]}]]},
+{ch:8,tag:'RETO 1 DE 3',say:[['n','¿Cómo dices: en el hotel?'],['p',3],['n','{otelde}. El en va al final.']],
+ show:[['quiz','«en el hotel»',['de otel','otelde','otelda'],1,{y:.36,rev:2}]]},
+{ch:8,tag:'RETO 2 DE 3',say:[['n','Te dicen sağa dönün. ¿Hacia dónde vas?'],['p',3],['n','A la derecha. Izquierda sería {sola}.']],
+ show:[['quiz','«Sağa dönün»',['A la izquierda','Derecho','A la derecha'],2,{y:.36,rev:2}]]},
+{ch:8,tag:'RETO 3 DE 3',say:[['n','Alguien te da las gracias. ¿Qué contestas?'],['p',3],['n','{Rica ederim}. Affedersiniz es disculpe.']],
+ show:[['quiz','Te dan las gracias',['Affedersiniz','Rica ederim','Nerede?'],1,{y:.36,rev:2}]]},
+{ch:8,tag:'YA PUEDES',say:[['n','Ya puedes nombrar lugares de la ciudad, decir en dónde estás y preguntar dónde está algo.'],['n','Entender derecha, izquierda y derecho, y decir si algo está cerca o lejos.'],['n','Entra a la lección y practícalo. {İyi geziler}, buen paseo.'],['v','İyi geziler!','S','¡Buen paseo!']],
+ show:[['list',['otel · müze · cami · tuvalet','otelde · parkta · oteldeyim','… nerede?','sağa · sola · düz','yakın · uzak · Rica ederim'],'Ya puedes…',{y:.24,atl:[0,0,0,1,1],gap:.8}],['fig','S',{x:.84,y:.8,s:.6,pose:'idle',poses:[[3,'wave']]}]]}
+]};
+/* Unidad 7 de turco · La hora y los días · video sitcom (v7)
+   Guía: Saat kaç, buçuk, reloj de 24 horas, kaçta, hoy/mañana/ayer, partes del día, los días y de dónde vienen sus nombres, -den … -e kadar, İnşallah, el fin de semana de 1935.
+   No repite lo de otros videos. */
+U4.tr_6={L:'tr',u:6,e:7,vx:'6',nk:'es-6',t:'La hora y los días',
+chaps:['Un plan para mañana','¿Qué hora es?','¿A qué hora?','Hoy, mañana, ayer','Los días','De… a…','Todo junto'],
+cast:{P:{n:'Leo',hat:'cap',col:'#e8674a',wear:'bag'},M:{n:'Mehmet',must:1,hair:'tuft',wear:'scarf',col:'#3d6fd6'}},
+shots:[
+/* 1 */
+{ch:1,nohead:1,say:[['n','Mehmet quiere llevar a Leo a un museo. Tienen que ponerse de acuerdo en el día y la hora.'],['n','Hoy aprendes a decir la hora, los días de la semana, y hoy, mañana y ayer.'],['v','Yarın müzeye gidiyorum. Sen de gel!','M','Mañana voy al museo. ¡Ven tú también!']],
+ show:[['title','Saat kaç?','Turco · unidad 7 · la hora y los días',{y:.09}],['fig','M',{x:.7,y:.7,pose:'idle',name:1,poses:[[2,'cheer']]}],['fig','P',{x:.3,y:.7,pose:'idle',poses:[[2,'think']]}]]},
+{ch:1,tag:'ASÍ VA LA CLASE',say:[['n','Primero la hora, luego a qué hora pasa algo. Después hoy, mañana y ayer, los días de la semana y cómo decir de tal a tal.'],['n','Al final, el plan completo y tres retos.']],
+ show:[['chaps',['¿Qué hora es?','¿A qué hora?','Hoy, mañana, ayer','Los días','De… a…','Todo junto'],{y:.22,gap:.55,dt:.3}]]},
+/* 2 · ¿Qué hora es? */
+{ch:2,tag:'LA PREGUNTA',say:[['n','{saat} quiere decir hora y también reloj. Para preguntar la hora: {Saat kaç?}, literal: ¿la hora, cuánto?'],['n','La respuesta es facilísima: {saat} y el número. {Saat üç}: son las tres.'],['r',2.2,'Repite: saat kaç? saat üç']],
+ show:[['card','Saat kaç?','¿qué hora es?',{y:.21,pr:'sa-át kach'}],['clock',3,0,'Saat üç','son las tres',{y:.52,at:1}]]},
+{ch:2,tag:'Y MEDIA',say:[['n','Para la media hora se agrega {buçuk}: y media. {Saat dört buçuk}: son las cuatro y media.'],['n','Y a las doce y media se le dice simplemente {yarım}, media.']],
+ show:[['clock',4,30,'Saat dört buçuk','son las cuatro y media',{y:.4}]]},
+{ch:2,tag:'EL RELOJ DE 24 HORAS',say:[['n','En horarios, boletos y anuncios se usa el reloj de veinticuatro horas.'],['n','Si ves las catorce, se dice {on dört}. Las veinte: {yirmi}. Leído en voz alta, igual que los números.']],
+ show:[['big','14:00',null,{y:.24,px:96}],['big','on dört',null,{y:.42,px:52,c:1}],['big','20:00 · yirmi',null,{y:.66,at:1,px:52}]]},
+/* 3 · ¿A qué hora? */
+{ch:3,tag:'A LAS…',say:[['n','Para preguntar a qué hora pasa algo: {Saat kaçta?}'],['n','Es la misma {da} de en, la de la unidad seis: literal, ¿en qué hora?'],['v','Saat kaçta?','P','¿A qué hora?'],['v','Sabah onda.','M','A las diez de la mañana.']],
+ show:[['parts',[['kaç','cuánto'],['ta','en']],{y:.2,hi:1,eq:'Saat kaçta?',eqs:'¿a qué hora?'}],['fig','M',{x:.7,y:.82,pose:'idle',poses:[[3,'point']]}],['fig','P',{x:.3,y:.82,pose:'idle',poses:[[2,'think']]}]]},
+{ch:3,tag:'TU RESPUESTA',say:[['n','La hora lleva el en pegado: {onda}, a las diez. {üçte}, a las tres. {beşte}, a las cinco.'],['n','Fíjate que üç termina en che, un sonido duro, y por eso es te y no de.']],
+ show:[['table',[['on → onda','a las diez'],['üç → üçte','a las tres'],['beş → beşte','a las cinco']],{y:.26,atl:[0,0,0],gap:1.5,cw:[.5,.5],hi:[1,0],px:30}]]},
+/* 4 · Hoy, mañana, ayer */
+{ch:4,tag:'TRES DÍAS',say:[['n','{bugün} es hoy. Literal: este día. {yarın} es mañana. {dün} es ayer.'],['r',2.4,'Repite: dün, bugün, yarın']],
+ show:[['table',[['dün','ayer'],['bugün','hoy · «este día»'],['yarın','mañana']],{y:.26,atl:[0,0,0],gap:1.3,hi:[1,0],px:34}]]},
+{ch:4,tag:'PARTES DEL DÍA',say:[['n','Ojo: en español mañana es dos cosas. En turco no. El día siguiente es {yarın}, pero la mañana del día es {sabah}.'],['n','{öğle} es mediodía, {akşam} es la tarde que oscurece, y {gece}, la noche.'],['n','{Yarın sabah}: mañana en la mañana.']],
+ show:[['day',[['sabah','mañana',0,0],['öğle','mediodía',0,1],['akşam','al oscurecer',0,1],['gece','noche',0,1]],{y:.22}],['card','Yarın sabah','mañana en la mañana',{y:.66,at:2,px:40}]]},
+/* 5 · Los días */
+{ch:5,tag:'LA SEMANA',say:[['n','La semana empieza el lunes. {Pazartesi}, {Salı}, {Çarşamba}, {Perşembe}.'],['n','{Cuma}, {Cumartesi}, {Pazar}.'],['r',3.4,'Repite los siete días']],
+ show:[['table',[['Pazartesi','lunes'],['Salı','martes'],['Çarşamba','miércoles'],['Perşembe','jueves'],['Cuma','viernes'],['Cumartesi','sábado'],['Pazar','domingo']],{y:.12,atl:[0,0,0,0,1,1,1],gap:1,hi:[1,0],rh:54}]]},
+{ch:5,tag:'DE DÓNDE VIENEN',say:[['n','Los nombres tienen historia. {Pazar}, domingo, quiere decir mercado: era día de mercado. {Pazartesi} es lo que viene después del mercado: lunes.'],['n','{Cuma} quiere decir reunión, por la oración del viernes en la mezquita. Y {Cumartesi}, el día después del viernes.'],['n','{Çarşamba} y {Perşembe} vienen del persa: día cuatro y día cinco.']],
+ show:[['table',[['Pazar','«mercado»'],['Pazartesi','«después del mercado»'],['Cuma','«reunión»'],['Cumartesi','«después del viernes»'],['Çarşamba · Perşembe','del persa: día 4 y día 5']],{y:.18,atl:[0,0,1,1,2],gap:1.6,cw:[.48,.52],hi:[1,0]}]]},
+{ch:5,tag:'DATO CURIOSO',say:[['n','Hasta 1935 el día de descanso en Turquía era el viernes. Ese año una ley lo cambió al domingo, para empatar con Europa.'],['n','Hoy el fin de semana es sábado y domingo, y el viernes al mediodía muchas mezquitas se llenan para la oración.']],
+ show:[['year','1935','el descanso pasó del viernes al domingo',{y:.3,px:90}]]},
+/* 6 · De… a… */
+{ch:6,tag:'DE … A …',say:[['n','Para decir de tal a tal: el inicio lleva {den} o {dan}, y el final lleva {e} o {a} con la palabra {kadar}, hasta.'],['n','{Pazartesiden Cumaya kadar}: de lunes a viernes.'],['n','{Dokuzdan beşe kadar}: de nueve a cinco.']],
+ show:[['parts',[['Pazartesiden','desde el lunes'],['Cumaya kadar','hasta el viernes']],{y:.22,at:1,hi:0}],['parts',[['dokuzdan','desde las 9'],['beşe kadar','hasta las 5']],{y:.56,at:2,hi:0}]]},
+{ch:6,tag:'SI DIOS QUIERE',say:[['n','Cuando hablas de planes, vas a oír mucho {İnşallah}: si Dios quiere.'],['n','Lo usa casi todo mundo, religioso o no, como nuestro ojalá. Si alguien te dice nos vemos mañana, puedes contestar İnşallah.']],
+ show:[['card','İnşallah','ojalá · «si Dios quiere»',{y:.3,pr:'in-shal-láj',px:46}]]},
+/* 7 · Todo junto */
+{ch:7,tag:'ESCUCHA',say:[['v','Yarın müzeye gidiyorum. Sen de gel!','M','Mañana voy al museo. ¡Ven tú también!'],['v','Saat kaçta?','P','¿A qué hora?'],['v','Sabah onda.','M','A las diez de la mañana.'],['v','Yarın hangi gün?','P','¿Qué día es mañana?'],['v','Yarın Salı.','M','Mañana es martes.'],['v','Harika! Yarın görüşürüz.','P','¡Genial! Nos vemos mañana.'],['v','İnşallah!','M','¡Si Dios quiere!']],
+ show:[['fig','M',{x:.7,y:.66,pose:'idle',poses:[[0,'cheer'],[2,'point'],[4,'chest'],[6,'hands']]}],['fig','P',{x:.3,y:.66,pose:'idle',poses:[[1,'think'],[3,'think'],[5,'cheer']]}]]},
+{ch:7,tag:'¿ENTENDISTE?',say:[['n','{hangi} quiere decir cuál o qué. {Hangi gün?}: ¿qué día? Y {Harika}: genial.'],['n','Quedaron el martes a las diez de la mañana.']],
+ show:[['table',[['hangi gün?','¿qué día?'],['Harika!','¡genial!']],{y:.24,atl:[0,0],gap:1.4,hi:[1,0]}],['clock',10,0,'Salı · onda','martes a las 10',{y:.62,at:1,r:90}]]},
+{ch:7,tag:'RETO 1 DE 3',say:[['n','¿Cómo dices: son las dos y media?'],['p',3],['n','{Saat iki buçuk}.']],
+ show:[['quiz','2:30',['Saat iki buçuk','Saat iki','Saat yarım'],0,{y:.36,rev:2}]]},
+{ch:7,tag:'RETO 2 DE 3',say:[['n','¿Qué día es Cuma?'],['p',3],['n','Viernes. Cuma quiere decir reunión.']],
+ show:[['quiz','Cuma',['Domingo','Viernes','Lunes'],1,{y:.36,rev:2}]]},
+{ch:7,tag:'RETO 3 DE 3',say:[['n','Quieres decir mañana en la mañana. ¿Cuál es?'],['p',3],['n','{Yarın sabah}. Yarın es el día siguiente; sabah, la mañana del día.']],
+ show:[['quiz','«mañana en la mañana»',['Sabah yarın','Yarın sabah','Dün sabah'],1,{y:.36,rev:2}]]},
+{ch:7,tag:'YA PUEDES',say:[['n','Ya puedes preguntar y decir la hora, y a qué hora pasa algo.'],['n','Decir hoy, mañana y ayer, los días de la semana, y de tal a tal.'],['n','Entra a la lección y practícalo. {Yarın görüşürüz}!'],['v','İnşallah!','M','¡Si Dios quiere!']],
+ show:[['list',['Saat kaç? · Saat üç buçuk','Saat kaçta? · onda · üçte','dün · bugün · yarın · sabah','Pazartesi … Pazar','… -den … -e kadar'],'Ya puedes…',{y:.24,atl:[0,0,1,1,1],gap:.8}],['fig','M',{x:.84,y:.8,s:.6,pose:'idle',poses:[[3,'wave']]}]]}
+]};
+var D=window.HV4D.dur||(window.HV4D.dur={});var N={"a5dd5a0b":5.76,"55465d2d":4.99,"5d3c9b14":0.86,"aee014de":4.68,"3dfe7fa0":8.54,"b3660589":7.18,"74e6e216":3.67,"0ba5f415":5.11,"7d73d895":3.77,"63de186a":3.98,"884dce3a":7.08,"0e9b6845":3.6,"696ce6b6":7.9,"01dd01d1":9.07,"27bd6a79":5.9,"450a1105":5.47,"ec522721":0.91,"909cdc19":1.1,"5f572bcd":6.46,"dbfa7bb3":6.48,"4827001e":4.39,"b7de12f5":4.44,"fd356a60":4.58,"dae50f92":0.86,"57e3a20e":5.86,"003d7620":5.09,"dcf74e0f":4.54,"186646c9":4.49,"2280c495":5.83,"25406484":3.6,"a6cc70e9":1.94,"144a58c0":6.5,"8fc281f7":4.99,"806d1977":2.86,"2e217fdd":2.38,"b5718ff6":5.18,"89daac76":6.36,"0bbc9112":5.62,"cfc5a692":4.3,"98adecf5":7.03,"15d249eb":8.71,"a1f33252":1.27,"17c9bb01":7.2,"11bd29b2":6.79,"1fbbd149":3.46,"3cd5dc3a":1.37,"9c399e68":1.63,"2cc76979":1.37,"714faf6b":1.56,"551a0d62":2.16,"5de30188":1.82,"d57db8dc":7.03,"538e67e3":3.41,"b4cf079f":4.85,"111e7647":1.97,"debd1fa5":3.62,"8c9a2cca":1.9,"059b522d":4.42,"b2f9ed4b":3.79,"d94edae6":4.92,"d8996b9c":4.2,"2a3862db":0.74,"729d5688":5.4,"03253630":5.3,"17ace5d2":0.84,"a3d33057":10.7,"b5c3f4cb":6.98,"83d46677":5.23,"f80c9540":5.64,"92fc2acf":5.76,"6e8db53b":6.53,"b9dd68cf":5.23,"cc8052ea":7.8,"4fe746eb":4.1,"ea69126f":4.66,"46265183":4.8,"8f992973":8.69,"d57ae3fa":9.84,"67edf020":5.88,"a7823468":5.54,"1bbb023d":3.96,"871f6f66":5.18,"deee06ae":4.34,"bf5160bc":1.78,"bf5b9d3d":3.58,"b443f32c":5.23,"6badd624":2.88,"13900bd6":1.06,"57732092":1.42,"1e305f23":4.1,"8c1c8361":5.9,"122a3d0b":6.1,"a987d5aa":2.88,"2b304e7e":0.79,"cb6fe827":6.67,"56b93681":3.22,"9dfaaa62":7.03,"67a02299":5.57,"cfeb1e60":5.16,"423d9bc4":5.93,"543acec3":3.36,"61416181":4.63,"daa6e66a":6.29,"55d16a76":6.55,"953ca9ac":1.39,"96e20529":1.78,"cc418a3c":1.85,"e68befb4":1.25,"1c7a673a":1.34,"0f851c58":7.63,"3ea92a2b":2.74,"d82c0edc":1.44,"0ea1cc86":2.4,"202ad626":2.35,"4acb88fe":3.34,"9064889c":2.06,"6018a37a":1.34,"86e4a1cb":3.46,"6b069663":3.67,"459ed382":4.27,"fc581e72":0.77,"90ceb643":6.96,"85935d46":8.02,"af12d49d":1.01,"549efb47":8.5,"b81c46b3":3.14,"eda144fe":4.82,"356f9500":6.05,"c650c3db":1.25,"08c76299":5.54,"a1c9cac3":6.26,"f6088777":5.64,"c8ba492a":3.74,"0bbe03a9":5.02,"edc42fca":7.99,"020a26b2":3.79,"b7d5afb0":4.82,"00d6c7ca":4.8,"86fd7e09":3.24,"e174d035":1.54,"bc7002db":0.74,"1f300249":5.74,"ebb31795":5.06,"2376d261":5.14,"717cf0ec":6.22,"2bf980a5":1.25,"a632171d":2.09,"bd92e79c":4.92,"84496fcb":6.53,"72c9ab54":5.76,"82f96db7":4.63,"299405c9":5.06,"bc361f9a":4.8,"4e4a8888":7.66,"fdfad70b":4.85,"c02f1b59":3.02,"b93f869d":4.99,"0c78df99":4.87,"e8e0d921":3.86,"1fb32771":7.68,"829d940d":4.92,"4eca90cc":1.9,"17151063":2.28,"28385f93":1.94,"3c047c3d":1.61,"61661cb0":1.27,"57484bc6":1.7,"c9f8209f":4.32,"9e79f6ec":1.56,"f80b1fa8":1.97,"54e8aeab":1.97,"fbbb1a3d":4.22,"40dd40c4":1.97,"f68edb98":3.22,"591e8913":3.72,"96d758c2":6.26,"e91b8cba":3.72,"c511aa69":1.25,"88b991e6":6.1,"e1a3fbcd":4.22,"aaa84f24":1.87,"5e38dea7":7.75,"7ab74dfb":6.34,"b03ac184":6.43,"bb6e71a2":2.88,"1342cdbb":5.38,"02bc1b35":1.32,"9bd89330":3.55,"a7f29b26":1.27,"d0eba44f":0.55,"bd018bc0":3.74,"529d8b0a":6.96,"ebbfc3ed":5.78,"781789ce":8.71,"89529cfb":5.83,"d641e5e9":7.51,"657caadd":5.59,"575f2686":6.72,"ae42ee86":4.63,"a7d01066":5.93,"720874ff":5.71,"690773c3":5.09,"678459fb":4.01,"3ea801ca":4.54,"768a46ad":3.98,"379972cd":4.82,"b337079f":6.94,"0680ca44":6.0,"3f046096":6.26,"02e7fb1a":7.73,"7e3b2260":4.92,"a851364b":5.9,"3f459226":6.31,"0f65ce66":4.9,"b5b1a590":7.8,"10b2357e":1.97,"22b4fae3":0.72,"91808e19":1.73,"e4240d05":1.3,"efd2d6ba":1.22,"a5bdb67f":1.54,"010d17a0":1.68,"d7bdcb07":0.94,"cc647a3c":6.74,"5daa78ab":1.27,"104105a9":3.31,"0cc23993":3.74,"e68a1374":3.5,"d5b49dcb":2.38,"e8ec3c2a":4.7,"5a995252":5.26,"8be3471b":5.4,"11dd278c":3.19,"f19cce53":6.58,"6e95dcdd":3.84,"b526228b":2.18,"49d65bef":12.55,"2c9ac1a8":3.48,"4c60b0ea":5.45,"fa9acef3":6.02,"2496fca6":7.7,"03431c98":6.46,"a24a9e92":6.62,"04caa179":2.11,"5c82057f":4.3,"0af5a279":5.45,"7d9dd0b2":8.62,"5d91efae":6.19,"ea626f3e":6.72,"e52dc17a":7.37,"6a267190":1.42,"e0f09cbd":6.41,"1c14540a":4.68,"e701477c":4.54,"f13cd3fe":4.18,"43968b25":4.49,"b80d3897":7.92,"41a4814d":5.21,"a2c49ba5":6.65,"cf74db68":2.95,"6f1498cc":0.7,"437b3f5c":2.16,"59ac8387":5.5,"4f57e186":5.45,"75d388b2":7.49,"fdd4a86c":8.4,"e0f82244":2.06,"58daa3fd":1.18,"fc35c82e":0.96,"6c85e55e":8.06,"fb679330":1.9,"dd5d1293":2.21,"8885df48":2.62,"54183d6d":2.66,"aaac38dc":2.54,"e4010c74":3.36,"78bcd311":5.35,"d1bb22c2":4.78,"b237fbb0":3.74,"a2a142cc":0.74,"3c4bc3a9":5.45,"be5c1477":4.82,"b8af0075":2.35,"f83adaff":7.99,"0ae10d86":2.9,"dcb527dc":7.25,"0e62604b":5.62,"7f02e3d3":6.86,"29e65eb5":4.39,"a4355682":4.22,"178b49d6":7.56,"b02c24a4":3.67,"13b0fe3e":4.94,"48a93654":0.98,"e02ca0d6":0.91,"850d5241":6.77,"4b6af666":4.51,"75318595":5.16,"62406f36":8.3,"b229830b":5.38,"f0b22ae4":2.98,"4029aaec":5.45,"23f6319b":2.5,"81615d34":9.53,"4f646ead":7.54,"8d810678":4.73,"c916d6d6":9.1,"013db1f1":7.08,"73d3e28b":8.38,"84836940":3.12,"6e7bdb41":2.57,"85fa44a5":4.68,"ac2119a1":7.56,"662bafa8":1.1,"91973b9d":0.86,"41694a2c":1.63,"f6491de3":0.74,"2dd50b9f":5.93,"3f4d00ba":2.4,"0e239b79":2.02,"90fe2d98":1.25,"a655fdbd":1.32,"ad78ae4a":2.38,"4c96f7e6":3.02,"aaa08a26":4.44,"1547d4b0":3.91,"7d982923":4.37,"9aded686":3.34};for(var k in N)D[k]=N[k]})();
 /* ===== fin guiones H7 ===== */
