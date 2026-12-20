@@ -4255,7 +4255,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v278",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v279",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -17768,11 +17768,15 @@ html.th-brut body .lesson .lhead .v76-combo i{width:18px!important;height:18px!i
 <script>/* v197 · racha de la mascota = pastilla, repaso perfecto, pastilla flotando bajo la barra */
 void 0;
 </script>
-<script src="content/clase-tr.js"></script>
-<script src="content/clase-ar.js"></script>
-<script src="content/clase-en.js"></script>
-<script src="content/clase-fr.js"></script>
-<script src="content/clase-zh.js"></script>
+<script id="v279-clase-lazy">/* v279 · solo la clase del idioma que usas se carga al abrir (las otras cuatro, al cambiar de idioma). Ver v279-clase-lazy2. */
+(function(){var L=["tr","ar","en","fr","zh"],cur="tr";try{var r=JSON.parse(localStorage.getItem("harf-v2")||"null");if(r&&L.indexOf(r.lang)>=0)cur=r.lang}catch(e){}
+ var H=window.HCL={ok:{},pend:{},cur:cur};L.forEach(function(l){if(l===cur)H.ok[l]=1;else H.pend[l]=1});
+ document.write('<script src="content/clase-'+cur+'.js"><\/script>');
+})();</script>
+<script>/* v279 · arreglos.js corre ahora solo para el idioma cargado; los otros quedan marcados y se arreglan al llegar su clase */
+(function(){var H=window.HCL;if(!H)return;function mark(l){var U=HARF[l]&&HARF[l].units;if(U)U.forEach(function(u){if(u&&!u._fx199){u._fx199=1;u._fxw=1}})}
+ var cu=HARF[H.cur]&&HARF[H.cur].units||[];if(!cu.some(function(u){return u&&u._cl}))H.late=H.cur;
+ for(var l in H.pend)mark(l);if(H.late)mark(H.late)})();</script>
 <script src="content/arreglos.js"></script>
 <script src="content/gram-zh-b1.js"></script>
 <script src="content/gram-zh-b2.js"></script>
@@ -18277,6 +18281,33 @@ const css=document.createElement("style");css.textContent=`.x7g .x7card{backgrou
 .x7g .x7ic{font-size:54px;line-height:1;margin-bottom:10px}.x7g h1{font-size:26px;margin:0 0 6px}.x7g .sub{margin:0 0 18px;color:var(--mut,#5b6270)}
 .x7g .x7ok{font-weight:700;color:var(--ok,#1f9e5a);margin:8px 0 0}`;document.head.appendChild(css);
 }catch(e){}})();
+</script>
+<script id="v279-clase-lazy2">/* v279 · clases por idioma: al abrir solo se carga content/clase-<idioma actual>.js; la de otro idioma se baja al cambiar de idioma.
+   Mientras llega: la lección guardada de ese idioma no se toca (curOk la respeta) y la pantalla espera a tenerla (render).
+   Al llegar: corre arreglos.js solo para ese idioma y revisa su lección guardada con los datos completos. */
+(function(){var H=window.HCL;if(!H||H.load)return;H.p={};
+ function inject(src){return new Promise(function(ok,no){var s=document.createElement("script");s.src=src;s.async=false;s.onload=function(){ok()};s.onerror=function(){no(new Error(src))};document.head.appendChild(s)})}
+ /* parches de contenido que corren al abrir después de las clases y que hay que repetir cuando la clase llega tarde */
+ function post(l){if(l==="tr"){try{var u=HARF.tr.units[1];if(u&&u.c&&!/Nerelisiniz/.test(u.c))u.c+=" Ojo con el trato: entre jóvenes se dice «Nerelisin?» (de tú); a una persona mayor o a un cliente se le dice «Nerelisiniz?» (de usted)."}catch(_){}}}
+ function done(l,ok){post(l);delete H.pend[l];H.ok[l]=ok?1:2;try{PED_ES=null}catch(_){}
+   try{if(isObj(S.cur)&&S.cur[l]&&!curOk(l,S.cur[l])){delete S.cur[l];if(typeof save==="function")save()}}catch(_){}
+   try{if(typeof logE==="function")logE("clase_lazy",{l:l,ok:ok?1:0,ms:Math.round(performance.now()-(H.t0[l]||0))})}catch(_){}}
+ H.t0={};
+ H.load=function(l){if(!H.pend[l])return Promise.resolve();if(H.p[l])return H.p[l];H.t0[l]=performance.now();
+   return H.p[l]=inject("content/clase-"+l+".js").then(function(){
+       var U=HARF[l]&&HARF[l].units||[];U.forEach(function(u){if(u&&u._fxw){delete u._fx199;delete u._fxw}});
+       return inject("content/arreglos.js")}).then(function(){done(l,1)},function(){
+       var U=HARF[l]&&HARF[l].units||[];U.forEach(function(u){if(u&&u._fxw){delete u._fx199;delete u._fxw}});
+       return inject("content/arreglos.js").catch(function(){}).then(function(){done(l,0)})})};
+ /* si la clase del idioma actual todavía no corrió (navegador que no la espera), se espera aquí y luego se arregla */
+ if(H.late){var lt=H.late;H.pend[lt]=1;H.t0[lt]=performance.now();
+   H.p[lt]=new Promise(function(ok){var t1=Date.now();(function chk(){var U=HARF[lt]&&HARF[lt].units||[];if(U.some(function(u){return u&&u._cl})||Date.now()-t1>10000)ok();else setTimeout(chk,40)})()})
+   .then(function(){var U=HARF[lt].units;U.forEach(function(u){if(u&&u._fxw){delete u._fx199;delete u._fxw}});return inject("content/arreglos.js")})
+   .then(function(){done(lt,1)},function(){done(lt,0)})}
+ var _ok=curOk;curOk=function(l,c){if(H.pend[l])return true;return _ok(l,c)};
+ var _r=render;render=function(){var l=S&&S.lang;if(l&&H.pend[l]){H.load(l).then(function(){render()});return}return _r.apply(this,arguments)};
+ /* si no se usa en un rato, no se baja nada más: solo se carga lo que se pide */
+})();
 </script>
 <script>/* arranque: valida el estado guardado contra los datos ya cargados y pinta una sola vez */
 try{sanitizeState()}catch(e){}
