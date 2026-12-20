@@ -66,7 +66,7 @@ function homeMount(){
   if(!MZ.homeCard){const d=document.createElement("section");d.className="mzcard";d.setAttribute("aria-label","Tu tutor");d.innerHTML='<div class="mzh"></div>';MZ.homeCard=d}
   if(slot){if(MZ.homeCard.parentNode!==slot)slot.appendChild(MZ.homeCard)}else if(anchor.nextElementSibling!==MZ.homeCard)anchor.insertAdjacentElement("afterend",MZ.homeCard);
   if(!MZ.home){
-    const m=mount(MZ.homeCard.querySelector(".mzh"),{onTap:mm=>mm.say(tip(),{mood:"wave"}),onWake:mm=>mm.say([`${SP().word} ¡Volviste! Te extrañé.`].concat(greet().slice(1)),{})});
+    const m=mount(MZ.homeCard.querySelector(".mzh"),{onTap:mm=>mm.say(tip(),{mood:"wave"}),onWake:mm=>mm.say(greet(),{})});
     MZ.home=m;MZ.homeSig=sig;
     const key=S.lang+dayStr();
     if(daysAway()>=2&&MZ.greetDay!==key){MZ.greetDay=key;m.sleep();return}

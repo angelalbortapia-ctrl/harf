@@ -22,7 +22,7 @@ const TXT={
  top:["¡Estoy llenito y feliz! Gracias por estudiar conmigo.","¡Panza llena, corazón contento!","Me siento con mucha energía hoy."],
  ok:["Bien comidito. Una lección más y quedo a reventar.","Todo bien por aquí. ¿Seguimos?"],
  hun:["¡Hola! ¿Hacemos un repaso cortito?","Qué gusto verte. Con 5 minutos hoy seguimos avanzando."],
- weak:["¡Volviste! Te extrañé. Un repaso de 3 minutos y seguimos donde íbamos.","¡Qué bueno verte! Retomamos con algo cortito."]};
+ weak:["¡Qué bueno verte! Seguimos donde íbamos.","¡Qué bueno verte! Retomamos con algo cortito."]};
 const NM={top:"Radiante",ok:"Contento",hun:"Contento",weak:"Feliz de verte"};
 const BOWL=f=>{const h=Math.round(f/100*9);return `<svg viewBox="0 0 64 40" aria-hidden="true">${h?`<path d="M14 ${24-h}q6-${4+h/3} 12-1q6-${4+h/3} 12 0q7-${3+h/3} 12 1v6H14z" fill="#B7793C"/><circle cx="22" cy="${22-h}" r="2.2" fill="#8E5A2A"/><circle cx="34" cy="${21-h}" r="2.2" fill="#8E5A2A"/><circle cx="44" cy="${22-h}" r="2" fill="#8E5A2A"/>`:""}<path d="M6 22h52c-1 9-8 15-26 15S7 31 6 22z" fill="#F87171" stroke="#1C2033" stroke-width="2.4" stroke-linejoin="round"/><path d="M6 22h52" stroke="#1C2033" stroke-width="2.4" stroke-linecap="round"/><path d="M24 30h16" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".7"/></svg>`};
 const SEEN="harf-pet75";
