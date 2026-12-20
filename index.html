@@ -4255,7 +4255,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v295",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v296",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -19365,6 +19365,24 @@ async function flush(){if(busy)return;const H=typeof HSB!=="undefined"?HSB:null;
   try{while(a.length){const lote=a.slice(0,400);const r=await H.rpc("harf_sync_review_batch",{p_id:me.id,p_key:me.key,p_dev:me.dev||"",p_batch:lote},20000);
       if(!r||r.ok!==true)break;const sent=new Set(lote.map(x=>x.eid));a=rd().filter(x=>!sent.has(x.eid));wr(a)}}
   catch(e){sched(60000)}finally{busy=false}}
+
+/* ---- borrar la cuenta de la nube (Ajustes): dos toques, sin ventanas del navegador ---- */
+let delAsk=false,delBusy=false,delMsg="";
+if(typeof sheetHtml==="function"){const _sh=sheetHtml;sheetHtml=function(){let h=_sh.apply(this,arguments);try{
+  if(typeof sheet==="undefined"||sheet!=="settings"||typeof HSB==="undefined"||!HSB.code())return h;
+  const box=delAsk?`<div class="sbox e17del"><p class="sfoot">Se borra de la nube tu avance, tus repasos y tu registro de uso. En este celular no se borra nada; si sigues usando Harf aquí, se empieza un respaldo nuevo con otro código.</p>${delMsg?`<p class="sbmsg" role="alert">${esc(delMsg)}</p>`:""}
+      <button class="btn sec wide" data-e17="si"${delBusy?" disabled":""}>${delBusy?"Borrando…":"Sí, borrar de la nube"}</button><button class="btn sec wide" data-e17="no">Cancelar</button></div>`
+    :`<div class="sbox e17del"><button class="gxc-b" data-e17="ask"><span>Borrar mi avance de la nube</span></button></div>`;
+  const anc='<p class="sgh">Acerca de Harf</p>';if(h.indexOf(anc)>=0)h=h.replace(anc,'<p class="sgh">Tu cuenta en la nube</p>'+box+anc)}catch(_){}return h}}
+document.addEventListener("click",async e=>{const t=e.target&&e.target.closest&&e.target.closest("[data-e17]");if(!t)return;const a=t.dataset.e17;
+  if(a==="ask"){delAsk=true;delMsg="";render();return}
+  if(a==="no"){delAsk=false;delMsg="";render();return}
+  if(a==="si"){if(delBusy)return;const me=HSB.me();if(!me||!me.id)return;delBusy=true;render();
+    try{const r=await HSB.rpc("harf_borrar_cuenta",{p_id:me.id,p_key:me.key,p_confirma:"BORRAR"},20000);if(!r||r.ok!==true)throw new Error("no");
+      try{localStorage.removeItem("harf-sb");localStorage.removeItem(QK)}catch(_){}
+      try{if(typeof toast==="function")toast("Listo. Tu avance ya no está en la nube.")}catch(_){}
+      setTimeout(()=>{try{location.reload()}catch(_){}},1600)}
+    catch(x){delBusy=false;delMsg="No se pudo borrar. Revisa tu internet e inténtalo otra vez.";render()}}});
 window.E17={flush,queue:rd};
 try{document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")flush();else sched(3000)})}catch(_){}
 try{window.addEventListener("online",()=>sched(1500))}catch(_){}
