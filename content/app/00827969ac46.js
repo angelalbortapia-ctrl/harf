@@ -42,7 +42,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v299",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v300",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -192,7 +192,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
   const p=S.profile||{name:"",av:0},editing=!!S._pfEdit||!p.name;
   const done=Object.keys(HARF).map(l=>[l,Object.values(prog(l)).filter(x=>x&&x.done).length,HARF[l].units.length]).filter(x=>x[1]>0);
   const body=editing?profFormHtml(false):`<div class="pcard">${avStamp(p.av,"avs huge")}<div><b class="pname">${esc(p.name)}</b><small>${esc(profSaveNote())}</small></div></div>
-    <div class="pstats"><div><b>${S.xp||0}</b><small>XP en total</small></div><div><b>${S.streak||0}</b><small>${S.streak===1?"día seguido":"días seguidos"}</small></div><div><b>${done.reduce((a,x)=>a+x[1],0)}</b><small>unidades terminadas</small></div></div>
+    <div class="pstats"><div><b>${S.xp||0}</b><small>XP en total</small></div><div><b>${window.E21W?E21W():(S.streak||0)}</b><small>${(window.E21W?E21W():S.streak)===1?"día esta semana":"días esta semana"}</small></div><div><b>${done.reduce((a,x)=>a+x[1],0)}</b><small>unidades terminadas</small></div></div>
     ${done.length?`<p class="sgh">Tus idiomas</p><div class="sbox">${done.map(([l,n,t])=>`<div class="plrow"><span>${esc(HARF[l].name)}</span><span>${n} de ${t} unidades</span></div>`).join("")}</div>`:""}
     <p class="sgh">Modo de práctica</p><div class="seg" role="group" aria-label="Modo de práctica">${MODES.map(m=>`<button data-mode="${m[0]}" aria-pressed="${S.mode===m[0]}">${m[1]}</button>`).join("")}</div>
     <p class="sfoot">${esc((MODES.find(m=>m[0]===S.mode)||MODES[1])[2])}</p>

@@ -77,7 +77,7 @@ function homeHTML(old){const l=S.lang,T=tasks(l),ui=curUnit(l),u=HARF[l].units[u
   const nDone=T.filter(x=>x.done).length,cur=T.findIndex(x=>!x.done),allDone=cur<0,gift=S.gift48&&S.gift48[l]===today();
   const lib=libItems(l).length;const lv=lvl();
   const greet=old.greet?old.greet.outerHTML:"";
-  const ck=cur<0?"":T[cur].k;const line=allDone?(gift?`Listo por hoy. Si quieres más, seguimos con «${esc(u.t)}».`:"¡Lo lograste! Abre tu regalo."):ck==="daily"?`Primero repasamos lo de ayer y luego vamos por «${esc(u.t)}».`:ck==="unit"?`Ahora sí: «${esc(u.t)}». ${esc(u.goal||"")}`:`Último paso: una partida de ${T[cur].t.toLowerCase()} con lo que aprendiste.`;
+  const ck=cur<0?"":T[cur].k;const line=allDone?(gift?`Listo por hoy. Si quieres más, seguimos con «${esc(u.t)}».`:"Listo por hoy. Te toca una frase de la calle."):ck==="daily"?`Primero repasamos lo de ayer y luego vamos por «${esc(u.t)}».`:ck==="unit"?`Ahora sí: «${esc(u.t)}». ${esc(u.goal||"")}`:`Último paso: una partida de ${T[cur].t.toLowerCase()} con lo que aprendiste.`;
   const words=(u.v||[]).filter(w=>w&&w[0]&&!/\s/.test(w[0])||u.read).slice(0,3);
   const task=(x,i)=>{const isCur=i===cur||i===-1;
     if(x.done)return `<div class="m48-t done"><span class="m48-ck">${ic("chk",16)}</span><b>${esc(x.t)}</b><small>+${x.xp} XP</small></div>`;
@@ -239,7 +239,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-h48]");if(
   if(a==="pl0"){S.place48=S.place48||{};S.place48[S.lang]="no";save();return closeOv()}
   if(a==="pl1"){S.place48=S.place48||{};S.place48[S.lang]="exam";save();closeOv();try{H41.startPlacement()}catch(_){}return}
   if(a==="map"){if(window.H54)return H54.open();goTab("path");if(window.HM){HM.map=true;render();window.scrollTo(0,0)}return}
-  if(a==="gift")return gift();if(a==="comp")return compScreen();
+  if(a==="gift")return (window.E21G?E21G():gift());if(a==="comp")return compScreen();
   if(a==="eq"){equip(b.dataset.k);try{sfx("tap")}catch(_){}return compScreen()}
   if(a==="gifton"||a==="giftno"){const k=b.dataset.k;if(a==="gifton")equip(k,true);const g=document.querySelector(".m52-gift");if(g)g.remove();render();return}
   if(a==="lib")return libScreen();if(a==="libgo")return libGo();

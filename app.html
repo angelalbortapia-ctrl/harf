@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- VER="v299" -->
+<!-- VER="v300" -->
 <html data-app="1" lang="es">
 <meta charset="utf-8">
 <script>/* v216 · guarda los errores que pasan antes de que exista el registro */window.__eb=[];window.addEventListener("error",function(e){try{if(window.__eb&&window.__eb.length<8)window.__eb.push([String(e.message||"").slice(0,200),String(e.filename||"").split("/").pop().slice(0,40),e.lineno|0])}catch(_){}});</script>
@@ -721,7 +721,7 @@ body.inlesson .toast{bottom:calc(110px + var(--safe-b))}
   <header class="top" id="top">
     <button class="lchip" id="lchip" data-act="langsheet" aria-haspopup="dialog"></button>
     <span class="sp"></span>
-    <span class="streak" id="streak" title="Días seguidos de práctica"></span>
+    <span class="streak" id="streak" title="Días de práctica en los últimos 7"></span>
     <button class="ib" id="aibtn" data-act="asst" aria-label="Preguntar al asistente" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l1.9 5.6 5.6 1.9-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.9zM19 14.5l.9 2.6 2.6.9-2.6.9L19 21.5l-.9-2.6-2.6-.9 2.6-.9z"/></svg></button>
     <button class="ib avb" id="avbtn" data-act="profile" aria-label="Tu perfil" aria-haspopup="dialog" hidden></button>
     <button class="ib" data-act="settings" aria-label="Ajustes" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
@@ -995,7 +995,7 @@ if(typeof nowState==="function"){const _nw=nowState;nowState=function(){const N=
 .pstats b{display:block;font-size:22px}.pstats small{color:var(--ink2);font-size:12px}
 .plrow{display:flex;justify-content:space-between;padding:10px 4px;border-bottom:1px solid var(--line);font-size:15px}.plrow:last-child{border-bottom:0}
 </style>
-<script src="content/app/d875a4380bf1.js"></script>
+<script src="content/app/00827969ac46.js"></script>
 <style>.avc{display:inline-grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;box-shadow:0 1px 2px rgba(60,30,10,.18)}
 .avc svg{width:100%;height:100%;display:block}
 .avc.hdr{width:32px;height:32px}.avc.big{width:56px;height:56px}.avc.huge{width:76px;height:76px;box-shadow:0 3px 10px rgba(60,30,10,.16)}
@@ -2340,7 +2340,7 @@ body.m48-coaching #mzpeek{display:none!important}
 @media (prefers-reduced-motion:reduce){.m52-gift,.m52-gc{animation:none}}
 .m52-gc .btn.sec{background:#FFFDF8;color:var(--ink,#1C2033)}
 </style>
-<script src="content/app/78b6adcdc32d.js"></script>
+<script src="content/app/db60a4e010ed.js"></script>
 <style>.rx48{position:fixed;right:10px;width:118px;height:150px;z-index:60;pointer-events:none;transform:scale(.4) translateY(40px);opacity:0;transition:transform .22s cubic-bezier(.3,1.6,.6,1),opacity .15s}
 .rx48.in{transform:none;opacity:1}.rx48.out{transform:scale(.6) translateY(30px);opacity:0}
 .rx48 svg{overflow:visible}
@@ -2556,13 +2556,13 @@ function state(){const l=S.lang,T=window.H48T?H48T(l):[],{c,u,k}=cur(),n=T.filte
   const away=S.last&&S.last!==today_()&&S.last!==yd(1),hr=new Date().getHours(),hi=hr<5?"Buenas noches":hr<12?"Buenos días":hr<19?"Buenas tardes":"Buenas noches",nm=(S.profile&&S.profile.name)||"";
   let mood="",msg="",go="",act="";
   if(away&&!n){mood="";msg=`Aquí seguimos donde lo dejaste: «${esc(u.t)}».`}
-  else if(all&&!gift){mood="happy";msg=`¡Lo lograste${nm?", "+esc(nm):""}! Hiciste todo lo de hoy. Abre tu cofre.`}
+  else if(all&&!gift){mood="happy";msg=`Listo por hoy${nm?", "+esc(nm):""}. Te toca una frase de la calle.`}
   else if(all){mood="happy";msg=`Listo por hoy. Si quieres más, seguimos con «${esc(u.t)}».`}
   else if(now&&now.k==="daily")msg=`${hi}${nm?", "+esc(nm):""}. Hoy vamos con «${esc(u.t)}». ¿Empezamos con el repaso?`;
   else if(now&&now.k==="unit")msg=`Vamos con «${esc(u.t)}». Toca la parte ${k+1}: ${PN[k].toLowerCase()}. Son unos 7 minutos.`;
   else if(now)msg=`Ya casi. Solo falta una partida de ${esc(now.t.toLowerCase())} y terminamos.`;
   else msg=`${hi}. Vamos con «${esc(u.t)}».`;
-  if(all&&!gift){go="Abrir mi cofre";act='data-h48="gift"'}
+  if(all&&!gift){go="Ver la frase de hoy";act='data-h48="gift"'}
   else if(now&&now.k==="daily"){go="Repaso de hoy · 5 min";act='data-h60="daily"'}
   else if(now&&now.k==="game"){go="Jugar";act=`data-gm="play" data-g="${now.g}"`}
   else{go=`Sigue: ${esc(u.t)} · parte ${k+1}`;act='data-h60="unit"'}
@@ -2578,7 +2578,7 @@ function build(hm){const root=hm.querySelector(".m48");if(!root||root.querySelec
   box.innerHTML=`<section class="h60-room ${s.mood?"m-"+s.mood:""}"><div class="h60-win"><i></i></div><div class="h60-shelf"><span class="b1"></span><span class="b2"></span><span class="b3"></span><span class="cup"></span></div><div class="h60-rug"></div>
      <div class="h60-mz" data-h48="comp">${body(s.mood)}</div><div class="h60-bub"><b>${esc(SP().name)}</b>${s.msg}</div></section>
    <div class="h60-note"><h3>Lo de hoy</h3>${s.T.map(row).join("")}
-     <div class="h60-li chest ${s.gift?"ok":""}"><i>${s.gift?CK:""}</i><span>${s.gift?"Cofre abierto":"Abrir el cofre del día"}</span><small>${s.gift?"¡Listo!":s.n+" de "+s.T.length}</small></div></div>
+     <div class="h60-li chest ${s.gift?"ok":""}"><i>${s.gift?CK:""}</i><span>${s.gift?"Frase de hoy vista":"Frase de la calle"}</span><small>${s.gift?"Listo":s.n+" de "+s.T.length}</small></div></div>
    <button class="h60-go" ${s.act}>${s.go}</button>
    <div class="h60-sec"><b>Tu camino</b></div>`;
   const keep=[pick,map,wod,rem].filter(Boolean);root.querySelectorAll(":scope > *").forEach(n=>{if(!keep.includes(n))n.remove()});
@@ -5172,7 +5172,7 @@ function run(){try{
   if(r){const m=r.getAttribute("aria-label").match(/^Hoy (.+?) de /);if(m)hoy=m[1]}
   let xp="0";if(wk){const m=wk.textContent.match(/(\d+)\s*\/\s*(\d+)\s*XP/);if(m)xp=m[1]+"<i>/"+m[2]+"</i>"}
   const c=document.createElement("div");c.className="v180s";
-  c.innerHTML=`<div class="v180s-r"><div>${FL}<b>${st}</b><small>${st===1?"día seguido":"días seguidos"}</small></div><div>${CL}<b>${hoy}</b><small>hoy</small></div><div>${ST}<b>${xp}</b><small>XP de la semana</small></div></div><button type="button" class="v180s-more" aria-expanded="false">Ver mi semana</button>`;
+  c.innerHTML=`<div class="v180s-r"><div>${FL}<b>${window.E21W?E21W():st}</b><small>${(window.E21W?E21W():st)===1?"día esta semana":"días esta semana"}</small></div><div>${CL}<b>${hoy}</b><small>hoy</small></div><div>${ST}<b>${xp}</b><small>XP de la semana</small></div></div><button type="button" class="v180s-more" aria-expanded="false">Ver mi semana</button>`;
   c.querySelector(".v180s-more").onclick=function(){const o=root.classList.toggle("v180open");this.setAttribute("aria-expanded",o);this.textContent=o?"Ocultar mi semana":"Ver mi semana"};
   box.appendChild(c)}
  const tu=box.querySelector(":scope>.v89h"),cu=box.querySelector(":scope>.v58-story");
@@ -6396,6 +6396,19 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
 apply();
 })();
 </script>
+<style id="e21-css">.e21-ov{position:fixed;inset:0;z-index:var(--z-overlay,9500);display:grid;place-items:center;background:rgba(28,25,21,.36);padding:24px;animation:e21f .2s}
+.e21-card{background:var(--surface);color:var(--ink);border-radius:22px;padding:22px 20px 18px;max-width:380px;width:100%;box-shadow:var(--e2);display:grid;gap:6px;transform-origin:50% 60%;animation:e21u .28s cubic-bezier(.22,1,.36,1)}
+.e21-card small{color:var(--ink3);font-weight:600;letter-spacing:.02em}
+.e21-card b{font-family:var(--f-disp,inherit);font-weight:600;font-size:28px;line-height:1.2;color:var(--acc)}
+.e21-card i{font-style:normal;color:var(--ink2)}
+.e21-m{font-weight:600;margin:6px 0 0}.e21-u{color:var(--ink2);margin:0}
+.e21-a{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.e21-a .btn{min-height:48px}
+.e21-pq,.e21-pre{margin:0 0 10px;font-weight:600;color:var(--acc)}
+.e21-next{margin:12px 0 0;text-align:center;color:var(--ink2);font-weight:600}
+@keyframes e21f{from{opacity:0}}@keyframes e21u{from{opacity:0;transform:translateY(12px) scale(.98)}}
+@media (prefers-reduced-motion: reduce){.e21-ov,.e21-card{animation:none}}
+</style>
+<script id="e21-js" src="content/app/d0dc15a3af73.js"></script>
 <script id="e15-js" src="content/app/f46895b8fcf4.js"></script>
 <script>/* arranque: valida el estado guardado contra los datos ya cargados y pinta una sola vez */
 try{sanitizeState()}catch(e){}
