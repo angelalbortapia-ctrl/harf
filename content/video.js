@@ -6589,7 +6589,7 @@ function subsFor(TL,x,o){
   var last=TL.subs[TL.subs.length-1];if(last)last.t1+=.25}
 
 /* ---------- trazo a mano (tiembla 8 veces por segundo) ---------- */
-var FR=0;
+var FR=0,STALLSIGN='ÇAY';
 function J(seed,i,a){var h=hs(seed+':'+i+':'+FR);return((h&1023)/1023-.5)*2*(a==null?1.3:a)}
 function ln(g,x1,y1,x2,y2,seed,a){if(a==null)a=1.2;g.beginPath();g.moveTo(x1+J(seed,1,a),y1+J(seed,2,a));
   g.quadraticCurveTo((x1+x2)/2+J(seed,3,a*1.4),(y1+y2)/2+J(seed,4,a*1.4),x2+J(seed,5,a),y2+J(seed,6,a));g.stroke()}
@@ -6724,7 +6724,7 @@ function city(g,L,a,seed,acc){/* Estambul de caricatura: orilla europea plana, m
 function stall(g,L,x,seed,acc,front){var y=L.H*.62,w=236,X=x*L.W-w/2;
   if(front){rbox(g,X,y-112,w,112,seed+'c',.8);fillS(g,'#c98a4b',3);g.save();rrp(g,X,y-112,w,112,8);g.clip();g.fillStyle='#a86c33';g.fillRect(X+w*.7,y-112,w*.3,112);g.restore();
     rbox(g,X-6,y-118,w+12,14,seed+'tp',.5);fillS(g,'#a86c33',2.6);
-    rbox(g,X+w/2-62,y-90,124,48,seed+'sg',.6);fillS(g,'#fff6e3',2.6);txt(g,'ÇAY',X+w/2,y-64,34,'#e8513f','center',800);
+    rbox(g,X+w/2-62,y-90,124,48,seed+'sg',.6);fillS(g,'#fff6e3',2.6);var sgn=STALLSIGN||'ÇAY';txt(g,sgn,X+w/2,y-64,fit(g,sgn,34,112,800),'#e8513f','center',800);
     var tx=X+w-46,ty=y-118;pth(g,[tx-20,ty,tx-24,ty-30,tx-14,ty-56,tx+14,ty-56,tx+24,ty-30,tx+20,ty],seed+'sm',.5,true);fillS(g,'#e5a93b',2.6);rbox(g,tx-10,ty-74,20,18,seed+'sm2',.3);fillS(g,'#e5a93b',2.4);
     tulip(g,X+40,y-128,.7,seed+'g1');return}
   for(var i=0;i<6;i++){var x0=X-10+i*(w+20)/6,x1=X-10+(i+1)*(w+20)/6;g.beginPath();g.moveTo(x0,y-206);g.lineTo(x1,y-206);g.lineTo(x1,y-180);g.quadraticCurveTo((x0+x1)/2,y-162,x0,y-180);g.closePath();fillS(g,i%2?'#fff6e3':'#f0644b',2.6)}
@@ -6800,15 +6800,31 @@ function drawEl(g,TL,sh,el,t,L,acc,A){
       txt(g,String.fromCharCode(65+i),-170,0,22,SOFT,'center',800);var fs3=fit(g,o,32,320,800);txt(g,o,10,0,fs3,good?acc:INK,'center',800);
       if(good){var gk=eo((t-el.tr-.1)/.35);g.strokeStyle=acc;g.lineWidth=7;g.beginPath();g.moveTo(160,0);g.lineTo(160+12*gk,12*gk);if(gk>.4)g.lineTo(172+20*(gk-.4)/.6,12-30*(gk-.4)/.6);g.stroke()}
       g.restore()});g.restore();break}
+  case'table':{/* tabla de dos o tres columnas que se llena renglón por renglón */var rows=a[1],hd=op.head,nc=(hd||rows[0]).length,tw=W-60,x0=30,rh=op.rh||58,y0=cy,cw=op.cw||null;
+    var nR=rows.length+(hd?1:0);g.save();g.globalAlpha=Math.min(1,ok);g.fillStyle='#fff';rbox(g,x0,y0,tw,nR*rh+12,el.seed,.8);g.fill();stroke(g,3.2);
+    function colX(c){var acc2=0;for(var z=0;z<c;z++)acc2+=(cw?cw[z]:1/nc);return x0+18+acc2*(tw-36)}
+    if(hd){g.fillStyle=tint(acc,.2);g.fillRect(x0+6,y0+6,tw-12,rh-6);hd.forEach(function(h,c){txt(g,h,colX(c),y0+6+rh/2,20,acc,'left',800)})}
+    rows.forEach(function(r,i){var ti;if(op.atl&&op.atl[i]!=null){var nb=0;for(var z=0;z<i;z++)if(op.atl[z]==op.atl[i])nb++;ti=(sh.say[op.atl[i]]?sh.say[op.atl[i]].t:el.t)+nb*(op.gap||.6)}else ti=el.t+i*(op.gap||.6);if(t<ti)return;
+      var kk=eo((t-ti)/.3),yy=y0+6+(i+(hd?1:0))*rh+rh/2;g.save();g.globalAlpha=Math.min(1,ok)*kk;
+      if(i>0||hd){g.strokeStyle=LINE;g.lineWidth=2;g.beginPath();g.moveTo(x0+14,yy-rh/2);g.lineTo(x0+tw-14,yy-rh/2);g.stroke()}
+      r.forEach(function(c,ci){var hi=(op.hi&&op.hi[ci]);var mw=(cw?cw[ci]:1/nc)*(tw-36)-10;txt(g,c,colX(ci),yy,fit(g,c,ci==0?(op.px||27):(op.px2||23),mw,ci==0?800:600),hi?acc:(ci==0?INK:SOFT),'left',ci==0?800:600)});g.restore()});
+    g.restore();break}
+  case'clock':{/* reloj de manecillas */var hh=a[1],mm=a[2],R2=op.r||110;g.save();g.translate(cx,cy);g.scale(k,k);g.fillStyle='#fff';circ(g,0,0,R2,el.seed,.6);g.fill();stroke(g,4);
+    for(var q2=0;q2<12;q2++){var an3=q2*Math.PI/6;g.fillStyle=INK;g.beginPath();g.arc(Math.sin(an3)*(R2-16),-Math.cos(an3)*(R2-16),q2%3?3:5.5,0,6.283);g.fill()}
+    var sp2=eo((t-el.t)/.9),ma=(mm/60)*6.283*sp2,ha=((hh%12)/12+mm/720)*6.283*sp2;g.lineCap='round';
+    g.strokeStyle=INK;g.lineWidth=9;g.beginPath();g.moveTo(0,0);g.lineTo(Math.sin(ha)*R2*.5,-Math.cos(ha)*R2*.5);g.stroke();
+    g.strokeStyle=acc;g.lineWidth=6;g.beginPath();g.moveTo(0,0);g.lineTo(Math.sin(ma)*R2*.78,-Math.cos(ma)*R2*.78);g.stroke();
+    g.fillStyle=INK;g.beginPath();g.arc(0,0,8,0,6.283);g.fill();
+    if(a[3])txt(g,a[3],0,R2+38,op.px||34,acc,'center',800);if(a[4])txt(g,a[4],0,R2+72,22,SOFT,'center',600);g.restore();break}
   case'map':{/* Guadalajara → Estambul */var ax=W*.18,ay=H*.5,bx=W*.82,by=H*.34;g.strokeStyle=SOFT;g.lineWidth=2;
     g.setLineDash([10,10]);g.strokeStyle=acc;g.lineWidth=4;var pk=eo((t-el.t-.3)/2.2);g.beginPath();g.moveTo(ax,ay);
     var steps=30;for(var s2=1;s2<=steps*pk;s2++){var u=s2/steps;g.lineTo(lerp(ax,bx,u),lerp(ay,by,u)-Math.sin(u*Math.PI)*170)}g.stroke();g.setLineDash([]);
     var pu=pk;plane(g,lerp(ax,bx,pu),lerp(ay,by,pu)-Math.sin(pu*Math.PI)*170,Math.atan2((by-ay)-Math.cos(pu*Math.PI)*170*Math.PI,bx-ax),acc,el.seed);
     g.fillStyle=INK;circ(g,ax,ay,7,el.seed+'a',.3);g.fill();circ(g,bx,by,7,el.seed+'b',.3);g.fill();
-    txt(g,'Guadalajara',ax+4,ay+34,22,INK,'center',700);txt(g,'Estambul',bx-6,by+34,22,INK,'center',700);
+    txt(g,op.from||'Guadalajara',ax+4,ay+34,22,INK,'center',700);txt(g,op.to||'Estambul',bx-6,by+34,22,INK,'center',700);
     if(op.km){var kk3=eo((t-el.t-2.4)/.5);g.globalAlpha=kk3;txt(g,op.km,W/2,H*.68,24,SOFT,'center',600)}break}
   case'city':city(g,L,op.a||.9,el.seed,acc);break;
-  case'stall':stall(g,L,op.x!=null?op.x:.5,el.seed,acc,el._front);break;
+  case'stall':STALLSIGN=op.sign||'ÇAY';stall(g,L,op.x!=null?op.x:.5,el.seed,acc,el._front);break;
   case'door':doorway(g,L,op.x!=null?op.x:.5,el.seed,acc);break;
   case'big':{/* palabra grande sola, con su sílaba marcada */g.save();g.translate(cx,cy);g.scale(k,k);var bp=fit(g,a[1],op.px||76,W-60,800);txt(g,a[1],0,0,bp,op.c?acc:INK,'center',800);if(a[2])txt(g,a[2],0,bp*.75,24,SOFT,'center',600);g.restore();break}
   case'strike':{g.save();g.translate(cx,cy);txt(g,a[1],0,0,op.px||40,SOFT,'center',800);var sw2=g.measureText(a[1]).width,sk=eo((t-el.t-.3)/.3);g.strokeStyle='#d8473a';g.lineWidth=6;ln(g,-sw2/2-8,4,-sw2/2-8+(sw2+16)*sk,-4,el.seed,1);g.stroke();g.restore();break}
@@ -6996,3 +7012,277 @@ shots:[
 ]};
 
 var D=window.HV4D.dur||(window.HV4D.dur={});var N={"16317804":7.54,"49923465":9.77,"50504856":4.22,"6aa83d13":4.03,"f92661f9":6.43,"6d20331d":0.6,"b3a1a775":10.03,"0dfdbd2b":6.38,"0a5dcdb9":4.51,"72a45d1e":8.86,"47ced423":7.78,"3bddffe1":7.13,"1aaac762":3.86,"ce863f95":5.95,"e3e178d3":4.99,"4edfcc80":5.11,"7986c884":6.05,"e473761e":3.14,"5ec95e8f":6.05,"db0e8077":3.58,"3766721d":8.38,"bdd4e4f7":5.02,"d4de8ad3":3.34,"1efd0e30":5.88,"bda03f9a":0.62,"926c067d":3.1,"7fbe0534":6.91,"95edc761":5.14,"8e95bffd":4.9,"8510d0f5":6.38,"e8856cda":5.21,"a489e847":1.03,"eecb4b9a":1.03,"89a8b046":3.89,"a96b6916":4.87,"7b043b9d":3.1,"685f8209":4.2,"3f182cf4":1.97,"61d3f679":0.89,"087f9d40":0.7,"33723f71":3.29,"fac2dc89":3.84,"a4db5588":6.91,"0262fbc2":5.06,"9df28505":4.34,"f7fee31c":3.58,"2e297567":1.32,"7bbca8dc":5.54,"8b1a7eb6":5.4,"66d9bc26":2.33,"2e662a26":8.28,"c7089f8f":4.25,"12c3fa89":3.65,"dc885d3a":6.05,"273e1e7c":1.01,"d1300e5d":2.14,"40226a70":0.98,"5721ae8a":5.16,"bf2158ab":0.62,"fbbdfc61":6.58,"d5e0ac9f":7.9,"a97261d8":5.76,"94a38c2f":3.58,"1e866ef0":6.46,"d0358683":4.37,"ab5df56b":6.5,"e3193de1":5.33,"eb75fe04":6.17,"d88760ff":5.86,"26d59238":0.94,"bf2f8914":4.34,"c4fe1951":1.32,"a8d2b57e":3.53,"d1c67f83":7.15,"ed7c3c45":0.82,"04ca1943":1.3,"cd2ffdf6":5.71,"2cab1084":8.26,"b9d2be06":6.89,"6aec9fa5":2.78,"bf6742bb":0.79,"4a507d2a":1.75,"921a240e":0.67,"c45625b8":2.02,"c903b6d6":1.27,"79413f6c":2.04,"a56ac90c":2.11,"c13f6d17":0.82,"0567ad3d":6.0,"f7ca500f":6.53,"9af4f0d2":7.9,"1b6e4a3f":2.59,"b0f38663":5.76,"166e4f5d":2.3,"b5abb868":2.62,"a124b780":1.68,"57069c2a":4.22,"d622d8b2":2.23,"0a258506":5.74,"f3a16d1e":5.64,"70fba424":3.36};for(var k in N)D[k]=N[k]})();
+/* ===== guiones H7 ===== */
+(function(){var U4=window.U4;if(!U4||!window.HV4D)return;
+/* Unidad 2 de turco · ¿De dónde eres? · video sitcom (v7)
+   Guía de la unidad: el sufijo de origen -li, preguntas de sí o no con mi, negar con değil, nosotros/ustedes/ellos, memleket, Taksim.
+   No repite lo de otros videos (saludos, -im/-sin de la unidad 1, var/yok, números). */
+U4.tr_1={L:'tr',u:1,e:7,vx:'6',nk:'es-6',t:'¿De dónde eres?',
+chaps:['Un taxi en Estambul','De dónde eres','Preguntar sí o no','Decir que no','Nosotros y ustedes','Tu tierra','Todo junto'],
+cast:{P:{n:'Leo',hat:'cap',col:'#e8674a',wear:'bag'},T:{n:'Ahmet, taxista',must:1,hat:'flat',col:'#e8b41b',sk:'#c98c62'},M:{n:'Mehmet',must:1,hair:'tuft',wear:'scarf',col:'#3d6fd6'}},
+shots:[
+/* 1 · Un taxi en Estambul */
+{ch:1,nohead:1,say:[['n','Leo sale del aeropuerto y toma un taxi amarillo. El taxista tiene ganas de platicar.'],['n','En este video aprendes la primera pregunta que te van a hacer en Turquía: ¿de dónde eres?'],['v','Nerelisin?','T','¿De dónde eres?']],
+ show:[['title','Nerelisin?','Turco · unidad 2 · de dónde eres',{y:.09}],['fig','T',{x:.68,y:.7,pose:'idle',name:1,poses:[[2,'point']]}],['fig','P',{x:.3,y:.7,pose:'idle',poses:[[2,'think']]}]]},
+{ch:1,tag:'DÓNDE ESTÁS',say:[['n','Van rumbo a la plaza {Taksim}, el centro de la parte europea de la ciudad.'],['n','Taksim quiere decir reparto. Ahí había un depósito de piedra del siglo dieciocho donde se repartía el agua a los barrios. El depósito sigue ahí.']],
+ show:[['big','Taksim','= reparto',{y:.26,px:80,c:1}],['fact','¿Sabías que…?','La plaza Taksim se llama así por el depósito donde se repartía el agua de la ciudad.',{y:.5,at:1}]]},
+{ch:1,tag:'ASÍ VA LA CLASE',say:[['n','Primero vas a decir de dónde eres. Luego, hacer preguntas de sí o no, decir que no, y hablar de nosotros y ustedes.'],['n','Al final, la plática completa del taxi y tres retos.']],
+ show:[['chaps',['De dónde eres','Preguntar sí o no','Decir que no','Nosotros y ustedes','Tu tierra','Todo junto'],{y:.22,gap:.55,dt:.3}]]},
+
+/* 2 · De dónde eres */
+{ch:2,tag:'LA PREGUNTA',say:[['n','{Nerelisin?} se arma así: {nere} es dónde, y {li} quiere decir de ahí.'],['n','Al final va {sin}, tú. Literal: ¿de-dónde-eres tú?'],['r',2,'Repite: nerelisin']],
+ show:[['parts',[['nere','dónde'],['li','de ahí'],['sin','tú']],{y:.3,at:0,hi:1,eq:'Nerelisin?',eqs:'¿de dónde eres?'}]]},
+{ch:2,tag:'EL PEDACITO -Lİ',say:[['n','Ese {li} se pega al nombre de cualquier lugar y lo vuelve de ahí.'],['n','{Meksika}, México. {Meksikalı}, mexicano. {İstanbul}, Estambul. {İstanbullu}, de Estambul.'],['n','Y funciona con tu ciudad: {Guadalajaralı}, tapatío.']],
+ show:[['table',[['Meksika → Meksikalı','mexicano'],['İstanbul → İstanbullu','de Estambul'],['Ankara → Ankaralı','de Ankara'],['Guadalajara → Guadalajaralı','tapatío']],{y:.22,head:['lugar + li','quiere decir'],atl:[1,1,1,2],gap:1.6,cw:[.66,.34]}]]},
+{ch:2,tag:'LA VOCAL SE ACOMODA',say:[['n','Fíjate: a veces es {lı}, a veces {li}, {lu} o {lü}. La vocal copia a la última vocal de la palabra.'],['n','Después de a o ı sin punto: {lı}. Después de e o i: {li}. Después de o o u: {lu}. Después de ö o ü: {lü}.'],['n','Esta regla de cuatro vocales la vas a usar en todo el turco. Vale la pena aprenderla hoy.']],
+ show:[['table',[['a · ı','lı','Ankaralı'],['e · i','li','İzmirli'],['o · u','lu','İstanbullu'],['ö · ü','lü','Ürgüplü']],{y:.24,head:['última vocal','va','ejemplo'],atl:[1,1,1,1],gap:1.4,cw:[.32,.2,.48],hi:[0,1,0]}]]},
+{ch:2,tag:'TU RESPUESTA',say:[['n','Para contestar le pegas {yım}: soy. Como en la unidad uno, la ye une las vocales.'],['v','Meksikalıyım.','P','Soy mexicano.'],['v','Guadalajaralıyım.','P','Soy de Guadalajara.'],['r',2.4,'Repite con tu ciudad']],
+ show:[['parts',[['Meksikalı','mexicano'],['yım','soy']],{y:.22,hi:1}],['fig','P',{x:.5,y:.8,pose:'idle',poses:[[1,'chest'],[2,'cheer']]}]]},
+
+/* 3 · Preguntar sí o no */
+{ch:3,tag:'LA PALABRITA MI',say:[['n','En español una pregunta de sí o no solo cambia el tono. En turco se agrega una palabrita: {mi}.'],['n','Va separada, justo después de lo que preguntas. {Güzel}, bonito. {Güzel mi?}, ¿es bonito?'],['n','Y obedece la misma regla de cuatro vocales: {mı}, {mi}, {mu}, {mü}.']],
+ show:[['big','Güzel mi?','¿es bonito?',{y:.22,px:70,c:1}],['table',[['Meksikalı mı?','¿es mexicano?'],['Güzel mi?','¿es bonito?'],['Doktor mu?','¿es doctor?'],['Türk mü?','¿es turco?']],{y:.42,atl:[2,2,2,2],gap:.9}]]},
+{ch:3,tag:'CON TÚ',say:[['n','Cuando preguntas a alguien, el tú se pega a la palabrita, no a la palabra.'],['n','{Türk müsün?}: ¿eres turco? {Meksikalı mısın?}: ¿eres mexicano?'],['v','Turist misin?','T','¿Eres turista?']],
+ show:[['parts',[['Türk','turco'],['müsün?','¿eres?']],{y:.24,hi:1}],['fig','T',{x:.7,y:.8,pose:'idle',poses:[[2,'point']]}],['fig','P',{x:.3,y:.8,pose:'idle',poses:[[2,'think']]}]]},
+{ch:3,tag:'CÓMO SUENA',say:[['n','Un truco de pronunciación: la palabrita nunca lleva la fuerza. La voz sube en la sílaba de antes.'],['n','Se dice {güzel mi}, con la fuerza en zel. Si la cargas en mi, suena raro.'],['r',2.2,'Repite: güzel mi, Türk müsün']],
+ show:[['card','gü-ZEL mi?','la voz sube antes de mi',{y:.3,px:48}],['strike','gü-zel MI?',{y:.6,at:1,px:40}]]},
+
+/* 4 · Decir que no */
+{ch:4,tag:'DEĞİL',say:[['n','Para decir no soy, no es, se usa {değil}. Va después de la palabra.'],['n','Ojo con la pronunciación: la ge con gorrito casi no suena. Se dice de-íl.'],['n','{Türk değil}: no es turco. Y para decir no soy, le pegas el pedacito: {Türk değilim}.'],['r',2.4,'Repite: Türk değilim']],
+ show:[['card','değil','no es · se dice «de-íl»',{y:.22,pr:'de-íl'}],['parts',[['Türk','turco'],['değil','no'],['im','soy']],{y:.52,at:2,hi:2,eq:'Türk değilim',eqs:'no soy turco'}]]},
+{ch:4,tag:'NO, PERO…',say:[['n','Lo natural es negar y luego corregir, con {ama}, pero.'],['v','Türk değilim ama Türkçe öğreniyorum.','P','No soy turco, pero aprendo turco.'],['n','Esa frase te va a abrir muchas pláticas. A los turcos les encanta que alguien de lejos aprenda su idioma.']],
+ show:[['card','ama','pero',{y:.2,pr:'a-má',px:46}],['fig','P',{x:.4,y:.8,pose:'idle',poses:[[1,'chest']]}],['fig','T',{x:.74,y:.8,pose:'idle',poses:[[2,'cheer']]}]]},
+{ch:4,tag:'¿NO ERES…?',say:[['n','Si alguien adivina mal, oirás esto: {İspanyol değil misin?} ¿No eres español?'],['n','Contestas con {Hayır}, no, y lo correcto.'],['v','Hayır, İspanyol değilim. Meksikalıyım.','P','No, no soy español. Soy mexicano.']],
+ show:[['card','İspanyol değil misin?','¿no eres español?',{y:.2,px:36}],['fig','P',{x:.3,y:.8,pose:'idle',poses:[[2,'no']]}],['fig','T',{x:.7,y:.8,pose:'idle',poses:[[0,'point'],[2,'shrug']]}]]},
+
+/* 5 · Nosotros y ustedes */
+{ch:5,tag:'MÁS PERSONAS',say:[['n','Ahora en plural. {biz} es nosotros, {siz} ustedes, {onlar} ellos.'],['n','Nosotros somos: {Meksikalıyız}. Ustedes son: {Meksikalısınız}. Ellos son: {Meksikalılar}.']],
+ show:[['table',[['biz · nosotros','Meksikalıyız'],['siz · ustedes','Meksikalısınız'],['onlar · ellos','Meksikalılar']],{y:.26,atl:[1,1,1],gap:1.8,cw:[.42,.58],hi:[0,1]}]]},
+{ch:5,tag:'SIZ ES RESPETO',say:[['n','{siz} también es usted. Con un desconocido, con alguien mayor o con un cliente, se usa siz.'],['n','Por eso el taxista te tutea, pero tú le hablas de usted: {Nerelisiniz?}'],['r',2.4,'Repite: nerelisiniz']],
+ show:[['card','Nerelisiniz?','¿de dónde es usted?',{y:.22,pr:'ne-re-li-si-níz'}],['fig','T',{x:.7,y:.8,pose:'idle'}],['fig','P',{x:.3,y:.8,pose:'idle',poses:[[1,'point']]}]]},
+
+/* 6 · Tu tierra */
+{ch:6,tag:'MEMLEKET',say:[['n','En Turquía no basta con decir la ciudad. Muchos te van a preguntar por tu {memleket}: la tierra de tu familia.'],['n','Muchísimas familias de Estambul llegaron de otras regiones. Alguien nacido en Estambul te puede decir: mi tierra es Rize, en el mar Negro.'],['v','Memleketim Rize.','T','Mi tierra es Rize.']],
+ show:[['map',{from:'Estambul',to:'Rize',km:'Estambul → Rize · unos 1,000 km por carretera'}]]},
+{ch:6,tag:'DATO CURIOSO',say:[['n','Rize es la tierra del té turco. Casi todo el çay que se toma en el país crece en sus colinas, frente al mar Negro.'],['n','Y otro dato: desde 2022 el país pidió que en otros idiomas se le llame {Türkiye}, como en turco.']],
+ show:[['fact','¿Sabías que…?','Casi todo el té de Turquía crece en Rize, en las colinas frente al mar Negro.',{y:.24}],['card','Türkiye','así pidió llamarse el país en 2022',{y:.62,at:1,pr:'tür-ki-yé'}]]},
+
+/* 7 · Todo junto */
+{ch:7,tag:'TODO JUNTO',say:[['n','Ahora toda la plática del taxi. Escucha primero.']],
+ show:[['city',{a:.4}],['fig','T',{x:.66,y:.66,pose:'idle',name:1}],['fig','P',{x:.3,y:.66,pose:'idle'}]]},
+{ch:7,tag:'ESCUCHA',say:[['v','Nerelisin?','T','¿De dónde eres?'],['v','Meksikalıyım.','P','Soy mexicano.'],['v','İspanyol değil misin?','T','¿No eres español?'],['v','Hayır, İspanyol değilim.','P','No, no soy español.'],['v','Meksika çok güzel!','T','¡México es muy bonito!'],['v','İstanbul da çok güzel.','P','Estambul también es muy bonito.']],
+ show:[['fig','T',{x:.68,y:.66,pose:'idle',poses:[[0,'point'],[2,'shrug'],[4,'cheer']]}],['fig','P',{x:.3,y:.66,pose:'idle',poses:[[1,'chest'],[3,'no'],[5,'point']]}]]},
+{ch:7,tag:'ESCUCHA',say:[['v','Turist misin?','T','¿Eres turista?'],['v','Hayır, turist değilim. Öğrenciyim.','P','No, no soy turista. Soy estudiante.'],['v','Memleketim Rize. Rizeliyim.','T','Mi tierra es Rize. Soy de Rize.'],['n','{çok} quiere decir muy. Y {da}, separado, quiere decir también: {İstanbul da}, Estambul también.']],
+ show:[['fig','T',{x:.68,y:.66,pose:'idle',poses:[[0,'point'],[2,'chest']]}],['fig','P',{x:.3,y:.66,pose:'idle',poses:[[1,'no']]}],['label','çok = muy · da = también',{y:.17,at:3,c:1,px:30}]]},
+{ch:7,tag:'RETO 1 DE 3',say:[['n','Tu amigo es de Ankara. ¿Cómo dices que es de Ankara?'],['p',3],['n','{Ankaralı}. Ankara termina en a, así que va {lı}, sin punto.']],
+ show:[['quiz','Es de Ankara',['Ankaralı','Ankarali','Ankaralu'],0,{y:.36,rev:2}]]},
+{ch:7,tag:'RETO 2 DE 3',say:[['n','¿Cómo preguntas: eres turco?'],['p',3],['n','{Türk müsün?} La palabrita va aparte y lleva el tú.']],
+ show:[['quiz','«¿Eres turco?»',['Türksün mi?','Türk müsün?','Türk değil'],1,{y:.36,rev:2}]]},
+{ch:7,tag:'RETO 3 DE 3',say:[['n','¿Cómo dices: no soy turista?'],['p',3],['n','{Turist değilim}. Primero la palabra, luego değil, y al final el soy.']],
+ show:[['quiz','«No soy turista»',['Değil turistim','Turist değilim','Turist misin'],1,{y:.36,rev:2}]]},
+{ch:7,tag:'YA PUEDES',say:[['n','Ya puedes decir de dónde eres y preguntarlo, con tú y con usted.'],['n','Hacer preguntas de sí o no con mi, negar con değil y hablar de nosotros y ustedes.'],['n','Entra a la lección y practícalo. {İyi yolculuklar}, buen viaje.'],['v','Güle güle!','T','¡Adiós!']],
+ show:[['list',['Meksikalıyım · soy mexicano','Nerelisin? · Nerelisiniz?','Güzel mi? · Türk müsün?','Türk değilim','biz · siz · onlar'],'Ya puedes…',{y:.24,atl:[0,0,1,1,1],gap:.8}],['fig','T',{x:.84,y:.8,s:.6,pose:'idle',poses:[[3,'bye']]}]]}
+]};
+/* Unidad 3 de turco · Números, edad y precios · video sitcom (v7)
+   Guía: del 1 al 10, decenas, armar números, la edad con yaş, precios con ne kadar, regatear con daha, la lira y el Gran Bazar.
+   No repite lo de otros videos. */
+U4.tr_2={L:'tr',u:2,e:7,vx:'6',nk:'es-6',t:'Números, edad y precios',
+chaps:['En el Gran Bazar','Del uno al diez','Las decenas','Armar números','Tu edad','¿Cuánto cuesta?','Regatear','Todo junto'],
+cast:{P:{n:'Leo',hat:'cap',col:'#e8674a',wear:'bag'},K:{n:'Kemal, vendedor',must:1,hair:'tuft',wear:'apron',col:'#7b52d9',sk:'#d9a27a'}},
+shots:[
+/* 1 · En el Gran Bazar */
+{ch:1,nohead:1,say:[['n','Leo entra al Gran Bazar de Estambul. Quiere comprar una lámpara de vidrio de colores.'],['n','Para eso necesita números: contar, decir su edad y, sobre todo, preguntar cuánto cuesta.'],['v','Bu ne kadar?','P','¿Cuánto cuesta esto?']],
+ show:[['title','Ne kadar?','Turco · unidad 3 · números, edad y precios',{y:.09}],['stall',{x:.68,sign:'LAMBA'}],['fig','K',{x:.68,y:.66,pose:'idle',name:1}],['fig','P',{x:.25,y:.66,pose:'idle',poses:[[2,'point']]}]]},
+{ch:1,tag:'DÓNDE ESTÁS',say:[['n','El Gran Bazar, {Kapalıçarşı}, quiere decir mercado techado. Se empezó a construir hace más de quinientos cincuenta años, poco después de que los otomanos tomaran la ciudad.'],['n','Tiene más de sesenta calles techadas y miles de tiendas. Es uno de los mercados cubiertos más antiguos del mundo.']],
+ show:[['parts',[['Kapalı','cerrado, techado'],['çarşı','mercado']],{y:.24,hi:0}],['fact','¿Sabías que…?','El Gran Bazar tiene más de 60 calles techadas y miles de tiendas.',{y:.56,at:1}]]},
+{ch:1,tag:'ASÍ VA LA CLASE',say:[['n','Primero los números del uno al diez, luego las decenas y cómo armar cualquier número.'],['n','Después tu edad, los precios y cómo regatear. Al final, la compra completa y tres retos.']],
+ show:[['chaps',['Del uno al diez','Las decenas','Armar números','Tu edad','¿Cuánto cuesta?','Regatear','Todo junto'],{y:.2,gap:.5,dt:.3}]]},
+
+/* 2 · Del uno al diez */
+{ch:2,tag:'DEL 1 AL 5',say:[['n','Uno: {bir}. Dos: {iki}. Tres: {üç}. Cuatro: {dört}. Cinco: {beş}.'],['r',3.2,'Repite: bir, iki, üç, dört, beş']],
+ show:[['table',[['1','bir'],['2','iki'],['3','üç'],['4','dört'],['5','beş']],{y:.18,head:['número','en turco'],atl:[0,0,0,0,0],gap:1.3,cw:[.35,.65],px:30,px2:30,hi:[0,1]}]]},
+{ch:2,tag:'DEL 6 AL 10',say:[['n','Seis: {altı}. Siete: {yedi}. Ocho: {sekiz}. Nueve: {dokuz}. Diez: {on}.'],['r',3.2,'Repite: altı, yedi, sekiz, dokuz, on']],
+ show:[['table',[['6','altı'],['7','yedi'],['8','sekiz'],['9','dokuz'],['10','on']],{y:.18,head:['número','en turco'],atl:[0,0,0,0,0],gap:1.3,cw:[.35,.65],px:30,px2:30,hi:[0,1]}]]},
+{ch:2,tag:'CÓMO SUENA',say:[['n','Cuida tres: en {üç} y {dört} van los sonidos con puntitos, boca redonda.'],['n','En {altı}, la segunda vocal es la ı sin punto: di u con sonrisa. No es alti, es {altı}.'],['n','Y {bir}, uno, también es un, una: {bir çay}, un té.']],
+ show:[['card','üç · dört','boca redonda',{y:.2,px:46}],['card','altı','la última, sin punto',{y:.46,at:1,pr:'al-tı́'}],['card','bir çay','un té',{y:.72,at:2,px:40}]]},
+
+/* 3 · Las decenas */
+{ch:3,tag:'DE DIEZ EN DIEZ',say:[['n','Ahora de diez en diez. {on}, {yirmi}, {otuz}, {kırk}, {elli}.'],['n','{altmış}, {yetmiş}, {seksen}, {doksan}. Y cien: {yüz}.'],['r',3.4,'Repite de diez en diez']],
+ show:[['table',[['10 · on','60 · altmış'],['20 · yirmi','70 · yetmiş'],['30 · otuz','80 · seksen'],['40 · kırk','90 · doksan'],['50 · elli','100 · yüz']],{y:.2,atl:[0,0,0,0,0],gap:1.2,cw:[.5,.5],px:28,px2:28}]]},
+{ch:3,tag:'UN TRUCO',say:[['n','Fíjate en el sesenta y el setenta: se parecen a seis y siete. {altmış} se parece a {altı}, y {yetmiş} a {yedi}.'],['n','Lo mismo con ochenta y noventa: {seksen} y {doksan} se parecen a {sekiz} y {dokuz}. Si te sabes del uno al diez, ya tienes la mitad.']],
+ show:[['table',[['altı · 6','altmış · 60'],['yedi · 7','yetmiş · 70'],['sekiz · 8','seksen · 80'],['dokuz · 9','doksan · 90']],{y:.24,atl:[0,0,1,1],gap:1.5,cw:[.45,.55],hi:[0,1]}]]},
+{ch:3,tag:'DATO CURIOSO',say:[['n','El cuarenta, {kırk}, es un número especial en turco. Sale en cuentos y en dichos.'],['n','{Kırk yılda bir} quiere decir una vez cada cuarenta años: algo que casi nunca pasa.']],
+ show:[['big','kırk','40',{y:.24,px:96,c:1}],['card','Kırk yılda bir','«una vez cada 40 años» · casi nunca',{y:.58,at:1,px:40}]]},
+
+/* 4 · Armar números */
+{ch:4,tag:'COMO LEGO',say:[['n','Para armar números, solo pones las piezas en fila, sin y.'],['n','Veinticinco: veinte cinco, {yirmi beş}. Cuarenta y ocho: {kırk sekiz}.'],['n','Ciento veinte: cien veinte, {yüz yirmi}. Y mil es {bin}.']],
+ show:[['parts',[['yirmi','20'],['beş','5']],{y:.2,at:1,hi:0,eq:'yirmi beş',eqs:'25'}],['parts',[['yüz','100'],['yirmi','20']],{y:.52,at:2,hi:0,eq:'yüz yirmi',eqs:'120'}],['label','bin = 1000',{y:.82,at:2,c:1,px:34}]]},
+{ch:4,tag:'TE TOCA',say:[['n','¿Cómo dices treinta y siete?'],['p',3],['n','{otuz yedi}. Treinta, siete. Sin nada en medio.']],
+ show:[['big','37',null,{y:.24,px:110}],['big','otuz yedi',null,{y:.52,at:2,px:60,c:1}]]},
+
+/* 5 · Tu edad */
+{ch:5,tag:'¿CUÁNTOS AÑOS?',say:[['n','La edad se pregunta así: {Kaç yaşındasın?} Literal: ¿en cuántos años estás?'],['n','{kaç} es cuántos, y {yaş} es edad.'],['v','Kaç yaşındasın?','K','¿Cuántos años tienes?'],['v','Yirmi beş yaşındayım.','P','Tengo veinticinco años.']],
+ show:[['card','Kaç yaşındasın?','¿cuántos años tienes?',{y:.18,pr:'kach ya-shın-da-sın'}],['fig','K',{x:.7,y:.8,pose:'idle',poses:[[2,'point']]}],['fig','P',{x:.3,y:.8,pose:'idle',poses:[[3,'chest']]}]]},
+{ch:5,tag:'TU RESPUESTA',say:[['n','Contestas con tu número y {yaşındayım}: estoy en mis años.'],['n','Ojo: a una persona mayor no se le pregunta la edad de entrada. Entre jóvenes, sí es normal.'],['r',2.6,'Di tu edad: … yaşındayım']],
+ show:[['parts',[['yirmi beş','25'],['yaşındayım','tengo … años']],{y:.26,hi:1}],['fig','P',{x:.5,y:.8,pose:'idle',poses:[[0,'chest']]}]]},
+
+/* 6 · ¿Cuánto cuesta? */
+{ch:6,tag:'EL PRECIO',say:[['n','Para el precio: {Ne kadar?} ¿Cuánto? Si señalas algo: {Bu ne kadar?}, ¿cuánto cuesta esto?'],['n','También oirás {Kaç lira?}, ¿cuántas liras?'],['v','Yüz lira.','K','Cien liras.']],
+ show:[['card','Bu ne kadar?','¿cuánto cuesta esto?',{y:.18,pr:'bu ne ka-dár'}],['stall',{x:.68,sign:'LAMBA'}],['fig','K',{x:.68,y:.66,pose:'idle',poses:[[2,'hands']]}],['fig','P',{x:.25,y:.66,pose:'idle',poses:[[0,'point']]}]]},
+{ch:6,tag:'LA LIRA',say:[['n','La moneda es la lira turca. Se escribe {TL} o con un símbolo propio, una L con dos rayitas.'],['n','Una lira tiene cien {kuruş}, los centavos.'],['n','Y un dato: en 2005 le quitaron seis ceros a la lira. Un millón de liras viejas se volvió una lira nueva.']],
+ show:[['big','₺ = TL',null,{y:.2,px:80,c:1}],['card','1 lira = 100 kuruş','kuruş: los centavos',{y:.44,at:1,px:38}],['year','2005','le quitaron seis ceros a la lira',{y:.72,at:2,px:80}]]},
+
+/* 7 · Regatear */
+{ch:7,tag:'¿SE REGATEA?',say:[['n','En el Gran Bazar regatear es lo normal. En el súper o en tiendas con precio marcado, no.'],['n','Empieza con {Çok pahalı!}: muy caro. Lo contrario es {ucuz}, barato.']],
+ show:[['card','Çok pahalı!','¡muy caro!',{y:.2,pr:'chok pa-ja-lı́'}],['card','ucuz','barato',{y:.46,at:1,pr:'u-yúz',px:44}],['fig','P',{x:.5,y:.82,s:.8,pose:'idle',poses:[[1,'shrug']]}]]},
+{ch:7,tag:'MÁS BARATO',say:[['n','{daha} quiere decir más. {daha ucuz}: más barato. {daha büyük}: más grande.'],['n','Luego ofreces tu número con pregunta: {Seksen lira?}'],['n','Si el vendedor dice {Son fiyat}, último precio, ya no baja más.']],
+ show:[['parts',[['daha','más'],['ucuz','barato']],{y:.2,hi:0,eq:'daha ucuz',eqs:'más barato'}],['card','Son fiyat','último precio',{y:.58,at:2,px:42}]]},
+{ch:7,tag:'DATO CURIOSO',say:[['n','Es común que el vendedor te ofrezca un té mientras platican. Aceptarlo no te obliga a comprar.'],['n','Regatear con calma, sonriendo, es parte del juego. Si no te convence, das las gracias y te vas.']],
+ show:[['fact','¿Sabías que…?','Si te ofrecen té en el bazar, acéptalo: no te obliga a comprar.',{y:.24}],['fig','K',{x:.5,y:.82,s:.9,pose:'give'}]]},
+
+/* 8 · Todo junto */
+{ch:8,tag:'ESCUCHA',say:[['v','Merhaba, bu ne kadar?','P','Hola, ¿cuánto cuesta esto?'],['v','Yüz lira.','K','Cien liras.'],['v','Çok pahalı! Seksen lira?','P','¡Muy caro! ¿Ochenta liras?'],['v','Doksan lira, son fiyat.','K','Noventa liras, último precio.'],['v','Tamam, teşekkürler.','P','Está bien, gracias.'],['v','Bir çay ister misiniz?','K','¿Quiere un té?']],
+ show:[['stall',{x:.68,sign:'LAMBA'}],['fig','K',{x:.68,y:.66,pose:'idle',poses:[[1,'hands'],[3,'no'],[5,'give']]}],['fig','P',{x:.25,y:.66,pose:'idle',poses:[[0,'point'],[2,'shrug'],[4,'nod']]}]]},
+{ch:8,tag:'¿ENTENDISTE?',say:[['n','Leo pagó noventa: {doksan}. Empezó en cien y ofreció ochenta. Y {Tamam} quiere decir está bien, de acuerdo.'],['n','Esa palabra la vas a oír diez veces al día.']],
+ show:[['table',[['yüz','100 · lo que pidió Kemal'],['seksen','80 · lo que ofreció Leo'],['doksan','90 · el trato']],{y:.22,atl:[0,0,0],gap:1.4,cw:[.36,.64],hi:[1,0]}],['card','Tamam','está bien · de acuerdo',{y:.66,at:1,px:42}]]},
+{ch:8,tag:'RETO 1 DE 3',say:[['n','¿Cómo se dice sesenta?'],['p',3],['n','{altmış}. Viene de altı, seis.']],
+ show:[['quiz','60',['altı','altmış','yetmiş'],1,{y:.36,rev:2}]]},
+{ch:8,tag:'RETO 2 DE 3',say:[['n','Quieres algo más barato. ¿Qué dices?'],['p',3],['n','{Daha ucuz}. Daha es más, ucuz es barato.']],
+ show:[['quiz','Más barato',['Çok pahalı','Daha ucuz','Son fiyat'],1,{y:.36,rev:2}]]},
+{ch:8,tag:'RETO 3 DE 3',say:[['n','¿Cómo dices: tengo treinta años?'],['p',3],['n','{Otuz yaşındayım}.']],
+ show:[['quiz','«Tengo 30 años»',['Otuz yaşındayım','Üç yaşındayım','Otuz lira'],0,{y:.36,rev:2}]]},
+{ch:8,tag:'YA PUEDES',say:[['n','Ya puedes contar hasta cien y armar cualquier número.'],['n','Decir tu edad, preguntar precios y regatear con calma.'],['n','Entra a la lección y practícalo. {Bol şans}, mucha suerte.'],['v','Güle güle!','K','¡Adiós!']],
+ show:[['list',['bir, iki, üç… on','yirmi, otuz… yüz, bin','Kaç yaşındasın? · … yaşındayım','Bu ne kadar? · Kaç lira?','Çok pahalı · daha ucuz · son fiyat'],'Ya puedes…',{y:.24,atl:[0,0,1,1,1],gap:.8}],['fig','K',{x:.84,y:.8,s:.6,pose:'idle',poses:[[3,'bye']]}]]}
+]};
+/* Unidad 4 de turco · Familia y posesivos · video sitcom (v7)
+   Guía: mi/tu/su pegados (annem, annen, annesi), o = él y ella, tener con var/yok, los cuatro tíos, abla/abi, «de» con nombres (Leo'nun), Şeker Bayramı.
+   No repite lo de otros videos. */
+U4.tr_3={L:'tr',u:3,e:7,vx:'6',nk:'es-6',t:'Familia y posesivos',
+chaps:['Fotos de familia','Mi, tu, su','Tener: var y yok','Hermanos','Los cuatro tíos','De alguien','Todo junto'],
+cast:{P:{n:'Leo',hat:'cap',col:'#e8674a',wear:'bag'},M:{n:'Mehmet',must:1,hair:'tuft',wear:'scarf',col:'#3d6fd6'},A:{n:'Ana, su hermana',hair:'bun',col:'#2f9e8f',sk:'#e4ae84'},N:{n:'su mamá',hair:'bun',col:'#d94f8a',sk:'#f2c9a0'},B:{n:'su papá',must:1,hair:'gray',col:'#5b6b7a',sk:'#e4ae84'}},
+shots:[
+/* 1 · Fotos de familia */
+{ch:1,nohead:1,say:[['n','Leo y Mehmet toman té en un café. Leo saca el celular para enseñarle fotos de su familia.'],['n','Hoy aprendes a hablar de tu familia y a decir mi, tu y su. Y algo que el español hace con un verbo y el turco no: tener.'],['v','Bu kim?','M','¿Quién es?']],
+ show:[['title','Bu kim?','Turco · unidad 4 · familia y posesivos',{y:.09}],['fig','M',{x:.7,y:.7,pose:'idle',name:1,poses:[[2,'point']]}],['fig','P',{x:.3,y:.7,pose:'idle',poses:[[0,'give']]}]]},
+{ch:1,tag:'ASÍ VA LA CLASE',say:[['n','Primero mi, tu y su. Luego tener, con dos palabras muy cortas. Después hermanos, los cuatro tíos y cómo decir la mamá de alguien.'],['n','Al final, la plática completa y tres retos.']],
+ show:[['chaps',['Mi, tu, su','Tener: var y yok','Hermanos','Los cuatro tíos','De alguien','Todo junto'],{y:.22,gap:.55,dt:.3}]]},
+
+/* 2 · Mi, tu, su */
+{ch:2,tag:'SE PEGA AL FINAL',say:[['n','En turco el mi, tu, su no va antes: se pega al final de la palabra.'],['n','{anne} es mamá. {annem}, mi mamá. {annen}, tu mamá. {annesi}, su mamá.'],['r',2.6,'Repite: annem, annen, annesi']],
+ show:[['table',[['annem','mi mamá'],['annen','tu mamá'],['annesi','su mamá']],{y:.24,head:['anne + …','quiere decir'],atl:[1,1,1],gap:1.5,hi:[1,0],px:32}]]},
+{ch:2,tag:'MIRA LA FOTO',say:[['v','Bu annem, bu da babam.','P','Esta es mi mamá, y este es mi papá.'],['n','{baba} es papá: {babam}, mi papá. Y {bu da}: y este, este también.']],
+ show:[['fig','P',{x:.18,y:.7,s:.9,pose:'idle',poses:[[0,'point']]}],['fig','N',{x:.5,y:.7,pose:'idle',poses:[[0,'wave']]}],['fig','B',{x:.78,y:.7,pose:'idle',poses:[[0,'nod']]}],['label','annem · babam',{y:.22,c:1,px:38}]]},
+{ch:2,tag:'CON CONSONANTE',say:[['n','Si la palabra termina en consonante, entra una vocal para unir. {kardeş}, hermano o hermana.'],['n','{kardeşim}, mi hermano. {kardeşin}, tu hermano. {kardeşi}, su hermano.'],['n','Esa vocal sigue la regla de cuatro vocales que ya conoces.']],
+ show:[['parts',[['kardeş','hermano/a'],['im','mi']],{y:.24,hi:1,eq:'kardeşim',eqs:'mi hermano'}],['table',[['kardeşin','tu hermano'],['kardeşi','su hermano']],{y:.6,atl:[1,1],gap:1.4,hi:[1,0]}]]},
+{ch:2,tag:'ÉL O ELLA',say:[['n','Un detalle que sorprende: el turco no tiene él ni ella. Para los dos se dice {o}.'],['n','Y {kardeş} sirve para hermano y hermana. Si quieres aclarar: {erkek kardeş}, hermano, y {kız kardeş}, hermana.']],
+ show:[['big','o = él · ella',null,{y:.22,px:64,c:1}],['table',[['erkek kardeş','hermano'],['kız kardeş','hermana']],{y:.46,atl:[1,1],gap:1.2,hi:[1,0]}]]},
+
+/* 3 · Tener: var y yok */
+{ch:3,tag:'NO HAY VERBO TENER',say:[['n','En turco no hay verbo tener. Se dice: mi hermano existe.'],['n','{var} quiere decir hay, existe. {Kardeşim var}: tengo un hermano.'],['n','{yok} es lo contrario: no hay. {Kardeşim yok}: no tengo hermanos.'],['r',2.4,'Repite: var, yok']],
+ show:[['card','var · yok','hay · no hay',{y:.18,px:48}],['parts',[['kardeşim','mi hermano'],['var','existe']],{y:.46,at:1,hi:1,eq:'Kardeşim var',eqs:'tengo un hermano'}]]},
+{ch:3,tag:'PREGUNTAR',say:[['n','Para preguntar, le pones la palabrita mi: {var mı?}'],['v','Kardeşin var mı?','M','¿Tienes hermanos?'],['v','Evet, var.','P','Sí, tengo.'],['n','Fíjate: para contestar basta con {Var} o {Yok}. No hace falta repetir todo.']],
+ show:[['card','… var mı?','¿tienes…? ¿hay…?',{y:.18,px:44}],['fig','M',{x:.7,y:.8,pose:'idle',poses:[[1,'point']]}],['fig','P',{x:.3,y:.8,pose:'idle',poses:[[2,'nod']]}]]},
+{ch:3,tag:'EN LA CALLE',say:[['n','{yok} lo vas a oír todo el día. En la tienda: {Ekmek yok}, no hay pan.'],['n','Y una de las frases más útiles del turco: {Sorun yok}. No hay problema.'],['r',2,'Repite: sorun yok']],
+ show:[['card','Ekmek yok','no hay pan',{y:.22,px:42}],['card','Sorun yok','no hay problema',{y:.52,at:1,px:46}]]},
+
+/* 4 · Hermanos */
+{ch:4,tag:'MAYOR O MENOR',say:[['n','Los hermanos mayores tienen nombre propio. {abla} es hermana mayor. {abi} es hermano mayor.'],['v','Evet, bir ablam var.','P','Sí, tengo una hermana mayor.'],['n','{Ablam}: mi hermana mayor.']],
+ show:[['table',[['abla','hermana mayor'],['abi','hermano mayor'],['kardeş','hermano o hermana menor, o en general']],{y:.22,atl:[0,0,0],gap:1.2,cw:[.3,.7],hi:[1,0]}],['fig','P',{x:.3,y:.84,s:.8,pose:'idle',poses:[[1,'point']]}],['fig','A',{x:.7,y:.84,s:.8,pose:'idle',name:1,poses:[[1,'wave']]}]]},
+{ch:4,tag:'TAMBIÉN EN LA CALLE',say:[['n','{abla} y {abi} también se usan con desconocidos un poco mayores que tú.'],['n','Al mesero, al taxista o a la vendedora les dices abi o abla, con cariño. Suena amable, no raro.']],
+ show:[['fact','¿Sabías que…?','A un vendedor joven le puedes decir «abi», y a una vendedora, «abla».',{y:.26}],['fig','P',{x:.5,y:.82,s:.85,pose:'idle',poses:[[1,'wave']]}]]},
+
+/* 5 · Los cuatro tíos */
+{ch:5,tag:'CUATRO PALABRAS',say:[['n','En español solo hay tío y tía. En turco hay cuatro palabras, según de qué lado vienen.'],['n','El hermano de tu papá es {amca}. El hermano de tu mamá es {dayı}.'],['n','La hermana de tu papá es {hala}. La hermana de tu mamá es {teyze}.'],['r',3,'Repite: amca, dayı, hala, teyze']],
+ show:[['table',[['amca','hermano de tu papá'],['dayı','hermano de tu mamá'],['hala','hermana de tu papá'],['teyze','hermana de tu mamá']],{y:.22,atl:[1,1,2,2],gap:1.4,cw:[.34,.66],hi:[1,0],px:32}]]},
+{ch:5,tag:'¿TE ACUERDAS?',say:[['n','¿Te acuerdas de Hasan, el del puesto de té? Leo le dice {Hasan amca}.'],['n','No son familia. A los señores mayores se les dice amca, y a las señoras, {teyze}. Es respeto y cariño a la vez.']],
+ show:[['card','Hasan amca','«tío Hasan» · respeto a un señor mayor',{y:.24,px:42}],['card','teyze','a una señora mayor',{y:.54,at:1,px:42}]]},
+{ch:5,tag:'EL CHISTE DE LEO',say:[['n','Leo tiene una hermana mayor con dos hijos. Para esos niños, ¿qué es Leo?'],['p',3],['n','Es el hermano de su mamá: Leo es su {dayı}.']],
+ show:[['quiz','Leo es hermano de su mamá. Para los niños, Leo es…',['amca','dayı','abi'],1,{y:.36,rev:2}]]},
+
+/* 6 · De alguien */
+{ch:6,tag:'LA MAMÁ DE LEO',say:[['n','Para decir la mamá de alguien, el turco lo dice al revés: de Leo, su mamá.'],['n','{Leo\'nun annesi}: la mamá de Leo. {Ana\'nın çocukları}: los hijos de Ana.'],['n','Con nombres propios se pone un apóstrofo antes del pedacito.']],
+ show:[['parts',[['Leo\'nun','de Leo'],['annesi','su mamá']],{y:.22,hi:0,eq:'Leo\'nun annesi',eqs:'la mamá de Leo'}],['parts',[['Ana\'nın','de Ana'],['çocukları','sus hijos']],{y:.56,at:1,hi:0}]]},
+{ch:6,tag:'DATO CURIOSO',say:[['n','En la fiesta que cierra el mes de ayuno, el {Şeker Bayramı}, la fiesta del azúcar, las familias visitan a los mayores.'],['n','Los niños van de casa en casa y les dan dulces, y a veces unas monedas.']],
+ show:[['fact','¿Sabías que…?','En el Şeker Bayramı los niños van de casa en casa y reciben dulces.',{y:.26}],['card','Şeker Bayramı','la fiesta del azúcar',{y:.62,at:0,px:40}]]},
+
+/* 7 · Todo junto */
+{ch:7,tag:'ESCUCHA',say:[['v','Bu kim?','M','¿Quién es?'],['v','Bu annem, bu da babam.','P','Esta es mi mamá, y este es mi papá.'],['v','Kardeşin var mı?','M','¿Tienes hermanos?'],['v','Evet, bir ablam var. Ya sen?','P','Sí, una hermana mayor. ¿Y tú?'],['v','Benim iki erkek kardeşim var.','M','Yo tengo dos hermanos.']],
+ show:[['fig','M',{x:.7,y:.66,pose:'idle',poses:[[0,'point'],[2,'point'],[4,'chest']]}],['fig','P',{x:.3,y:.66,pose:'idle',poses:[[1,'give'],[3,'point']]}]]},
+{ch:7,tag:'ESCUCHA',say:[['v','Ablamın adı Ana. İki çocuğu var.','P','Mi hermana se llama Ana. Tiene dos hijos.'],['v','Yani sen dayısın!','M','¡O sea que eres tío!'],['v','Evet, ben dayıyım!','P','¡Sí, soy tío!'],['v','Çok güzel bir aile!','M','¡Qué bonita familia!'],['n','{Ya sen?} quiere decir ¿y tú? Sirve para devolver cualquier pregunta.']],
+ show:[['fig','M',{x:.7,y:.66,pose:'idle',poses:[[1,'point'],[3,'cheer']]}],['fig','P',{x:.3,y:.66,pose:'idle',poses:[[0,'give'],[2,'chest']]}],['label','Ya sen? = ¿y tú?',{y:.17,at:4,c:1,px:32}]]},
+{ch:7,tag:'RETO 1 DE 3',say:[['n','¿Cómo dices: mi papá?'],['p',3],['n','{babam}. El mi va al final.']],
+ show:[['quiz','«mi papá»',['ben baba','babam','baban'],1,{y:.36,rev:2}]]},
+{ch:7,tag:'RETO 2 DE 3',say:[['n','No tienes hermanos. ¿Qué dices?'],['p',3],['n','{Kardeşim yok}. No hay verbo tener: mi hermano no existe.']],
+ show:[['quiz','«No tengo hermanos»',['Kardeşim var','Kardeşim yok','Kardeşin yok'],1,{y:.36,rev:2}]]},
+{ch:7,tag:'RETO 3 DE 3',say:[['n','La hermana de tu mamá es tu…'],['p',3],['n','{teyze}. La hermana de tu papá sería {hala}.']],
+ show:[['quiz','La hermana de tu mamá',['hala','teyze','abla'],1,{y:.36,rev:2}]]},
+{ch:7,tag:'YA PUEDES',say:[['n','Ya puedes hablar de tu familia y decir mi, tu y su.'],['n','Decir que tienes o no tienes algo con var y yok, nombrar a los tíos y decir la mamá de alguien.'],['n','Entra a la lección y practícalo. {Görüşürüz}, nos vemos.'],['v','Görüşürüz!','M','¡Nos vemos!']],
+ show:[['list',['annem · annen · annesi','Kardeşim var · yok · var mı?','abla · abi · kardeş','amca · dayı · hala · teyze','Leo\'nun annesi'],'Ya puedes…',{y:.24,atl:[0,1,1,1,1],gap:.8}],['fig','M',{x:.84,y:.8,s:.6,pose:'idle',poses:[[3,'bye']]}]]}
+]};
+/* Unidad 5 de turco · En el restaurante · video sitcom (v7)
+   Guía: la lokanta, istiyorum y alabilir miyim, la carta, plural -ler/-lar (y sin plural tras número), la cuenta y hesabı, Alman usulü, Afiyet olsun, Elinize sağlık, café turco.
+   No repite lo de otros videos. */
+U4.tr_4={L:'tr',u:4,e:7,vx:'6',nk:'es-6',t:'En el restaurante',
+chaps:['La lokanta','Pedir','La carta','Más de uno','La cuenta','Frases de mesa','Todo junto'],
+cast:{P:{n:'Leo',hat:'cap',col:'#e8674a',wear:'bag'},E:{n:'Emre, mesero',hair:'tuft',wear:'apron',col:'#1f9e8f',sk:'#d9a27a'},M:{n:'Mehmet',must:1,hair:'tuft',wear:'scarf',col:'#3d6fd6'}},
+shots:[
+/* 1 · La lokanta */
+{ch:1,nohead:1,say:[['n','Es mediodía y Leo tiene hambre. Entra a una lokanta, un restaurante de comida casera.'],['n','Hoy aprendes a pedir con cortesía, a leer la carta y a pedir la cuenta.'],['v','Hoş geldiniz! Ne istersiniz?','E','¡Bienvenido! ¿Qué desea?']],
+ show:[['title','Ne istersiniz?','Turco · unidad 5 · en el restaurante',{y:.09}],['stall',{x:.7,sign:'LOKANTA'}],['fig','E',{x:.7,y:.66,pose:'idle',name:1,poses:[[2,'hands']]}],['fig','P',{x:.27,y:.66,pose:'idle',poses:[[2,'think']]}]]},
+{ch:1,tag:'DÓNDE ESTÁS',say:[['n','La palabra {lokanta} viene del italiano locanda, posada. Llegó con los comerciantes italianos que vivían en Estambul.'],['n','En una lokanta no hay mucha carta: ves los guisos del día en una vitrina y señalas lo que quieres.']],
+ show:[['parts',[['locanda','italiano'],['lokanta','turco']],{y:.24,hi:1}],['fact','¿Sabías que…?','En la lokanta eliges los guisos del día en una vitrina y los señalas.',{y:.56,at:1}]]},
+{ch:1,tag:'ASÍ VA LA CLASE',say:[['n','Primero cómo pedir. Luego la carta, el plural y la cuenta. Después las frases que se dicen en la mesa.'],['n','Al final, la comida completa y tres retos.']],
+ show:[['chaps',['Pedir','La carta','Más de uno','La cuenta','Frases de mesa','Todo junto'],{y:.22,gap:.55,dt:.3}]]},
+
+/* 2 · Pedir */
+{ch:2,tag:'QUIERO',say:[['n','La forma directa es {istiyorum}: quiero. Primero lo que quieres y al final el verbo.'],['v','Bir çorba istiyorum.','P','Quiero una sopa.'],['r',2.4,'Repite: bir çorba istiyorum']],
+ show:[['parts',[['Bir çorba','una sopa'],['istiyorum','quiero']],{y:.22,hi:1,eq:'Bir çorba istiyorum',eqs:'quiero una sopa'}],['fig','P',{x:.5,y:.82,s:.8,pose:'idle',poses:[[1,'point']]}]]},
+{ch:2,tag:'MÁS AMABLE',say:[['n','Más amable es preguntar: ¿puedo tener…? {alabilir miyim?}'],['v','Bir çay alabilir miyim?','P','¿Me da un té?'],['v','Tabii!','E','¡Claro!'],['n','{Tabii} es claro, por supuesto. Te lo van a decir mucho.']],
+ show:[['card','… alabilir miyim?','¿me da…? · ¿puedo tener…?',{y:.18,pr:'a-la-bi-lír mi-yim'}],['fig','E',{x:.7,y:.8,pose:'idle',poses:[[2,'nod']]}],['fig','P',{x:.3,y:.8,pose:'idle',poses:[[1,'point']]}]]},
+{ch:2,tag:'LO QUE TE PREGUNTAN',say:[['n','El mesero te va a preguntar {Ne istersiniz?}, ¿qué desea?, y luego cosas como {İçecek?}, ¿de tomar?'],['n','O {Tatlı ister misiniz?}, ¿quiere postre? Para decir que no, basta: {Hayır, teşekkürler}.']],
+ show:[['table',[['Ne istersiniz?','¿qué desea?'],['İçecek?','¿algo de tomar?'],['Tatlı ister misiniz?','¿quiere postre?']],{y:.24,atl:[0,0,1],gap:1.4,cw:[.55,.45],hi:[1,0]}]]},
+
+/* 3 · La carta */
+{ch:3,tag:'LO QUE HAY',say:[['n','Las palabras de la carta. {çorba}, sopa. {et}, carne. {tavuk}, pollo. {balık}, pescado. {sebze}, verdura.'],['n','{ekmek}, pan. {su}, agua. {tatlı}, postre. Literal, tatlı quiere decir dulce.']],
+ show:[['table',[['çorba','sopa'],['et','carne'],['tavuk','pollo'],['balık','pescado'],['sebze','verdura'],['ekmek · su','pan · agua'],['tatlı','postre · «dulce»']],{y:.14,atl:[0,0,0,0,0,1,1],gap:1.2,cw:[.45,.55],hi:[1,0],rh:54}]]},
+{ch:3,tag:'EL PLATO ESTRELLA',say:[['n','En casi todas las lokantas hay {mercimek çorbası}, sopa de lentejas. Se come con limón exprimido y pan.'],['n','El pan casi siempre va incluido, y el agua de la jarra también. No hace falta pedirlos.']],
+ show:[['card','mercimek çorbası','sopa de lentejas · con limón',{y:.24,pr:'mer-yi-mék chor-ba-sı́'}],['fact','¿Sabías que…?','El pan casi siempre viene incluido en la lokanta.',{y:.56,at:1}]]},
+{ch:3,tag:'PARA TOMAR',say:[['n','Para tomar, además de té, pide {ayran}: yogur con agua y una pizca de sal, frío y con espuma.'],['n','Es lo que se toma con el kebab. Dicen que sin ayran el kebab queda incompleto.']],
+ show:[['card','ayran','yogur con agua y sal',{y:.26,pr:'ai-rán',px:48}],['fig','E',{x:.5,y:.82,s:.9,pose:'give'}]]},
+
+/* 4 · Más de uno */
+{ch:4,tag:'EL PLURAL',say:[['n','El plural se pega al final: {lar} o {ler}. Aquí solo hay dos opciones, no cuatro.'],['n','Si la última vocal es a, ı, o, u: {lar}. {tatlılar}, postres.'],['n','Si es e, i, ö, ü: {ler}. {sebzeler}, verduras.']],
+ show:[['table',[['a · ı · o · u','lar','tatlılar'],['e · i · ö · ü','ler','sebzeler']],{y:.26,head:['última vocal','va','ejemplo'],atl:[1,2],gap:1,cw:[.36,.18,.46],hi:[0,1,0],px:28}]]},
+{ch:4,tag:'OJO CON LOS NÚMEROS',say:[['n','Una trampa para hispanohablantes: después de un número no va plural.'],['n','Dos tés es {iki çay}, no iki çaylar. Tres sopas: {üç çorba}.'],['n','El número ya dice que son varios, así que el turco no lo repite.']],
+ show:[['big','iki çay','dos tés',{y:.24,px:70,c:1}],['strike','iki çaylar',{y:.48,at:1,px:44}],['big','üç çorba','tres sopas',{y:.68,at:1,px:52}]]},
+
+/* 5 · La cuenta */
+{ch:5,tag:'LA CUENTA',say:[['n','Para la cuenta: {Hesap, lütfen}. O más amable: {Hesabı alabilir miyim?}'],['n','¿Por qué cambió de pe a be? Cuando una palabra termina en pe y se le pega una vocal, la pe se suaviza a be.'],['r',2.4,'Repite: hesabı alabilir miyim']],
+ show:[['card','Hesap, lütfen','la cuenta, por favor',{y:.18,pr:'je-sáp lüt-fén'}],['parts',[['hesap','cuenta'],['ı','la']],{y:.5,at:1,hi:1,eq:'hesabı',eqs:'la cuenta (p → b)'}]]},
+{ch:5,tag:'LA DE ESTA MESA',say:[['n','Esa {ı} al final marca que hablas de algo concreto: no una cuenta cualquiera, la de tu mesa.'],['n','Por eso dices {hesap} cuando la pides en general, y {hesabı} con un verbo como alabilir.']],
+ show:[['table',[['Hesap, lütfen.','la cuenta, por favor'],['Hesabı alabilir miyim?','¿me trae la cuenta?']],{y:.3,atl:[1,1],gap:1.4,cw:[.55,.45],hi:[1,0]}]]},
+{ch:5,tag:'DATO CURIOSO',say:[['n','Entre amigos, en Turquía casi siempre es común que cada quien quiera pagar todo, y hay una pequeña pelea por quién invita.'],['n','Dividir la cuenta tiene un nombre curioso: {Alman usulü}, a la alemana.']],
+ show:[['fig','P',{x:.35,y:.72,pose:'idle',poses:[[0,'give']]}],['fig','M',{x:.65,y:.72,pose:'idle',poses:[[0,'no']]}],['card','Alman usulü','dividir la cuenta · «a la alemana»',{y:.18,at:1,px:40}]]},
+
+/* 6 · Frases de mesa */
+{ch:6,tag:'BUEN PROVECHO',say:[['n','Antes de comer se dice {Afiyet olsun}: buen provecho. Y se repite cuando alguien termina.'],['n','A quien cocinó se le dice {Elinize sağlık}: salud a sus manos. Es el mejor halago que puedes dar.'],['r',2.6,'Repite: elinize sağlık']],
+ show:[['card','Afiyet olsun','buen provecho',{y:.22,pr:'a-fi-yét ol-sún'}],['card','Elinize sağlık','«salud a sus manos»',{y:.5,at:1,pr:'e-li-ni-zé saa-lık'}]]},
+{ch:6,tag:'DATO CURIOSO',say:[['n','Al final, muchas veces te llevan un té sin pedirlo. Es cortesía de la casa.'],['n','Y el café turco es patrimonio de la Unesco desde 2013. Hay un dicho: una taza de café se recuerda cuarenta años.']],
+ show:[['year','2013','el café turco, patrimonio de la Unesco',{y:.26,px:84}],['card','Bir fincan kahvenin kırk yıl hatırı vardır','«una taza de café se recuerda 40 años»',{y:.6,at:1,px:28}]]},
+
+/* 7 · Todo junto */
+{ch:7,tag:'ESCUCHA',say:[['v','Hoş geldiniz! Ne istersiniz?','E','¡Bienvenido! ¿Qué desea?'],['v','Bir mercimek çorbası, lütfen.','P','Una sopa de lentejas, por favor.'],['v','İçecek?','E','¿De tomar?'],['v','Bir çay alabilir miyim?','P','¿Me da un té?'],['v','Tabii. Tatlı ister misiniz?','E','Claro. ¿Quiere postre?'],['v','Hayır, teşekkürler.','P','No, gracias.']],
+ show:[['stall',{x:.7,sign:'LOKANTA'}],['fig','E',{x:.7,y:.66,pose:'idle',poses:[[0,'hands'],[2,'point'],[4,'give']]}],['fig','P',{x:.27,y:.66,pose:'idle',poses:[[1,'point'],[3,'point'],[5,'no']]}]]},
+{ch:7,tag:'ESCUCHA',say:[['v','Hesap, lütfen.','P','La cuenta, por favor.'],['v','Tabii. Kırk beş lira.','E','Claro. Cuarenta y cinco liras.'],['v','Buyurun. Elinize sağlık!','P','Aquí tiene. ¡Todo estuvo delicioso!'],['v','Afiyet olsun!','E','¡Buen provecho!'],['n','¿Notaste? Leo usó {Buyurun} para dar el dinero. Es la misma palabra que usa quien te sirve: aquí tiene.']],
+ show:[['stall',{x:.7,sign:'LOKANTA'}],['fig','E',{x:.7,y:.66,pose:'idle',poses:[[1,'hands'],[3,'chest']]}],['fig','P',{x:.27,y:.66,pose:'sip',poses:[[0,'point'],[2,'give']]}]]},
+{ch:7,tag:'RETO 1 DE 3',say:[['n','¿Cómo pides dos tés?'],['p',3],['n','{İki çay}. Después de un número, sin plural.']],
+ show:[['quiz','Dos tés',['İki çaylar','İki çay','Çaylar iki'],1,{y:.36,rev:2}]]},
+{ch:7,tag:'RETO 2 DE 3',say:[['n','Terminas de comer y quieres felicitar a quien cocinó. ¿Qué dices?'],['p',3],['n','{Elinize sağlık}. Afiyet olsun es buen provecho.']],
+ show:[['quiz','Felicitas al cocinero',['Afiyet olsun','Elinize sağlık','Hoş geldiniz'],1,{y:.36,rev:2}]]},
+{ch:7,tag:'RETO 3 DE 3',say:[['n','¿Cuál es el plural de balık, pescado?'],['p',3],['n','{balıklar}. La última vocal es ı, así que va lar.']],
+ show:[['quiz','balık → ?',['balıkler','balıklar','balıkı'],1,{y:.36,rev:2}]]},
+{ch:7,tag:'YA PUEDES',say:[['n','Ya puedes pedir con istiyorum o con alabilir miyim, y entender lo que te pregunta el mesero.'],['n','Nombrar lo de la carta, hacer plurales, pedir la cuenta y decir las frases de la mesa.'],['n','Entra a la lección y practícalo. {Afiyet olsun}!'],['v','Afiyet olsun!','E','¡Buen provecho!']],
+ show:[['list',['Bir çorba istiyorum','Bir çay alabilir miyim?','tatlılar · sebzeler · iki çay','Hesap, lütfen · hesabı','Afiyet olsun · Elinize sağlık'],'Ya puedes…',{y:.24,atl:[0,0,1,1,1],gap:.8}],['fig','E',{x:.84,y:.8,s:.6,pose:'idle',poses:[[3,'wave']]}]]}
+]};
+var D=window.HV4D.dur||(window.HV4D.dur={});var N={"a5dd5a0b":5.76,"55465d2d":4.99,"5d3c9b14":0.86,"aee014de":4.68,"3dfe7fa0":8.54,"b3660589":7.18,"74e6e216":3.67,"0ba5f415":5.11,"7d73d895":3.77,"63de186a":3.98,"884dce3a":7.08,"0e9b6845":3.6,"696ce6b6":7.9,"01dd01d1":9.07,"27bd6a79":5.9,"450a1105":5.47,"ec522721":0.91,"909cdc19":1.1,"5f572bcd":6.46,"dbfa7bb3":6.48,"4827001e":4.39,"b7de12f5":4.44,"fd356a60":4.58,"dae50f92":0.86,"57e3a20e":5.86,"003d7620":5.09,"dcf74e0f":4.54,"186646c9":4.49,"2280c495":5.83,"25406484":3.6,"a6cc70e9":1.94,"144a58c0":6.5,"8fc281f7":4.99,"806d1977":2.86,"2e217fdd":2.38,"b5718ff6":5.18,"89daac76":6.36,"0bbc9112":5.62,"cfc5a692":4.3,"98adecf5":7.03,"15d249eb":8.71,"a1f33252":1.27,"17c9bb01":7.2,"11bd29b2":6.79,"1fbbd149":3.46,"3cd5dc3a":1.37,"9c399e68":1.63,"2cc76979":1.37,"714faf6b":1.56,"551a0d62":2.16,"5de30188":1.82,"d57db8dc":7.03,"538e67e3":3.41,"b4cf079f":4.85,"111e7647":1.97,"debd1fa5":3.62,"8c9a2cca":1.9,"059b522d":4.42,"b2f9ed4b":3.79,"d94edae6":4.92,"d8996b9c":4.2,"2a3862db":0.74,"729d5688":5.4,"03253630":5.3,"17ace5d2":0.84,"a3d33057":10.7,"b5c3f4cb":6.98,"83d46677":5.23,"f80c9540":5.64,"92fc2acf":5.76,"6e8db53b":6.53,"b9dd68cf":5.23,"cc8052ea":7.8,"4fe746eb":4.1,"ea69126f":4.66,"46265183":4.8,"8f992973":8.69,"d57ae3fa":9.84,"67edf020":5.88,"a7823468":5.54,"1bbb023d":3.96,"871f6f66":5.18,"deee06ae":4.34,"bf5160bc":1.78,"bf5b9d3d":3.58,"b443f32c":5.23,"6badd624":2.88,"13900bd6":1.06,"57732092":1.42,"1e305f23":4.1,"8c1c8361":5.9,"122a3d0b":6.1,"a987d5aa":2.88,"2b304e7e":0.79,"cb6fe827":6.67,"56b93681":3.22,"9dfaaa62":7.03,"67a02299":5.57,"cfeb1e60":5.16,"423d9bc4":5.93,"543acec3":3.36,"61416181":4.63,"daa6e66a":6.29,"55d16a76":6.55,"953ca9ac":1.39,"96e20529":1.78,"cc418a3c":1.85,"e68befb4":1.25,"1c7a673a":1.34,"0f851c58":7.63,"3ea92a2b":2.74,"d82c0edc":1.44,"0ea1cc86":2.4,"202ad626":2.35,"4acb88fe":3.34,"9064889c":2.06,"6018a37a":1.34,"86e4a1cb":3.46,"6b069663":3.67,"459ed382":4.27,"fc581e72":0.77,"c174d5ce":6.24,"85935d46":8.02,"fc51eeda":0.7,"549efb47":8.5,"b81c46b3":3.14,"eda144fe":4.82,"356f9500":6.05,"c650c3db":1.25,"08c76299":5.54,"a1c9cac3":6.26,"f6088777":5.64,"c8ba492a":3.74,"0bbe03a9":5.02,"edc42fca":7.99,"020a26b2":3.79,"b7d5afb0":4.82,"00d6c7ca":4.8,"86fd7e09":3.24,"54a85440":1.1,"bc7002db":0.74,"1f300249":5.74,"ebb31795":5.06,"2376d261":5.14,"717cf0ec":6.22,"2bf980a5":1.25,"a632171d":2.09,"bd92e79c":4.92,"84496fcb":6.53,"72c9ab54":5.76,"82f96db7":4.63,"299405c9":5.06,"bc361f9a":4.8,"4e4a8888":7.66,"fdfad70b":4.85,"c02f1b59":3.02,"b93f869d":4.99,"0c78df99":4.87,"e8e0d921":3.86,"1fb32771":7.68,"829d940d":4.92,"4eca90cc":1.9,"127e8c78":1.8,"28385f93":1.94,"cc36f646":1.32,"61661cb0":1.27,"6eca8a01":1.22,"c9f8209f":4.32,"9e79f6ec":1.56,"f80b1fa8":1.97,"54e8aeab":1.97,"fbbb1a3d":4.22,"40dd40c4":1.97,"f68edb98":3.22,"591e8913":3.72,"96d758c2":6.26,"e91b8cba":3.72,"01421d90":0.77,"88b991e6":6.1,"e1a3fbcd":4.22,"aaa84f24":1.87,"5e38dea7":7.75,"7ab74dfb":6.34,"b03ac184":6.43,"bb6e71a2":2.88,"1342cdbb":5.38,"02bc1b35":1.32,"9bd89330":3.55,"a7f29b26":1.27,"d0eba44f":0.55,"bd018bc0":3.74,"529d8b0a":6.96,"ebbfc3ed":5.78,"781789ce":8.71,"89529cfb":5.83,"d641e5e9":7.51,"657caadd":5.59,"575f2686":6.72,"ae42ee86":4.63,"a7d01066":5.93,"720874ff":5.71,"690773c3":5.09,"678459fb":4.01,"3ea801ca":4.54,"768a46ad":3.98,"379972cd":4.82,"b337079f":6.94,"0680ca44":6.0,"3f046096":6.26,"02e7fb1a":7.73,"7e3b2260":4.92,"a851364b":5.9,"3f459226":6.31,"0f65ce66":4.9,"b5b1a590":7.8,"10b2357e":1.97,"22b4fae3":0.72,"91808e19":1.73,"e4240d05":1.3,"efd2d6ba":1.22,"a5bdb67f":1.54,"010d17a0":1.68,"d7bdcb07":0.94,"cc647a3c":6.74,"5daa78ab":1.27,"104105a9":3.31,"0cc23993":3.74,"e68a1374":3.5,"d5b49dcb":2.38,"e8ec3c2a":4.7,"5a995252":5.26,"8be3471b":5.4,"11dd278c":3.19};for(var k in N)D[k]=N[k]})();
+/* ===== fin guiones H7 ===== */
