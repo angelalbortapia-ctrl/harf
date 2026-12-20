@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- VER="v298" -->
+<!-- VER="v299" -->
 <html data-app="1" lang="es">
 <meta charset="utf-8">
 <script>/* v216 · guarda los errores que pasan antes de que exista el registro */window.__eb=[];window.addEventListener("error",function(e){try{if(window.__eb&&window.__eb.length<8)window.__eb.push([String(e.message||"").slice(0,200),String(e.filename||"").split("/").pop().slice(0,40),e.lineno|0])}catch(_){}});</script>
@@ -57,7 +57,7 @@ a{color:var(--accd)}
 .t1{color:#C4202A}.t2{color:#A35600}.t3{color:#13753A}.t4{color:#2F5FD0}
 
 /* ---------- estructura ---------- */
-.shell{min-height:100vh}
+.shell{min-height:100vh;min-height:100dvh}
 .side{display:none}
 .main{min-width:0}
 .app{max-width:680px;margin:0 auto;padding:calc(56px + var(--safe-t)) var(--gutr) calc(var(--tabh) + 32px) var(--gut)}
@@ -995,7 +995,7 @@ if(typeof nowState==="function"){const _nw=nowState;nowState=function(){const N=
 .pstats b{display:block;font-size:22px}.pstats small{color:var(--ink2);font-size:12px}
 .plrow{display:flex;justify-content:space-between;padding:10px 4px;border-bottom:1px solid var(--line);font-size:15px}.plrow:last-child{border-bottom:0}
 </style>
-<script src="content/app/cdc38f964584.js"></script>
+<script src="content/app/d875a4380bf1.js"></script>
 <style>.avc{display:inline-grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;box-shadow:0 1px 2px rgba(60,30,10,.18)}
 .avc svg{width:100%;height:100%;display:block}
 .avc.hdr{width:32px;height:32px}.avc.big{width:56px;height:56px}.avc.huge{width:76px;height:76px;box-shadow:0 3px 10px rgba(60,30,10,.16)}
@@ -2486,7 +2486,7 @@ body.m54on{overflow:hidden}
 .m54-ob svg{transform:scale(.72);transform-origin:50% 100%}.m54-ob.next svg{transform:scale(.85)}
 .m54-ob small{position:absolute;top:100%;margin-top:2px;white-space:nowrap}
 </style><script src="content/app/e27d23f77ff9.js"></script>
-<style>.z55 .sheet{max-height:calc(92dvh / var(--z,1))}.z55 .sheet.tall{height:calc(92dvh / var(--z,1))}.z55 .shell{min-height:calc(100vh / var(--z,1))}
+<style>.z55 .sheet{max-height:calc(92dvh / var(--z,1))}.z55 .sheet.tall{height:calc(92dvh / var(--z,1))}.z55 .shell{min-height:calc(100vh / var(--z,1));min-height:calc(100dvh / var(--z,1))}
 .z55 .m54-ov,.z55 .gm,.z55 .mp,.z55 .m52-gift{height:calc(100dvh / var(--z,1));bottom:auto}
 .s55-n{margin:6px 2px 14px;font-size:13px;line-height:1.4;color:var(--ink2)}
 .s55-r{display:flex;flex-direction:column;gap:10px;padding:12px}
@@ -6340,6 +6340,62 @@ html.th-brut :is(.gforms,.forms4) b,html.th-brut code{font-family:var(--f-mono);
 html.th-brut body[data-lang] .h60-go,html.th-brut body[data-lang] .h60on .h60-go{background:var(--acc)!important;box-shadow:0 5px 0 var(--accd),0 14px 26px -16px var(--acc)!important}
 html.th-brut body[data-lang] .h60-go::after{display:none!important}
 </style>
+<style id="e20-css">/* e20 · parte 12: CSS técnico. Contrato de capas, escala 4/8, radios concéntricos, alto real de pantalla,
+   reglas por escritura (árabe, chino, turco), números tabulares, toques sin retraso y modo oscuro solo si lo prendes. */
+:root{
+  /* escala 4/8 */
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;
+  /* radios concéntricos: radio interior = exterior − relleno */
+  --r-out:20px;--r-pad:8px;--r-in:calc(var(--r-out) - var(--r-pad));
+  /* contrato de capas (de abajo hacia arriba); los valores son los que ya usaba la app */
+  --z-base:0;--z-raise:1;--z-dock:18;--z-top:20;--z-tabs:20;--z-sheet:40;--z-toast:60;--z-overlay:9500;--z-max:2147483000;
+  --vh-real:100dvh;
+}
+.dock{z-index:var(--z-dock)} .top{z-index:var(--z-top)} .tabs{z-index:var(--z-tabs)} .sheetw{z-index:var(--z-sheet)} .toast{z-index:var(--z-toast)}
+@supports not (height:100dvh){:root{--vh-real:100vh}}
+/* toques: sin zoom por doble toque ni destello gris */
+html.th-brut :where(button,[role=button],a,input,label,.btn){touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+/* números que no brincan */
+html.th-brut body{font-variant-numeric:tabular-nums}
+/* títulos que se ajustan al ancho */
+html.th-brut .lh h2,html.th-brut h1{font-size:clamp(20px,5.6vw,28px)}
+/* por escritura */
+:lang(ar),[lang="ar"]{line-height:1.9;unicode-bidi:isolate}
+bdi{unicode-bidi:isolate}
+:lang(zh),[lang="zh"]{line-height:1.75;word-break:normal;line-break:strict}
+:lang(tr),[lang="tr"],:lang(fr),[lang="fr"]{overflow-wrap:break-word;hyphens:manual}
+html.th-brut :where(.opt,.tile,.chip,.m48-wd,.bank button,.dopt){min-width:0;overflow-wrap:anywhere}
+/* tarjetas: el botón de adentro sigue la curva de la tarjeta */
+html.th-brut .sbox>button:first-child{border-top-left-radius:var(--r-in);border-top-right-radius:var(--r-in)}
+html.th-brut .sbox>button:last-child{border-bottom-left-radius:var(--r-in);border-bottom-right-radius:var(--r-in)}
+/* contenedores (sin tocar main: la contención haría que lo fijo se mueva con la página) */
+html.th-brut .sbox{container-type:inline-size}
+@container (max-width:300px){html.th-brut .sbox .toggle{font-size:15px}}
+@media (max-width:340px){html.th-brut .h60-go{font-size:17px!important;min-height:54px!important}html.th-brut .sbox{padding-left:var(--s2);padding-right:var(--s2)}}
+@media (max-width:340px){html.th-brut body{font-size:15.5px}}
+/* modo oscuro: solo con el interruptor de Ajustes, apagado de fábrica (nunca por el sistema) */
+html.th-brut.e20-dark,html.th-brut.e20-dark body,html.th-brut.e20-dark body[data-lang]{
+  --page:#171512;--surface:#201D19;--sunk:#141210;--line:#34302A;--hair:rgba(243,238,228,.10);
+  --ink:#EFE9DE;--ink2:#C9C1B3;--ink3:#9A9284;--k:#EFE9DE;
+  --ol:rgba(243,238,228,.14);--ol2:rgba(243,238,228,.30);--lip:rgba(0,0,0,.5);
+  --tint:rgba(255,255,255,.06);--tint2:rgba(255,255,255,.12);color-scheme:dark}
+html.th-brut.e20-dark body[data-lang="tr"]{--acc:#6FA7D6;--accd:#4C86B8}
+html.th-brut.e20-dark body[data-lang="ar"]{--acc:#D98B63;--accd:#B86C46}
+html.th-brut.e20-dark body[data-lang="zh"]{--acc:#E06A64;--accd:#C24A45}
+html.th-brut.e20-dark body[data-lang="fr"]{--acc:#9C98E0;--accd:#7B76C9}
+html.th-brut.e20-dark body[data-lang="en"]{--acc:#5FB8A8;--accd:#3E9A89}
+html.th-brut.e20-dark :is(.sbox,.dock,.sheet,.h60-go+div,[class*="card"]){background-color:var(--surface)!important;color:var(--ink)}
+</style>
+<script id="e20-js">/* e20 · modo oscuro solo con el interruptor de Ajustes (apagado de fábrica) */
+(function(){if(window.__e20)return;window.__e20=1;
+function apply(){try{document.documentElement.classList.toggle("e20-dark",S.dark===true);const m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",S.dark===true?"#171512":"#F7F3EB")}catch(_){}}
+if(typeof sheetHtml==="function"){const _sh=sheetHtml;sheetHtml=function(){let h=_sh.apply(this,arguments);try{if(typeof sheet==="undefined"||sheet!=="settings")return h;
+  const b=`<p class="sgh">Pantalla</p><div class="sbox"><button class="toggle" data-e20="dark" aria-pressed="${S.dark===true}" style="width:100%">Modo oscuro<span class="sw"></span></button></div><p class="sfoot">Apagado de fábrica. La app no lo cambia sola aunque el celular esté en modo oscuro.</p>`;
+  const anc='<p class="sgh">Sonido</p>';h=h.indexOf(anc)>=0?h.replace(anc,b+anc):h}catch(_){}return h}}
+document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.target.closest("[data-e20]");if(!t)return;S.dark=!(S.dark===true);try{save()}catch(_){}apply();try{render()}catch(_){}});
+apply();
+})();
+</script>
 <script id="e15-js" src="content/app/f46895b8fcf4.js"></script>
 <script>/* arranque: valida el estado guardado contra los datos ya cargados y pinta una sola vez */
 try{sanitizeState()}catch(e){}
