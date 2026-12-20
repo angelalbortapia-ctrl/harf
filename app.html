@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- VER="v281" -->
+<!-- VER="v282" -->
 <html data-app="1" lang="es">
 <meta charset="utf-8">
 <script>/* v216 · guarda los errores que pasan antes de que exista el registro */window.__eb=[];window.addEventListener("error",function(e){try{if(window.__eb&&window.__eb.length<8)window.__eb.push([String(e.message||"").slice(0,200),String(e.filename||"").split("/").pop().slice(0,40),e.lineno|0])}catch(_){}});</script>
@@ -739,7 +739,7 @@ body.inlesson .toast{bottom:calc(110px + var(--safe-b))}
 
 <script>const HARF={};</script>
 <script src="content/app/4ba603038a7d.js"></script>
-<script src="content/app/97ea34dba2a7.js"></script>
+<script src="content/app/552fa719e029.js"></script>
 <script src="content/app/06707cbaeae3.js"></script>
 <script>/* ================= VOZ: elegir la mejor voz del dispositivo ================= */
 S.voice=S.voice||{};
@@ -864,7 +864,7 @@ const _rlearn=render;render=function(){
   toneize(v);
 };
 </script>
-<script src="content/app/31c6ca51835a.js"></script>
+<script src="content/app/7cf8f9f1784a.js"></script>
 <script src="content/app/902f7eca95de.js"></script><script src="content/app/97ad73ca35cc.js"></script>
 <div class="asst" id="asst" hidden></div>
 <style>.blurt{filter:blur(7px);user-select:none;-webkit-user-select:none;opacity:.6}
@@ -995,7 +995,7 @@ if(typeof nowState==="function"){const _nw=nowState;nowState=function(){const N=
 .pstats b{display:block;font-size:22px}.pstats small{color:var(--ink2);font-size:12px}
 .plrow{display:flex;justify-content:space-between;padding:10px 4px;border-bottom:1px solid var(--line);font-size:15px}.plrow:last-child{border-bottom:0}
 </style>
-<script src="content/app/3fce25d82e3e.js"></script>
+<script src="content/app/e621445312a4.js"></script>
 <style>.avc{display:inline-grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;box-shadow:0 1px 2px rgba(60,30,10,.18)}
 .avc svg{width:100%;height:100%;display:block}
 .avc.hdr{width:32px;height:32px}.avc.big{width:56px;height:56px}.avc.huge{width:76px;height:76px;box-shadow:0 3px 10px rgba(60,30,10,.16)}
@@ -3137,7 +3137,7 @@ startLesson=function(ui){
     if(typeof ui==="number"&&c&&c.u===ui&&Array.isArray(c.steps)&&c.i>0&&c.i<c.steps.length-1&&!c.exam&&!c.review&&!c.warm&&!c.syn){
       try{if(typeof audPreload==="function")audPreload(S.lang,ui)}catch(_){}
       tab="path";lesson=c;render();window.scrollTo(0,0);try{if(typeof autoAudio==="function")autoAudio()}catch(_){}
-      try{toast("Sigues donde te quedaste.")}catch(_){}
+      
       return}
   }catch(e){}
   return _sl.apply(this,arguments)};
@@ -5024,7 +5024,7 @@ html.th-brut body .nm-big:active{transform:translateY(2px)!important}
 @media (prefers-reduced-motion:reduce){html.th-brut body .nm-mz,html.th-brut body .nm-n.cur::after,html.th-brut body .nm-ov,html.th-brut body .nm-sh{animation:none!important}}
 
 </style>
-<script src="content/app/8654052dbf91.js"></script>
+<script src="content/app/05e527192b36.js"></script>
 <style>
 html.th-brut body .nm-go,html.th-brut body .nm-big{display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important}
 html.th-brut body .nm-mz{width:70px!important;height:70px!important}
@@ -6002,6 +6002,36 @@ const css=document.createElement("style");css.textContent=`.x7g .x7card{backgrou
 .x7g .x7ok{font-weight:700;color:var(--ok,#1f9e5a);margin:8px 0 0}`;document.head.appendChild(css);
 }catch(e){}})();
 </script>
+<style id="e9-css">/* e9 · panel de respuesta: sólido, compacto, sin recortar y con Continuar siempre a la vista */
+.dock.e9h{display:none!important}
+html body .dock.fb.no,html.th-brut body .dock.fb.no{background:#FDE3E0!important}
+html body .dock.fb.ok,html.th-brut body .dock.fb.ok{background:#DDF5E7!important}
+html body .dock.fb .dockin{max-height:min(58vh,520px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+html body .dock.fb .dockin>[data-act="cont"]{position:sticky;bottom:0;z-index:2;margin-top:10px}
+html body .dock.fb.no .dockin>[data-act="cont"]{outline:10px solid #FDE3E0}
+html body .dock.fb.ok .dockin>[data-act="cont"]{outline:10px solid #DDF5E7}
+html body .dock.fb .sol{display:flex!important;align-items:center;gap:10px;flex-wrap:nowrap}
+html body .dock.fb .sol>div{flex:1 1 auto;min-width:0;overflow-wrap:anywhere;word-break:normal}
+html body .dock.fb .sol>.abtn,html body .dock.fb .sol>button{flex:0 0 auto}
+html.th-brut body .dock.fb{padding-top:12px!important}
+html.th-brut body .dock.fb .fbh{margin-bottom:6px}
+html.th-brut body .dock.fb .fbh b{font-size:21px!important}
+html.th-brut body .dock.fb .fbh .ico{width:38px!important;height:38px!important}
+html body .dock.fb .m48-co{margin:6px 0 8px}
+html body .dock.fb .linkbtn{margin:2px 0}
+bdi[dir=rtl]{unicode-bidi:isolate}
+/* elegir parte */
+.e9p{margin:4px 0 12px}.e9p small{display:block;color:var(--ink2,#5B6275);font-size:13px;margin-bottom:6px}
+.e9pr{display:flex;gap:8px;flex-wrap:wrap}
+.e9pb{flex:1 1 0;min-width:84px;min-height:44px;border-radius:14px;border:2px solid var(--c,#2563EB);background:#fff;color:var(--ink,#1C2033);font-weight:800;font-size:15px}
+.e9pb.ok{background:var(--cl,#DCFCE7)}.e9pb.cur{background:var(--c,#2563EB);color:#fff}
+.e9pb i{font-style:normal}
+
+.e9res{display:flex;flex-direction:column;gap:6px;margin:2px 0 10px;padding:8px 10px;border-radius:14px;background:#F2EEE6}
+.e9res span{font-size:13px;color:var(--ink2,#5B6275)}.e9res div{display:flex;gap:8px;flex-wrap:wrap}
+.e9res button{min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid #D9D2C3;background:#fff;font-weight:700;font-size:14px;color:var(--ink,#1C2033)}
+</style>
+<script id="e9-js" src="content/app/79f3858a7a1a.js"></script>
 <script id="v280-why" src="content/app/5ac22402474d.js"></script>
 <script id="v279-clase-lazy2">/* v279 · clases por idioma: al abrir solo se carga content/clase-<idioma actual>.js; la de otro idioma se baja al cambiar de idioma.
    Mientras llega: la lección guardada de ese idioma no se toca (curOk la respeta) y la pantalla espera a tenerla (render).

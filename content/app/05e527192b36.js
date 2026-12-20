@@ -15,7 +15,7 @@ const I={
 let ov=null,sh=null;
 function lvOf(l,i){try{return typeof lvlOf==="function"?lvlOf(l,i):"A1"}catch(_){return "A1"}}
 function data(l){const U=HARF[l].units,p=prog(l);let cur=U.findIndex((u,k)=>!(p[k]&&p[k].done));const all=cur<0;if(all)cur=U.length-1;
- const units=U.map((u,i)=>{const pi=p[i]||{},done=!!pi.done,b=pi.best;return {i,t:u.t||("Unidad "+(i+1)),done,cur:i===cur&&!done,open:done||i<=cur,lv:lvOf(l,i),parts:Math.min(2,(pi.parts||[]).filter(Boolean).length),stars:done?(b==null||b===0||b>=.9?3:b>=.7?2:1):0}});
+ const units=U.map((u,i)=>{const pi=p[i]||{},done=!!pi.done,b=pi.best;return {i,t:u.t||("Unidad "+(i+1)),done,cur:i===cur&&!done,open:done||i<=cur,lv:lvOf(l,i),np:(typeof npOf==="function"?npOf(u):3),parts:Math.min((typeof npOf==="function"?npOf(u):3)-1,(pi.parts||[]).filter(Boolean).length),stars:done?(b==null||b===0||b>=.9?3:b>=.7?2:1):0}});
  const groups=[];units.forEach(u=>{let g=groups[groups.length-1];if(!g||g.lv!==u.lv){g={lv:u.lv,units:[]};groups.push(g)}g.units.push(u)});
  groups.forEach(g=>{g.done=g.units.filter(u=>u.done).length;g.all=g.done===g.units.length;g.exam=!!(S.cert&&S.cert[l]&&S.cert[l][g.lv]);g.cur=g.units.some(u=>u.cur);g.open=g.units.some(u=>u.open)});
  return {units,groups,cur,all,done:units.filter(u=>u.done).length}}
@@ -38,7 +38,7 @@ function path(items,o){o=o||{};const ST=o.step||96;let y=(o.top||52)+(items[0]&&
   const stars=u.done?`<span class="nm-st">${[0,1,2].map(n=>`<em class="${n<u.stars?"y":""}">${I.star}</em>`).join("")}</span>`:"";
   html+=`<button class="nm-n ${st}" data-nm="u" data-i="${u.i}" aria-label="Unidad ${u.i+1}: ${E(u.t)}" style="left:${x}%;top:${y}px;--c:${c};--cl:${cl}"><span>${u.done?I.chk:st==="lock"?I.lock:u.i+1}</span>${stars}</button>`;
   const side=right?`left:calc(${x}% + ${u.cur?50:42}px);right:12px`:`right:calc(${100-x}% + ${u.cur?50:42}px);left:12px`;
-  if(u.cur){html+=`<div class="nm-cc ${right?"":"r"}" style="top:${y}px;${side};--c:${c};--cl:${cl}"><small>Aquí vas · Parte ${u.parts+1} de 3</small><b>${E(u.t)}</b><button class="nm-go" data-nm="go" data-i="${u.i}">${u.parts?"Seguir":"Empezar"}</button></div>`;
+  if(u.cur){html+=`<div class="nm-cc ${right?"":"r"}" style="top:${y}px;${side};--c:${c};--cl:${cl}"><small>Aquí vas · Parte ${u.parts+1} de ${u.np||3}</small><b>${E(u.t)}</b><button class="nm-go" data-nm="go" data-i="${u.i}">${u.parts?"Seguir":"Empezar"}</button></div>`;
    html+=`<div class="nm-mz" style="top:${y}px;left:calc(${x}% ${right?"-":"+"} 78px)">${mascot()}</div>`}
   else html+=`<div class="nm-lb ${right?"":"r"} ${st}" style="top:${y}px;${side}"><small>Unidad ${u.i+1}</small>${E(u.t)}</div>`});
  return `<div class="nm-path" style="height:${H}px"><svg viewBox="0 0 100 ${H}" preserveAspectRatio="none" style="height:${H}px" aria-hidden="true">${svg}</svg>${html}</div>`}
@@ -63,7 +63,7 @@ function sheetU(i){const l=S.lang,D=data(l),u=D.units[i];if(!u)return;const [c,c
  if(!u.open){const cu=D.units[D.cur];snd("thud");return sheet("#9AA3B5","#EEF0F4",`<small>${E(u.lv)} · Unidad ${i+1}</small><h4>${E(u.t)}</h4><p>Se abre cuando termines la unidad ${cu.i+1}, «${E(cu.t)}».</p><button class="nm-big g" data-nm="shx">Entendido</button>`)}
  snd("tick");
  const stars=u.done?`<span class="nm-sst">${[0,1,2].map(n=>`<em class="${n<u.stars?"y":""}">${I.star}</em>`).join("")}</span>`:"";
- sheet(c,cl,`<small>${E(u.lv)} · Unidad ${i+1}</small><h4>${E(u.t)}</h4>${stars}<p>${u.done?"Ya la terminaste. Repasarla te ayuda a no olvidarla.":`Parte ${u.parts+1} de 3. Te faltan ${3-u.parts} ${3-u.parts===1?"parte":"partes"}.`}</p><button class="nm-big" data-nm="go" data-i="${i}">${u.done?"Repasar":u.parts?"Seguir":"Empezar"}</button>`)}
+ sheet(c,cl,`<small>${E(u.lv)} · Unidad ${i+1}</small><h4>${E(u.t)}</h4>${stars}<p>${u.done?"Ya la terminaste. Repasarla te ayuda a no olvidarla.":`Parte ${u.parts+1} de ${u.np||3}. Te faltan ${(u.np||3)-u.parts} ${(u.np||3)-u.parts===1?"parte":"partes"}.`}</p><button class="nm-big" data-nm="go" data-i="${i}">${u.done?"Repasar":u.parts?"Seguir":"Empezar"}</button>`)}
 function sheetX(lv){const D=data(S.lang),g=D.groups.find(x=>x.lv===lv);if(!g)return;const [c,cl]=col(lv);
  if(!g.all&&!g.exam){snd("thud");const f=g.units.length-g.done;return sheet("#9AA3B5","#EEF0F4",`<small>Examen ${E(lv)}</small><h4>${E(LN[lv]||lv)}</h4><p>Te ${f===1?"falta 1 unidad":`faltan ${f} unidades`} de ${E(lv)} para abrir el examen.</p><button class="nm-big g" data-nm="shx">Entendido</button>`)}
  snd("tick");sheet(c,cl,`<small>Examen ${E(lv)}</small><h4>${g.exam?"Ya lo aprobaste":"Demuestra lo que sabes"}</h4><p>${g.exam?"Puedes repetirlo cuando quieras.":`Aprueba el examen de ${E(lv)} para ganar tu certificado.`}</p><button class="nm-big" data-nm="exam" data-lv="${E(lv)}">${g.exam?"Repetir examen":"Hacer el examen"}</button>`)}

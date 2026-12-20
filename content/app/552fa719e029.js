@@ -362,7 +362,7 @@ function renderLesson(){
   else if(s.k==="check"){
     const g=u.g[s.gi],q=g.q[s.qi];
     const opts=s.perm.map((k,n)=>`<button class="opt ${optC(k,q.a)}" data-opt="${k}" ${a?"disabled":""}>${ltr(k,q.a,n)}<span class="grow">${T(q.o[k])}</span></button>`).join("");
-    body=`<div class="stage">${lab(s.again?"Repaso de gramática":"Revisa")}<div class="lh"><h2>${esc(q.q)}</h2>${g.h?`<p class="sub">${esc(g.h)}</p>`:""}</div><div class="opts">${opts}</div></div>
+    body=`<div class="stage">${lab(s.again?"Repaso de gramática":"Revisa")}<div class="lh"><h2>${esc(q.q)}</h2></div><div class="opts">${opts}</div></div>
       ${a?fb(T(q.o[q.a]),esc(q.why||"")):checkBtn}`;
   }
   else if(s.k==="scene"){
@@ -495,7 +495,7 @@ function commit(score,ok){
   if(typeof MCP!=="undefined"&&MCP&&S.drive.linked){const L0=S.lang,U0=lesson.u,R0=lesson.result;setTimeout(()=>saveUnitDoc(L0,U0,R0,true),50)}
 }
 function answer(ok,extra){const st0=lesson.steps[lesson.i];lesson.ans={ok,...extra};if(!st0.retry)lesson.res[lesson.i]=ok;
-  if(!ok&&!st0.retry&&!lesson.exam&&st0.k!=="match"){const c=JSON.parse(JSON.stringify(st0));c.retry=true;if(c.opts)c.opts=shuffle(c.opts);if(c.perm)c.perm=shuffle(c.perm);if(c.bank)c.bank=shuffle(c.bank);lesson.steps.splice(lesson.steps.length-1,0,c)}(lesson.syn||(S.cur[S.lang]=lesson));save();render();
+  if(!ok&&!st0.retry&&!lesson.exam&&st0.k!=="match"&&!window.__e9nr){const c=JSON.parse(JSON.stringify(st0));c.retry=true;if(c.opts)c.opts=shuffle(c.opts);if(c.perm)c.perm=shuffle(c.perm);if(c.bank)c.bank=shuffle(c.bank);lesson.steps.splice(lesson.steps.length-1,0,c)}(lesson.syn||(S.cur[S.lang]=lesson));save();render();
   const s=lesson.steps[lesson.i],u=LU();
   if(s.k==="mc"||s.k==="type"||s.k==="tone"||s.k==="spell")speak(u.v[s.vi][0]);else if(s.k==="order"||s.k==="listen"||s.k==="typeS")speak(u.s[s.si][0]);else if(s.k==="sceneq")speak(u.d.l[s.li][1]);}
 function go(d){lesson.i=Math.max(0,Math.min(lesson.steps.length-1,lesson.i+d));lesson.ans=null;lesson.x={};showTr=false;

@@ -129,7 +129,7 @@ function lessonVerdict(les,score){les=les||lesson;const R=les.res||{},graded=Obj
   const top={};Object.entries(R).forEach(([k,v])=>{const st=les.steps[k];if(st&&st.k==="check"&&!st.again){const t=top[st.gi]=top[st.gi]||[0,0];t[1]++;if(v)t[0]++}});
   const weak=Object.keys(top).filter(g=>top[g][0]/top[g][1]<PED.MASTERY.topic).map(Number);
   const reasons=[];if(score<PED.MASTERY.first)reasons.push(`${Math.round(score*100)}\u00a0% a la primera (se pide ${Math.round(PED.MASTERY.first*100)}\u00a0%)`);
-  if(lost.length)reasons.push(`${lost.length} ejercicio${lost.length===1?"":"s"} sin corregir en su segunda vuelta`);
+  if(lost.length&&!window.__e9nr)reasons.push(`${lost.length} ejercicio${lost.length===1?"":"s"} sin corregir en su segunda vuelta`);
   const U=LU();if(weak.length&&U)reasons.push("el tema «"+weak.map(g=>U.g[g]&&U.g[g].h).filter(Boolean).join("», «")+"»");
   return {pass:!reasons.length,score,lost,weak,reasons}}
 
@@ -215,7 +215,7 @@ renderReview=function(){
   const head=`<div class="pagehead"><span class="eyebrow">Repaso espaciado · ${l.name}</span><h2>${due.length?`${due.length} para hoy`:"Todo al día"}</h2>
     <p>Vuelven palabras, frases, preguntas de gramática y líneas de diálogo. Respondes de memoria y la app califica. Cada acierto aleja el siguiente repaso: 1, 2, 4, 8, 16 y 32 días. Si fallas, la tarjeta vuelve en la misma sesión y otra vez mañana.</p>
     <div class="boxes">${counts.map((c,i)=>`<div><b>${c}</b><small>CAJA ${i+1}</small></div>`).join("")}</div></div>`;
-  if(!keys.length)return head+`<div class="empty" style="margin-top:16px"><b>Aún no tienes tarjetas</b>Termina tu primera unidad y lo que aprendiste se agrega aquí solo.<button class="btn" data-tab="path">Ir al curso</button></div>`;
+  if(!keys.length)return head+`<div class="empty" style="margin-top:16px"><b>Aún no tienes tarjetas</b>Cada palabra que ves y cada cosa que fallas en tu clase entra aquí al momento.<button class="btn" data-tab="path">Ir al curso</button></div>`;
   if(due.length){const parts=[["w","palabra","palabras"],["s","frase","frases"],["g","pregunta de gramática","preguntas de gramática"],["d","línea de diálogo","líneas de diálogo"]].map(([t,a,b])=>{const n=cnt(t);return n?`${n} ${n===1?a:b}`:""}).filter(Boolean).join(" · ");
     const n=Math.min(due.length,PED.REVIEW_N);
     return head+`<div class="empty" style="margin-top:16px"><b>${parts}</b>${due.length>n?`Esta sesión trae ${n}; las demás quedan para la siguiente.`:`Son unos ${Math.max(2,Math.round(n*.3))} minutos.`}<button class="btn" data-act="rvgo">Empezar repaso · ${n}</button></div>`}

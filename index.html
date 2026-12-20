@@ -2232,7 +2232,7 @@ function renderLesson(){
   else if(s.k==="check"){
     const g=u.g[s.gi],q=g.q[s.qi];
     const opts=s.perm.map((k,n)=>`<button class="opt ${optC(k,q.a)}" data-opt="${k}" ${a?"disabled":""}>${ltr(k,q.a,n)}<span class="grow">${T(q.o[k])}</span></button>`).join("");
-    body=`<div class="stage">${lab(s.again?"Repaso de gramática":"Revisa")}<div class="lh"><h2>${esc(q.q)}</h2>${g.h?`<p class="sub">${esc(g.h)}</p>`:""}</div><div class="opts">${opts}</div></div>
+    body=`<div class="stage">${lab(s.again?"Repaso de gramática":"Revisa")}<div class="lh"><h2>${esc(q.q)}</h2></div><div class="opts">${opts}</div></div>
       ${a?fb(T(q.o[q.a]),esc(q.why||"")):checkBtn}`;
   }
   else if(s.k==="scene"){
@@ -2365,7 +2365,7 @@ function commit(score,ok){
   if(typeof MCP!=="undefined"&&MCP&&S.drive.linked){const L0=S.lang,U0=lesson.u,R0=lesson.result;setTimeout(()=>saveUnitDoc(L0,U0,R0,true),50)}
 }
 function answer(ok,extra){const st0=lesson.steps[lesson.i];lesson.ans={ok,...extra};if(!st0.retry)lesson.res[lesson.i]=ok;
-  if(!ok&&!st0.retry&&!lesson.exam&&st0.k!=="match"){const c=JSON.parse(JSON.stringify(st0));c.retry=true;if(c.opts)c.opts=shuffle(c.opts);if(c.perm)c.perm=shuffle(c.perm);if(c.bank)c.bank=shuffle(c.bank);lesson.steps.splice(lesson.steps.length-1,0,c)}(lesson.syn||(S.cur[S.lang]=lesson));save();render();
+  if(!ok&&!st0.retry&&!lesson.exam&&st0.k!=="match"&&!window.__e9nr){const c=JSON.parse(JSON.stringify(st0));c.retry=true;if(c.opts)c.opts=shuffle(c.opts);if(c.perm)c.perm=shuffle(c.perm);if(c.bank)c.bank=shuffle(c.bank);lesson.steps.splice(lesson.steps.length-1,0,c)}(lesson.syn||(S.cur[S.lang]=lesson));save();render();
   const s=lesson.steps[lesson.i],u=LU();
   if(s.k==="mc"||s.k==="type"||s.k==="tone"||s.k==="spell")speak(u.v[s.vi][0]);else if(s.k==="order"||s.k==="listen"||s.k==="typeS")speak(u.s[s.si][0]);else if(s.k==="sceneq")speak(u.d.l[s.li][1]);}
 function go(d){lesson.i=Math.max(0,Math.min(lesson.steps.length-1,lesson.i+d));lesson.ans=null;lesson.x={};showTr=false;
@@ -3711,7 +3711,7 @@ function lessonVerdict(les,score){les=les||lesson;const R=les.res||{},graded=Obj
   const top={};Object.entries(R).forEach(([k,v])=>{const st=les.steps[k];if(st&&st.k==="check"&&!st.again){const t=top[st.gi]=top[st.gi]||[0,0];t[1]++;if(v)t[0]++}});
   const weak=Object.keys(top).filter(g=>top[g][0]/top[g][1]<PED.MASTERY.topic).map(Number);
   const reasons=[];if(score<PED.MASTERY.first)reasons.push(`${Math.round(score*100)}\u00a0% a la primera (se pide ${Math.round(PED.MASTERY.first*100)}\u00a0%)`);
-  if(lost.length)reasons.push(`${lost.length} ejercicio${lost.length===1?"":"s"} sin corregir en su segunda vuelta`);
+  if(lost.length&&!window.__e9nr)reasons.push(`${lost.length} ejercicio${lost.length===1?"":"s"} sin corregir en su segunda vuelta`);
   const U=LU();if(weak.length&&U)reasons.push("el tema «"+weak.map(g=>U.g[g]&&U.g[g].h).filter(Boolean).join("», «")+"»");
   return {pass:!reasons.length,score,lost,weak,reasons}}
 
@@ -3797,7 +3797,7 @@ renderReview=function(){
   const head=`<div class="pagehead"><span class="eyebrow">Repaso espaciado · ${l.name}</span><h2>${due.length?`${due.length} para hoy`:"Todo al día"}</h2>
     <p>Vuelven palabras, frases, preguntas de gramática y líneas de diálogo. Respondes de memoria y la app califica. Cada acierto aleja el siguiente repaso: 1, 2, 4, 8, 16 y 32 días. Si fallas, la tarjeta vuelve en la misma sesión y otra vez mañana.</p>
     <div class="boxes">${counts.map((c,i)=>`<div><b>${c}</b><small>CAJA ${i+1}</small></div>`).join("")}</div></div>`;
-  if(!keys.length)return head+`<div class="empty" style="margin-top:16px"><b>Aún no tienes tarjetas</b>Termina tu primera unidad y lo que aprendiste se agrega aquí solo.<button class="btn" data-tab="path">Ir al curso</button></div>`;
+  if(!keys.length)return head+`<div class="empty" style="margin-top:16px"><b>Aún no tienes tarjetas</b>Cada palabra que ves y cada cosa que fallas en tu clase entra aquí al momento.<button class="btn" data-tab="path">Ir al curso</button></div>`;
   if(due.length){const parts=[["w","palabra","palabras"],["s","frase","frases"],["g","pregunta de gramática","preguntas de gramática"],["d","línea de diálogo","líneas de diálogo"]].map(([t,a,b])=>{const n=cnt(t);return n?`${n} ${n===1?a:b}`:""}).filter(Boolean).join(" · ");
     const n=Math.min(due.length,PED.REVIEW_N);
     return head+`<div class="empty" style="margin-top:16px"><b>${parts}</b>${due.length>n?`Esta sesión trae ${n}; las demás quedan para la siguiente.`:`Son unos ${Math.max(2,Math.round(n*.3))} minutos.`}<button class="btn" data-act="rvgo">Empezar repaso · ${n}</button></div>`}
@@ -4255,7 +4255,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v281",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v282",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -13691,7 +13691,7 @@ startLesson=function(ui){
     if(typeof ui==="number"&&c&&c.u===ui&&Array.isArray(c.steps)&&c.i>0&&c.i<c.steps.length-1&&!c.exam&&!c.review&&!c.warm&&!c.syn){
       try{if(typeof audPreload==="function")audPreload(S.lang,ui)}catch(_){}
       tab="path";lesson=c;render();window.scrollTo(0,0);try{if(typeof autoAudio==="function")autoAudio()}catch(_){}
-      try{toast("Sigues donde te quedaste.")}catch(_){}
+      
       return}
   }catch(e){}
   return _sl.apply(this,arguments)};
@@ -17080,7 +17080,7 @@ const I={
 let ov=null,sh=null;
 function lvOf(l,i){try{return typeof lvlOf==="function"?lvlOf(l,i):"A1"}catch(_){return "A1"}}
 function data(l){const U=HARF[l].units,p=prog(l);let cur=U.findIndex((u,k)=>!(p[k]&&p[k].done));const all=cur<0;if(all)cur=U.length-1;
- const units=U.map((u,i)=>{const pi=p[i]||{},done=!!pi.done,b=pi.best;return {i,t:u.t||("Unidad "+(i+1)),done,cur:i===cur&&!done,open:done||i<=cur,lv:lvOf(l,i),parts:Math.min(2,(pi.parts||[]).filter(Boolean).length),stars:done?(b==null||b===0||b>=.9?3:b>=.7?2:1):0}});
+ const units=U.map((u,i)=>{const pi=p[i]||{},done=!!pi.done,b=pi.best;return {i,t:u.t||("Unidad "+(i+1)),done,cur:i===cur&&!done,open:done||i<=cur,lv:lvOf(l,i),np:(typeof npOf==="function"?npOf(u):3),parts:Math.min((typeof npOf==="function"?npOf(u):3)-1,(pi.parts||[]).filter(Boolean).length),stars:done?(b==null||b===0||b>=.9?3:b>=.7?2:1):0}});
  const groups=[];units.forEach(u=>{let g=groups[groups.length-1];if(!g||g.lv!==u.lv){g={lv:u.lv,units:[]};groups.push(g)}g.units.push(u)});
  groups.forEach(g=>{g.done=g.units.filter(u=>u.done).length;g.all=g.done===g.units.length;g.exam=!!(S.cert&&S.cert[l]&&S.cert[l][g.lv]);g.cur=g.units.some(u=>u.cur);g.open=g.units.some(u=>u.open)});
  return {units,groups,cur,all,done:units.filter(u=>u.done).length}}
@@ -17103,7 +17103,7 @@ function path(items,o){o=o||{};const ST=o.step||96;let y=(o.top||52)+(items[0]&&
   const stars=u.done?`<span class="nm-st">${[0,1,2].map(n=>`<em class="${n<u.stars?"y":""}">${I.star}</em>`).join("")}</span>`:"";
   html+=`<button class="nm-n ${st}" data-nm="u" data-i="${u.i}" aria-label="Unidad ${u.i+1}: ${E(u.t)}" style="left:${x}%;top:${y}px;--c:${c};--cl:${cl}"><span>${u.done?I.chk:st==="lock"?I.lock:u.i+1}</span>${stars}</button>`;
   const side=right?`left:calc(${x}% + ${u.cur?50:42}px);right:12px`:`right:calc(${100-x}% + ${u.cur?50:42}px);left:12px`;
-  if(u.cur){html+=`<div class="nm-cc ${right?"":"r"}" style="top:${y}px;${side};--c:${c};--cl:${cl}"><small>Aquí vas · Parte ${u.parts+1} de 3</small><b>${E(u.t)}</b><button class="nm-go" data-nm="go" data-i="${u.i}">${u.parts?"Seguir":"Empezar"}</button></div>`;
+  if(u.cur){html+=`<div class="nm-cc ${right?"":"r"}" style="top:${y}px;${side};--c:${c};--cl:${cl}"><small>Aquí vas · Parte ${u.parts+1} de ${u.np||3}</small><b>${E(u.t)}</b><button class="nm-go" data-nm="go" data-i="${u.i}">${u.parts?"Seguir":"Empezar"}</button></div>`;
    html+=`<div class="nm-mz" style="top:${y}px;left:calc(${x}% ${right?"-":"+"} 78px)">${mascot()}</div>`}
   else html+=`<div class="nm-lb ${right?"":"r"} ${st}" style="top:${y}px;${side}"><small>Unidad ${u.i+1}</small>${E(u.t)}</div>`});
  return `<div class="nm-path" style="height:${H}px"><svg viewBox="0 0 100 ${H}" preserveAspectRatio="none" style="height:${H}px" aria-hidden="true">${svg}</svg>${html}</div>`}
@@ -17128,7 +17128,7 @@ function sheetU(i){const l=S.lang,D=data(l),u=D.units[i];if(!u)return;const [c,c
  if(!u.open){const cu=D.units[D.cur];snd("thud");return sheet("#9AA3B5","#EEF0F4",`<small>${E(u.lv)} · Unidad ${i+1}</small><h4>${E(u.t)}</h4><p>Se abre cuando termines la unidad ${cu.i+1}, «${E(cu.t)}».</p><button class="nm-big g" data-nm="shx">Entendido</button>`)}
  snd("tick");
  const stars=u.done?`<span class="nm-sst">${[0,1,2].map(n=>`<em class="${n<u.stars?"y":""}">${I.star}</em>`).join("")}</span>`:"";
- sheet(c,cl,`<small>${E(u.lv)} · Unidad ${i+1}</small><h4>${E(u.t)}</h4>${stars}<p>${u.done?"Ya la terminaste. Repasarla te ayuda a no olvidarla.":`Parte ${u.parts+1} de 3. Te faltan ${3-u.parts} ${3-u.parts===1?"parte":"partes"}.`}</p><button class="nm-big" data-nm="go" data-i="${i}">${u.done?"Repasar":u.parts?"Seguir":"Empezar"}</button>`)}
+ sheet(c,cl,`<small>${E(u.lv)} · Unidad ${i+1}</small><h4>${E(u.t)}</h4>${stars}<p>${u.done?"Ya la terminaste. Repasarla te ayuda a no olvidarla.":`Parte ${u.parts+1} de ${u.np||3}. Te faltan ${(u.np||3)-u.parts} ${(u.np||3)-u.parts===1?"parte":"partes"}.`}</p><button class="nm-big" data-nm="go" data-i="${i}">${u.done?"Repasar":u.parts?"Seguir":"Empezar"}</button>`)}
 function sheetX(lv){const D=data(S.lang),g=D.groups.find(x=>x.lv===lv);if(!g)return;const [c,cl]=col(lv);
  if(!g.all&&!g.exam){snd("thud");const f=g.units.length-g.done;return sheet("#9AA3B5","#EEF0F4",`<small>Examen ${E(lv)}</small><h4>${E(LN[lv]||lv)}</h4><p>Te ${f===1?"falta 1 unidad":`faltan ${f} unidades`} de ${E(lv)} para abrir el examen.</p><button class="nm-big g" data-nm="shx">Entendido</button>`)}
  snd("tick");sheet(c,cl,`<small>Examen ${E(lv)}</small><h4>${g.exam?"Ya lo aprobaste":"Demuestra lo que sabes"}</h4><p>${g.exam?"Puedes repetirlo cuando quieras.":`Aprueba el examen de ${E(lv)} para ganar tu certificado.`}</p><button class="nm-big" data-nm="exam" data-lv="${E(lv)}">${g.exam?"Repetir examen":"Hacer el examen"}</button>`)}
@@ -18284,6 +18284,112 @@ const css=document.createElement("style");css.textContent=`.x7g .x7card{backgrou
 .x7g .x7ic{font-size:54px;line-height:1;margin-bottom:10px}.x7g h1{font-size:26px;margin:0 0 6px}.x7g .sub{margin:0 0 18px;color:var(--mut,#5b6270)}
 .x7g .x7ok{font-weight:700;color:var(--ok,#1f9e5a);margin:8px 0 0}`;document.head.appendChild(css);
 }catch(e){}})();
+</script>
+<style id="e9-css">/* e9 · panel de respuesta: sólido, compacto, sin recortar y con Continuar siempre a la vista */
+.dock.e9h{display:none!important}
+html body .dock.fb.no,html.th-brut body .dock.fb.no{background:#FDE3E0!important}
+html body .dock.fb.ok,html.th-brut body .dock.fb.ok{background:#DDF5E7!important}
+html body .dock.fb .dockin{max-height:min(58vh,520px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+html body .dock.fb .dockin>[data-act="cont"]{position:sticky;bottom:0;z-index:2;margin-top:10px}
+html body .dock.fb.no .dockin>[data-act="cont"]{outline:10px solid #FDE3E0}
+html body .dock.fb.ok .dockin>[data-act="cont"]{outline:10px solid #DDF5E7}
+html body .dock.fb .sol{display:flex!important;align-items:center;gap:10px;flex-wrap:nowrap}
+html body .dock.fb .sol>div{flex:1 1 auto;min-width:0;overflow-wrap:anywhere;word-break:normal}
+html body .dock.fb .sol>.abtn,html body .dock.fb .sol>button{flex:0 0 auto}
+html.th-brut body .dock.fb{padding-top:12px!important}
+html.th-brut body .dock.fb .fbh{margin-bottom:6px}
+html.th-brut body .dock.fb .fbh b{font-size:21px!important}
+html.th-brut body .dock.fb .fbh .ico{width:38px!important;height:38px!important}
+html body .dock.fb .m48-co{margin:6px 0 8px}
+html body .dock.fb .linkbtn{margin:2px 0}
+bdi[dir=rtl]{unicode-bidi:isolate}
+/* elegir parte */
+.e9p{margin:4px 0 12px}.e9p small{display:block;color:var(--ink2,#5B6275);font-size:13px;margin-bottom:6px}
+.e9pr{display:flex;gap:8px;flex-wrap:wrap}
+.e9pb{flex:1 1 0;min-width:84px;min-height:44px;border-radius:14px;border:2px solid var(--c,#2563EB);background:#fff;color:var(--ink,#1C2033);font-weight:800;font-size:15px}
+.e9pb.ok{background:var(--cl,#DCFCE7)}.e9pb.cur{background:var(--c,#2563EB);color:#fff}
+.e9pb i{font-style:normal}
+
+.e9res{display:flex;flex-direction:column;gap:6px;margin:2px 0 10px;padding:8px 10px;border-radius:14px;background:#F2EEE6}
+.e9res span{font-size:13px;color:var(--ink2,#5B6275)}.e9res div{display:flex;gap:8px;flex-wrap:wrap}
+.e9res button{min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid #D9D2C3;background:#fff;font-weight:700;font-size:14px;color:var(--ink,#1C2033)}
+</style>
+<script id="e9-js">/* e9 · tu lista (20 dic): sin pistas que regalan la respuesta, sin botón Revisar de más, sin doble castigo, todo fallo al repaso FSRS desde el minuto uno, elegir cualquier parte, árabe sin letras revueltas, panel de respuesta compacto */
+(function(){if(window.__e9)return;window.__e9=1;window.__e9nr=1;
+var ONE=["mc","check","sceneq","tone","lmc","mcr"],ARX=/[\u0600-\u06FF\u0750-\u077F]/,LAT=/[A-Za-zÁÉÍÓÚÜÑáéíóúüñ¿¡0-9]/;
+function lg(k,o){try{window.H82&&H82.log(k,o)}catch(_){}}
+try{S.sim=false}catch(_){}
+/* ---------- 1. una sola fuente de verdad: todo fallo (lección o juego) entra al repaso FSRS ---------- */
+function okKey(l,k){try{return !!(k&&pedResolve(l,k))}catch(_){return false}}
+function miss(l,k,now){if(!okKey(l,k))return;var q=srs(l);try{if(typeof fsGrade==="function"&&fsGrade(q,k,false,false,now)){q[k].due=Math.min(q[k].due,now);return}}catch(_){}q[k]={box:1,due:now}}
+function seen(l,k,now,ok){if(!okKey(l,k))return;var q=srs(l);if(q[k])return;if(ok){try{if(typeof fsGrade==="function"&&fsGrade(q,k,true,false,now))return}catch(_){}}q[k]={box:1,due:now+15*60000}}
+window.E9={miss:miss,seen:seen};
+var busy=false;
+function sync(){if(busy)return;busy=true;try{var E=S.e48||{},first=!S.e9m;if(first)S.e9m={};var M=S.e9m,now=Date.now();
+  for(var l in E){var e=E[l]||{},m=M[l]=M[l]||{};for(var k in e){var x=e[k],t=x&&x.t;if(!t||m[k]===t)continue;m[k]=t;if(!first&&x.ok===0&&HARF[l])miss(l,k,now)}}}catch(_){}busy=false}
+var _sv=save;save=function(){sync();return _sv.apply(this,arguments)};
+sync();
+function keyOf2(s,u){try{if(!s||!u)return null;if(s.key)return s.key;
+  if(["mc","type","spell","tone","lmc","mcr"].indexOf(s.k)>=0&&s.vi!=null&&u.v[s.vi])return u.v[s.vi][0];
+  if(s.k==="check")return "g:"+gKey(u.g[s.gi].q[s.qi]);
+  if((s.k==="order"||s.k==="listen"||s.k==="typeS")&&u.s[s.si])return "s:"+u.s[s.si][0];
+  if(s.k==="sceneq"&&u.d&&u.d.l[s.li])return "d:"+u.d.l[s.li][1]}catch(_){}return null}
+var _a=answer;answer=function(ok){var les=lesson,s=les&&les.steps&&les.steps[les.i],u=null;try{u=LU()}catch(_){}
+  var r=_a.apply(this,arguments);
+  try{if(les&&s&&u&&!les.exam){var l=les.lang||S.lang,now=Date.now();S.e48=S.e48||{};var E=S.e48[l]=S.e48[l]||{};
+    var note=function(k){if(!okKey(l,k))return;var x=E[k]||{n:0,ok:0};if(x.t&&now-x.t<1500&&x.ok===0)return;x.n++;x.ok=0;x.t=now;E[k]=x};
+    if(s.k==="match"&&Array.isArray(s.miss))s.miss.forEach(function(i){var w=u.v[i];if(w)note(w[0])});
+    var k=keyOf2(s,u);if(k){if(ok)seen(l,k,now,true);else note(k)}
+    save()}}catch(e){}return r};
+/* ---------- 2. las tarjetas vistas entran al repaso desde ya ---------- */
+function onCard(){try{if(!lesson||tab!=="path"||lesson.review||lesson.warm||lesson.exam||lesson.syn)return;var s=lesson.steps[lesson.i];if(!s||s.k!=="card")return;
+  var u=LU(),w=u&&u.v[s.i];if(!w)return;var l=lesson.lang||S.lang,q=srs(l);if(q[w[0]])return;seen(l,w[0],Date.now(),false);save()}catch(_){}}
+/* ---------- 3. unidades de lectura: en vez de preguntas de teoría del alfabeto, reconocer y leer la letra ---------- */
+var _bl=buildLesson;buildLesson=function(ui,part){var les=_bl.apply(this,arguments);try{var u=L().units[ui];
+  if(u&&u.read&&les&&Array.isArray(les.steps)){var st=les.steps,n=0,out=[];
+    for(var i=0;i<st.length;i++){var x=st[i];if(x.k!=="check"){out.push(x);continue}
+      var before=out.filter(function(z){return z.k==="card"}).map(function(z){return z.i});var pool=before.length?before:st.filter(function(z){return z.k==="card"}).map(function(z){return z.i});
+      if(!pool.length)continue;var vi=pool[(n++*5+pool.length-1)%pool.length];var op=[vi];shuffle(pool.filter(function(z){return z!==vi&&u.v[z]&&u.v[z][2]!==u.v[vi][2]})).forEach(function(z){if(op.length<4)op.push(z)});
+      if(op.length<3)op=vOpts(u.v,vi,true);out.push({k:"mc",vi:vi,type:"meaning",opts:shuffle(op),e9r:1})}
+    les.steps=out}}catch(e){lg("e9_err",{w:"read",m:String(e&&e.message).slice(0,80)})}return les};
+/* ---------- 4. elegir la parte: todas se pueden abrir o repetir ---------- */
+function partsOf(ui){var u=L().units[ui];if(!u||(!u.read&&u.v.length<8))return null;return typeof npOf==="function"?npOf(u):3}
+function e9start(ui,p){try{window.H54&&H54.close&&H54.close()}catch(_){}try{if(typeof goTab==="function")goTab("path")}catch(_){}tab="path";try{stopAuto()}catch(_){}
+  lesson=buildLesson(ui,p);if(!lesson.syn)S.cur[S.lang]=lesson;save();render();window.scrollTo(0,0);try{autoAudio()}catch(_){}lg("e9_parte",{u:ui,p:p})}
+window.E9.start=e9start;
+function chips(box){try{if(!box||box.querySelector(".e9p"))return;var go=box.querySelector('[data-nm="go"][data-i]');if(!go)return;var ui=+go.dataset.i,np=partsOf(ui);if(!np)return;
+  var pr=(prog(S.lang)[ui]||{}),ps=pr.parts||[],nx=typeof nextPart==="function"?nextPart(ui):null,h="";
+  for(var p=0;p<np;p++){var d=!!(ps[p]||pr.done);h+='<button class="e9pb'+(d?" ok":"")+(p===nx?" cur":"")+'" data-e9p="'+p+'" data-i="'+ui+'">Parte '+(p+1)+(d?' <i aria-hidden="true">✓</i>':"")+"</button>"}
+  go.insertAdjacentHTML("beforebegin",'<div class="e9p"><small>O elige la parte que quieras</small><div class="e9pr">'+h+"</div></div>")}catch(_){}}
+new MutationObserver(function(){document.querySelectorAll(".nm-sh").forEach(chips)}).observe(document.body,{childList:true,subtree:true});
+window.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest("[data-e9p]");if(!b)return;e.preventDefault();e.stopPropagation();e9start(+b.dataset.i,+b.dataset.e9p)},true);
+/* ---------- 4b. al reanudar: empezar de nuevo o elegir otra parte, a la vista ---------- */
+var _sl=startLesson;startLesson=function(ui){var c=S.cur&&S.cur[S.lang],was=c&&c.u===ui&&c.i>0;var r=_sl.apply(this,arguments);
+  try{if(was&&lesson&&lesson.u===ui&&lesson.i>0&&!lesson.warm&&!lesson.review&&!lesson.exam){lesson.e9res=lesson.i}}catch(_){}try{render()}catch(_){}return r};
+function resBar(){try{if(!lesson||tab!=="path"||lesson.e9res==null||lesson.i!==lesson.e9res)return;var st=document.querySelector(".lesson .stage");if(!st||document.querySelector(".e9res"))return;
+  var np=partsOf(lesson.u),h='<button data-e9r="re">Empezar de nuevo</button>';
+  if(np)for(var p=0;p<np;p++)if(p!==lesson.part)h+='<button data-e9p="'+p+'" data-i="'+lesson.u+'">Ir a la parte '+(p+1)+'</button>';
+  st.insertAdjacentHTML("beforebegin",'<div class="e9res"><span>Seguiste donde te quedaste</span><div>'+h+'</div></div>')}catch(_){}}
+window.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest("[data-e9r]");if(!b||!lesson)return;e.preventDefault();e.stopPropagation();e9start(lesson.u,lesson.part!=null?lesson.part:undefined)},true);
+/* ---------- 5. árabe: cada tramo de letras árabes aislado para que no se revuelva con el español ---------- */
+var RUN=/([\u0600-\u06FF\u0750-\u077F]+)/;
+function bidi(root){if(!root||!document.createTreeWalker)return;var w=document.createTreeWalker(root,4),list=[],n;
+  while((n=w.nextNode())){var t=n.nodeValue;if(!ARX.test(t)||!LAT.test(t))continue;var p=n.parentNode;if(!p||(p.closest&&p.closest("bdi,[dir=rtl],script,style,textarea,input")))continue;list.push(n)}
+  list.forEach(function(n){var f=document.createDocumentFragment();n.nodeValue.split(RUN).forEach(function(x,i){if(!x)return;if(i%2){var b=document.createElement("bdi");b.setAttribute("dir","rtl");b.textContent=x;f.appendChild(b)}else f.appendChild(document.createTextNode(x))});n.parentNode.replaceChild(f,n)})}
+window.E9.bidi=bidi;
+/* ---------- 6. después de pintar: sin «Revisar» cuando tocar ya califica, panel que no tapa, bidi ---------- */
+function after(){try{var s=lesson&&tab==="path"&&lesson.steps&&lesson.steps[lesson.i];
+  if(s&&!lesson.ans&&S.tap1!==false&&ONE.indexOf(s.k)>=0)document.querySelectorAll('[data-act="checkopt"]').forEach(function(b){var d=b.closest(".dock");if(d)d.classList.add("e9h")});
+  var les=document.querySelector(".lesson"),dk=document.querySelector(".lesson .dock:not(.e9h),.dock.fb");
+  if(les){var h=dk?dk.getBoundingClientRect().height:0;les.style.paddingBottom=h?Math.ceil(h+20)+"px":""}
+  if(S.lang==="ar"||document.querySelector("#view .ar"))bidi(document.getElementById("view"));
+  if(s&&s.e9r){var lb=document.querySelector(".lesson .steplab");if(lb&&!lb.dataset.e9){lb.dataset.e9=1;lb.textContent="Lee la letra"}}
+  resBar();
+  if(s&&s.k==="card")onCard()}catch(e){}}
+var _r=render;render=function(){var r=_r.apply(this,arguments);after();return r};
+document.addEventListener("keydown",function(e){try{if(e.code!=="Space"&&e.key!==" ")return;var ae=document.activeElement;if(ae&&(/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)||ae.isContentEditable))return;
+  if(!lesson||tab!=="path")return;var b=document.querySelector('.dock [data-act="cont"]')||document.querySelector('.dock [data-act="next"]');if(b){e.preventDefault();b.click()}}catch(_){}});
+})();
 </script>
 <script id="v280-why">/* v280 · explicaciones más claras en las preguntas de gramática de turco A1–A2 (las que tenían una línea muy corta).
    Dicen por qué la buena es la buena y qué significa cada opción equivocada. Se aplica cuando la clase de turco ya está cargada. */
