@@ -4255,7 +4255,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v272",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v273",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -18172,6 +18172,47 @@ try{const u=HARF.tr&&HARF.tr.units[1];if(u&&u.c&&!/Nerelisiniz/.test(u.c))u.c+="
 (function(){var on=0;function go(){if(on)return;on=1;var x=document.createElement("script");x.src="content/video.js";x.onload=function(){try{if(typeof lesson!=="undefined"&&lesson&&typeof render==="function")render()}catch(e){}};document.body.appendChild(x)}
 window.HVload=go;if(typeof startLesson==="function"){var _s=startLesson;startLesson=function(){go();return _s.apply(this,arguments)}}
 var t=function(){(window.requestIdleCallback||function(f){setTimeout(f,1)})(go,{timeout:4000})};if(document.readyState==="complete")setTimeout(t,1500);else addEventListener("load",function(){setTimeout(t,1500)})})();</script>
+<style id="e5-hub">
+.e5hub{background:#fff;border-radius:20px;padding:16px;box-shadow:0 1px 2px rgba(28,32,51,.06),0 4px 14px rgba(28,32,51,.05)}
+.e5hub h3{margin:0 0 4px;font:700 18px/24px var(--fh,inherit);color:#1c2033}.e5hub p{margin:0 0 10px;color:#6b7086;font-size:14px;line-height:19px}
+.e5hub-g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.e5hub-g button{display:flex;align-items:center;gap:8px;text-align:left;border:0;background:#f3f5fc;border-radius:14px;padding:11px 10px;min-height:52px;font:600 14.5px/18px var(--fh,inherit);color:#1c2033}
+.e5hub-g button span{font-size:20px}.e5hub-all{display:block;width:100%;margin-top:8px;border:0;background:none;color:#2457d6;font:700 15px var(--fh,inherit);min-height:40px}
+.e5wk{display:flex;align-items:center;gap:10px;margin-top:10px;padding-top:10px;border-top:1px solid #f0ebe1;font-size:14px;color:#3b4157}
+.e5wk b{font-weight:700}.e5wk-d{display:flex;gap:4px;margin-left:auto}.e5wk-d i{width:10px;height:10px;border-radius:50%;background:#e8e2d6}.e5wk-d i.on{background:#2a9d8f}.e5wk-d i.hoy{outline:2px solid #2457d6;outline-offset:1px}
+.e5wk button{border:0;background:none;color:#2457d6;font:600 13px inherit;padding:4px}
+.e5rep{background:#fff6dd;border-radius:16px;padding:12px 14px;margin:0 0 10px;font-size:14.5px;line-height:20px;color:#5c4400;display:flex;gap:10px;align-items:center}
+.e5rep button{border:0;background:#2457d6;color:#fff;border-radius:12px;padding:9px 12px;font:700 14px var(--fh,inherit);white-space:nowrap}
+</style>
+<script id="e5-hook">/* etapa 5 · práctica de la vida real (el resto vive en content/e5.js y se baja al abrirla) + racha amable */
+(function(){if(window.__e5h)return;window.__e5h=1;
+let ld=null;
+window.E5open=function(k){if(window.E5&&E5.ok)return E5.go(k||"menu");if(!ld)ld=new Promise((ok,no)=>{const s=document.createElement("script");s.src="content/e5.js?v="+((typeof HSB!=="undefined"&&HSB.VER)||"");s.onload=ok;s.onerror=()=>{ld=null;no()};document.head.appendChild(s)});
+  ld.then(()=>E5.go(k||"menu")).catch(()=>{try{toast("No pude abrir la práctica. Revisa tu conexión.")}catch(e){}})};
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-e5open]");if(!b)return;e.preventDefault();e.stopPropagation();E5open(b.dataset.e5open)},true);
+const HUB=()=>{const l=S.lang,it=[["sit","💬","Situaciones"],["read","📖","Lectura a tu medida"],["shad","🎙️","Sombra"],["my","⭐","Tus frases"]];
+  if(l==="ar"||l==="zh")it.push(["hand","✍️","Escribir a mano"]);if(l==="tr")it.push(["real","🎧","Turco de verdad"]);it.push(["exam","🎯","Exámenes"]);
+  return `<div class="e5hub"><h3>Práctica de la vida real</h3><p>Para usar lo que aprendes fuera de la app.</p><div class="e5hub-g">${it.map(x=>`<button data-e5open="${x[0]}"><span>${x[1]}</span>${x[2]}</button>`).join("")}</div></div>`};
+/* mis frases también van al tutor */
+const e2=window.E2lvl;if(typeof e2==="function")window.E2lvl=function(){let s=e2.apply(this,arguments);try{const my=(S.e5my&&S.e5my[S.lang]||[]).slice(-15);if(my.length)s+=`\nFrases que el alumno quiere poder decir (úsalas en la plática cuando venga al caso): ${my.map(x=>x.t).join(" | ")}`}catch(_){}return s};
+/* racha amable: meta por semana y racha que se repara con 3 minutos de repaso */
+const ds=d=>{const z=new Date(d.getTime()-d.getTimezoneOffset()*6e4);return z.toISOString().slice(0,10)};
+const today=()=>ds(new Date()),ago=n=>{const d=new Date();d.setDate(d.getDate()-n);return ds(d)};
+try{if(S.last&&S.last===ago(2)&&(S.streak|0)>=2&&!(S.e5rep&&S.e5rep.day===today())){S.e5rep={st:S.streak|0,day:today(),xp0:(S.hist&&S.hist[today()])|0};save()}}catch(e){}
+const _ax=addXP;addXP=function(n){_ax.apply(this,arguments);try{const r=S.e5rep;if(r&&r.day===today()&&!r.ok){const x=((S.hist&&S.hist[today()])|0)-(r.xp0|0);if(x>=15){r.ok=1;S.streak=(r.st|0)+1;S.last=today();save();try{toast("Racha reparada: "+S.streak+" días seguidos")}catch(e){}try{H82.log("e5",{k:"racha_rep",st:S.streak})}catch(e){}}}}catch(e){}};
+function week(){const d=new Date();const off=(d.getDay()+6)%7,H=S.hist||{},out=[];for(let i=0;i<7;i++){const x=new Date();x.setDate(d.getDate()-off+i);const k=ds(x);out.push({k,on:(H[k]|0)>0,hoy:k===today(),fut:i>off})}return out}
+function homeBits(){if(typeof tab==="undefined"||tab!=="path"||(typeof lesson!=="undefined"&&lesson))return;const c=document.querySelector("#view .v180s");if(!c)return;
+  if(!c.querySelector(".e5wk")){const w=week(),n=w.filter(x=>x.on).length,g=S.e5wg||5;const d=document.createElement("div");d.className="e5wk";
+    d.innerHTML=`<span>Meta de la semana: <b>${n} de ${g} días</b>${n>=g?" ✓":""}</span><button data-e5wg="1" aria-label="Cambiar meta">Cambiar</button><span class="e5wk-d">${w.map(x=>`<i class="${x.on?"on":""}${x.hoy?" hoy":""}"></i>`).join("")}</span>`;
+    const r=c.querySelector(".v180s-r");(r||c).insertAdjacentElement(r?"afterend":"beforeend",d)}
+  const r=S.e5rep;if(r&&r.day===today()&&!r.ok&&!document.querySelector("#view .e5rep")){const b=document.createElement("div");b.className="e5rep";
+    b.innerHTML=`<span>Ayer no practicaste. Haz 3 minutos de repaso hoy y tu racha de <b>${r.st} días</b> sigue.</span><button data-tab="review">Repasar</button>`;c.insertAdjacentElement("beforebegin",b)}}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-e5wg]");if(!b)return;e.preventDefault();e.stopPropagation();const g=S.e5wg||5;S.e5wg=g>=7?3:g+1;save();const w=document.querySelector("#view .e5wk");if(w)w.remove();homeBits()},true);
+function pracHub(){if(typeof tab==="undefined"||tab!=="lib"||typeof libTab!=="function"||libTab()!=="prac")return;const h=document.querySelector(".phome");if(h&&!h.querySelector(".e5hub"))h.insertAdjacentHTML("afterbegin",HUB())}
+const _r=render;render=function(){_r.apply(this,arguments);try{pracHub();homeBits()}catch(e){}};
+try{new MutationObserver(()=>{if(document.querySelector("#view .v180s")&&!document.querySelector("#view .e5wk"))homeBits();const h=document.querySelector(".phome");if(h&&!h.querySelector(".e5hub"))pracHub()}).observe(document.getElementById("view")||document.body,{childList:true,subtree:true})}catch(e){}
+})();
+</script>
 <script>/* arranque: valida el estado guardado contra los datos ya cargados y pinta una sola vez */
 try{sanitizeState()}catch(e){}
 window.__boot1=0;render();</script>
