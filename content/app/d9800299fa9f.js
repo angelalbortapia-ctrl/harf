@@ -321,14 +321,14 @@ function renderLesson(){
       <div class="parts3" aria-hidden="true">${[...Array(lesson.np||3).keys()].map(k=>`<i class="${k<lesson.part?"ok":k===lesson.part?"on":""}"></i>`).join("")}</div>
       <p class="exk">En esta parte · ${lesson.np===2?"8 a 10":"5 a 7"} minutos</p><div class="ilist">${lesson.plan.map(p=>row(p[0],p[1])).join("")}</div>
       ${ROMHIDE&&lesson.part===0?`<div class="note">Desde esta unidad la pronunciación va oculta para que tu ojo lea el árabe. Toca «Ver cómo se lee» cuando la necesites.</div>`:""}
-      <p class="foot">Para avanzar necesitas ${M}&nbsp;% de aciertos a la primera y corregir lo que falles. Tu avance se guarda al terminar cada parte.</p></div>
+      <p class="foot">Para avanzar necesitas ${M}&nbsp;% de aciertos a la primera. Lo que falles se va a tu repaso. Tu avance se guarda al terminar cada parte.</p></div>
       ${dock(`<button class="btn wide" data-act="next">Empezar</button>`)}`}
     else body=`<div class="stage">${lab("Unidad "+(lesson.u+1))}<div class="lh"><h1>${esc(u.t)}</h1><p class="sub">${fmt(esc(u.goal))}</p></div>
       <div class="ilist">${row("w",`<b>${u.v.length} ${read?(S.lang==="zh"?"tonos y sílabas":"letras y sílabas"):"palabras"}</b> con audio`)}
       ${row("g",`<b>${read?"Cómo se lee":"Gramática"}:</b> ${u.g.map(g=>esc(g.h)).join(" · ")}`)}
       ${row("d",read?`<b>Lectura:</b> ${S.lang==="zh"?"escucha cada tono antes de ver cómo se escribe":"lee cada palabra antes de ver cómo se pronuncia"}`:`<b>Diálogo:</b> ${esc(u.d.set.replace(/\.$/,""))}`)}
       ${row("p",read?"<b>Práctica:</b> leer y escuchar":"<b>Práctica:</b> escuchar, escribir y hablar en voz alta")}</div>
-      <p class="foot">${nx?`Para abrir la unidad ${lesson.u+2}`:"Para terminar el nivel"} necesitas ${M}&nbsp;% de aciertos a la primera${typeof PED!=="undefined"?" y corregir lo que falles":""}. Puedes salir cuando quieras: tu avance se guarda.</p></div>
+      <p class="foot">${nx?`Para abrir la unidad ${lesson.u+2}`:"Para terminar el nivel"} necesitas ${M}&nbsp;% de aciertos a la primera. Puedes salir cuando quieras: tu avance se guarda.</p></div>
       ${dock(`<button class="btn wide" data-act="next">Empezar</button>`)}`;
   }
   else if(s.k==="card"){
