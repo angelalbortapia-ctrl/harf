@@ -30,7 +30,7 @@ var NOUN=[["ev","casa","casas","la",1],["okul","escuela","escuelas","la",1],["g�
 var COP=[["öğrenci","Soy estudiante","Eres estudiante"],["öğretmen","Soy maestro/a","Eres maestro/a"],["doktor","Soy doctor/a","Eres doctor/a"],["mühendis","Soy ingeniero/a","Eres ingeniero/a"],["hasta","Estoy enfermo/a","Estás enfermo/a"],["mutlu","Soy feliz","Eres feliz"],["yorgun","Estoy cansado/a","Estás cansado/a"],["evli","Estoy casado/a","Estás casado/a"],["Türk","Soy turco/a","Eres turco/a"],["Meksikalı","Soy mexicano/a","Eres mexicano/a"],["İspanyol","Soy español/a","Eres español/a"],["iyi","Estoy bien","Estás bien"]];
 function seenSet(ui){var S0={};try{HARF.tr.units.slice(0,ui+1).forEach(function(u){(u.v||[]).concat(u.s||[]).forEach(function(w){lo(w[0]).replace(/[.,!?¿¡]/g," ").split(/\s+/).forEach(function(t){if(t)S0[t]=1})})})}catch(_){}return S0}
 function vocabKey(r){try{var U=HARF.tr.units;for(var a=0;a<U.length;a++)for(var b=0;b<U[a].v.length;b++){var w=String(U[a].v[b][0]);if(lo(w)===lo(r))return w}}catch(_){}return null}
-function mkSuf(ui,n){var types=["C1","C2"];if(ui>=3)types.push("P1","P2","PL");if(ui>=5)types.push("L");
+function mkSuf(ui,n){var E_=window.E13&&E13.done&&S.lang==="tr"?E13.pos:null;if(E_&&ui<E_("t0"))return [];var types=["C1","C2"];if(ui>=(E_?E_("t3"):3))types.push("P1","P2");if(ui>=(E_?E_("t4"):3))types.push("PL");if(ui>=(E_?E_("t5"):5))types.push("L");
   var seen=seenSet(ui),out=[],used={};
   for(var k=0;k<40&&out.length<n;k++){var t=types[(Math.random()*types.length)|0],r,es;
     if(t==="C1"||t==="C2"){var cs=COP.filter(function(c){return seen[lo(c[0])]});if(cs.length<2)cs=COP.slice(0,4);var c=cs[(Math.random()*cs.length)|0];r=c[0];es=t==="C1"?c[1]:c[2]}

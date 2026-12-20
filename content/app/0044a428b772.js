@@ -192,7 +192,7 @@ function openEp(){const l=LG(),ep=episode(l);const name=nm();
   const s=st();const first=s.ep[l]!==dayKey();s.ep[l]=dayKey();persist();
   const lines=ep.lines.map((x,i)=>`<li class="e12-ln" data-i="${i}"><span class="e12-spk">${E(x[0])}</span><button type="button" class="e12-say" data-e12say="${E(x[1])}">${T(l,x[1])}</button><small class="e12-pr">${E(x[2]||"")}</small><small class="e12-es">${E(x[3])}</small></li>`).join("");
   const pl=ep.pl;
-  const o=sheet(`El día de ${name}`,`<div class="e12-scene e12-c-${l}"><span class="e12-skyw"><svg viewBox="0 4 120 34" preserveAspectRatio="xMidYMid slice"><rect y="0" width="120" height="64" fill="#CFE3F5"/>${SKY[l]||""}</svg></span></div><div class="e12-pl"><button type="button" class="e12-say" data-e12say="${E(pl[1])}">${T(l,pl[1])}</button><small>${E(pl[3])}</small></div>
+  const o=sheet(`El día de ${name}`,`<div class="e12-scene e12-c-${l}"><span class="e12-skyw"><svg viewBox="0 8 120 34" preserveAspectRatio="xMidYMid slice"><rect y="0" width="120" height="64" fill="#CFE3F5"/>${SKY[l]||""}</svg></span></div><div class="e12-pl"><button type="button" class="e12-say" data-e12say="${E(pl[1])}">${T(l,pl[1])}</button><small>${E(pl[3])}</small></div>
     <p class="e12-set">Lo que escuchó hoy${ep.set?`: ${E(ep.set.replace(/[.。]\s*$/,""))}.`:"."}</p><ol class="e12-lns">${lines}</ol><div class="e12-q" hidden></div><div class="e12-row"><button type="button" class="e12-btn" data-e12="replay">Escuchar otra vez</button></div>`,"e12-ep");
   play(o,ep,first)}
 function play(o,ep,first){timers.forEach(clearTimeout);timers=[];const L=o.querySelectorAll(".e12-ln");L.forEach(x=>x.classList.remove("on","said"));o.querySelector(".e12-q").hidden=true;
