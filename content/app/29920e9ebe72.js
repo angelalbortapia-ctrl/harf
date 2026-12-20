@@ -1,6 +1,8 @@
 /* e23 · arranque limpio: 1 acción principal en Aprender, repaso solo si quieres, selector de partes al entrar a una unidad,
    «¿Qué quieres hacer hoy?» al volver, sin calentamiento forzado ni reanudar a mitad sin avisar. */
 (function(){
+function lv(i,u){try{return (typeof lvlOf==="function"?lvlOf(S.lang,i):u&&u.lvl)||u&&u.lvl||"A1"}catch(_){return u&&u.lvl||"A1"}}
+
 function e(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 var LSK="harf-e23",st={};try{st=JSON.parse(localStorage.getItem(LSK)||"{}")}catch(_){}
 function sv(){try{localStorage.setItem(LSK,JSON.stringify(st))}catch(_){}}
@@ -34,7 +36,7 @@ function openParts(ui){closeOv();var u=U()[ui];if(!u)return;var n=np(ui),pp=(pro
       (mid?'<div class="e23-pb"><button class="btn" data-e23p="'+p+'" data-r="1">Seguir</button><button class="linkbtn" data-e23p="'+p+'">Empezar de nuevo</button></div>':'<button class="btn'+(done?" sec":"")+'" data-e23p="'+p+'">'+(done?"Repetir":"Empezar")+'</button>')+'</div>'}
   var vid="";try{if(window.HV&&HV.has&&HV.has(S.lang,ui)&&!(S.lang==="tr"&&ui===0))vid='<button class="e23-vid" data-e23v="1">Ver la clase en video (opcional)</button>'}catch(_){}
   var ov=document.createElement("div");ov.className="e23-ov";ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");ov.setAttribute("aria-label","Elige la parte");ov.dataset.u=ui;
-  ov.innerHTML='<div class="e23-sh"><div class="e23-hd"><div><p class="e23-k">Unidad '+(ui+1)+' · '+e(u.lvl||"")+'</p><h2>'+e(u.t)+'</h2></div><button class="x" data-e23x="1" aria-label="Cerrar">×</button></div>'+rows+vid+'</div>';
+  ov.innerHTML='<div class="e23-sh"><div class="e23-hd"><div><p class="e23-k">Unidad '+(ui+1)+' · '+e(lv(ui,u))+'</p><h2>'+e(u.t)+'</h2></div><button class="x" data-e23x="1" aria-label="Cerrar">×</button></div>'+rows+vid+'</div>';
   document.body.appendChild(ov);lg_("e23_sel",{u:ui});
   if(!vid&&window.HVload&&!(S.lang==="tr"&&ui===0))try{HVload();setTimeout(function(){if(document.body.contains(ov)&&window.HV&&HV.has&&HV.has(S.lang,ui)&&!ov.querySelector("[data-e23v]")){ov.querySelector(".e23-sh").insertAdjacentHTML("beforeend",'<button class="e23-vid" data-e23v="1">Ver la clase en video (opcional)</button>')}},1500)}catch(_){}}
 
@@ -75,7 +77,7 @@ function daily(){var x=document.createElement("button");x.dataset.lr="daily";x.h
 function hero(hm){if(!hm||hm.querySelector(".e23-hero"))return;var n=nxt(),u=U()[n.c],c=curMid(n.c),d=due(),fresh=!hasHistory();
   var h=document.createElement("section");h.className="e23-hero";
   var sub=c?"Parte "+((c.part|0)+1)+" · vas en el paso "+progOf(c).pos+" de "+progOf(c).tot:"Parte "+(n.k+1)+" de "+np(n.c)+" · unos 5 min";
-  h.innerHTML='<p class="e23-k">'+e((L().name||"")+" · "+(u.lvl||""))+'</p>'+
+  h.innerHTML='<p class="e23-k">'+e((L().name||"")+" · "+lv(n.c,u))+'</p>'+
     '<button class="e23-go" data-e23h="go"><span>'+(fresh?"Empezar":"Continuar")+' Unidad '+(n.c+1)+'</span><b>'+e(u.t)+'</b><small>'+sub+'</small></button>'+
     (d?'<button class="e23-rep" data-e23h="rep">Repaso rápido · 2 min · '+d+' listas</button>':"")+
     '<button class="e23-map" data-e23h="map">Ver mapa o elegir unidad</button>';
