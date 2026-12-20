@@ -192,8 +192,8 @@ function openEp(){const l=LG(),ep=episode(l);const name=nm();
   const s=st();const first=s.ep[l]!==dayKey();s.ep[l]=dayKey();persist();
   const lines=ep.lines.map((x,i)=>`<li class="e12-ln" data-i="${i}"><span class="e12-spk">${E(x[0])}</span><button type="button" class="e12-say" data-e12say="${E(x[1])}">${T(l,x[1])}</button><small class="e12-pr">${E(x[2]||"")}</small><small class="e12-es">${E(x[3])}</small></li>`).join("");
   const pl=ep.pl;
-  const o=sheet(`El día de ${name}`,`<div class="e12-scene e12-c-${l}"><span class="e12-skyw">${`<svg viewBox="0 0 120 64" preserveAspectRatio="xMidYMax slice"><rect width="120" height="64" fill="#CFE3F5"/>${SKY[l]||""}</svg>`}</span><div class="e12-pl"><button type="button" class="e12-say" data-e12say="${E(pl[1])}">${T(l,pl[1])}</button><small>${E(pl[3])}</small></div></div>
-    ${ep.set?`<p class="e12-set">${E(ep.set)}</p>`:""}<ol class="e12-lns">${lines}</ol><div class="e12-q" hidden></div><div class="e12-row"><button type="button" class="e12-btn" data-e12="replay">Escuchar otra vez</button></div>`,"e12-ep");
+  const o=sheet(`El día de ${name}`,`<div class="e12-scene e12-c-${l}"><span class="e12-skyw"><svg viewBox="0 4 120 34" preserveAspectRatio="xMidYMid slice"><rect y="0" width="120" height="64" fill="#CFE3F5"/>${SKY[l]||""}</svg></span></div><div class="e12-pl"><button type="button" class="e12-say" data-e12say="${E(pl[1])}">${T(l,pl[1])}</button><small>${E(pl[3])}</small></div>
+    <p class="e12-set">Lo que escuchó hoy${ep.set?`: ${E(ep.set.replace(/[.。]\s*$/,""))}.`:"."}</p><ol class="e12-lns">${lines}</ol><div class="e12-q" hidden></div><div class="e12-row"><button type="button" class="e12-btn" data-e12="replay">Escuchar otra vez</button></div>`,"e12-ep");
   play(o,ep,first)}
 function play(o,ep,first){timers.forEach(clearTimeout);timers=[];const L=o.querySelectorAll(".e12-ln");L.forEach(x=>x.classList.remove("on","said"));o.querySelector(".e12-q").hidden=true;
   let t=500;const pl=ep.pl;timers.push(setTimeout(()=>talk(pl[1]),t));t+=Math.min(4200,1400+pl[1].length*70);
@@ -234,14 +234,14 @@ function feed(it,l){const room=document.querySelector(".h60-room");if(!room)retu
 
 function openPc(){const l=LG(),U=units(l),dn=doneIdx(l),s=st();s.pc[l]=dn.length;persist();chips();
   const cards=dn.map(i=>{const u=U[i];if(!u)return"";const ph=(u.s&&u.s.find(x=>x&&x[0]&&!/ · /.test(x[2]||"")))||null;
-    return `<li class="e12-pc"><span class="e12-pcart"><svg viewBox="0 0 120 64" preserveAspectRatio="xMidYMax slice"><rect width="120" height="64" fill="${["#CFE3F5","#FDE7C8","#E3F0D9","#F5D9E3"][i%4]}"/>${SKY[l]||""}</svg><em>${E(CITY[l]||"")} · ${i+1}</em></span><span class="e12-pctx"><b>${E(u.t)}</b>${ph?`<button type="button" class="e12-say" data-e12say="${E(ph[0])}">${T(l,ph[0])}</button><small>${E(ph[2]||"")}</small>`:""}</span></li>`}).join("");
+    return `<li class="e12-pc"><span class="e12-pcart"><svg viewBox="0 0 120 44" preserveAspectRatio="xMidYMid slice"><rect width="120" height="64" fill="${["#CFE3F5","#FDE7C8","#E3F0D9","#F5D9E3"][i%4]}"/>${SKY[l]||""}</svg><em>${E(CITY[l]||"")} · ${i+1}</em></span><span class="e12-pctx"><b>${E(u.t)}</b>${ph?`<button type="button" class="e12-say" data-e12say="${E(ph[0])}">${T(l,ph[0])}</button><small>${E(ph[2]||"")}</small>`:""}</span></li>`}).join("");
   const next=U.findIndex((u,k)=>!dn.includes(k));
   sheet(`Postales de ${CITY[l]||""}`,`${dn.length?`<ul class="e12-pcs">${cards}</ul>`:""}${next>=0?`<p class="e12-mut">${dn.length?"La siguiente":"La primera"} llega al terminar «${E(U[next].t)}».</p>`:""}`,"e12-pcv")}
 
 /* ---------- tutor: empieza por su día, con toques, sin hablar ---------- */
 function tutor(){if(typeof tab==="undefined"||tab!=="tutor")return;if(typeof lesson!=="undefined"&&lesson)return;const v=document.getElementById("view");if(!v||v.querySelector(".e12-tut"))return;
   const l=LG(),ep=episode(l),pl=today(l),name=nm();const d=document.createElement("section");d.className="e12-tut";
-  d.innerHTML=`<div class="e12-tuth"><span class="e12-skyw"><svg viewBox="0 0 120 64" preserveAspectRatio="xMidYMax slice"><rect width="120" height="64" fill="#CFE3F5"/>${SKY[l]||""}</svg></span><div><small>Hoy ${E(name)} escribe desde ${E(CITY[l]||"")}</small><button type="button" class="e12-say" data-e12say="${E(pl[1])}">${T(l,pl[1])}</button><small>${E(pl[3])}</small></div></div>${ep?`<button type="button" class="e12-btn" data-e12="ep">Ver su día · 25 s</button>`:""}`;
+  d.innerHTML=`<div class="e12-tuth"><span class="e12-skyw"><svg viewBox="0 0 120 48" preserveAspectRatio="xMidYMid slice"><rect width="120" height="64" fill="#CFE3F5"/>${SKY[l]||""}</svg></span><div><small>Hoy ${E(name)} escribe desde ${E(CITY[l]||"")}</small><button type="button" class="e12-say" data-e12say="${E(pl[1])}">${T(l,pl[1])}</button><small>${E(pl[3])}</small></div></div>${ep?`<button type="button" class="e12-btn" data-e12="ep">Ver su día · 25 s</button>`:""}`;
   v.prepend(d)}
 
 /* ---------- toques ---------- */

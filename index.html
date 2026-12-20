@@ -4255,7 +4255,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v285",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v286",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -18718,7 +18718,7 @@ document.addEventListener("click",function(e){var b=e.target&&e.target.closest&&
 .e12-deco.e12-w{left:67%;top:40%}
 .e12-deco.e12-f{right:20%;bottom:16%;width:46px;height:46px}
 .e12-wear{position:absolute;pointer-events:none;z-index:4}
-.e12-wear.e12-h{left:50%;top:-8%;width:42%;transform:translateX(-50%)}
+.e12-wear.e12-h{left:50%;top:-11%;width:46%;transform:translateX(-50%)}
 .e12-wear.e12-n{left:50%;top:44%;width:50%;transform:translateX(-50%)}
 .e12-food{position:absolute;left:calc(50% + 40px);bottom:26px;width:40px;height:40px;z-index:5;animation:e12bite 1.6s ease both;pointer-events:none}
 @keyframes e12bite{0%{opacity:0;transform:translateY(-14px) scale(.7)}20%{opacity:1;transform:none}75%{opacity:1;transform:scale(.8) translateX(-14px)}100%{opacity:0;transform:scale(.3) translateX(-28px)}}
@@ -18737,9 +18737,9 @@ html.e12-lock,html.e12-lock body{overflow:hidden}
 .e12-btn{min-height:44px;padding:10px 16px;border-radius:12px;border:1.5px solid rgba(28,32,51,.16);background:#fff;font:700 15px var(--f,inherit);color:var(--acc,#3D6BE4);cursor:pointer}
 .e12-row{display:flex;justify-content:center;margin-top:12px}
 /* su día */
-.e12-scene{position:relative;border-radius:14px;overflow:hidden;height:110px;border:1.5px solid rgba(28,32,51,.12)}
+.e12-scene{position:relative;border-radius:14px 14px 0 0;overflow:hidden;height:96px;border:1.5px solid rgba(28,32,51,.12);border-bottom:0}
 .e12-skyw,.e12-skyw svg{display:block;width:100%;height:100%}
-.e12-pl{position:absolute;left:10px;right:10px;bottom:8px;background:rgba(255,255,255,.92);border-radius:10px;padding:6px 10px}
+.e12-pl{background:#fff;border:1.5px solid rgba(28,32,51,.12);border-radius:0 0 14px 14px;padding:8px 12px}
 .e12-pl .e12-say{font:800 16px var(--f,inherit);color:var(--ink,#1C2033)}
 .e12-pl small{display:block;font:500 12px var(--f,inherit);color:#5B6170}
 .e12-set{margin:10px 2px 6px;font:500 14px/1.4 var(--f,inherit);color:#5B6170}
@@ -18762,7 +18762,7 @@ html.e12-lock,html.e12-lock body{overflow:hidden}
 .e12-wal{margin:0 0 10px;font:500 14px/1.4 var(--f,inherit);color:#5B6170}
 .e12-wal b{color:var(--ink,#1C2033)}
 .e12-tabs{display:flex;gap:6px;margin-bottom:10px}
-.e12-tab{flex:1;min-height:40px;border-radius:10px;border:1.5px solid rgba(28,32,51,.12);background:#fff;font:700 14px var(--f,inherit);color:#5B6170;cursor:pointer}
+.e12-tab{flex:1;text-align:center;min-height:40px;border-radius:10px;border:1.5px solid rgba(28,32,51,.12);background:#fff;font:700 14px var(--f,inherit);color:#5B6170;cursor:pointer}
 .e12-tab.on{background:var(--ink,#1C2033);color:#fff;border-color:var(--ink,#1C2033)}
 .e12-its{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 .e12-it{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:14px;background:#fff;border:1.5px solid rgba(28,32,51,.08)}
@@ -18988,8 +18988,8 @@ function openEp(){const l=LG(),ep=episode(l);const name=nm();
   const s=st();const first=s.ep[l]!==dayKey();s.ep[l]=dayKey();persist();
   const lines=ep.lines.map((x,i)=>`<li class="e12-ln" data-i="${i}"><span class="e12-spk">${E(x[0])}</span><button type="button" class="e12-say" data-e12say="${E(x[1])}">${T(l,x[1])}</button><small class="e12-pr">${E(x[2]||"")}</small><small class="e12-es">${E(x[3])}</small></li>`).join("");
   const pl=ep.pl;
-  const o=sheet(`El día de ${name}`,`<div class="e12-scene e12-c-${l}"><span class="e12-skyw">${`<svg viewBox="0 0 120 64" preserveAspectRatio="xMidYMax slice"><rect width="120" height="64" fill="#CFE3F5"/>${SKY[l]||""}</svg>`}</span><div class="e12-pl"><button type="button" class="e12-say" data-e12say="${E(pl[1])}">${T(l,pl[1])}</button><small>${E(pl[3])}</small></div></div>
-    ${ep.set?`<p class="e12-set">${E(ep.set)}</p>`:""}<ol class="e12-lns">${lines}</ol><div class="e12-q" hidden></div><div class="e12-row"><button type="button" class="e12-btn" data-e12="replay">Escuchar otra vez</button></div>`,"e12-ep");
+  const o=sheet(`El día de ${name}`,`<div class="e12-scene e12-c-${l}"><span class="e12-skyw"><svg viewBox="0 4 120 34" preserveAspectRatio="xMidYMid slice"><rect y="0" width="120" height="64" fill="#CFE3F5"/>${SKY[l]||""}</svg></span></div><div class="e12-pl"><button type="button" class="e12-say" data-e12say="${E(pl[1])}">${T(l,pl[1])}</button><small>${E(pl[3])}</small></div>
+    <p class="e12-set">Lo que escuchó hoy${ep.set?`: ${E(ep.set.replace(/[.。]\s*$/,""))}.`:"."}</p><ol class="e12-lns">${lines}</ol><div class="e12-q" hidden></div><div class="e12-row"><button type="button" class="e12-btn" data-e12="replay">Escuchar otra vez</button></div>`,"e12-ep");
   play(o,ep,first)}
 function play(o,ep,first){timers.forEach(clearTimeout);timers=[];const L=o.querySelectorAll(".e12-ln");L.forEach(x=>x.classList.remove("on","said"));o.querySelector(".e12-q").hidden=true;
   let t=500;const pl=ep.pl;timers.push(setTimeout(()=>talk(pl[1]),t));t+=Math.min(4200,1400+pl[1].length*70);
@@ -19030,14 +19030,14 @@ function feed(it,l){const room=document.querySelector(".h60-room");if(!room)retu
 
 function openPc(){const l=LG(),U=units(l),dn=doneIdx(l),s=st();s.pc[l]=dn.length;persist();chips();
   const cards=dn.map(i=>{const u=U[i];if(!u)return"";const ph=(u.s&&u.s.find(x=>x&&x[0]&&!/ · /.test(x[2]||"")))||null;
-    return `<li class="e12-pc"><span class="e12-pcart"><svg viewBox="0 0 120 64" preserveAspectRatio="xMidYMax slice"><rect width="120" height="64" fill="${["#CFE3F5","#FDE7C8","#E3F0D9","#F5D9E3"][i%4]}"/>${SKY[l]||""}</svg><em>${E(CITY[l]||"")} · ${i+1}</em></span><span class="e12-pctx"><b>${E(u.t)}</b>${ph?`<button type="button" class="e12-say" data-e12say="${E(ph[0])}">${T(l,ph[0])}</button><small>${E(ph[2]||"")}</small>`:""}</span></li>`}).join("");
+    return `<li class="e12-pc"><span class="e12-pcart"><svg viewBox="0 0 120 44" preserveAspectRatio="xMidYMid slice"><rect width="120" height="64" fill="${["#CFE3F5","#FDE7C8","#E3F0D9","#F5D9E3"][i%4]}"/>${SKY[l]||""}</svg><em>${E(CITY[l]||"")} · ${i+1}</em></span><span class="e12-pctx"><b>${E(u.t)}</b>${ph?`<button type="button" class="e12-say" data-e12say="${E(ph[0])}">${T(l,ph[0])}</button><small>${E(ph[2]||"")}</small>`:""}</span></li>`}).join("");
   const next=U.findIndex((u,k)=>!dn.includes(k));
   sheet(`Postales de ${CITY[l]||""}`,`${dn.length?`<ul class="e12-pcs">${cards}</ul>`:""}${next>=0?`<p class="e12-mut">${dn.length?"La siguiente":"La primera"} llega al terminar «${E(U[next].t)}».</p>`:""}`,"e12-pcv")}
 
 /* ---------- tutor: empieza por su día, con toques, sin hablar ---------- */
 function tutor(){if(typeof tab==="undefined"||tab!=="tutor")return;if(typeof lesson!=="undefined"&&lesson)return;const v=document.getElementById("view");if(!v||v.querySelector(".e12-tut"))return;
   const l=LG(),ep=episode(l),pl=today(l),name=nm();const d=document.createElement("section");d.className="e12-tut";
-  d.innerHTML=`<div class="e12-tuth"><span class="e12-skyw"><svg viewBox="0 0 120 64" preserveAspectRatio="xMidYMax slice"><rect width="120" height="64" fill="#CFE3F5"/>${SKY[l]||""}</svg></span><div><small>Hoy ${E(name)} escribe desde ${E(CITY[l]||"")}</small><button type="button" class="e12-say" data-e12say="${E(pl[1])}">${T(l,pl[1])}</button><small>${E(pl[3])}</small></div></div>${ep?`<button type="button" class="e12-btn" data-e12="ep">Ver su día · 25 s</button>`:""}`;
+  d.innerHTML=`<div class="e12-tuth"><span class="e12-skyw"><svg viewBox="0 0 120 48" preserveAspectRatio="xMidYMid slice"><rect width="120" height="64" fill="#CFE3F5"/>${SKY[l]||""}</svg></span><div><small>Hoy ${E(name)} escribe desde ${E(CITY[l]||"")}</small><button type="button" class="e12-say" data-e12say="${E(pl[1])}">${T(l,pl[1])}</button><small>${E(pl[3])}</small></div></div>${ep?`<button type="button" class="e12-btn" data-e12="ep">Ver su día · 25 s</button>`:""}`;
   v.prepend(d)}
 
 /* ---------- toques ---------- */
