@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- VER="v329" -->
+<!-- VER="v330" -->
 <html data-app="1" lang="es">
 <meta charset="utf-8">
 <script>/* v216 · guarda los errores que pasan antes de que exista el registro */window.__eb=[];window.addEventListener("error",function(e){try{if(window.__eb&&window.__eb.length<8)window.__eb.push([String(e.message||"").slice(0,200),String(e.filename||"").split("/").pop().slice(0,40),e.lineno|0])}catch(_){}});</script>
@@ -1006,7 +1006,7 @@ if(typeof nowState==="function"){const _nw=nowState;nowState=function(){const N=
 .pstats b{display:block;font-size:22px}.pstats small{color:var(--ink2);font-size:12px}
 .plrow{display:flex;justify-content:space-between;padding:10px 4px;border-bottom:1px solid var(--line);font-size:15px}.plrow:last-child{border-bottom:0}
 </style>
-<script src="content/app/6aa11f1e8119.js"></script>
+<script src="content/app/7796f93af051.js"></script>
 <style>.avc{display:inline-grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;box-shadow:0 1px 2px rgba(60,30,10,.18)}
 .avc svg{width:100%;height:100%;display:block}
 .avc.hdr{width:32px;height:32px}.avc.big{width:56px;height:56px}.avc.huge{width:76px;height:76px;box-shadow:0 3px 10px rgba(60,30,10,.16)}
@@ -7405,8 +7405,8 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
     if(window.H82)H82.log("tramo_"+a,{u:lesson.u,p:lesson.part});
     if(a==="seguir"){render();window.scrollTo(0,0)}else{var f=document.createElement("button");f.setAttribute("data-act","quitok");f.style.display="none";document.body.appendChild(f);f.click();f.remove()}}},true);
 /* L3 */
-function seen(w){try{var Q=srs(S.lang);return !!(Q&&w&&Q[w[0]])}catch(_){return false}}
-function card(){try{if(!lesson||lesson.ans)return;var s=lesson.steps[lesson.i];if(!s||s.k!=="card")return;var u=LU(),w=u.v[s.i];if(!w||u.read||!seen(w))return;
+function seen(w){try{var Q=srs(S.lang),c=Q&&w&&Q[w[0]];return !!(c&&(c.box|0)>=2)}catch(_){return false}}
+function card(){try{if(!lesson||lesson.ans||lesson.e43)return;var s=lesson.steps[lesson.i];if(!s||s.k!=="card")return;var u=LU(),w=u.v[s.i];if(!w||u.read||!seen(w))return;
   var x=lesson.x||(lesson.x={});if(x.e42r)return;var wc=q(".stage .wcard");if(!wc||wc.classList.contains("e42hid"))return;wc.classList.add("e42hid");
   var m=wc.querySelector(".mean");if(m)m.insertAdjacentHTML("beforebegin",'<button type="button" class="e42rv" data-e42="ver">¿Te acuerdas qué significa? Toca para ver</button>');
   var d=q(".dock .btn:not(.sec)");if(d){d.dataset.e42orig=d.textContent;d.textContent="Ver el significado"}}catch(_){}}
@@ -7429,6 +7429,210 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
 var _r=render;render=function(){var r=_r.apply(this,arguments);if(!cp())card();return r};
 new MutationObserver(function(){if(q(".dcard"))dcard()}).observe(document.body||document.documentElement,{childList:true});
 window.E42={cutOf:cutOf,cutsOf:cutsOf,find:find};
+})();
+</script>
+<style id="e43-css">.e43of{margin:12px 0;padding:14px 16px;border-radius:14px;background:#FFFDF8;border:1.5px solid rgba(59,42,26,.12);box-shadow:0 2px 0 rgba(59,42,26,.08)}.e43of b{display:block;font-size:16px;color:#33261A}.e43of p{margin:4px 0 10px;color:#5B6170;font-size:14px}
+</style>
+<script id="e43-js" src="content/app/8a0024579745.js"></script>
+<style id="e44-css">.e44ov{position:fixed;inset:0;z-index:80;display:flex;align-items:flex-end;justify-content:center}
+.e44sc{position:absolute;inset:0;background:rgba(51,38,26,.45)}
+.e44p{position:relative;width:min(560px,100%);max-height:92vh;overflow:auto;background:#FFFDF8;border-radius:20px 20px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px));box-shadow:0 -8px 30px rgba(51,38,26,.2)}
+.e44h{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.e44h small{color:#8F3219;font-weight:800;text-transform:uppercase;font-size:12px;letter-spacing:.04em}
+.e44h h2{margin:2px 0 8px;font-family:var(--h-f-title,'Fraunces',Georgia,serif);color:#33261A}
+.e44x{width:44px;height:44px;border-radius:12px;border:1.5px solid rgba(59,42,26,.15);background:#fff;display:grid;place-items:center}
+.e44n{background:#F4EFE6;border-radius:12px;padding:8px 12px;margin:0 0 10px;font-size:14px;color:#33261A}.e44n span{display:block;font-size:12px;font-weight:800;color:#8F3219;margin-bottom:2px}
+.e44all{margin:0 0 8px;min-height:44px}
+.e44l{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed rgba(59,42,26,.15)}
+.e44l p{margin:0;font-size:19px;line-height:1.45;color:#33261A}.e44l .e44es{font-size:15px;color:#5B6170;margin-top:4px}
+.e44ver{min-height:32px;font-size:13px}
+.e44q{margin-top:14px;display:flex;flex-direction:column;gap:8px}.e44q b{font-size:16px;color:#33261A}
+.e44o{min-height:48px;text-align:left}.e44o.ok{background:#E2F2E8!important;border-color:#13774A!important}.e44o.no{background:#FBE1DC!important;border-color:#B42318!important}
+.e44fb{margin:4px 0 0;color:#33261A;font-weight:600}.e44tip{font-size:13px;color:#5B6170;margin:12px 0 0}
+.e44b{display:block;margin:8px auto 0;min-height:44px;color:#8F3219!important;font-weight:700}
+.e44w{margin-top:14px}
+</style>
+<script id="e44-js" src="content/app/06c6abf83706.js"></script>
+<style id="e45-css">body:has(#view .lesson):not(:has(.dock.fb)) #mzpeek{visibility:hidden!important}
+.e45ch{margin:14px auto 4px;text-align:center}
+.e45cb{display:inline-flex;flex-direction:column;align-items:center;gap:4px;min-height:44px;padding:10px 18px;border-radius:16px;border:1.5px dashed rgba(180,65,35,.45);background:#FFFDF8;color:#8F3219;font-weight:800}
+.e45cb svg{width:56px;height:46px}
+.e45got{margin:0;font-size:20px;color:#13774A}.e45sub{margin:4px 0 0;font-size:14px;color:#5B6170}
+.e45g{display:block;margin:10px auto 0;min-height:44px}
+.e45can{margin:16px 0 4px;padding:12px 14px;border-radius:14px;background:#FFFDF8;border:1.5px solid rgba(59,42,26,.12);text-align:left}
+.e45h{margin:0 0 6px;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#8F3219}
+.e45s{display:flex;gap:10px;align-items:center;padding:6px 0}.e45s b{display:block;font-size:17px;color:#33261A}.e45s small{color:#5B6170;font-size:14px}
+.e45ms{position:fixed;inset:0;z-index:90;background:rgba(51,38,26,.45);display:grid;place-items:center;padding:20px}
+.e45mp{background:#FFFDF8;border-radius:20px;padding:22px;max-width:380px;width:100%;text-align:center}
+.e45big{margin:0;font-size:56px;font-weight:800;color:#B44123;font-family:var(--h-f-title,'Fraunces',Georgia,serif)}
+.e45mp h2{margin:2px 0 6px;font-family:var(--h-f-title,'Fraunces',Georgia,serif)}
+.e45days{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0 12px}.e45days button{min-width:44px;min-height:44px;border-radius:12px;border:1.5px solid rgba(59,42,26,.2);background:#fff;font-weight:700}
+</style>
+<script id="e45-js">/* e45 · divertido, lote 1
+   F2  la mascota no se asoma ni festeja mientras piensas: espera a que revises (solo CSS)
+   F4  en la pausa del tramo y al terminar la unidad, un minuto de juego con tus fallos (juegos y jefe de unidad ya existentes)
+   F5  el final de cada parte se celebra: 3 frases que ya puedes decir, con audio
+   F7  racha: celebración a los 3, 7, 14, 30, 50, 100 y 365 días; un día libre a la semana que tú eliges, sin perder la racha
+   F12 cofre al terminar cada tramo y cada parte: liras al azar, nunca se pierde nada */
+(function(){
+function q(s,r){return (r||document).querySelector(s)}
+var spk=function(){return typeof SPK!=="undefined"?SPK:"▶"};
+function say(t){try{if(typeof speak==="function")speak(t)}catch(_){}}
+function log(e,d){try{if(window.H82)H82.log(e,d||{})}catch(_){}}
+/* F12 cofre */
+function giveCoins(n){try{var l=S.lang;if(!S.e12)return 0;S.e12.w[l]=(S.e12.w[l]||0)+n*5;save();return n}catch(_){return 0}}
+function chestHTML(id){return '<div class="e45ch" data-e45ch="'+id+'"><button class="e45cb" data-e45="chest" aria-label="Abrir el cofre"><svg viewBox="0 0 48 40" aria-hidden="true"><rect x="4" y="16" width="40" height="20" rx="4" fill="#B44123"/><path d="M4 18c0-8 6-14 20-14s20 6 20 14z" fill="#8F3219"/><rect x="20" y="14" width="8" height="10" rx="2" fill="#F2C14E"/></svg><span>Abre tu cofre</span></button></div>'}
+function openChest(b){var w=b.closest(".e45ch");if(!w||w.dataset.done)return;w.dataset.done=1;var r=Math.random(),n=r<.12?10:2+(Math.random()*4|0);giveCoins(n);
+  var cur=typeof money==="function"?"":"";w.innerHTML='<p class="e45got"><b>+'+n+' liras</b>'+(n>=10?' · ¡cofre dorado!':'')+'</p><p class="e45sub">Gástalas en la tienda del cuarto.</p>';
+  try{if(typeof confetti==="function"&&n>=10)confetti({particleCount:60,spread:60,origin:{y:.7}})}catch(_){}
+  try{if(window.gsap)gsap.fromTo(w,{scale:.85},{scale:1,duration:.4,ease:"back.out(2)"})}catch(_){}log("cofre",{n:n,id:w.dataset.e45ch})}
+/* F4 + F12 en la pausa del tramo (e42) */
+function tramo(){var cp=q(".e42cp .e42st");if(!cp||cp.querySelector(".e45ch"))return;var id="t"+lesson.u+"-"+lesson.part+"-"+lesson.i;
+  var seen=(lesson.e45c=lesson.e45c||{});cp.insertAdjacentHTML("beforeend",(seen[id]?"":chestHTML(id))+(window.H45&&H45.open?'<button class="linkbtn e45g" data-e45="juego">Un minuto de juego con tus fallos</button>':''))}
+/* F5 + F4 + F12 al final de la parte */
+function wrap(){try{if(!lesson||lesson.review||lesson.exam||lesson.warm||lesson.syn)return;var s=lesson.steps[lesson.i];if(!s||s.k!=="wrap")return;
+  var st=q(".stage")||q("#view .lesson");if(!st||st.querySelector(".e45can"))return;var u=HARF[S.lang].units[lesson.u];if(!u||u.read||!u.s||!u.s.length)return;
+  var np=typeof npOf==="function"?npOf(u):3,pt=lesson.part|0,per=Math.ceil(u.s.length/np),ss=u.s.slice(pt*per,pt*per+per).filter(function(x){return x&&x[0]&&x[2]}).slice(0,3);
+  if(!ss.length)ss=u.s.slice(0,3);var id="p"+lesson.u+"-"+pt;var dir=S.lang==="ar"?' dir="rtl"':"";
+  var h='<div class="e45can"><p class="e45h">Ya puedes decir</p>'+ss.map(function(x){return '<div class="e45s"><button class="abtn round" data-e45say="'+esc(x[0])+'" aria-label="Escuchar">'+spk()+'</button><div><b class="'+S.lang+'" lang="'+S.lang+'"'+dir+'>'+esc(x[0])+'</b><small>'+esc(x[2])+'</small></div></div>'}).join("")+'</div>';
+  var done=(S.e45ch=S.e45ch||{});h+=done[id]?"":chestHTML(id);
+  if(pt>=np-1&&window.H45&&H45.open)h+='<button class="btn sec wide e45g" data-e45="juego">Juegos y jefe de la unidad</button>';
+  st.insertAdjacentHTML("beforeend",h);try{if(window.gsap)gsap.from(".e45can .e45s",{y:12,opacity:0,stagger:.12,duration:.35})}catch(_){}}catch(_){}}
+/* F7 racha */
+var MS=[3,7,14,30,50,100,200,365];
+function rest(){try{var d=S.restDay;if(d==null||!S.last)return;var today=dayStr(),y=yday();if(S.last===today||S.last===y)return;
+  var two=dayStr(new Date(Date.now()-2*864e5)),yd=new Date(Date.now()-864e5).getDay();if(S.last===two&&yd===+d&&S.e45rest!==y){S.last=y;S.e45rest=y;save();log("racha_libre",{d:d})}}catch(_){}}
+function milestone(){try{var n=S.streak|0;S.e45ms=S.e45ms||[];var m=MS.filter(function(x){return x<=n&&S.e45ms.indexOf(x)<0}).pop();if(!m||q(".e45ms"))return;MS.forEach(function(x){if(x<=n&&S.e45ms.indexOf(x)<0)S.e45ms.push(x)});save();
+  var d=document.createElement("div");d.className="e45ms";d.setAttribute("role","dialog");d.setAttribute("aria-label","Racha");
+  d.innerHTML='<div class="e45mp"><p class="e45big">'+m+'</p><h2>'+m+' días seguidos</h2><p>'+(m>=30?"Esto ya es un hábito.":m>=7?"Una semana entera. Así se aprende un idioma.":"Vas bien. Mañana, otro poquito.")+'</p>'+
+   (S.restDay==null&&m>=7?'<p class="e45sub">¿Quieres un día libre a la semana sin perder la racha? Elige cuál:</p><div class="e45days">'+["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"].map(function(t,i){return '<button data-e45rest="'+i+'">'+t+'</button>'}).join("")+'</div>':'')+
+   '<button class="btn wide" data-e45="msok">Seguir</button></div>';document.body.appendChild(d);try{if(typeof confetti==="function")confetti({particleCount:90,spread:70,origin:{y:.6}})}catch(_){}log("racha_meta",{n:m})}catch(_){}}
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-e45],[data-e45say],[data-e45rest]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();
+  if(b.dataset.e45say!=null){say(b.dataset.e45say);return}
+  if(b.dataset.e45rest!=null){S.restDay=+b.dataset.e45rest;save();var w=b.closest(".e45days");if(w)w.outerHTML='<p class="e45sub">Listo: '+b.textContent+' es tu día libre.</p>';log("racha_dia",{d:S.restDay});return}
+  var a=b.dataset.e45;if(a==="chest"){openChest(b);var w2=b.closest&&b.closest(".e45ch");var id=(w2||{}).dataset&&w2.dataset.e45ch;if(id){if(id[0]==="p"){S.e45ch=S.e45ch||{};S.e45ch[id]=1;save()}else if(lesson){(lesson.e45c=lesson.e45c||{})[id]=1}}return}
+  if(a==="juego"){try{H45.open();log("juego_camino",{})}catch(_){}return}
+  if(a==="msok"){var m=q(".e45ms");if(m)m.remove()}},true);
+var _r=render;render=function(){rest();var x=_r.apply(this,arguments);try{tramo()}catch(_){}wrap();if(!lesson)milestone();return x};
+window.E45={openChest:openChest,milestone:milestone,rest:rest};
+})();
+</script>
+<style id="e46-css">.e46c{margin:14px 0;padding:14px 16px;border-radius:16px;background:#FFFDF8;border:1.5px solid rgba(59,42,26,.12);box-shadow:0 2px 0 rgba(59,42,26,.08)}
+.e46h{margin:0 0 6px;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#8F3219}
+.e46t{margin:4px 0 8px;color:#33261A;font-size:15px;line-height:1.4}
+.e46row{display:flex;gap:8px;flex-wrap:wrap}.e46row .btn{flex:1 1 140px;min-height:44px}
+.e46in{display:flex;gap:8px;margin-top:8px}.e46in input{flex:1;min-height:44px;border-radius:12px;border:1.5px solid rgba(59,42,26,.25);padding:0 12px;font-size:18px;letter-spacing:.2em;text-transform:uppercase}
+.e46k{font-size:20px;letter-spacing:.15em;color:#B44123}
+.e46m{margin:6px 0 0;font-size:14px;color:#5B6170}
+.e46top{display:flex;gap:14px;align-items:center}.e46top>div{text-align:center;min-width:70px}.e46n{display:block;font-size:36px;color:#B44123;font-family:var(--h-f-title,'Fraunces',Georgia,serif)}.e46top small{color:#5B6170}
+.e46who{list-style:none;margin:0;padding:0;font-size:14px;color:#5B6170}.e46who li{padding:2px 0 2px 18px;position:relative}.e46who li::before{content:"";position:absolute;left:0;top:8px;width:10px;height:10px;border-radius:50%;border:2px solid #9A8F80}.e46who li.ok{color:#13774A;font-weight:700}.e46who li.ok::before{background:#13774A;border-color:#13774A}
+.e46bar{height:10px;border-radius:99px;background:#EFE8DC;overflow:hidden}.e46bar i{display:block;height:100%;background:#B44123;border-radius:99px}
+.e46more{margin-top:8px;font-size:14px;color:#5B6170}.e46more summary{cursor:pointer;min-height:32px}
+</style>
+<script id="e46-js">/* e46 · divertido, lote 2: estudiar juntos
+   F10 racha compartida: dos perfiles se unen con un código de 6 letras; cada quien ve si el otro ya practicó hoy y cuántos días seguidos van los dos
+   F11 meta de la semana entre los dos: 300 aciertos sumados de lunes a domingo; al cumplirla, cada quien gana 15 liras
+   Datos en Supabase (tabla harf.parejas y funciones harf_pareja_*): solo nombre, si practicó hoy y cuántos aciertos lleva en la semana. */
+(function(){
+var URL_="https://amloxigjxnyhikfyoqae.supabase.co",KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t";
+var st=null,busy=false,last=0,err="";
+function me(){try{var m=JSON.parse(localStorage.getItem("harf-sb")||"null");return m&&m.id&&m.key?m:null}catch(_){return null}}
+function rpc(fn,a){var c=new AbortController();setTimeout(function(){c.abort()},10000);
+  return fetch(URL_+"/rest/v1/rpc/"+fn,{method:"POST",signal:c.signal,headers:{apikey:KEY,"Content-Type":"application/json"},body:JSON.stringify(a)}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error((j&&j.message)||"error");return j})})}
+function nombre(){return (S.profile&&S.profile.name)||""}
+function load(force){var m=me();if(!m||busy||navigator.onLine===false)return;if(!force&&Date.now()-last<300000)return;busy=true;last=Date.now();
+  rpc("harf_pareja_estado",{p_id:m.id,p_key:m.key,p_hoy:dayStr()}).then(function(j){st=j;err="";busy=false;checkGoal();paint()}).catch(function(){busy=false;err="red";paint()})}
+function checkGoal(){try{if(!st||!st.pareja||st.espera)return;var tot=(st.semana_yo|0)+(st.semana_otro|0),wk=st.codigo+":"+weekKey();S.e46=S.e46||{};
+  if(tot>=st.meta&&S.e46.paid!==wk&&S.e12){S.e46.paid=wk;S.e12.w[S.lang]=(S.e12.w[S.lang]||0)+75;save();try{if(typeof confetti==="function")confetti({particleCount:80,spread:70,origin:{y:.6}})}catch(_){}if(window.H82)H82.log("pareja_meta",{t:tot})}}catch(_){}}
+function weekKey(){var d=new Date(),day=(d.getDay()+6)%7;d.setDate(d.getDate()-day);return dayStr(d)}
+function card(){var m=me();if(!m)return "";var h='<div class="e46c" aria-live="polite"><p class="e46h">Estudiar juntos</p>';
+  if(!st){h+='<p class="e46t">'+(err?"Sin conexión por ahora.":"Cargando…")+'</p>'}
+  else if(!st.pareja){h+='<p class="e46t">Haz racha con alguien: cada quien ve si el otro ya practicó hoy, y tienen una meta juntos cada semana.</p><div class="e46row"><button class="btn" data-e46="crear">Crear código</button><button class="btn sec" data-e46="tengo">Tengo un código</button></div><div class="e46in" hidden><input id="e46code" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Código de 6 letras" aria-label="Código de 6 letras"><button class="btn" data-e46="unir">Unirme</button></div><p class="e46m" role="status"></p>'}
+  else if(st.espera){h+='<p class="e46t">Tu código es <b class="e46k">'+esc(st.codigo)+'</b>. Pásaselo a quien va a estudiar contigo; en su Harf toca «Tengo un código».</p><div class="e46row"><button class="btn sec" data-e46="copiar">Copiar código</button><button class="linkbtn" data-e46="salir">Cancelar</button></div><p class="e46m" role="status"></p>'}
+  else{var tot=(st.semana_yo|0)+(st.semana_otro|0),pc=Math.min(100,Math.round(tot/st.meta*100));
+    h+='<div class="e46top"><div><b class="e46n">'+st.racha+'</b><small>'+(st.racha===1?"día juntos":"días juntos")+'</small></div><ul class="e46who"><li class="'+(st.yo_hoy?"ok":"")+'">Tú'+(st.yo_hoy?" ya practicaste hoy":" todavía no practicas hoy")+'</li><li class="'+(st.otro_hoy?"ok":"")+'">'+esc(st.otro)+(st.otro_hoy?" ya practicó hoy":" todavía no practica hoy")+'</li></ul></div>'+
+      '<p class="e46t">Meta de la semana: '+tot+' de '+st.meta+' aciertos entre los dos'+(tot>=st.meta?" · cumplida, +15 liras":"")+'</p><div class="e46bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pc+'"><i style="width:'+pc+'%"></i></div>'+
+      '<details class="e46more"><summary>Opciones</summary><button class="linkbtn" data-e46="salir">Dejar de estudiar juntos</button></details>'}
+  return h+'</div>'}
+function paint(){try{if(typeof tab==="undefined"||tab!=="path"||(typeof lesson!=="undefined"&&lesson))return;var v=document.getElementById("view");if(!v)return;var old=v.querySelector(".e46c");
+  var anchor=v.querySelector(".e23-hero")||v.querySelector(".h60");var html=card();if(!html){if(old)old.remove();return}
+  if(old){var keep=old.querySelector("#e46code");var val=keep&&keep.value,open=keep&&!keep.parentNode.hidden;old.outerHTML=html;if(open){var n=v.querySelector(".e46in");if(n){n.hidden=false;n.querySelector("input").value=val||""}}}
+  else if(anchor)anchor.insertAdjacentHTML("afterend",html)}catch(_){}}
+function msg(t){var p=document.querySelector(".e46m");if(p)p.textContent=t}
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-e46]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();var a=b.dataset.e46,m=me();if(!m)return;
+  if(a==="tengo"){var n=document.querySelector(".e46in");if(n){n.hidden=false;n.querySelector("input").focus()}return}
+  if(a==="copiar"){try{navigator.clipboard.writeText(st.codigo).then(function(){msg("Copiado.")})}catch(_){msg("Tu código es "+st.codigo)}return}
+  b.disabled=true;var p=a==="crear"?rpc("harf_pareja_crear",{p_id:m.id,p_key:m.key,p_nombre:nombre()}):
+    a==="unir"?rpc("harf_pareja_unir",{p_id:m.id,p_key:m.key,p_codigo:(document.getElementById("e46code")||{}).value||"",p_nombre:nombre()}):
+    a==="salir"?rpc("harf_pareja_salir",{p_id:m.id,p_key:m.key}):null;if(!p)return;
+  p.then(function(j){if(j&&j.ok===false){b.disabled=false;msg(j.por==="codigo"?"No encontré ese código. Revísalo letra por letra.":j.por==="lleno"?"Ese código ya tiene pareja.":"Ya estudias con alguien.");return}
+    if(window.H82)H82.log("pareja",{a:a});load(true)}).catch(function(){b.disabled=false;msg("Sin conexión. Inténtalo en un momento.")})},true);
+var _r=render;render=function(){var x=_r.apply(this,arguments);try{if(tab==="path"&&!lesson){if(!st)load();else load();paint()}}catch(_){}return x};
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")load(true)});
+window.E46={load:load,card:card,state:function(){return st},set:function(x){st=x;checkGoal();paint()}};
+})();
+</script>
+<style id="e47-css">.e47xp{margin-left:auto;font-size:13px;font-weight:800;color:#13774A;background:#E2F2E8;border-radius:99px;padding:2px 10px}
+.e47know{display:block;margin:6px auto 0;min-height:44px;color:#5B6170!important}
+.e47lib{display:flex;align-items:center;gap:12px;width:100%;margin:12px 0;padding:12px 14px;border-radius:16px;background:#FFFDF8;border:1.5px solid rgba(59,42,26,.12);text-align:left;min-height:56px}
+.e47lib b{display:block;color:#33261A}.e47lib small{color:#5B6170}.e47lib i{margin-left:auto;font-style:normal;color:#8F3219;font-size:20px}
+.e47li{width:40px;height:40px;border-radius:12px;background:#F4EFE6;color:#8F3219;display:grid;place-items:center}.e47li svg{width:22px;height:22px}
+.e47ov{position:fixed;inset:0;z-index:80;display:flex;align-items:flex-end;justify-content:center}.e47sc{position:absolute;inset:0;background:rgba(51,38,26,.45)}
+.e47p{position:relative;width:min(560px,100%);max-height:92vh;overflow:auto;background:#FFFDF8;border-radius:20px 20px 0 0;padding:18px}
+.e47hd{display:flex;justify-content:space-between;align-items:flex-start}.e47hd small{color:#8F3219;font-weight:800;text-transform:uppercase;font-size:12px}.e47hd h2{margin:2px 0 6px;font-family:var(--h-f-title,'Fraunces',Georgia,serif)}
+.e47x{width:44px;height:44px;border-radius:12px;border:1.5px solid rgba(59,42,26,.15);background:#fff;display:grid;place-items:center}
+.e47sub{color:#5B6170;font-size:14px}
+.e47pg{margin:12px 0;padding:10px 12px;border-radius:14px;border:1.5px dashed rgba(59,42,26,.18)}.e47pg.full{border-style:solid;border-color:#13774A;background:#F2FAF5}
+.e47pg h3{margin:0 0 8px;font-size:15px;color:#33261A}.e47pg h3 small{color:#5B6170;font-weight:600}
+.e47st{display:flex;flex-wrap:wrap;gap:6px}.e47s{min-width:36px;padding:4px 8px;border-radius:8px;background:#EFE8DC;color:#9A8F80;font-size:14px;text-align:center}.e47s.on{background:#B44123;color:#FFFDF8;font-weight:700}
+.e47full{margin:6px 0 0;color:#13774A;font-weight:800;font-size:13px}
+.e47tf{display:block;width:100%;margin:12px 0;padding:12px 14px;border-radius:16px;background:#33261A;color:#FFFDF8;text-align:left;min-height:56px;border:0}.e47tf b{display:block;font-size:16px}.e47tf span{font-size:14px;opacity:.9}.e47tf.done{background:#FFFDF8;color:#33261A;border:1.5px solid rgba(59,42,26,.12)}
+</style>
+<script id="e47-js">/* e47 · divertido, lote 3
+   F13 álbum de palabras: cada unidad es una página; cada palabra que ya dominas es una estampa. Página llena = 10 liras (una vez)
+   F14 récord relámpago del día en Inicio: el contrarreloj de 60 segundos que ya existe, a un toque
+   F16 «Ya me la sé» en la tarjeta de una palabra nueva: la manda al repaso como sabida y quita su práctica de esta lección
+   F17 XP por esfuerzo: escribir, armar u ordenar bien sin pista da 2 XP extra */
+(function(){
+function q(s,r){return (r||document).querySelector(s)}
+function log(e,d){try{if(window.H82)H82.log(e,d||{})}catch(_){}}
+/* F17 */
+if(typeof answer==="function"){var _a=answer;answer=function(ok){var les=lesson,st=les&&les.steps[les.i],r=_a.apply(this,arguments);
+  try{if(ok&&st&&!les.review&&/^(type|typeS|spell|order|listen)$/.test(st.k)&&!st.helped&&!st.e39h){addXP(2);les.e47x=(les.e47x||0)+2;
+    setTimeout(function(){var fb=q(".dock.fb .fbh");if(fb&&!fb.querySelector(".e47xp"))fb.insertAdjacentHTML("beforeend",'<span class="e47xp">+2 XP sin pista</span>')},20)}}catch(_){}return r}}
+/* F16 */
+function knowBtn(){try{if(!lesson||lesson.ans||lesson.review||lesson.e43)return;var s=lesson.steps[lesson.i];if(!s||s.k!=="card"||s.retry)return;var u=LU();if(!u||u.read)return;
+  var w=u.v[s.i],c0=w&&srs(S.lang)[w[0]];if(!w||(c0&&(c0.box|0)>=2))return;var wc=q(".stage .wcard");if(!wc||q(".e47know"))return;
+  wc.insertAdjacentHTML("afterend",'<button class="linkbtn e47know" data-e47="sabe">Ya me la sé</button>')}catch(_){}}
+/* F13 */
+function units(){var l=S.lang,U=HARF[l].units,t=typeof totalUnits==="function"?totalUnits(l):U.length,P=prog(l)||{},out=[];
+  for(var i=0;i<Math.min(t,U.length);i++){var u=U[i];if(!u||u.read||!u.v||!u.v.length)continue;var p=P[i];if(!p||!(p.done||(p.parts&&p.parts.some(Boolean))))continue;out.push(i)}return out}
+function dom(w){var c=srs(S.lang)[w[0]];return !!(c&&(c.box|0)>=3)}
+function albumCount(){var n=0,t=0;units().forEach(function(i){HARF[S.lang].units[i].v.forEach(function(w){t++;if(dom(w))n++})});return [n,t]}
+function openAlbum(){var l=S.lang,U=HARF[l].units,dir=l==="ar"?' dir="rtl"':"",ids=units();S.e47=S.e47||{};var paid=(S.e47[l]=S.e47[l]||{}),bonus=0;
+  var pages=ids.map(function(i){var u=U[i],n=u.v.filter(dom).length,full=n===u.v.length;if(full&&!paid[i]){paid[i]=1;bonus+=10}
+    return '<section class="e47pg'+(full?" full":"")+'"><h3>'+esc(u.t)+' <small>'+n+' de '+u.v.length+'</small></h3><div class="e47st">'+u.v.map(function(w){var d=dom(w);return '<span class="e47s'+(d?" on":"")+'" lang="'+l+'"'+dir+' title="'+esc(w[2])+'">'+(d?esc(w[0]):"·")+'</span>'}).join("")+'</div>'+(full?'<p class="e47full">Página llena</p>':'')+'</section>'}).join("");
+  if(bonus&&S.e12){S.e12.w[l]=(S.e12.w[l]||0)+bonus*5;try{save()}catch(_){}}
+  var c=albumCount(),o=document.createElement("div");o.className="e47ov";
+  o.innerHTML='<div class="e47sc" data-e47="x"></div><div class="e47p" role="dialog" aria-modal="true" aria-label="Álbum de palabras" tabindex="-1"><div class="e47hd"><div><small>Álbum de palabras</small><h2>'+c[0]+' palabras dominadas</h2></div><button class="e47x" data-e47="x" aria-label="Cerrar">'+(typeof XI!=="undefined"?XI:"×")+'</button></div>'+
+   '<p class="e47sub">Una palabra se vuelve estampa cuando la recuerdas varias veces en el repaso. Llena una página y ganas 10 liras.'+(bonus?' <b>Hoy ganaste '+bonus+' liras.</b>':'')+'</p>'+(pages||'<p class="e47sub">Termina tu primera parte para abrir tu álbum.</p>')+'</div>';
+  document.body.appendChild(o);try{o.querySelector(".e47p").focus()}catch(_){}log("album",{n:c[0],b:bonus})}
+function libCard(){try{if(tab!=="lib"||lesson)return;var v=document.getElementById("view");if(!v||v.querySelector(".e47lib"))return;var a=v.querySelector(".e5hub-g")||v.querySelector("h1");if(!a)return;var c=albumCount();
+  var h='<button class="e47lib" data-e47="album"><span class="e47li" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h3v3H8zM13 8h3v3h-3zM8 13h3v3H8z"/></svg></span><span><b>Tu álbum de palabras</b><small>'+c[0]+' de '+c[1]+' palabras como estampa</small></span><i aria-hidden="true">›</i></button>';
+  (a.tagName==="H1"?a:a).insertAdjacentHTML(a.tagName==="H1"?"afterend":"beforebegin",h)}catch(_){}}
+/* F14 */
+function homeCard(){try{if(tab!=="path"||lesson||!(window.H45&&H45.open))return;var v=document.getElementById("view");if(!v||v.querySelector(".e47tf"))return;if(!units().length)return;
+  var today=S.e47tf===dayStr(),a=v.querySelector(".e46c")||v.querySelector(".e23-hero");if(!a)return;
+  a.insertAdjacentHTML("afterend",'<button class="e47tf'+(today?" done":"")+'" data-e47="tf"><b>Récord relámpago</b><span>'+(today?"Ya lo jugaste hoy. ¿Otra vez?":"60 segundos con tus palabras. ¿Superas tu récord?")+'</span></button>')}catch(_){}}
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-e47]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();var a=b.dataset.e47;
+  if(a==="x"){var o=q(".e47ov");if(o)o.remove();return}
+  if(a==="album"){openAlbum();return}
+  if(a==="tf"){S.e47tf=dayStr();try{save()}catch(_){}try{H45.open();setTimeout(function(){var t=q('[data-gm="play"][data-g="tf"]');if(t&&!t.disabled)t.click()},60)}catch(_){}log("relampago",{});return}
+  if(a==="sabe"){try{var s=lesson.steps[lesson.i],u=LU(),w=u.v[s.i];srsPut(srs(S.lang),w[0],4,Date.now()+14*864e5);
+    var vi=s.i;lesson.steps=lesson.steps.filter(function(x,k){return k<=lesson.i||x.retry||x.k==="wrap"||x.vi!==vi||!/^(mc|type|spell|tone)$/.test(x.k)});save();log("ya_se",{w:w[0]});
+    var nx=q(".dock .btn:not(.sec)");if(nx)nx.click();else{lesson.i++;render()}}catch(_){}}},true);
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&q(".e47ov")){e.stopImmediatePropagation();q(".e47ov").remove()}},true);
+var _r=render;render=function(){var x=_r.apply(this,arguments);knowBtn();libCard();homeCard();return x};
+window.E47={albumCount:albumCount,openAlbum:openAlbum};
 })();
 </script>
 <script id="e15-js" src="content/app/f46895b8fcf4.js"></script>
