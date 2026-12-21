@@ -3,13 +3,15 @@
    Se ve en: la tarjeta «Continuar» del inicio, un ícono en la unidad del mapa y el selector de partes. Solo aparece cuando el archivo responde. */
 (function(){
 /* poster: un cuadro real del propio video; ar: proporción del video (ancho/alto). Los videos de los otros idiomas usan este mismo reproductor. */
-var VID={tr:{0:{src:"video/tr-a1-u01.mp4",min:13,poster:"video/tr-a1-u01.jpg",ar:9/16,t:"Sonidos del turco"}}},ok={};
+var VID={tr:{0:{src:"video/tr-a1-u01.mp4",r2:"https://pub-2d7879c45ee64a17b321ff1a948a4c59.r2.dev/tr/a1/u01.mp4",min:13,poster:"video/tr-a1-u01.jpg",ar:9/16,t:"Sonidos del turco"},1:{src:"video/tr-a1-u02.mp4",r2:"https://pub-2d7879c45ee64a17b321ff1a948a4c59.r2.dev/tr/a1/u02.mp4",min:15,poster:"video/tr-a1-u02.jpg",ar:9/16,t:"Saludos y presentarte"}}},ok={};
 window.E27={VID:VID,open:openFull};
 function L_(){try{return S.lang}catch(_){return ""}}
 function log(k,o){try{window.H82&&H82.log(k,o)}catch(_){}}
 function vOf(l,ui){var v=(VID[l]||{})[ui];if(typeof v==="string")v={src:v,min:13};return v||null}
+function avail(v){return exists(v.src).then(function(y){if(y||!v.r2)return y;v.src=v.r2;return true})}
 function exists(src){if(ok[src]!=null)return Promise.resolve(ok[src]);
   if(/^https?:\/\//.test(src)&&src.indexOf(location.origin)!==0){ok[src]=true;return Promise.resolve(true)}
+  if(typeof fetch!=="function")return Promise.resolve(false);
   return fetch(src,{method:"HEAD",cache:"no-store"}).then(function(r){var t=r.headers.get("content-type")||"";ok[src]=r.ok&&!/html/.test(t);return ok[src]}).catch(function(){return false})}
 var PLAY='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>';
 /* reproductor a pantalla completa */
@@ -30,6 +32,7 @@ function openFull(l,ui){var v=vOf(l,ui);if(!v)return;closeFull();
   var ratio=v.ar||9/16;
   function fit(){var bw=st.clientWidth,bh=st.clientHeight;if(!bw||!bh)return;var w=bw,h=w/ratio;if(h>bh){h=bh;w=h*ratio}vid.style.width=Math.round(w)+"px";vid.style.height=Math.round(h)+"px"}
   d.__fit=fit;fit();window.addEventListener("resize",fit);
+  vid.addEventListener("error",function(){if(v.r2&&vid.src.indexOf(v.r2)<0){vid.src=v.r2;v.src=v.r2;try{vid.play()}catch(_){}}});
   vid.addEventListener("loadedmetadata",function(){if(vid.videoWidth&&vid.videoHeight){ratio=vid.videoWidth/vid.videoHeight;fit()}dur.textContent=tm(vid.duration)});
   function ui2(){var on=!vid.paused&&!vid.ended;d.classList.toggle("on",on);d.querySelectorAll('[data-e27c="pp"]').forEach(function(b){b.setAttribute("aria-label",on?"Pausar":"Reproducir")});var p=d.querySelector(".e27pp");if(p)p.innerHTML=on?PAU:PLB}
   vid.addEventListener("play",ui2);vid.addEventListener("pause",ui2);vid.addEventListener("ended",ui2);
@@ -52,20 +55,28 @@ function closeFull(){var d=document.querySelector(".e27full");if(!d)return;var v
 function thumb(v,cls){return v.poster?'<span class="'+cls+'"><img src="'+v.poster+'" alt="" loading="lazy" decoding="async"><i>'+PLAY+'</i></span>':'<span class="'+cls+' e27nt"><i>'+PLAY+'</i></span>'}
 function box(v,ui){return '<div class="e27v"><button type="button" class="e27vc" data-e27v="'+ui+'">'+thumb(v,"e27vt")+'<span class="e27vx"><b>La clase en video</b><small>'+v.min+' min · opcional</small><span>Puedes verla antes o después de las partes.</span></span></button></div>'}
 function add(ov){if(!ov||ov.__e27)return;ov.__e27=1;var ui=+ov.dataset.u,v=vOf(L_(),ui);if(!v)return;
-  exists(v.src).then(function(y){if(!y||!document.body.contains(ov))return;var sh=ov.querySelector(".e23-sh");if(!sh||sh.querySelector(".e27v"))return;sh.insertAdjacentHTML("beforeend",box(v,ui));})}
+  avail(v).then(function(y){if(!y||!document.body.contains(ov))return;var sh=ov.querySelector(".e23-sh");if(!sh||sh.querySelector(".e27v"))return;sh.insertAdjacentHTML("beforeend",box(v,ui));})}
 /* tarjeta Continuar: el video de esta unidad, o el último de las unidades anteriores */
 function hero(){var h=document.querySelector(".e23-hero");if(!h||h.querySelector(".e27hb"))return;var l=L_(),m=(h.textContent||"").match(/Unidad\s+(\d+)/);if(!m)return;
-  var cur=+m[1]-1,list=Object.keys(VID[l]||{}).map(Number).filter(function(i){return i<=cur}).sort(function(a,b){return b-a}),ui=list[0];if(ui==null)return;var v=vOf(l,ui);
-  exists(v.src).then(function(y){if(!y||!document.body.contains(h)||h.querySelector(".e27hb"))return;
+  var cur=+m[1]-1,list=Object.keys(VID[l]||{}).map(Number).filter(function(i){return i<=cur}).sort(function(a,b){return b-a}),ui=list[0];if(ui==null){if(!h.querySelector(".e27nx"))nextV(h,l,cur);return}var v=vOf(l,ui);
+  avail(v).then(function(y){if(!y||!document.body.contains(h)||h.querySelector(".e27hb"))return;
     var t=ui===cur?"Ver la clase en video · "+v.min+" min":"Video de la unidad "+(ui+1)+" · "+v.min+" min";
     var b='<button class="e27hb'+(v.poster?' e27hbt':'')+'" data-e27v="'+ui+'">'+(v.poster?thumb(v,"e27ht"):PLAY)+'<span>'+t+'</span></button>',pts=h.querySelector(".e23-pts");
-    if(pts)pts.insertAdjacentHTML("afterend",b);else h.insertAdjacentHTML("beforeend",b)})}
+    if(pts)pts.insertAdjacentHTML("afterend",b);else h.insertAdjacentHTML("beforeend",b);nextV(h,l,cur)})}
+function nextV(h,l,cur){var nx=Object.keys(VID[l]||{}).map(Number).filter(function(i){return i>cur}).sort(function(a,b){return a-b})[0];if(nx==null)return;var v=vOf(l,nx);
+  avail(v).then(function(y){if(!y||!document.body.contains(h)||h.querySelector(".e27nx"))return;var hb=h.querySelector(".e27hb");
+    var b='<button class="e27hb e27nx'+(v.poster?' e27hbt':'')+'" data-e27v="'+nx+'">'+(v.poster?thumb(v,"e27ht"):PLAY)+'<span><small>Adelanto · se abre aunque no hayas llegado</small>Video de la unidad '+(nx+1)+(v.t?' · '+v.t:'')+' · '+v.min+' min</span></button>';
+    if(hb)hb.insertAdjacentHTML("afterend",b);else h.insertAdjacentHTML("beforeend",b)})}
 /* mapa: ícono de video en las unidades que tienen uno */
 function map(root){var l=L_(),V=VID[l];if(!V)return;(root||document).querySelectorAll('button[aria-label^="Unidad "]').forEach(function(b){if(b.querySelector(".e27vb"))return;
   var m=b.getAttribute("aria-label").match(/^Unidad (\d+)\b/);if(!m)return;var ui=+m[1]-1,v=vOf(l,ui);if(!v)return;
-  exists(v.src).then(function(y){if(!y||b.querySelector(".e27vb"))return;if(getComputedStyle(b).position==="static")b.style.position="relative";
-    b.insertAdjacentHTML("beforeend",'<span class="e27vb" title="Tiene video">'+PLAY+'</span>');b.setAttribute("aria-label",b.getAttribute("aria-label")+" · con video")})})}
-var pend=0;function deco(){if(pend)return;pend=1;(window.requestAnimationFrame||setTimeout)(function(){pend=0;try{hero();map()}catch(_){}})}
+  avail(v).then(function(y){if(!y||b.querySelector(".e27vb"))return;if(getComputedStyle(b).position==="static")b.style.position="relative";
+    b.insertAdjacentHTML("beforeend",'<span class="e27vb" data-e27v="'+ui+'" title="Ver el video de la unidad '+(ui+1)+'">'+PLAY+'</span>');b.setAttribute("aria-label",b.getAttribute("aria-label")+" · con video")})})}
+function sheetV(sh){if(!sh||sh.querySelector(".e27sv"))return;var l=L_(),m=(sh.textContent||"").match(/Unidad (\d+)/);if(!m)return;var ui=+m[1]-1,v=vOf(l,ui);if(!v)return;
+  avail(v).then(function(y){if(!y||!document.body.contains(sh)||sh.querySelector(".e27sv"))return;var h4=sh.querySelector("h4");
+    var b='<button type="button" class="e27hb e27sv'+(v.poster?' e27hbt':'')+'" data-e27v="'+ui+'">'+(v.poster?thumb(v,"e27ht"):PLAY)+'<span>Ver el video de esta unidad · '+v.min+' min</span></button>';
+    if(h4)h4.insertAdjacentHTML("afterend",b);else sh.insertAdjacentHTML("afterbegin",b)})}
+var pend=0;function deco(){if(pend)return;pend=1;(window.requestAnimationFrame||setTimeout)(function(){pend=0;try{hero();map();document.querySelectorAll(".nm-sh").forEach(sheetV)}catch(_){}})}
 new MutationObserver(function(ms){var any=0;ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.classList&&n.classList.contains("e23-ov"))add(n);any=1})});if(any)deco()}).observe(document.body,{childList:true,subtree:true});
 deco();
 document.addEventListener("click",function(e){var t=e.target&&e.target.closest;if(!t)return;

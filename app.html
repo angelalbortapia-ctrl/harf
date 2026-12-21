@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- VER="v321" -->
+<!-- VER="v322" -->
 <html data-app="1" lang="es">
 <meta charset="utf-8">
 <script>/* v216 · guarda los errores que pasan antes de que exista el registro */window.__eb=[];window.addEventListener("error",function(e){try{if(window.__eb&&window.__eb.length<8)window.__eb.push([String(e.message||"").slice(0,200),String(e.filename||"").split("/").pop().slice(0,40),e.lineno|0])}catch(_){}});</script>
@@ -995,7 +995,7 @@ if(typeof nowState==="function"){const _nw=nowState;nowState=function(){const N=
 .pstats b{display:block;font-size:22px}.pstats small{color:var(--ink2);font-size:12px}
 .plrow{display:flex;justify-content:space-between;padding:10px 4px;border-bottom:1px solid var(--line);font-size:15px}.plrow:last-child{border-bottom:0}
 </style>
-<script src="content/app/59199f43c8ba.js"></script>
+<script src="content/app/f93760cdf2dc.js"></script>
 <style>.avc{display:inline-grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;box-shadow:0 1px 2px rgba(60,30,10,.18)}
 .avc svg{width:100%;height:100%;display:block}
 .avc.hdr{width:32px;height:32px}.avc.big{width:56px;height:56px}.avc.huge{width:76px;height:76px;box-shadow:0 3px 10px rgba(60,30,10,.16)}
@@ -6857,6 +6857,60 @@ html body .e12-x:active{transform:scale(.94)}
 .e31-lk{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;background:rgba(255,253,248,.92);display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(28,32,51,.16)}
 </style>
 <script id="e31-js" src="content/app/bc0d01ded06a.js"></script>
+<style id="e32-css">/* e32 · la app con el papel del video de Turco U1: tokens, fichas, etiquetas tipo sticker y un solo color para empezar.
+   Botones, tablas y navegación se quedan rectos y con contraste AA. */
+:root{--pp-papel:#F4EFE6;--pp-tarjeta:#FFFDF8;--pp-tinta:#1C1915;--pp-cafe:#3B2A1A;--pp-cafe2:#5A4636;--pp-terra:#B44123;--pp-mostaza:#E4B23A;--pp-teal:#1D7A74;--pp-marino:#0F5C99;--pp-punto:#2F6BFF;
+  --paper-shadow:0 1px 0 rgba(59,42,26,.07),2px 3px 0 rgba(59,42,26,.10),0 10px 20px -14px rgba(59,42,26,.35);--paper-line:rgba(59,42,26,.12)}
+/* fichas de vocabulario y de sonidos: tarjeta de papel, letra clave en terracota, cómo se lee en café, significado en teal */
+html body .wcard,html body .g2w{border:1px solid var(--paper-line);box-shadow:var(--paper-shadow)!important}
+html body .g2w{background-color:var(--pp-tarjeta)}
+html body .wcard .word mark,html body .g2w .word mark,html body .g2w mark{color:var(--pp-terra)!important;background:none!important;box-shadow:inset 0 -3px 0 rgba(180,65,35,.28)!important;border-radius:2px}
+html body .wcard .rom,html body .g2w .rom{color:var(--pp-cafe2)!important}
+html body .wcard .mean,html body .g2w .mean{color:var(--pp-teal)!important;font-weight:700}
+html body .g2pair .g2vs{font-size:0!important;width:2px;align-self:stretch;margin:10px 2px;border-radius:2px;background:var(--paper-line);opacity:1!important}
+/* etiquetas editoriales como stickers de papel (solo en las clases guiadas) */
+html body .stage.g2 .steplab{display:inline-block;padding:5px 10px 4px;border-radius:6px;background:var(--pp-cafe)!important;color:#FFFDF8!important;font:800 12px/1.1 var(--f)!important;letter-spacing:.06em;text-transform:uppercase;transform:rotate(-1.5deg);box-shadow:2px 2px 0 rgba(59,42,26,.18)!important;border:0!important}
+html body .stage.g2 .steplab[data-e32ph=prueba]{background:var(--pp-teal)!important}
+html body .stage.g2 .steplab[data-e32ph=solo]{background:var(--pp-marino)!important}
+html body .stage.g2 .steplab[data-e32ph=vivo]{background:var(--pp-terra)!important}
+html body .stage.g2 .steplab.rt{background:var(--pp-terra)!important}
+html body .g2-tip{opacity:1!important;color:var(--pp-cafe)!important;padding-inline-start:1px}
+html body .g2-tip::before{content:"Truco";display:inline-block;margin-inline-end:8px;padding:3px 7px 2px;border-radius:5px;background:var(--pp-mostaza);color:var(--pp-cafe);font:800 11px/1.2 var(--f);letter-spacing:.06em;text-transform:uppercase;transform:rotate(-2deg);box-shadow:1px 1px 0 rgba(59,42,26,.2);vertical-align:1px}
+/* parte en curso: un medio círculo en vez de un punto suelto */
+.e32-mid{display:inline-block!important;width:11px;height:11px;margin-inline-start:6px;border-radius:50%;border:2px solid currentColor;background:linear-gradient(90deg,currentColor 50%,transparent 50%);vertical-align:-1px;font-style:normal}
+/* un solo color para Empezar y Seguir en el camino, en Inicio y en Ver todo */
+html body .nm-cc .nm-go,html.th-brut body .nm-cc .nm-go,html.th-brut body .hm .nm-cc .nm-go{background:var(--acc,#0F5C99)!important;color:#FFFDF8!important;box-shadow:0 4px 0 var(--accd,#0B4677)!important;border:0!important}
+/* hojas y Ver todo: fondo de papel 100 % opaco y la × siempre encima */
+html body .nm-ov,html.th-brut body .nm-ov{background-color:var(--pp-tarjeta)!important;opacity:1!important}
+html body .e23-sh{background-color:var(--pp-tarjeta)!important}
+html body .e12-top{position:relative;z-index:3}
+html body .e12-x,html body .e23-sh .x{position:relative;z-index:4}
+/* postales: papel con sombra corta y un poco chuecas, como pegadas */
+html body .e12-pc{box-shadow:var(--paper-shadow);border-color:var(--paper-line)}
+@media (prefers-reduced-motion:no-preference){html body .e12-pcs .e12-pc:nth-child(odd){transform:rotate(-.8deg)}html body .e12-pcs .e12-pc:nth-child(even){transform:rotate(.8deg)}}
+/* tarjeta Continuar y el cuarto: sombra de papel */
+html body .e23-hero,html body .h60-room{box-shadow:var(--paper-shadow)}
+/* camino compacto: desvanecido abajo después del tercer nodo */
+html body .hm .nm-inl .nm-path{position:relative}
+html body .hm .nm-inl .nm-path::after{content:""!important;display:block!important;position:absolute!important;inset-inline:0!important;bottom:0!important;height:84px!important;background:linear-gradient(to bottom,rgba(255,253,248,0),var(--pp-tarjeta) 82%)!important;pointer-events:none!important;z-index:2!important}
+/* barra lateral en escritorio: la misma marca harf. que arriba */
+html body .sbrand .e32-wm{font-size:26px!important;margin:0!important;padding:0 4px!important}
+/* respuestas de las clases guiadas: la letra que cambia en terracota y el significado en teal (los botones siguen rectos) */
+html body .g2o .opt mark{color:var(--pp-terra)!important;background:none!important;box-shadow:inset 0 -3px 0 rgba(180,65,35,.28)!important;border-radius:2px}
+html body .g2o .opt:not(.ok):not(.no) small{color:var(--pp-teal)!important}
+</style>
+<script id="e32-js">/* e32 · etiquetas tipo sticker por fase, y la marca harf. también en la barra lateral */
+(function(){
+if(window.__e32)return;window.__e32=1;
+function ph(t){t=(t||"").trim().toLowerCase();if(/^(mira|antes de elegir)/.test(t))return "mira";if(/^prueba/.test(t))return "prueba";if(/^solo/.test(t))return "solo";if(/^en vivo/.test(t))return "vivo";return ""}
+function run(){
+  document.querySelectorAll(".stage.g2 .steplab:not([data-e32ph])").forEach(function(p){p.dataset.e32ph=ph(p.textContent)||"x"});
+  var sb=document.querySelector(".sbrand");if(sb&&!sb.querySelector(".e32-wm")){sb.innerHTML='<span class="v72-brand e32-wm" role="img" aria-label="Harf">harf</span>'}}
+if(typeof render==="function"){var _r=render;render=function(){var x=_r.apply(this,arguments);try{run()}catch(_){}return x}}
+try{run()}catch(_){}
+window.E32={run:run};
+})();
+</script>
 <style id="e27-css">.e27v{margin:14px 0 4px;padding:12px;border-radius:18px;background:#FFFDF8;box-shadow:inset 0 0 0 1px rgba(28,25,21,.08)}
 .e27k{margin:0 0 8px;font:700 15px/1.2 var(--f);color:var(--ink)}
 .e27p{display:block;width:100%;max-height:62vh;border-radius:12px;background:#F4EFE6;color-scheme:light}
@@ -6914,62 +6968,14 @@ body.e27open{overflow:hidden}
 .e27r::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#FFFDF8;border:3px solid #B44123}
 .e27full :focus-visible{outline:3px solid #0F5C99;outline-offset:2px}
 @media (max-width:420px){.e27bk{display:none}}
+/* e27 v4 · el ícono del mapa abre el video; adelanto de la siguiente unidad */
+html body .e27vb{pointer-events:auto;cursor:pointer;width:28px;height:28px;top:-8px;inset-inline-end:-8px;color:#B44123;background:#FFFDF8;border:1px solid rgba(59,42,26,.16);z-index:3}
+html body .e27vb svg{width:14px;height:14px}
+.e27hb.e27nx{margin-top:8px}
+.e27hb.e27nx span:last-child small{display:block;font:700 11px/1.2 var(--f);letter-spacing:.04em;text-transform:uppercase;color:#1D7A74;margin-bottom:2px}
+.e27sv{width:100%;margin:8px 0 10px}
 </style>
-<script id="e27-js" src="content/app/b3fe80e67a38.js"></script>
-<style id="e32-css">/* e32 · la app con el papel del video de Turco U1: tokens, fichas, etiquetas tipo sticker y un solo color para empezar.
-   Botones, tablas y navegación se quedan rectos y con contraste AA. */
-:root{--pp-papel:#F4EFE6;--pp-tarjeta:#FFFDF8;--pp-tinta:#1C1915;--pp-cafe:#3B2A1A;--pp-cafe2:#5A4636;--pp-terra:#B44123;--pp-mostaza:#E4B23A;--pp-teal:#1D7A74;--pp-marino:#0F5C99;--pp-punto:#2F6BFF;
-  --paper-shadow:0 1px 0 rgba(59,42,26,.07),2px 3px 0 rgba(59,42,26,.10),0 10px 20px -14px rgba(59,42,26,.35);--paper-line:rgba(59,42,26,.12)}
-/* fichas de vocabulario y de sonidos: tarjeta de papel, letra clave en terracota, cómo se lee en café, significado en teal */
-html body .wcard,html body .g2w{border:1px solid var(--paper-line);box-shadow:var(--paper-shadow)!important}
-html body .g2w{background-color:var(--pp-tarjeta)}
-html body .wcard .word mark,html body .g2w .word mark,html body .g2w mark{color:var(--pp-terra)!important;background:none!important;box-shadow:inset 0 -3px 0 rgba(180,65,35,.28)!important;border-radius:2px}
-html body .wcard .rom,html body .g2w .rom{color:var(--pp-cafe2)!important}
-html body .wcard .mean,html body .g2w .mean{color:var(--pp-teal)!important;font-weight:700}
-html body .g2pair .g2vs{font-size:0!important;width:2px;align-self:stretch;margin:10px 2px;border-radius:2px;background:var(--paper-line);opacity:1!important}
-/* etiquetas editoriales como stickers de papel (solo en las clases guiadas) */
-html body .stage.g2 .steplab{display:inline-block;padding:5px 10px 4px;border-radius:6px;background:var(--pp-cafe)!important;color:#FFFDF8!important;font:800 12px/1.1 var(--f)!important;letter-spacing:.06em;text-transform:uppercase;transform:rotate(-1.5deg);box-shadow:2px 2px 0 rgba(59,42,26,.18)!important;border:0!important}
-html body .stage.g2 .steplab[data-e32ph=prueba]{background:var(--pp-teal)!important}
-html body .stage.g2 .steplab[data-e32ph=solo]{background:var(--pp-marino)!important}
-html body .stage.g2 .steplab[data-e32ph=vivo]{background:var(--pp-terra)!important}
-html body .stage.g2 .steplab.rt{background:var(--pp-terra)!important}
-html body .g2-tip{opacity:1!important;color:var(--pp-cafe)!important;padding-inline-start:1px}
-html body .g2-tip::before{content:"Truco";display:inline-block;margin-inline-end:8px;padding:3px 7px 2px;border-radius:5px;background:var(--pp-mostaza);color:var(--pp-cafe);font:800 11px/1.2 var(--f);letter-spacing:.06em;text-transform:uppercase;transform:rotate(-2deg);box-shadow:1px 1px 0 rgba(59,42,26,.2);vertical-align:1px}
-/* parte en curso: un medio círculo en vez de un punto suelto */
-.e32-mid{display:inline-block!important;width:11px;height:11px;margin-inline-start:6px;border-radius:50%;border:2px solid currentColor;background:linear-gradient(90deg,currentColor 50%,transparent 50%);vertical-align:-1px;font-style:normal}
-/* un solo color para Empezar y Seguir en el camino, en Inicio y en Ver todo */
-html body .nm-cc .nm-go,html.th-brut body .nm-cc .nm-go,html.th-brut body .hm .nm-cc .nm-go{background:var(--acc,#0F5C99)!important;color:#FFFDF8!important;box-shadow:0 4px 0 var(--accd,#0B4677)!important;border:0!important}
-/* hojas y Ver todo: fondo de papel 100 % opaco y la × siempre encima */
-html body .nm-ov,html.th-brut body .nm-ov{background-color:var(--pp-tarjeta)!important;opacity:1!important}
-html body .e23-sh{background-color:var(--pp-tarjeta)!important}
-html body .e12-top{position:relative;z-index:3}
-html body .e12-x,html body .e23-sh .x{position:relative;z-index:4}
-/* postales: papel con sombra corta y un poco chuecas, como pegadas */
-html body .e12-pc{box-shadow:var(--paper-shadow);border-color:var(--paper-line)}
-@media (prefers-reduced-motion:no-preference){html body .e12-pcs .e12-pc:nth-child(odd){transform:rotate(-.8deg)}html body .e12-pcs .e12-pc:nth-child(even){transform:rotate(.8deg)}}
-/* tarjeta Continuar y el cuarto: sombra de papel */
-html body .e23-hero,html body .h60-room{box-shadow:var(--paper-shadow)}
-/* camino compacto: desvanecido abajo después del tercer nodo */
-html body .hm .nm-inl .nm-path{position:relative}
-html body .hm .nm-inl .nm-path::after{content:""!important;display:block!important;position:absolute!important;inset-inline:0!important;bottom:0!important;height:84px!important;background:linear-gradient(to bottom,rgba(255,253,248,0),var(--pp-tarjeta) 82%)!important;pointer-events:none!important;z-index:2!important}
-/* barra lateral en escritorio: la misma marca harf. que arriba */
-html body .sbrand .e32-wm{font-size:26px!important;margin:0!important;padding:0 4px!important}
-/* respuestas de las clases guiadas: la letra que cambia en terracota y el significado en teal (los botones siguen rectos) */
-html body .g2o .opt mark{color:var(--pp-terra)!important;background:none!important;box-shadow:inset 0 -3px 0 rgba(180,65,35,.28)!important;border-radius:2px}
-html body .g2o .opt:not(.ok):not(.no) small{color:var(--pp-teal)!important}
-</style>
-<script id="e32-js">/* e32 · etiquetas tipo sticker por fase, y la marca harf. también en la barra lateral */
-(function(){
-if(window.__e32)return;window.__e32=1;
-function ph(t){t=(t||"").trim().toLowerCase();if(/^(mira|antes de elegir)/.test(t))return "mira";if(/^prueba/.test(t))return "prueba";if(/^solo/.test(t))return "solo";if(/^en vivo/.test(t))return "vivo";return ""}
-function run(){
-  document.querySelectorAll(".stage.g2 .steplab:not([data-e32ph])").forEach(function(p){p.dataset.e32ph=ph(p.textContent)||"x"});
-  var sb=document.querySelector(".sbrand");if(sb&&!sb.querySelector(".e32-wm")){sb.innerHTML='<span class="v72-brand e32-wm" role="img" aria-label="Harf">harf</span>'}}
-if(typeof render==="function"){var _r=render;render=function(){var x=_r.apply(this,arguments);try{run()}catch(_){}return x}}
-try{run()}catch(_){}
-window.E32={run:run};
-})();
-</script>
+<script id="e27-js" src="content/app/048e4f31c1f0.js"></script>
 <script id="e15-js" src="content/app/f46895b8fcf4.js"></script>
 <script>/* arranque: valida el estado guardado contra los datos ya cargados y pinta una sola vez */
 try{sanitizeState()}catch(e){}
