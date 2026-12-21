@@ -1,5 +1,5 @@
 const fs=require('fs');eval(fs.readFileSync('lzt.js','utf8').split('const strip=')[0]);
-const prog={};for(let i=0;i<22;i++)prog[i]={done:true,best:1,parts:[true,true,true]};
+const prog={};for(let i=0;i<30;i++)prog[i]={done:true,best:1,parts:[true,true,true]};
 const b=lazyLoad(process.argv[2],{'harf-v2':JSON.stringify({onboarded:true,lang:'tr',mascot:'pamuk',prog:{tr:prog},xp:400,mode:'normal'})});const W=b.dom.window;
 setTimeout(async()=>{const E=c=>W.eval(c),out=[],ok=(c,m)=>out.push((c?'OK  ':'FAIL')+' '+m);const sl=ms=>new Promise(r=>setTimeout(r,ms));
  try{await W.eval('HCL.load("tr")');E('S.lang="tr";tab="path";lesson=null;E12.st().w.tr=900;render()');await sl(200);E('E49.tick()');
@@ -11,6 +11,7 @@ setTimeout(async()=>{const E=c=>W.eval(c),out=[],ok=(c,m)=>out.push((c?'OK  ':'F
   E('E12.close();E12.openShop("w")');await sl(20);E('document.querySelector("[data-e12buy=fes]").click()');await sl(50);E('E12.close();render()');await sl(60);
   E('const h=document.createElement("div");h.id="t57";h.innerHTML=MZ_SPECIES.build(MZ_SPECIES.list[0],"#2E2430");document.body.appendChild(h);E49.dressAll()');
   ok(E('!!document.querySelector("#t57 svg.mz svg.e49w")'),'M13 el fez también fuera del cuarto');
+  await sl(300);E('E49.tick()');
   ok(E('document.querySelectorAll(".h60-win .e12-sky svg .e49lm").length')>=1,'M14 la ventana cambia con el nivel ('+E('document.querySelectorAll(".h60-win .e12-sky svg .e49lm").length')+' vistas)');
   out.push('M14 postales en la puerta: '+E('document.querySelectorAll(".h60-room .e49pc").length')+' (jsdom no mide la puerta)');
   E('const Q=srs("tr");Q["Merhaba"]={box:1,due:0};delete S.e49.qd.tr;render()');await sl(60);E('E49.tick()');
