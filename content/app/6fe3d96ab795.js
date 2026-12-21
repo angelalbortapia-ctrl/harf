@@ -76,7 +76,7 @@ function daily(){var x=document.createElement("button");x.dataset.lr="daily";x.h
 
 /* ---------- Aprender: tarjeta de continuar ---------- */
 function partsRow(ui,c){var n=np(ui);if(!(n>1))return "";var pp=(prog(S.lang)[ui]&&prog(S.lang)[ui].parts)||[],b="";
-  for(var p=0;p<n;p++){var mid=c&&(c.part|0)===p,done=!!pp[p];b+='<button class="e23-pt'+(done?" ok":"")+(mid?" mid":"")+'" data-e23h="part" data-p="'+p+'">Parte '+(p+1)+(done?' <i>✓</i>':mid?' <i>·</i>':'')+'</button>'}
+  for(var p=0;p<n;p++){var mid=c&&(c.part|0)===p,done=!!pp[p];b+='<button class="e23-pt'+(done?" ok":"")+(mid?" mid":"")+'" data-e23h="part" data-p="'+p+'">Parte '+(p+1)+(done?' <i>✓</i>':mid?' <i class="e32-mid" aria-label="en curso"></i>':'')+'</button>'}
   return '<div class="e23-pts" style="--n:'+n+'">'+b+'</div>'}
 function hero(hm){if(!hm||hm.querySelector(".e23-hero"))return;var n=nxt(),u=U()[n.c],c=curMid(n.c),d=due(),fresh=!hasHistory();
   var h=document.createElement("section");h.className="e23-hero";
