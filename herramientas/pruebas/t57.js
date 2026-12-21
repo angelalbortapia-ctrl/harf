@@ -1,0 +1,30 @@
+const fs=require('fs');eval(fs.readFileSync('lzt.js','utf8').split('const strip=')[0]);
+const prog={};for(let i=0;i<22;i++)prog[i]={done:true,best:1,parts:[true,true,true]};
+const b=lazyLoad(process.argv[2],{'harf-v2':JSON.stringify({onboarded:true,lang:'tr',mascot:'pamuk',prog:{tr:prog},xp:400,mode:'normal'})});const W=b.dom.window;
+setTimeout(async()=>{const E=c=>W.eval(c),out=[],ok=(c,m)=>out.push((c?'OK  ':'FAIL')+' '+m);const sl=ms=>new Promise(r=>setTimeout(r,ms));
+ try{await W.eval('HCL.load("tr")');E('S.lang="tr";tab="path";lesson=null;E12.st().w.tr=900;render()');await sl(200);E('E49.tick()');
+  ok(E('E12.SHOP.tr.some(x=>x[0]==="saksi")&&E12.SHOP.tr.some(x=>x[0]==="kasket")'),'M12 dos cosas nuevas esta semana');
+  ok(E('!E12.SHOP.tr.some(x=>x[0]==="ucurtma")'),'M12 las de la semana que sigue aún no salen');
+  ok(E('E12.SHOP.tr.some(x=>x[0]==="yilbasi")'),'M12 de temporada (año nuevo) en diciembre');
+  E('E12.openShop("d")');await sl(30);E('E49.tick()');
+  ok(E('[...document.querySelectorAll(".e12-shop .e49tag")].map(x=>x.textContent).join("|")').length>0,'M12 marcas en la tienda: '+E('[...document.querySelectorAll(".e12-shop .e49tag")].map(x=>x.textContent).join("|")'));
+  E('E12.close();E12.openShop("w")');await sl(20);E('document.querySelector("[data-e12buy=fes]").click()');await sl(50);E('E12.close();render()');await sl(60);
+  E('const h=document.createElement("div");h.id="t57";h.innerHTML=MZ_SPECIES.build(MZ_SPECIES.list[0],"#2E2430");document.body.appendChild(h);E49.dressAll()');
+  ok(E('!!document.querySelector("#t57 svg.mz svg.e49w")'),'M13 el fez también fuera del cuarto');
+  ok(E('document.querySelectorAll(".h60-win .e12-sky svg .e49lm").length')>=1,'M14 la ventana cambia con el nivel ('+E('document.querySelectorAll(".h60-win .e12-sky svg .e49lm").length')+' vistas)');
+  out.push('M14 postales en la puerta: '+E('document.querySelectorAll(".h60-room .e49pc").length')+' (jsdom no mide la puerta)');
+  E('const Q=srs("tr");Q["Merhaba"]={box:1,due:0};delete S.e49.qd.tr;render()');await sl(60);E('E49.tick()');
+  ok(E('!!document.querySelector(".h60-bub .e49q")'),'M15 pregunta en el cuarto');
+  const w0=E('E12.coins("tr")');E('document.querySelector(".e49q").click()');await sl(20);
+  ok(E('!!document.querySelector(".e49ov .e49op")'),'M15 hoja con dos opciones: '+E('[...document.querySelectorAll(".e49op")].map(x=>x.textContent).join(" / ")'));
+  E('document.querySelector(\'.e49op[data-e49a="1"]\').click()');ok(E('E12.coins("tr")')===w0+1,'M15 acertar da 1 moneda');
+  E('document.querySelector("[data-e49x]").click()');ok(E('!document.querySelector(".h60-bub .e49q")'),'M15 una vez al día');
+  // M16 con pareja simulada
+  E('E46.set({ok:true,pareja:true,codigo:"ABC",otro:"Lilly"});localStorage.setItem("harf-sb",JSON.stringify({id:"00000000-0000-0000-0000-000000000000",key:"k"}));E12.openShop("d")');await sl(30);E('E49.tick()');
+  ok(E('!!document.querySelector(".e12-shop .e49gift")'),'M16 botón para regalar: '+E('(document.querySelector(".e49gift")||{}).textContent'));
+  E('document.querySelector(".e49gift").click()');await sl(10);ok(E('/Mandar a Lilly/.test(document.querySelector(".e49gift").textContent)'),'M16 pide confirmar antes de gastar');
+  E('E12.close()');
+  ok(E('typeof confetti==="function"'),'M20 confeti envuelto');
+  const sn=E('JSON.stringify(snapshot().data.e49||null)');ok(/view/.test(sn),'respaldo e49: '+sn);
+ }catch(e){out.push('EXC '+e.stack)}
+ out.push('errs '+JSON.stringify(b.errs.filter(x=>!/HTMLMediaElement|nofetch|getContext|clearRect|fetch/.test(x)).slice(0,5)));console.log(out.join('\n'));process.exit(0)},9000);

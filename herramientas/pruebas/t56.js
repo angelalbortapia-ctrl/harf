@@ -1,0 +1,27 @@
+const fs=require('fs');eval(fs.readFileSync('lzt.js','utf8').split('const strip=')[0]);
+const prog={};for(let i=0;i<3;i++)prog[i]={done:true,best:1,parts:[true,true,true]};
+const d3=new Date(Date.now()-3*864e5).toISOString().slice(0,10);
+const b=lazyLoad(process.argv[2],{'harf-v2':JSON.stringify({onboarded:true,lang:'tr',mascot:'pamuk',prog:{tr:prog},xp:400,last:d3,mode:'normal'})});const W=b.dom.window;
+setTimeout(async()=>{const E=c=>W.eval(c),out=[],ok=(c,m)=>out.push((c?'OK  ':'FAIL')+' '+m);const sl=ms=>new Promise(r=>setTimeout(r,ms));
+ try{await W.eval('HCL.load("tr")');E('S.lang="tr";tab="path";lesson=null;E12.st().w.tr=500;render()');await sl(200);E('E48.tick()');
+  ok(E('!!document.querySelector(".h60-room .e48al")'),'M6 línea «Ya te alcanza»: '+E('(document.querySelector(".e48al")||{}).textContent'));
+  ok(E('!!document.querySelector(\'.h60-room [data-e12="shop"].e12-new\')'),'M6 puntito en la tienda');
+  ok(E('!!document.querySelector(".h60-room .e48coach")'),'M6 aviso la primera vez');
+  ok(E('!!document.querySelector(".h60-room .e48miss")'),'M2 «Te extrañé» tras 3 días');
+  E('document.querySelector(\'.h60-room [data-e12="shop"]\').click()');await sl(50);
+  ok(E('!document.querySelector(".h60-room .e48coach")&&S.e48.coach===1'),'M6 el aviso se va al abrir la tienda');
+  E('document.querySelector(\'[data-e12tab="w"]\').click()');await sl(20);const id=E('(document.querySelector("[data-e12buy]:not([disabled])")||{}).dataset.e12buy');
+  E('document.querySelector("[data-e12buy]:not([disabled])").click()');await sl(50);
+  ok(E('!!document.querySelector(".e12-shop .e48on")'),'M5 marca «Puesta» tras comprar '+id);
+  E('E12.close();render()');await sl(50);E('E48.tick()');
+  ok(E('!document.querySelector(".h60-room .e48al")||document.querySelector(".h60-room .e48al").dataset.id!=="'+id+'"'),'M6 ya no avisa lo que compraste');
+  const evs=E('JSON.stringify((H82.T||[]).length)');
+  E('S.mz=false;E48.tick()');ok(E('document.documentElement.classList.contains("e48still")'),'M7 quieta con la mascota apagada');
+  E('S.mz=true;E48.tick()');ok(E('!document.documentElement.classList.contains("e48still")'),'M7 se mueve otra vez al prenderla');
+  ok(E('!document.querySelector(\'.mzbub[aria-live="polite"]\')'),'M10 burbuja sin aviso en voz alta');
+  E('S.e47={tr:{u1:1}};S.e45ms=[3];S.restDay=0');const sn=E('JSON.stringify(snapshot().data.e48x)');ok(/e47/.test(sn)&&/restDay/.test(sn),'M8 respaldo: '+sn.slice(0,120));
+  E('S.e47={};S.e45ms=[];S.restDay=null;mergeRemote({app:"harf",v:2,updatedAt:1,data:{e48x:'+sn+'}})');
+  ok(E('S.e47.tr&&S.e47.tr.u1===1&&S.e45ms.indexOf(3)>=0&&S.restDay===0'),'M8 restaurar desde la nube');
+  out.push('eventos: '+E('JSON.stringify(Object.keys(window).filter(k=>0))'));
+ }catch(e){out.push('EXC '+e.stack)}
+ out.push('errs '+JSON.stringify(b.errs.filter(x=>!/HTMLMediaElement|nofetch|getContext|clearRect|fetch/.test(x)).slice(0,5)));console.log(out.join('\n'));process.exit(0)},9000);

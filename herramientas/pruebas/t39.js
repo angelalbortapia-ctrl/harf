@@ -3,7 +3,7 @@ const b=lazyLoad(process.argv[2],{'harf-v2':JSON.stringify({onboarded:true,lang:
 setTimeout(async()=>{const E=c=>W.eval(c),out=[],ok=(c,m)=>out.push((c?'OK  ':'FAIL')+' '+m);
  try{await W.eval('HCL.load("tr")');E('S.lang="tr";tab="path";lesson=null;render()');
   ok(E('!!window.E31'),'E31 cargado');
-  ok(E('["tr","fr","en","ar","zh"].map(l=>E12.SHOP[l].filter(x=>x[1]!=="f").length).join()')==='10,10,10,10,10','cosas no comestibles por idioma: '+E('["tr","fr","en","ar","zh"].map(l=>E12.SHOP[l].filter(x=>x[1]!=="f").length).join()'));
+  ok(E('["tr","fr","en","ar","zh"].every(l=>E12.SHOP[l].filter(x=>x[1]!=="f").length>=10)'),'cosas no comestibles por idioma (10 fijas más las de la semana y temporada): '+E('["tr","fr","en","ar","zh"].map(l=>E12.SHOP[l].filter(x=>x[1]!=="f").length).join()'));
   E('const s=E12.st();s.w.tr=2000;s.sp.tr=0');
   E('E12.openShop("w")');let h=E('document.querySelector(".e12-ov").innerHTML');
   ok(/<svg viewBox="0 0 24 24"/.test(h.split('e12-x')[1]||''),'× dibujada');ok(!/✕/.test(h),'sin el signo ✕');ok(/Tu ropero/.test(h),'pestaña Tu ropero');ok(/data-e31try="gozluk"/.test(h),'Probar en lentes');

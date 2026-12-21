@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- VER="v334" -->
+<!-- VER="v335" -->
 <html data-app="1" lang="es">
 <meta charset="utf-8">
 <script>/* v216 · guarda los errores que pasan antes de que exista el registro */window.__eb=[];/* C9 · errores atrapados: los try/catch que antes callaban el error ahora llaman a __hc (release.py los cambia). Uno por mensaje, 300 llamadas como máximo; se mandan desde el registro v82 *//* C7 · los temporizadores que se repiten no corren mientras la app está en segundo plano (ahorra batería); al volver siguen solos */(function(){var si=window.setInterval;window.setInterval=function(f,ms){if(typeof f!=="function")return si.apply(window,arguments);var a=Array.prototype.slice.call(arguments,2);return si.call(window,function(){if(document.hidden)return;return f.apply(this,a)},ms)}})();/* C6 · cuando ya cargó todo, mide cada pintada; las que tardan más de 120 ms se anotan (render_lento, 5 por sesión) para saber qué capa hacer más rápida */window.addEventListener("load",function(){try{if(typeof render!=="function")return;var _r=render,n=0;render=function(){var t=performance.now();try{return _r.apply(this,arguments)}finally{try{var d=performance.now()-t;if(d>120&&n<5&&window.H82&&H82.log){n++;var k="";try{k=lesson&&lesson.steps&&lesson.steps[lesson.i]?lesson.steps[lesson.i].k:""}catch(_){void 0}H82.log("render_lento",{ms:Math.round(d),tab:typeof tab!=="undefined"?String(tab):"",k:k})}}catch(_){void 0}}}}catch(_){void 0}});window.__hq=[];window.__hn=0;window.__hs={};window.__hc=function(e){try{if(window.__hin||++window.__hn>300)return;var m=String((e&&e.message)||e).slice(0,160);if(window.__hs[m])return;window.__hs[m]=1;var st="";try{st=String(e&&e.stack||"").split("\n").slice(1,3).join(" | ").replace(/https?:\/\/[^\s)]*\//g,"").slice(0,200)}catch(_){void 0}var it=[m,st];if(window.__hcLog){window.__hin=1;try{window.__hcLog(it)}finally{window.__hin=0}}else if(window.__hq.length<20)window.__hq.push(it)}catch(_){void 0}};window.addEventListener("error",function(e){try{if(window.__eb&&window.__eb.length<8)window.__eb.push([String(e.message||"").slice(0,200),String(e.filename||"").split("/").pop().slice(0,40),e.lineno|0])}catch(_){window.__hc&&__hc(_)}});</script>
@@ -1006,7 +1006,7 @@ if(typeof nowState==="function"){const _nw=nowState;nowState=function(){const N=
 .pstats b{display:block;font-size:22px}.pstats small{color:var(--ink2);font-size:12px}
 .plrow{display:flex;justify-content:space-between;padding:10px 4px;border-bottom:1px solid var(--line);font-size:15px}.plrow:last-child{border-bottom:0}
 </style>
-<script src="content/app/6ec9fc8af3fa.js"></script>
+<script src="content/app/dce0b04cd861.js"></script>
 <style>.avc{display:inline-grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;box-shadow:0 1px 2px rgba(60,30,10,.18)}
 .avc svg{width:100%;height:100%;display:block}
 .avc.hdr{width:32px;height:32px}.avc.big{width:56px;height:56px}.avc.huge{width:76px;height:76px;box-shadow:0 3px 10px rgba(60,30,10,.16)}
@@ -1336,8 +1336,8 @@ html[class*="th-"] .dock.fb.ok .btn{box-shadow:0 4px 0 var(--goodd)}html[class*=
 body.mzon .fbav{display:none}
 </style>
 <script src="content/app/c8d3122371b7.js"></script>
-<script src="content/app/25044fc5bf74.js"></script>
-<script src="content/app/3bbc870f5044.js"></script>
+<script src="content/app/c078a38093ed.js"></script>
+<script src="content/app/cc888a8ae259.js"></script>
 <style>.wcard .vpic{display:block;width:96px;height:96px;margin:0 auto 6px}
 .picq{display:flex;justify-content:center;margin:2px 0 14px}
 .vpic.big{width:150px;height:150px}
@@ -3093,7 +3093,78 @@ setInterval(()=>{try{room()}catch(_){window.__hc&&__hc(_)}},60000);
 .v75-heart svg{width:100%;height:100%}
 @keyframes v75up{0%{opacity:0;transform:translateY(10px) scale(.6)}20%{opacity:1}100%{opacity:0;transform:translateY(-70px) scale(1.1)}}
 @media (prefers-reduced-motion:reduce){.v75-weak .h60-mz,.v75-eating .h60-mz,.v75-heart,.v75-top .h60-mz::after{animation:none}}
-</style><script src="content/app/93fb1f3d2f10.js"></script>
+</style><script>/* v75 · Lo de hoy se pliega al terminar · fuera objetos del cuarto · pancita del compañero (come cuando estudias) · voces de los personajes
+   Sonidos: bliporg/blip (Apache-2.0) dogbark, catmeow, predatorgrowl, eating — afinados para cada personaje. */
+(function(){
+const SND={moncho:1,lady:1,pamuk:1,moka:1,eat:1};
+const av=()=>(((S.profile&&S.profile.av)|0)%4+4)%4,SP=()=>MZ_SPECIES.list[av()];
+const voiceKey=()=>{const s=SP()||{};return s.k==="pug"?(s.fem?"lady":"moncho"):s.k==="gato"?"pamuk":s.k==="oso"?"moka":"moncho"};
+const on=()=>S.snd!==false&&S.uisfx!==false&&!(S.ladra===false&&(SP()||{}).k==="pug");
+const cache={};
+function play(k,rate){if(!on()||!SND[k])return;try{window.HSPR&&HSPR.play(k,{rate:rate,vol:.85})}catch(_){window.__hc&&__hc(_)}}
+window.H75={play,voice:()=>play(voiceKey(),.95+Math.random()*.12)};
+
+/* ---------- pancita: se calcula solo con el historial de XP por día (S.hist), no guarda nada nuevo en tu avance ---------- */
+const ds=d=>typeof dayStr==="function"?dayStr(d):d.toISOString().slice(0,10);
+function food(){const h=S.hist||{};let f=60;const now=new Date();const ks=Object.keys(h).filter(x=>(h[x]|0)>0).sort();if(!ks.length)return 60;
+  for(let i=10;i>=0;i--){const d=new Date(now);d.setDate(d.getDate()-i);const k=ds(d);if(k<ks[0])continue;
+    const hunger=i===0?26*Math.min(1,(now.getHours()+now.getMinutes()/60)/24):26;
+    f=Math.max(0,f-hunger);f=Math.min(100,f+Math.min(100,(h[k]||0)*1.6))}
+  return Math.round(f)}
+function level(f){return f>=85?"top":f>=55?"ok":f>=25?"hun":"weak"}
+const TXT={
+ top:["¡Estoy llenito y feliz! Gracias por estudiar conmigo.","¡Panza llena, corazón contento!","Me siento con mucha energía hoy."],
+ ok:["Bien comidito. Una lección más y quedo a reventar.","Todo bien por aquí. ¿Seguimos?"],
+ hun:["¡Hola! ¿Hacemos un repaso cortito?","Qué gusto verte. Con 5 minutos hoy seguimos avanzando."],
+ weak:["¡Qué bueno verte! Seguimos donde íbamos.","¡Qué bueno verte! Retomamos con algo cortito."]};
+const NM={top:"Radiante",ok:"Contento",hun:"Contento",weak:"Feliz de verte"};
+const BOWL=f=>{const h=Math.round(f/100*9);return `<svg viewBox="0 0 64 40" aria-hidden="true">${h?`<path d="M14 ${24-h}q6-${4+h/3} 12-1q6-${4+h/3} 12 0q7-${3+h/3} 12 1v6H14z" fill="#B7793C"/><circle cx="22" cy="${22-h}" r="2.2" fill="#8E5A2A"/><circle cx="34" cy="${21-h}" r="2.2" fill="#8E5A2A"/><circle cx="44" cy="${22-h}" r="2" fill="#8E5A2A"/>`:""}<path d="M6 22h52c-1 9-8 15-26 15S7 31 6 22z" fill="#F87171" stroke="#1C2033" stroke-width="2.4" stroke-linejoin="round"/><path d="M6 22h52" stroke="#1C2033" stroke-width="2.4" stroke-linecap="round"/><path d="M24 30h16" stroke="#FFFDF8" stroke-width="2.4" stroke-linecap="round" opacity=".7"/></svg>`};
+const SEEN="harf-pet75";
+let lastSay=0;
+function say(t){const b=document.querySelector(".h60-bub");if(!b)return;const nm=b.querySelector("b");b.innerHTML=(nm?nm.outerHTML:"")+esc(t);b.classList.remove("v73-pop");void b.offsetWidth;b.classList.add("v73-pop")}
+function hearts(room,n){for(let i=0;i<n;i++){const s=document.createElement("span");s.className="v75-heart";s.style.left=(44+Math.random()*14)+"%";s.style.animationDelay=(i*140)+"ms";s.innerHTML='<svg viewBox="0 0 20 18"><path d="M10 17C4 12 1 9 1 5.5A4.5 4.5 0 0 1 10 3a4.5 4.5 0 0 1 9 2.5C19 9 16 12 10 17z" fill="#F472B6" stroke="#1C2033" stroke-width="1.6"/></svg>';room.appendChild(s);setTimeout(()=>s.remove(),1800+i*140)}}
+function eat(room,host){room.classList.add("v75-eating");const sv=host&&host.querySelector("svg.mz");if(sv){sv.dataset.rx="happy";sv.dataset.rxt=performance.now()}
+  play("eat");setTimeout(()=>play(voiceKey()),1000);hearts(room,4);setTimeout(()=>room.classList.remove("v75-eating"),1600)}
+function pet(){const room=document.querySelector(".h60-room");if(!room)return;const f=food(),lv=level(f),host=room.querySelector(".h60-mz");
+  room.classList.remove("v75-top","v75-ok","v75-hun","v75-weak");room.classList.add("v75-"+lv);
+  let bowl=room.querySelector(".v75-bowl");if(bowl)bowl.remove();bowl=document.createElement("button");bowl.className="v75-bowl";
+  if(bowl.dataset.f!==String(f)){bowl.dataset.f=f;bowl.innerHTML=BOWL(f)}
+  const nb=room.querySelector(".h60-bub > b");if(nb){let m=nb.querySelector(".v75-meter");if(!m){m=document.createElement("span");m.className="v75-meter";nb.appendChild(m)}
+    const mh=`<span>Pancita</span><i><u style="width:${f}%"></u></i><em>${NM[lv]}</em>`;if(m.innerHTML!==mh)m.innerHTML=mh;m.setAttribute("aria-label",`Pancita ${f}%: ${NM[lv]}`)}
+  const sv=host&&host.querySelector("svg.mz");
+  if(sv&&!sv.dataset.v75){sv.dataset.v75=1;
+    if(false){const T=window.H60&&H60.state();if(!T||!T.all){sv.dataset.mood=lv==="weak"?"sad":(sv.dataset.mood||"");const L=TXT[lv];say(L[(new Date().getDate())%L.length])}}
+    else if(lv==="top"&&!sv.dataset.mood)sv.dataset.mood="happy";
+    let seen=null;try{seen=JSON.parse(localStorage.getItem(SEEN)||"null")}catch(_){window.__hc&&__hc(_)}
+    const xp=S.xp|0;if(seen&&xp>seen.xp&&f>seen.f)setTimeout(()=>eat(room,host),450);
+    try{localStorage.setItem(SEEN,JSON.stringify({xp,f}))}catch(_){window.__hc&&__hc(_)}}}
+
+/* ---------- Lo de hoy: se pliega cuando ya hiciste todo ---------- */
+let open75=null,day75="";
+function fold(){const n=document.querySelector(".h60-note");if(!n)return;const T=window.H60&&H60.state();if(!T)return;const done=T.all&&T.gift;
+  const td=ds(new Date());if(day75!==td){day75=td;open75=null}
+  n.classList.toggle("v75-can",done);const shut=done&&open75!==true;n.classList.toggle("v75-fold",shut);
+  const h=n.querySelector("h3");if(!h)return;
+  if(done){const xp=T.T.reduce((a,t)=>a+(t.xp|0),0);if(!h.querySelector(".v75-sum")){h.setAttribute("role","button");h.tabIndex=0;h.insertAdjacentHTML("beforeend",`<span class="v75-sum"><span class="v75-ok">✓</span> ${T.T.length} de ${T.T.length} · +${xp} XP</span><span class="v75-chev" aria-hidden="true"></span>`)}h.setAttribute("aria-expanded",String(!shut))}
+  else{h.querySelectorAll(".v75-sum,.v75-chev").forEach(e=>e.remove());h.removeAttribute("role");h.removeAttribute("aria-expanded")}}
+
+window.addEventListener("click",e=>{const t=e.target;if(!t.closest)return;
+  const h=t.closest(".h60-note.v75-can h3");if(h){e.preventDefault();e.stopPropagation();const n=h.closest(".h60-note");open75=n.classList.contains("v75-fold");fold();try{H70.ui("select")}catch(_){window.__hc&&__hc(_)}return}
+  const b=t.closest(".v75-bowl");if(b){e.preventDefault();e.stopPropagation();const f=food(),lv=level(f),room=b.closest(".h60-room");
+    b.classList.remove("v75-bump");void b.offsetWidth;b.classList.add("v75-bump");
+    if(lv==="top"||lv==="ok"){play("eat");hearts(room,2)}else play(voiceKey(),.8);
+    const L=TXT[lv];say(`Pancita ${f}%. `+L[(lastSay++)%L.length]);return}
+  const mz=t.closest(".h60-mz,.h60-amz");if(mz)play(voiceKey(),.95+Math.random()*.12)},true);
+/* que el toque al personaje suene a su voz y no al «pop» genérico */
+function hookUI(){if(!window.H70||H70.__v75)return;const u=H70.ui;H70.__v75=1;H70.ui=function(n){try{const ev=window.event;if(n==="reaction"&&ev&&ev.target&&ev.target.closest&&ev.target.closest(".h60-mz"))return}catch(_){window.__hc&&__hc(_)}return u.apply(this,arguments)}}
+/* al terminar una lección, tu compañero celebra con su voz */
+let wasLesson=false;
+if(typeof render==="function"){const _r=render;render=function(){const r=_r.apply(this,arguments);try{hookUI();
+  if(lesson)wasLesson=true;else if(wasLesson&&tab==="path"){wasLesson=false;setTimeout(()=>{if(!(window.HDOG&&HDOG.on()))play(voiceKey());else HDOG.after("fiesta")},300)}
+  if(tab==="path"&&!lesson&&!review){fold();pet()}}catch(e){console.warn("v75",e)}return r}}
+hookUI();
+})();
+</script>
 <style>/* v76 */
 /* trazos */
 .hzbox .hzrow{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
@@ -4084,9 +4155,6 @@ html.th-brut body .btn.sec[disabled],html.th-brut body .btn.soft[disabled]{opaci
 .rdpic{display:block;width:100%!important;max-width:none!important;max-height:320px;object-fit:contain;background:radial-gradient(120% 90% at 50% 40%,#FFFDF7,#F3ECDD)}
 
 </style>
-<script>/* v116 · arreglos de diseño (botones secundarios, barra, cuentos) */
-(function(){})();
-</script>
 <script src="content/app/f8a7a61e58b1.js"></script>
 <style>
 /* salir · salir de la lección con la mascota, tarjeta de palabra con aire, contador de errores solo si hay */
@@ -4178,15 +4246,11 @@ html.th-brut body .phome .phc .btn:not(.sec){background:var(--tint,#EEF3FF)!impo
 html.th-brut body .phome .phc .btn:not(.sec):active{background:var(--tint2,#DCE6FF)!important}
 
 </style>
-<script>/* práctica · solo estilos */(function(){})();
-</script>
 <style>
 /* pastilla · la barra de versión nueva es una pastilla corta que no tapa títulos ni la X */
 .v117-q>div:last-child{flex:1;min-width:0}
 
 </style>
-<script>/* pastilla · solo estilos */(function(){})();
-</script>
 <style>
 /* memorama · las parejas juntadas no parpadean y llevan su palomita */
 .gm-card.ok .gm-front{animation:none!important;box-shadow:inset 0 0 0 2px #9ADBB6!important}
@@ -4195,8 +4259,6 @@ html.th-brut body .phome .phc .btn:not(.sec):active{background:var(--tint2,#DCE6
 @media (prefers-reduced-motion:reduce){.gm-card.ok .gm-front::after{animation:none}}
 
 </style>
-<script>/* memorama · solo estilos */(function(){})();
-</script>
 <style>
 /* cuentos · por nivel, con chip de color y barra de leídos */
 .v126-lv{display:flex;align-items:baseline;gap:8px;margin:18px 4px 8px}
@@ -4233,8 +4295,6 @@ if(typeof render==="function"){const _r=render;render=function(){const r=_r.appl
 /* pancita · un usuario nuevo empieza con la mascota contenta */
 
 </style>
-<script>/* pancita · el hambre empieza a contar desde tu primer día con XP */(function(){})();
-</script>
 <style>
 /* v132 · sopa de letras y crucigrama suaves */
 html.th-brut body .gm-ws{background:var(--sunk,#F1EEE7);border:0;gap:5px;padding:7px;border-radius:20px;box-shadow:inset 0 1px 2px rgba(28,32,51,.06);overflow:visible}
@@ -4267,8 +4327,6 @@ html.th-brut body .gm-tip{color:var(--ink2,#4B5167)}
 /* en los juegos la barra de versión es un botón redondo junto a la X, para no tapar el título */
 
 </style>
-<script>/* v132 · sopa suave (sin js) */
-</script>
 <script>/* v119 · audio grabado para el contenido nuevo (A2 a C2): voces neuronales libres generadas una vez.
    El índice de cada idioma (audio/<idioma>-n.json) se baja aparte al elegir idioma, así no pesa en el arranque;
    los paquetes audio/<idioma>-n<unidad>.json se bajan al abrir la unidad. */
@@ -4410,8 +4468,6 @@ html.th-brut body .gm-res>b.v139-rec{display:inline-block;background:linear-grad
 /* v141 · en lecciones, «Actualizar» es un botón redondo bajo las estaciones: ya no tapa la barra de avance */
 
 </style>
-<script>/* v141 · sin JS */
-</script>
 <style>
 /* v142 · memorama: reverso de azulejo suave en lugar de azul intenso */
 html.th-brut body .gm .gm-back{background-color:#E9EFFD!important;background-image:radial-gradient(circle at 50% 50%,rgba(255,255,255,.85) 0 22%,rgba(255,255,255,0) 23%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cg fill='none' stroke='%232457D6' stroke-opacity='.22' stroke-width='1.3'%3E%3Cpath d='M14 2l4 8 8 4-8 4-4 8-4-8-8-4 8-4z'/%3E%3Ccircle cx='14' cy='14' r='3'/%3E%3C/g%3E%3C/svg%3E")!important;background-size:100% 100%,28px 28px!important;box-shadow:inset 0 0 0 5px #FFFDF8,inset 0 0 0 6px rgba(36,87,214,.14),0 2px 4px rgba(28,32,51,.05),0 6px 16px rgba(28,32,51,.07)!important}
@@ -4519,8 +4575,6 @@ html.th-brut body .lesson .stage .wcard .mean{display:inline-block;background:#F
 @media (prefers-reduced-motion:reduce){html.th-brut body .lesson .stage .wcard{animation:none}}
 
 </style>
-<script>/* v149 · tarjeta de palabra nueva (solo estilos) */
-</script>
 <style>
 /* v150 · la pareja recién unida ya se ve verde (sin desvanecerse) y el texto queda centrado */
 html.th-brut body .match .opt.gone{padding-left:38px!important}
@@ -4530,8 +4584,6 @@ html.th-brut body .match .opt.hit::after{content:"";position:absolute;right:11px
 @media (prefers-reduced-motion:reduce){html.th-brut body .match .opt.hit,html.th-brut body .match .opt.hit::after{animation:none!important}}
 
 </style>
-<script>/* v150 · parejas: la recién unida en verde (solo estilos) */
-</script>
 <style>
 /* v151 · sin estilos nuevos */
 
@@ -4591,8 +4643,6 @@ html.th-brut body .stage.x55 .x55-ok{text-align:center}
 @media (prefers-reduced-motion:reduce){html.th-brut body .stage.x55 .x55-i,html.th-brut body .stage.x55 .x55-i::before,html.th-brut body .stage.x55 .x55-i::after{animation:none}}
 
 </style>
-<script>/* v154 · tarjeta de reto/juego (solo estilos) */
-</script>
 <style>
 /* v155 · lección con cara nueva: mascota grande que pregunta, globo con colita, opciones de color en 3D, barra gruesa y aviso de resultado redondo */
 html.th-brut body .h60-ask{align-items:flex-end!important;gap:4px!important;margin:10px 0 20px!important;position:relative}
@@ -4656,8 +4706,6 @@ html.th-brut body .hk-play>svg{background:rgba(255,255,255,.2)!important;border-
 @media (max-width:380px){html.th-brut body .h60-amz{width:104px!important;height:128px!important}html.th-brut body .h60-abub .lh h1{font-size:29px!important}}
 
 </style>
-<script>/* v155 · lección con cara nueva (solo estilos) */
-</script>
 <style>
 /* v157 · Inicio con cara nueva + ajuste de colores de las opciones de la lección */
 /* lección: colores de las opciones sin rojo ni verde (esos son de bien/mal); al elegir, todas en azul */
@@ -4702,8 +4750,6 @@ html.th-brut body .v89h{background:linear-gradient(120deg,#6D5BF5 0%,var(--acc) 
 html.th-brut body .h46-rem{border-radius:99px!important}
 
 </style>
-<script>/* v157 · Inicio con cara nueva (solo estilos) */
-</script>
 <style>
 /* v159 · Repaso al día con la mascota */
 html.th-brut body .empty.v159{position:relative;overflow:hidden;background:linear-gradient(180deg,#E3F7EC 0%,#FFFDF8 62%)!important;border:1.5px solid #CDEFD9!important;border-radius:28px!important;box-shadow:0 16px 30px -20px rgba(31,157,99,.55)!important;padding:18px 18px 22px!important}
@@ -4749,8 +4795,6 @@ html.th-brut body .tabs .tab[aria-current="page"]{background:linear-gradient(180
 @keyframes v160hop{0%{transform:translateY(0) scale(1)}40%{transform:translateY(-4px) scale(1.12)}100%{transform:none}}
 
 </style>
-<script>/* v160 · bolita de avance, títulos y pestañas (solo estilos) */
-</script>
 <style>
 /* v162 · Parejas: dos columnas con color y canto en 3D, misma letra en las dos */
 html.th-brut body .match{gap:12px!important}
@@ -4765,16 +4809,12 @@ html.th-brut body .match .colm .opt:active:not([disabled]){transform:translateY(
 @keyframes v162in{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
 
 </style>
-<script>/* v162 · parejas con color (solo estilos) */
-</script>
 <style>
 /* v163 · Parejas: la entrada animada solo al aparecer (no en cada toque) */
 html.th-brut body .match:has(.sel,.hit,.gone,.no) .colm .opt{animation:none!important}
 html.th-brut body .match:has(.sel,.hit,.gone,.no) .colm .opt.hit{animation:v76pulse .5s ease!important}
 
 </style>
-<script>/* v163 · parejas sin repetir la entrada (solo estilos) */
-</script>
 <style>
 /* v165 · ordena la frase con fichas de color */
 html.th-brut body .lesson .answer{position:relative;min-height:132px!important;padding:14px 12px!important;border:0!important;border-radius:22px!important;background:#FFFDF8 repeating-linear-gradient(180deg,transparent 0 61px,#E6ECF7 61px 63px)!important;box-shadow:0 1px 0 rgba(28,32,51,.04),0 10px 26px -14px rgba(37,60,120,.35),inset 0 0 0 1.5px #E3E8F2!important;gap:10px!important;align-content:flex-start}
@@ -4790,8 +4830,6 @@ html.th-brut body .lesson.v76-good .answer .tok,html.th-brut body .v76-good .ans
 @media (prefers-reduced-motion:reduce){html.th-brut body .lesson .answer .tok{animation:none!important}}
 
 </style>
-<script>/* v165 · ordena la frase (solo estilo) */
-</script>
 <style>
 /* v166 · arma la palabra con letras de color */
 html.th-brut body .lesson .stage>.lh>h1:not(.h1s){font-size:36px!important;font-weight:800!important;letter-spacing:-.01em;line-height:1.1}
@@ -4809,15 +4847,11 @@ html.th-brut body .lesson .sptiles .tok.sp.used{opacity:1!important;background:#
 @media (prefers-reduced-motion:reduce){html.th-brut body .lesson .spans.fxbump{animation:none!important}}
 
 </style>
-<script>/* v166 · arma la palabra (solo estilo) */
-</script>
 <style>
 /* v168 · letras centradas  */
 html.th-brut body .lesson .sptiles .tok.sp{display:inline-grid!important;place-items:center!important;text-align:center!important}
 
 </style>
-<script>/* v168 · letras centradas (solo estilo) */
-</script>
 <style>
 /* v170 · Inicio ordenado: tarjetas blancas parejas, menos cosas, un solo acento */
 html.th-brut body .h60on{--cardb:#ECEEF3;--cards:0 1px 2px rgba(20,30,60,.04),0 10px 24px -18px rgba(20,30,60,.22)}
@@ -4861,8 +4895,6 @@ html.th-brut body .h60on .m48>.h60-sec{margin-top:8px!important}
 html.th-brut body .h60on .h46-rem{align-self:center;background:transparent!important;border:0!important;box-shadow:none!important;color:var(--acc)!important;font-weight:700!important;padding:8px 12px!important}
 
 </style>
-<script>/* v170 · Inicio ordenado (solo estilo) */
-</script>
 <style>
 html.th-brut body .m55-map{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;overflow:visible!important;border-radius:0!important}
 html.th-brut body .nm-inl{background:#FFFDF8!important;border:1px solid #ECEEF3!important;border-radius:24px!important;box-shadow:0 1px 2px rgba(20,30,60,.04),0 10px 24px -18px rgba(20,30,60,.22)!important;padding:16px 0 6px!important;overflow:hidden!important;position:relative!important;margin:0!important}
@@ -4954,9 +4986,6 @@ html.th-brut body .nm-n.cur::after{animation:nmPulse2 2.2s ease-out infinite!imp
 @keyframes nmPulse2{0%{opacity:.6;transform:scale(.95)}100%{opacity:0;transform:scale(1.22)}}
 
 </style>
-<script>/* v175 · mapa: ajustes finos */
-void 0;
-</script>
 <style>
 html.th-brut body .nm-n.lock{background:color-mix(in srgb,var(--cl) 55%,#FFFDF8)!important;color:color-mix(in srgb,var(--c) 42%,#FFFDF8)!important;box-shadow:0 5px 0 color-mix(in srgb,var(--cl) 85%,#B8BFCC)!important}
 html.th-brut body .nm-x.lock{border-color:color-mix(in srgb,var(--cl) 90%,#D8DDE6)!important;color:color-mix(in srgb,var(--c) 50%,#9AA3B5)!important;box-shadow:0 5px 0 color-mix(in srgb,var(--cl) 60%,#FFFDF8)!important}
@@ -4965,9 +4994,6 @@ html.th-brut body .nm-lv.lk .nm-bd{background:color-mix(in srgb,var(--cl) 60%,#F
 html.th-brut body .nm-path>svg path.off{stroke:color-mix(in srgb,#E4E8F0 70%,#FFFDF8)!important}
 
 </style>
-<script>/* v177 · mapa: niveles con su color aunque estén cerrados */
-void 0;
-</script>
 <style>
 html.th-brut body main>div>h1:first-child,html.th-brut body main>h1:first-child{width:fit-content!important;max-width:100%!important;align-self:flex-start!important}
 html.th-brut body .phc{position:relative!important;background:#FFFDF8!important;border:1px solid #ECEEF3!important;border-radius:22px!important;box-shadow:0 1px 2px rgba(20,30,60,.04),0 10px 24px -18px rgba(20,30,60,.22)!important;padding:16px 16px 16px 78px!important;min-height:0!important;display:block!important;text-align:left!important}
@@ -4995,9 +5021,6 @@ html.th-brut body .seg>button[aria-pressed="true"],html.th-brut body .seg>button
 html.th-brut body #sheet .sgh{font-size:13px!important;font-weight:700!important;color:#6B7280!important;margin:18px 4px 8px!important;letter-spacing:0!important}
 
 </style>
-<script>/* v179 · biblioteca y ajustes con un solo estilo */
-void 0;
-</script>
 <script>/* ===== v178 · audio a prueba de iPhone: si una frase se atora pasa a la siguiente, la voz del celular no se pierde, y se anota qué falla ===== */
 (function(){try{
 if(typeof AUD!=="object")return;
@@ -5161,9 +5184,6 @@ html.th-brut body .dock.fb .v184>span::before{left:auto!important;right:-6px!imp
 html.th-brut body .h60on .v180d .v58-story>span:nth-child(2)>small:first-child{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;max-width:100%!important}
 
 </style>
-<script>/* v185 · mascota a un lado del «¡Bien!» */
-void 0;
-</script>
 <style>
 html.th-brut body main .phc.phc{position:relative!important;background:#FFFDF8!important;border:1px solid #ECEEF3!important;border-radius:22px!important;box-shadow:0 1px 2px rgba(20,30,60,.04),0 10px 24px -18px rgba(20,30,60,.22)!important;padding:16px 16px 16px 78px!important;min-height:0!important;display:block!important;text-align:left!important}
 html.th-brut body main .phc.phc::before{content:''!important;position:absolute!important;left:16px!important;top:16px!important;width:46px!important;height:46px!important;border-radius:15px!important;background-color:var(--pt)!important;background-image:var(--pi)!important;background-repeat:no-repeat!important;background-position:center!important;background-size:24px 24px!important}
@@ -5180,9 +5200,6 @@ html.th-brut body main .phc.phc>button.btn,html.th-brut body main .phc.phc butto
 html.th-brut body main .phc.phc>button.btn:active{transform:translateY(1px)!important}
 
 </style>
-<script>/* v186 · tarjetas de práctica: el estilo nuevo sí gana */
-void 0;
-</script>
 <style>/* v182 · diálogo: la burbuja que suena se marca */
 .lines.h182-play .bub{transition:opacity .25s,transform .25s,box-shadow .25s}
 .lines.h182-play .bub:not(.h182-on){opacity:.55}
@@ -5296,9 +5313,8 @@ const isDog=()=>{const s=sp();return !!(s&&s.k==="pug")};
 const on=()=>{try{return S.snd!==false&&S.ladra!==false&&isDog()}catch(_){return false}};
 const SS=typeof speechSynthesis!=="undefined"?speechSynthesis:null;
 const voiceBusy=()=>{try{const V=window.H118&&H118.V;return !!((typeof AUD==="object"&&AUD.playing)||(SS&&(SS.speaking||SS.pending))||(V&&V.playing))}catch(_){return false}};
-function load(){if(D.loading)return D.loading;D.loading=fetch("audio/moncho.json").then(r=>r.json()).then(j=>{D.raw=j;dec();return j}).catch(()=>{D.loading=null});return D.loading}
-function dec(){const c=typeof fxCtx==="function"?fxCtx():null;if(!c||!D.raw)return;Object.entries(D.raw).forEach(([k,b])=>{if(D.buf[k]||D.buf[k]===0)return;D.buf[k]=0;
-  try{const s=atob(b),a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);const p=c.decodeAudioData(a.buffer,x=>{D.buf[k]=x},()=>{delete D.buf[k]});if(p&&p.catch)p.catch(()=>{})}catch(_){delete D.buf[k]}})}
+function load(){if(D.loading)return D.loading;D.loading=(window.HSPR?HSPR.load():Promise.reject(new Error("sin HSPR"))).then(m=>{D.raw=m;Object.keys(m).forEach(k=>{D.buf[k]=m[k]});return m}).catch(()=>{D.loading=null});return D.loading}
+function dec(){}
 const KIND={si:["si1","si2"],hola:["hola1","hola2"],racha:["racha"],no:["no1","no2"],jadeo:["jadeo"],fiesta:["fiesta","awoo"]};
 const VOL={si:.5,hola:.6,racha:.6,no:.42,jadeo:.4,fiesta:.6};
 let rr=0;
@@ -5349,9 +5365,6 @@ html.th-brut body .dock.fb .v184{top:10px!important}
 html.th-brut body .dock.fb .v184>svg{width:42px!important;height:42px!important}
 
 </style>
-<script>/* v189 · mascota del resultado sin tapar el botón de audio */
-void 0;
-</script>
 <style>
 /* v192 · fin de parte festivo y «ordena la frase» con la mascota */
 html.th-brut body .wrapv{gap:14px!important;padding-top:6px!important}
@@ -5563,9 +5576,6 @@ html.th-brut body .lesson .lhead .v76-combo{position:absolute!important;right:14
 html.th-brut body .lesson .lhead .v76-combo i{width:18px!important;height:18px!important}
 
 </style>
-<script>/* v197 · racha de la mascota = pastilla, repaso perfecto, pastilla flotando bajo la barra */
-void 0;
-</script>
 <script id="v279-clase-lazy">/* v279 · solo la clase del idioma que usas se carga al abrir (las otras cuatro, al cambiar de idioma). Ver v279-clase-lazy2. */
 (function(){var L=["tr","ar","en","fr","zh"],cur="tr";try{var r=JSON.parse(localStorage.getItem("harf-v2")||"null");if(r&&L.indexOf(r.lang)>=0)cur=r.lang}catch(e){window.__hc&&__hc(e)}
  var H=window.HCL={ok:{},pend:{},cur:cur};L.forEach(function(l){if(l===cur)H.ok[l]=1;else H.pend[l]=1});
@@ -7544,6 +7554,62 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&q(".e47ov")){e.stopImmediatePropagation();q(".e47ov").remove()}},true);
 var _r=render;render=function(){var x=_r.apply(this,arguments);knowBtn();libCard();homeCard();return x};
 window.E47={albumCount:albumCount,openAlbum:openAlbum};
+})();
+</script>
+<style id="e48-css">/* e48 · mascota lote 1 */
+html.e48still .h60-room *,html.e48still .h60-room *::before,html.e48still .h60-room *::after,html.e48still #mzpeek *{animation-play-state:paused!important}
+.h60-bub .e48miss{display:block;font:700 14px/1.3 var(--f,inherit);color:#B44123;margin:0 0 2px}
+.h60-bub .e48al{display:inline-block;margin-top:4px;padding:2px 0;background:none;border:0;font:600 13px/1.3 var(--f,inherit);color:#B44123;cursor:pointer;text-align:start}
+.h60-room .e48coach{position:absolute;left:50%;bottom:64px;transform:translateX(-50%);z-index:6;max-width:78%;padding:8px 12px;border-radius:10px;background:#3B2A1A;color:#FFFDF8;font:600 13px/1.3 var(--f,inherit);text-align:center;cursor:pointer;box-shadow:0 2px 8px rgba(59,42,26,.25)}
+.h60-room .e48coach::after{content:"";position:absolute;left:50%;top:100%;transform:translateX(-50%);border:7px solid transparent;border-top-color:#3B2A1A}
+.e12-chips button.e48ring{box-shadow:0 0 0 3px rgba(180,65,35,.45);animation:e48pulse 1.6s ease-in-out infinite}
+@keyframes e48pulse{50%{box-shadow:0 0 0 6px rgba(180,65,35,.15)}}
+@media (prefers-reduced-motion:reduce){.e12-chips button.e48ring{animation:none}}
+.e12-shop .e48on{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:99px;background:#E2F2E8;color:#13774A;font:700 11px/1.5 var(--f,inherit);vertical-align:middle}
+</style>
+<script id="e48-js" src="content/app/3fa9eaf5a040.js"></script>
+<style id="e49-css">/* e49 · mascota lote 2 */
+.e12-shop .e49tag{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:99px;background:#FBEAD9;color:#8F3219;font:700 11px/1.5 var(--f,inherit);vertical-align:middle}
+.e12-shop .e49gift{margin-top:6px;padding:6px 10px;min-height:32px;border-radius:10px;border:1.5px solid #D8CBB8;background:#FFFDF8;color:#3B2A1A;font:600 13px/1.2 var(--f,inherit);cursor:pointer}
+.e12-shop .e49gift.e49sure{background:#B44123;border-color:#B44123;color:#FFFDF8}
+.e12-shop .e49gm{display:block;margin:2px 0 0;font:600 12px/1.3 var(--f,inherit);color:#13774A}
+.h60-room .e49pc{position:absolute;z-index:2;width:24px;height:17px;padding:0;border:1.5px solid #3B2A1A;border-radius:2px;background:#FFFDF8;box-shadow:0 1px 2px rgba(59,42,26,.25);cursor:pointer;overflow:hidden}
+.h60-room .e49pc svg{display:block;width:100%;height:100%}
+.h60-bub .e49q{display:inline-block;margin:4px 10px 0 0;padding:2px 0;background:none;border:0;font:600 13px/1.3 var(--f,inherit);color:#B44123;cursor:pointer;text-align:start}
+.e49ov{position:fixed;inset:0;z-index:90;display:flex;align-items:flex-end;justify-content:center;background:rgba(59,42,26,.35)}
+.e49pan{width:min(520px,100%);background:#FFFDF8;border-radius:18px 18px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -4px 18px rgba(59,42,26,.2)}
+.e49pan h3{margin:0 0 4px;font:600 20px/1.3 var(--fh,Georgia,serif);color:#3B2A1A}
+.e49pan .e49w{margin:10px 0 14px;font:700 26px/1.3 var(--f,inherit);color:#3B2A1A}
+.e49pan .e49ops{display:grid;gap:10px}
+.e49pan .e49op{min-height:48px;padding:10px 14px;border-radius:12px;border:1.5px solid #D8CBB8;background:#FFFDF8;font:600 16px/1.3 var(--f,inherit);color:#3B2A1A;text-align:start;cursor:pointer}
+.e49pan .e49op.ok{border-color:#13774A;background:#E2F2E8}.e49pan .e49op.no{border-color:#B44123;background:#FBEAD9}
+.e49pan .e49msg{min-height:22px;margin:12px 0 4px;font:600 14px/1.4 var(--f,inherit);color:#3B2A1A}
+.e49pan .e49x{width:100%;min-height:48px;margin-top:6px;border-radius:12px;border:0;background:#3B2A1A;color:#FFFDF8;font:600 16px/1 var(--f,inherit);cursor:pointer}
+</style>
+<script id="e49-js" src="content/app/bca5f2463f40.js"></script>
+<script id="e50-js">/* e50 · mascota, lote 3: M9 y M19 voces y ladridos en un solo archivo de audio (audio/mascota.mp3, cortado en pedazos y guardado una vez),
+   M18 un solo lugar para pedirle cosas a la mascota (window.Mascota): estados y reacciones. */
+(function(){
+if(window.HSPR)return;
+var OFF={"moncho":[0.0,1.3],"hola1":[0.0,1.3],"lady":[1.45,0.3469],"si2":[1.45,0.3469],"pamuk":[1.9469,0.5833],"moka":[2.6802,0.4118],"eat":[3.242,0.9142],"awoo":[4.3062,2.0],"fiesta":[6.4562,2.2307],"hola2":[8.8369,1.6],"jadeo":[10.5869,1.6],"no1":[12.3369,0.7959],"no2":[13.2828,1.1088],"racha":[14.5416,1.8],"si1":[16.4916,0.2984]};
+var P=null;
+function ctx(){try{return typeof fxCtx==="function"?fxCtx():null}catch(_){return null}}
+function load(){if(P)return P;var c=ctx();if(!c)return Promise.reject(new Error("sin audio"));
+  P=fetch("audio/mascota.mp3").then(function(r){if(!r.ok)throw new Error("mascota.mp3");return r.arrayBuffer()}).then(function(ab){return new Promise(function(ok,no){var p=c.decodeAudioData(ab,ok,no);if(p&&p.then)p.then(ok,no)})})
+   .then(function(buf){var out={},sr=buf.sampleRate,ch=buf.numberOfChannels;Object.keys(OFF).forEach(function(k){var s=Math.max(0,Math.floor(OFF[k][0]*sr)),n=Math.min(buf.length-s,Math.ceil((OFF[k][1]+.06)*sr));if(n<=0)return;
+     var b=c.createBuffer(ch,n,sr);for(var i=0;i<ch;i++)b.getChannelData(i).set(buf.getChannelData(i).subarray(s,s+n));out[k]=b});return out})
+   .catch(function(e){P=null;throw e});return P}
+function play(k,o){o=o||{};var c=ctx();if(!c||!OFF[k])return Promise.resolve(false);return load().then(function(m){var b=m[k];if(!b)return false;var s=c.createBufferSource(),g=c.createGain();s.buffer=b;g.gain.value=o.vol==null?.85:o.vol;if(o.rate)s.playbackRate.value=o.rate;s.connect(g);g.connect(c.destination);s.start();return true}).catch(function(){return false})}
+window.HSPR={load:load,play:play,keys:Object.keys(OFF)};
+
+/* ---------- M18: la mascota en un solo lugar ---------- */
+var STATES={contenta:"happy",festeja:"dance",piensa:"think",triste:"sad",saluda:"wave",te_extrano:"happy"};
+function all(){return Array.prototype.slice.call(document.querySelectorAll("svg.mz")).filter(function(s){return !s.closest(".m48-pb,.m52-gm,.m48-pg")})}
+function react(state){var rx=STATES[state]||state;all().forEach(function(s){s.dataset.rx=rx;s.dataset.rxt=performance.now()});return rx}
+function say(text){var b=document.querySelector(".h60-bub .e12-let");if(!b||!text)return false;var m=b.querySelector(".e50say");if(!m){m=document.createElement("span");m.className="e48miss e50say";b.insertBefore(m,b.firstChild)}m.textContent=String(text).slice(0,140);return true}
+function voice(){try{window.H75&&H75.voice()}catch(e){window.__hc&&__hc(e)}}
+window.Mascota={estados:Object.keys(STATES),react:react,say:say,voz:voice,quieta:function(){return !!(window.E48&&E48.still())},sonido:play,
+  dondeVive:"Capas: v28 (animación), v43 (dibujos), v75 (voces), v189 (ladridos), e12 y e31 (cuarto y tienda), e48 a e50 (lotes de la mascota del 21 dic)"};
 })();
 </script>
 <script id="e15-js" src="content/app/5e46fe708c15.js"></script>
