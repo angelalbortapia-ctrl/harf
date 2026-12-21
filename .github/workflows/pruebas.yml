@@ -12,6 +12,7 @@ jobs:
       fail-fast: false
       matrix:
         grupo: ['1/3','2/3','3/3']
+        pagina: ['index.html','app.html']
     steps:
       - uses: actions/checkout@v4
         with:
@@ -22,8 +23,9 @@ jobs:
       - name: Instalar jsdom
         working-directory: herramientas/pruebas
         run: npm install --no-audit --no-fund
-      - name: Correr las pruebas (grupo ${{ matrix.grupo }})
+      - name: Correr las pruebas (grupo ${{ matrix.grupo }}, ${{ matrix.pagina }})
         working-directory: herramientas/pruebas
         env:
           A_LA_VEZ: '2'
+          PAGE: ${{ matrix.pagina }}
         run: node correr.js ../.. ${{ matrix.grupo }}

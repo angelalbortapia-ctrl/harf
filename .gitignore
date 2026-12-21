@@ -6,3 +6,4 @@ node_modules/
 herramientas/revisar/revision.json
 herramientas/navegadores/cobertura.json
 herramientas/revisar/_scripts/
+herramientas/publicar/node_modules/

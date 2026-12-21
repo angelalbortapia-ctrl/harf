@@ -7,10 +7,20 @@ import sys,re,os,hashlib,glob,json
 R=sys.argv[1];MIN=int(os.environ.get('MIN','8000'))
 s=open(f'{R}/index.html',encoding='utf-8').read()
 D=f'{R}/content/app';os.makedirs(D,exist_ok=True)
+# C18 (v333) · si hay esbuild, cada script se achica (solo espacios y sintaxis: no cambia nombres ni lo que hace)
+import subprocess,shutil
+EB=next((x for x in [os.path.join(R,'herramientas','publicar','node_modules','.bin','esbuild'),'/tmp/esb/node_modules/.bin/esbuild',shutil.which('esbuild') or ''] if x and os.path.exists(x)),None)
+nmin=[0]
+def mini(b):
+    if not EB or os.environ.get('SIN_MIN')=='1':return b
+    r=subprocess.run([EB,'--minify-whitespace','--minify-syntax','--charset=utf8','--log-level=error','--loader=js'],input=b.encode('utf-8'),capture_output=True)
+    if r.returncode!=0:return b
+    nmin[0]+=1;return r.stdout.decode('utf-8')
 keep=set();out=[];pos=0;n=0;nb=0
 for m in re.finditer(r'<script([^>]*)>(.*?)</script>',s,re.S):
     attrs,body=m.group(1),m.group(2)
     if 'src=' in attrs or 'type=' in attrs or len(body.encode('utf-8'))<MIN or 'document.write' in body: continue
+    body=mini(body)
     h=hashlib.sha1(body.encode('utf-8')).hexdigest()[:12];fn=f'content/app/{h}.js';keep.add(fn)
     p=f'{R}/{fn}'
     if not os.path.exists(p): open(p,'w',encoding='utf-8').write(body)
@@ -27,4 +37,4 @@ m=re.search(r'const CORE_FILES=(\[[^\]]*\]);',sw);cur=json.loads(m.group(1))
 cur=[x for x in cur if not x.startswith('content/app/') and x!='app.html']+sorted(keep)
 sw=sw[:m.start()]+'const CORE_FILES='+json.dumps(cur,ensure_ascii=False,separators=(',',':'))+';'+sw[m.end():]
 open(f'{R}/sw.js','w',encoding='utf-8').write(sw)
-print('app.html',len(a),'scripts fuera',n,'bytes',nb,'archivos',len(keep))
+print('app.html',len(a),'scripts fuera',n,'bytes',nb,'archivos',len(keep),'achicados',nmin[0],'con',EB or 'nada')

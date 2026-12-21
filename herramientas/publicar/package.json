@@ -1,0 +1,1 @@
+{"name":"harf-publicar","private":true,"description":"C18 · esbuild achica los scripts de app.html al publicar (build_app.py lo usa si está instalado aquí con npm install).","devDependencies":{"esbuild":"0.28.2"}}

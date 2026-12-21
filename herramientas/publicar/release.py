@@ -27,3 +27,13 @@ print('ok',ver)
 # v281 · arma app.html (la página con los scripts grandes en archivos content/app/) y su lista en sw.js
 import subprocess,os
 subprocess.run([sys.executable,os.path.join(os.path.dirname(os.path.abspath(__file__)),'build_app.py'),R],check=True)
+# C8 (v333) · files.json con la huella de cada archivo que guarda el service worker y "_core" = su versión:
+# así el teléfono copia de lo ya guardado lo que no cambió y solo baja lo nuevo.
+_sw=open(f'{R}/sw.js',encoding='utf-8').read();_V=re.search(r'const V="([^"]+)"',_sw).group(1)
+_cf=json.loads(re.search(r'const CORE_FILES=(\[[^\]]*\]);',_sw).group(1))
+fj=json.load(open(f'{R}/files.json'))
+for k in [x for x in _cf if x not in ('./',) and not x.startswith('content/app/')]+['sw.js','app.html']:
+    if os.path.exists(f'{R}/{k}'):fj[k]=[os.path.getsize(f'{R}/{k}'),sha(f'{R}/{k}')]
+fj['_core']=_V
+json.dump(fj,open(f'{R}/files.json','w'),ensure_ascii=False,separators=(',',':'))
+print('files.json: huellas de',len(_cf),'archivos del service worker, _core',_V)

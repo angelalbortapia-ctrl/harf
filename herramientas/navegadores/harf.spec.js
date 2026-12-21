@@ -28,3 +28,10 @@ test('Inicio sin problemas graves de accesibilidad (incluye contraste)',async({p
   const graves=r.violations.filter(v=>v.impact==='critical'||v.impact==='serious');
   console.log(JSON.stringify(graves.map(v=>({id:v.id,n:v.nodes.length,ej:v.nodes.slice(0,3).map(n=>n.target.join(' '))})),null,1));
   test.info().annotations.push({type:'axe',description:graves.map(v=>v.id+':'+v.nodes.length).join(', ')||'sin hallazgos graves'});});
+test('app.html (la página que guarda el teléfono) abre sin errores',async({page})=>{const errores=[];
+  await page.route(/supabase\.co/,r=>r.abort());page.on('pageerror',e=>errores.push(String(e.message||e)));
+  await page.addInitScript(p=>{try{if(!localStorage.getItem('harf-v2'))localStorage.setItem('harf-v2',JSON.stringify(p))}catch(_){}},PERFIL);
+  await page.goto('app.html');await page.waitForSelector('#view .hm, #view .e23-hero',{timeout:60000});
+  for(const sel of ['[data-h48="pl0"]','[data-act="pfsave"]']){const b=page.locator(sel).first();if(await b.isVisible().catch(()=>false))await b.click().catch(()=>{})}
+  await page.locator('[data-e23h="go"]').first().click();await expect(page.locator('.lhead')).toBeVisible();
+  expect(errores.filter(e=>!/ResizeObserver|AbortError|NotAllowedError|play\(\)/.test(e)),'errores de JavaScript').toEqual([]);});

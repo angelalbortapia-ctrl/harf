@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <meta charset="utf-8">
-<script>/* v216 · guarda los errores que pasan antes de que exista el registro */window.__eb=[];/* C9 · errores atrapados: los try/catch que antes callaban el error ahora llaman a __hc (release.py los cambia). Uno por mensaje, 300 llamadas como máximo; se mandan desde el registro v82 */window.__hq=[];window.__hn=0;window.__hs={};window.__hc=function(e){try{if(window.__hin||++window.__hn>300)return;var m=String((e&&e.message)||e).slice(0,160);if(window.__hs[m])return;window.__hs[m]=1;var st="";try{st=String(e&&e.stack||"").split("\n").slice(1,3).join(" | ").replace(/https?:\/\/[^\s)]*\//g,"").slice(0,200)}catch(_){void 0}var it=[m,st];if(window.__hcLog){window.__hin=1;try{window.__hcLog(it)}finally{window.__hin=0}}else if(window.__hq.length<20)window.__hq.push(it)}catch(_){void 0}};window.addEventListener("error",function(e){try{if(window.__eb&&window.__eb.length<8)window.__eb.push([String(e.message||"").slice(0,200),String(e.filename||"").split("/").pop().slice(0,40),e.lineno|0])}catch(_){window.__hc&&__hc(_)}});</script>
+<script>/* v216 · guarda los errores que pasan antes de que exista el registro */window.__eb=[];/* C9 · errores atrapados: los try/catch que antes callaban el error ahora llaman a __hc (release.py los cambia). Uno por mensaje, 300 llamadas como máximo; se mandan desde el registro v82 *//* C7 · los temporizadores que se repiten no corren mientras la app está en segundo plano (ahorra batería); al volver siguen solos */(function(){var si=window.setInterval;window.setInterval=function(f,ms){if(typeof f!=="function")return si.apply(window,arguments);var a=Array.prototype.slice.call(arguments,2);return si.call(window,function(){if(document.hidden)return;return f.apply(this,a)},ms)}})();/* C6 · cuando ya cargó todo, mide cada pintada; las que tardan más de 120 ms se anotan (render_lento, 5 por sesión) para saber qué capa hacer más rápida */window.addEventListener("load",function(){try{if(typeof render!=="function")return;var _r=render,n=0;render=function(){var t=performance.now();try{return _r.apply(this,arguments)}finally{try{var d=performance.now()-t;if(d>120&&n<5&&window.H82&&H82.log){n++;var k="";try{k=lesson&&lesson.steps&&lesson.steps[lesson.i]?lesson.steps[lesson.i].k:""}catch(_){void 0}H82.log("render_lento",{ms:Math.round(d),tab:typeof tab!=="undefined"?String(tab):"",k:k})}}catch(_){void 0}}}}catch(_){void 0}});window.__hq=[];window.__hn=0;window.__hs={};window.__hc=function(e){try{if(window.__hin||++window.__hn>300)return;var m=String((e&&e.message)||e).slice(0,160);if(window.__hs[m])return;window.__hs[m]=1;var st="";try{st=String(e&&e.stack||"").split("\n").slice(1,3).join(" | ").replace(/https?:\/\/[^\s)]*\//g,"").slice(0,200)}catch(_){void 0}var it=[m,st];if(window.__hcLog){window.__hin=1;try{window.__hcLog(it)}finally{window.__hin=0}}else if(window.__hq.length<20)window.__hq.push(it)}catch(_){void 0}};window.addEventListener("error",function(e){try{if(window.__eb&&window.__eb.length<8)window.__eb.push([String(e.message||"").slice(0,200),String(e.filename||"").split("/").pop().slice(0,40),e.lineno|0])}catch(_){window.__hc&&__hc(_)}});</script>
 <title>Harf</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Harf"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" href="icons/icon-192.png"><meta name="theme-color" content="#F7F3EB"><script>document.documentElement.classList.add("th-brut")</script><style id="hboot">html.hboot body{visibility:hidden!important}html.hboot{background:#F8F6F1}html.hboot::after{content:"";position:fixed;left:50%;top:46%;width:88px;height:88px;margin:-44px 0 0 -44px;border-radius:22px;background:url(icons/apple-touch-icon.png) center/cover no-repeat;box-shadow:0 8px 24px rgba(40,30,20,.12);visibility:visible}</style>
 <style id="e40-boot">html.hboot.hb2::before{content:attr(data-hbmsg);position:fixed;left:50%;top:calc(46% + 64px);transform:translateX(-50%);width:min(260px,80vw);padding:0 0 12px;text-align:center;font:600 15px/1.4 -apple-system,system-ui,sans-serif;color:#5B4A3A;visibility:visible;background:linear-gradient(#B44123,#B44123) 0 100%/var(--hbp,8%) 4px no-repeat,linear-gradient(rgba(59,42,26,.12),rgba(59,42,26,.12)) 0 100%/100% 4px no-repeat;border-radius:2px}</style>
@@ -522,21 +522,21 @@ details.how[open] summary svg{transform:rotate(180deg)}
 .ssec{margin-top:28px;display:flex;flex-direction:column;gap:12px}
 .ssec p{font-size:15px;color:var(--ink2)}
 /* tutor */
-.tsit{font-size:15px;color:var(--ink2);margin:12px 0 4px}
+
 .chat{display:flex;flex-direction:column;gap:12px;padding:12px 0}
 .chat .bub{max-width:86%}
 .chat .bub.me{align-self:flex-end;background:var(--acc);color:#FFFDF8;border-radius:20px 20px 6px 20px}
 .chat .bub.me .t{font-size:17px}
-.fixr{align-self:flex-end;max-width:86%;display:flex;gap:10px;align-items:flex-start;background:var(--warnbg);border-radius:var(--r-md);padding:10px 8px 10px 12px;margin-top:-6px;font-size:15px}
-.fixr svg.pen{width:18px;height:18px;color:var(--warn);flex:none;margin-top:3px}
-.fixr .t{font-weight:600}.fixr small{display:block;font-size:13px;color:var(--ink2);margin-top:2px}
+
+
+
 .typing{display:flex;gap:5px;align-items:center;padding:16px 18px!important;width:auto}
 .typing span{width:8px;height:8px;border-radius:50%;background:var(--ink3);animation:blink 1.2s infinite}
 .typing span:nth-child(2){animation-delay:.2s}.typing span:nth-child(3){animation-delay:.4s}
 @keyframes blink{0%,80%,100%{opacity:.3}40%{opacity:1}}
-.terr{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--badbg);color:var(--badd);border-radius:var(--r-sm);padding:4px 4px 4px 14px;font-size:15px}
-.chatbar{position:fixed;left:0;right:0;bottom:var(--tabh);z-index:17;background:rgba(250,247,242,.96);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-top:.5px solid var(--hair);padding:8px var(--gutr) 10px var(--gut)}
-.chatbar .in{max-width:680px;margin:0 auto;display:flex;flex-direction:column;gap:8px}
+
+
+
 .ideas{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--gutr)*-1) 0 calc(var(--gut)*-1);padding:0 var(--gutr) 0 var(--gut)}
 .ideas::-webkit-scrollbar{display:none}
 .idea{flex:none;max-width:240px;display:flex;flex-direction:column;align-items:flex-start;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-sm);padding:6px 12px;min-height:44px}
@@ -678,7 +678,7 @@ body.inlesson .toast{bottom:calc(110px + var(--safe-b))}
   .app{padding-bottom:48px}
   :root{--tabh:0px}
   .dock{left:260px}
-  .chatbar{left:260px;bottom:0}
+  
   .sheetw{left:260px}
   .toast{bottom:24px;margin-left:130px}
   .phero{margin:16px 0 0;border-radius:var(--r-xl);height:300px}
@@ -4266,7 +4266,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v332",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v333",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -14237,7 +14237,7 @@ render=function(){const out=_r.apply(this,arguments);
   const LN={tr:"turco",ar:"árabe",en:"inglés",zh:"chino",fr:"francés"};
   async function saveOffline(btn){const l=S.lang;btn.disabled=true;
     try{const F=await (await fetch("files.json",{cache:"no-store"})).json();
-      const want=Object.keys(F).filter(p=>{if(p==="sw.js"||p==="files.json"||p.startsWith("ai/"))return false;
+      const want=Object.keys(F).filter(p=>{if(p==="_core"||p==="app.html"||p==="sw.js"||p==="files.json"||p.startsWith("ai/")||!Array.isArray(F[p]))return false;
         const m=p.match(/^audio\/([a-z]{2})-/);if(m)return m[1]===l;
         const s=p.match(/^stories\/\d{4}-([a-z]{2})\.json$/);if(s)return s[1]===l;
         if(/^stories\/\d{4}\.json$/.test(p)){return true}
@@ -14898,8 +14898,8 @@ try{if(typeof HARF==="object")for(const l in D){const U=HARF[l]&&HARF[l].units;i
 .v89 .v89-cta b{display:block;font:800 16px var(--fh)}.v89 .v89-cta small{display:block;color:var(--ink3);font-size:13px;margin-top:2px}
 .v89 .v89-guide{display:flex;flex-direction:column;gap:10px}
 .v89 .v89-guide .v58-tb{border:0!important;box-shadow:var(--e1)!important}
-.v89 .v89-chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.v89 .v89-chips::-webkit-scrollbar{display:none}
+
+
 .v89 .v89-chip{flex:0 0 auto;border:0;background:var(--surface,#FFFDF8);box-shadow:var(--e0);border-radius:99px;padding:8px 13px;font:700 13.5px var(--f);color:var(--ink2);white-space:nowrap}
 .v89 .v89-chip.sm{padding:6px 11px;font-size:13px}
 .v89 .v89-chip[aria-pressed="true"]{background:var(--acc);color:#FFFDF8}
@@ -18213,7 +18213,7 @@ var t=function(){(window.requestIdleCallback||function(f){setTimeout(f,1)})(go,{
 .e5hub h3{margin:0 0 4px;font:700 18px/24px var(--fh,inherit);color:#33261A}.e5hub p{margin:0 0 10px;color:#6b7086;font-size:14px;line-height:19px}
 .e5hub-g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .e5hub-g button{display:flex;align-items:center;gap:8px;text-align:left;border:0;background:#f3f5fc;border-radius:14px;padding:11px 10px;min-height:52px;font:600 14.5px/18px var(--fh,inherit);color:#33261A}
-.e5hub-g button span{font-size:20px}.e5hub-all{display:block;width:100%;margin-top:8px;border:0;background:none;color:var(--acc);font:700 15px var(--fh,inherit);min-height:40px}
+.e5hub-g button span{font-size:20px}
 .e5wk{display:flex;align-items:center;gap:10px;margin-top:10px;padding-top:10px;border-top:1px solid #f0ebe1;font-size:14px;color:#3b4157}
 .e5wk b{font-weight:700}.e5wk-d{display:flex;gap:4px;margin-left:auto}.e5wk-d i{width:10px;height:10px;border-radius:50%;background:#e8e2d6}.e5wk-d i.on{background:#2a9d8f}.e5wk-d i.hoy{outline:2px solid var(--acc);outline-offset:1px}
 .e5wk button{border:0;background:none;color:var(--acc);font:600 13px inherit;padding:4px}
@@ -18571,13 +18571,13 @@ if(typeof stations==="function"&&typeof STN!=="undefined"){var _st=stations;
 .e11duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .e11d{min-height:84px;border-radius:18px;border:2px solid #D9D2C3;background:#FFFDF8;font-size:26px;font-weight:800;color:var(--ink,#1C2033)}
 .e11d.ok{border-color:#1F9D63;background:#E9F8EF}.e11d.no{border-color:#E5534B;background:#FDECEA}
-.e11loco{width:34px;height:30px;border-radius:8px 8px 4px 4px;background:#2B4C7E;margin-right:4px}
+
 .e11wag{padding:6px 10px;border-radius:8px;background:#E7EEF9;border-bottom:4px solid #2B4C7E;font-size:18px;font-weight:700}
 .e11bq{text-align:center;margin:8px 0 10px;font-size:16px}.e11qt{font-size:22px;font-weight:800;margin-top:6px;min-height:28px}.e11qt small{display:block;font-size:14px;font-weight:500;color:var(--ink2,#5B6275)}
 .e11fuse i{background:linear-gradient(90deg,#E5534B,#F59E0B)!important}
 .gm-audt{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:48px;margin:6px 0 12px;padding:0 14px;border-radius:14px;border:2px solid #D9D2C3;background:#FFFDF8;font-size:15px;font-weight:700;color:var(--ink,#1C2033)}
 .gm-audt.on{border-color:var(--acc);background:#EEF2FF}.gm-audt b{font-size:13px;color:var(--ink2,#5B6275)}
-.gm-aud{font-size:30px}
+
 </style>
 <script id="e11-js">/* e11 · juegos nuevos (tu lista): Cadena de sufijos, El Impostor, Duelo de sonidos, Ordena el tren, Bomba de respuesta rápida.
    Sopa de letras queda como extra; Lluvia y Contrarreloj con modo solo audio; Lo de hoy rota Lluvia con Cadena de sufijos o Bomba. */
@@ -19912,7 +19912,7 @@ html body .gm-hud.e11hud{display:grid!important;grid-template-columns:1fr auto 1
 .gm-hud.e11hud .gm-cb:empty{display:none}
 /* Ordena el tren: sin locomotora vacía */
 .e11train .e11ph{color:var(--ink2,#8A8F9C);font-size:15px;font-weight:600}
-.e11loco{display:none!important}
+
 /* Duelo de sonidos */
 html body .e11d{min-height:56px;padding:14px 18px;display:grid;place-items:center;text-align:center;line-height:1.2}
 /* Lluvia con solo audio */
@@ -20052,12 +20052,12 @@ deco();
 .e23-rep,.e23-map{display:block;width:100%;margin:10px 0 0;border:0;background:none;padding:6px 2px;text-align:left;font:600 15px/1.3 var(--f);color:var(--ink)}
 .e23-rep{color:var(--accd,var(--acc))}
 .e23-map{opacity:.75;margin-top:2px}
-.e23-more{margin:18px 0 0;border-radius:20px;background:var(--surface,#FFFDF8);box-shadow:0 1px 3px rgba(28,25,21,.08)}
-.e23-more>summary{list-style:none;cursor:pointer;padding:14px 16px;font:600 16px/1.2 var(--f);color:var(--ink);display:flex;justify-content:space-between;align-items:center}
-.e23-more>summary::-webkit-details-marker{display:none}
-.e23-more>summary:after{content:"›";transform:rotate(90deg);opacity:.5;font-size:20px;transition:transform .2s}
-.e23-more[open]>summary:after{transform:rotate(-90deg)}
-.e23-more>.h60{padding:0 10px 12px}
+
+
+
+
+
+
 html body .v72-next{display:none!important}
 .e23-ov{position:fixed;inset:0;z-index:9400;background:rgba(28,25,21,.38);display:flex;align-items:flex-end;justify-content:center}
 .e23-sh{width:100%;max-width:520px;max-height:88dvh;overflow:auto;background:var(--page,#F7F3EB);border-radius:26px 26px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px}
@@ -20830,9 +20830,9 @@ window.E32={run:run};
 })();
 </script>
 <style id="e27-css">.e27v{margin:14px 0 4px;padding:12px;border-radius:18px;background:#FFFDF8;box-shadow:inset 0 0 0 1px rgba(28,25,21,.08)}
-.e27k{margin:0 0 8px;font:700 15px/1.2 var(--f);color:var(--ink)}
-.e27p{display:block;width:100%;max-height:62vh;border-radius:12px;background:#F4EFE6;color-scheme:light}
-.e27n{margin:8px 2px 0;font:500 13px/1.35 var(--f);color:var(--ink2,#5B6275)}
+
+
+
 /* tarjeta Continuar, mapa y pantalla completa (v314) */
 .e27hb{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;margin-top:10px;padding:10px 14px;border:0;border-radius:14px;background:#FFFDF8;color:var(--accd,#1F4E9E);font:700 15px/1.2 var(--f);box-shadow:inset 0 0 0 1.5px currentColor;cursor:pointer}
 .e27hb svg{flex:none}
@@ -21010,8 +21010,8 @@ html.th-brut body .nm-path>svg path{stroke-width:9px!important;stroke-linecap:ro
 html.th-brut body .nm-path>svg path.on{stroke:var(--pp-terra,#B44123)!important;stroke-dasharray:none!important}
 html.th-brut body .nm-path>svg path.off{stroke:#DCCFB9!important;stroke-dasharray:none!important}
 html.th-brut body .nm-path>svg path.e33s{stroke-width:2px!important;stroke-dasharray:6 7!important;stroke-linecap:butt!important}
-html.th-brut body .nm-path>svg path.e33s.e33on{stroke:rgba(255,253,248,.75)!important}
-html.th-brut body .nm-path>svg path.e33s.e33off{stroke:rgba(90,70,54,.3)!important}
+
+
 /* fichas troqueladas: contorno crema, filo de tinta y sombra corta */
 html.th-brut body .nm-path .nm-n{box-shadow:0 0 0 3px #FFFDF8,0 0 0 4.5px rgba(28,25,21,.28),0 5px 0 3px rgba(28,25,21,.13)!important}
 html.th-brut body .nm-path .nm-n.done,html.th-brut body .nm-path .nm-n.cur{background:var(--c)!important;color:#FFFDF8!important}
