@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- VER="v309" -->
+<!-- VER="v310" -->
 <html data-app="1" lang="es">
 <meta charset="utf-8">
 <script>/* v216 · guarda los errores que pasan antes de que exista el registro */window.__eb=[];window.addEventListener("error",function(e){try{if(window.__eb&&window.__eb.length<8)window.__eb.push([String(e.message||"").slice(0,200),String(e.filename||"").split("/").pop().slice(0,40),e.lineno|0])}catch(_){}});</script>
@@ -995,7 +995,7 @@ if(typeof nowState==="function"){const _nw=nowState;nowState=function(){const N=
 .pstats b{display:block;font-size:22px}.pstats small{color:var(--ink2);font-size:12px}
 .plrow{display:flex;justify-content:space-between;padding:10px 4px;border-bottom:1px solid var(--line);font-size:15px}.plrow:last-child{border-bottom:0}
 </style>
-<script src="content/app/cc634e995bb4.js"></script>
+<script src="content/app/4145795c0b69.js"></script>
 <style>.avc{display:inline-grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;box-shadow:0 1px 2px rgba(60,30,10,.18)}
 .avc svg{width:100%;height:100%;display:block}
 .avc.hdr{width:32px;height:32px}.avc.big{width:56px;height:56px}.avc.huge{width:76px;height:76px;box-shadow:0 3px 10px rgba(60,30,10,.16)}
@@ -6559,6 +6559,111 @@ function live(){if(window.__achLive)return;setTimeout(function(){window.__achLiv
 ["pointerdown","keydown"].forEach(function(t){document.addEventListener(t,live,{capture:true,passive:true})});
 /* Lluvia con solo audio: tocar la pastilla que cae vuelve a sonar la palabra */
 document.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest(".gm-drop .e25aud");if(!b)return;e.preventDefault();e.stopPropagation();try{speak(b.dataset.t)}catch(_){}},true);
+})();
+</script>
+<style id="e26-css">/* e26 · las 6 mejoras en la app: papel, luz, transiciones, paleta por idioma, fichas con letra dibujada, sonido y destellos */
+@font-face{font-family:"HKalam";src:url(fonts/kalam-700-latin.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"HKalamX";src:url(fonts/kalam-700-latin-ext.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--e26grain:url(img/papel-grano.png);--e26a:#1F4E9E;--e26b:#2BA6A0;--e26c:#D2553A;--e26w1:#EAF1FF}
+html[data-e26l=tr]{--e26a:#1F4E9E;--e26b:#2BA6A0;--e26c:#D2553A;--e26w1:#EAF1FF}
+html[data-e26l=ar]{--e26a:#2C3E73;--e26b:#B8322A;--e26c:#D9A441;--e26w1:#FFF1E2}
+html[data-e26l=zh]{--e26a:#C8352B;--e26b:#E3B23C;--e26c:#2E8B6E;--e26w1:#FFF0EA}
+html[data-e26l=fr]{--e26a:#2B4C9B;--e26b:#C9A227;--e26c:#8C93A3;--e26w1:#EEF1FA}
+html[data-e26l=en]{--e26a:#2D5DA1;--e26b:#E0B400;--e26c:#9C4A31;--e26w1:#F1F4FA}
+/* 1 · papel: grano y fibras en el fondo y en las tarjetas */
+html.th-brut:root body{background-image:var(--e26grain)!important;background-size:256px 256px!important}
+html.th-brut:root body #view :is(.h60-note,.e23-hero,.v80,.m55-map,.lr-card,.rp-u,.sbox,.culture,.note,.idea),
+html.th-brut:root body :is(.gm-p,.e23-sh){background-image:var(--e26grain)!important;background-size:256px 256px!important}
+/* 2 · luz: la tarjeta de continuar y la ficha reciben luz de día o de noche */
+html[data-e26t=day] .e23-hero{box-shadow:0 1px 3px rgba(28,25,21,.08),0 12px 30px rgba(120,80,20,.10)}
+html[data-e26t=eve] .e23-hero{box-shadow:0 1px 3px rgba(28,25,21,.08),0 12px 30px rgba(190,90,40,.14)}
+html[data-e26t=night] .e23-hero{box-shadow:0 1px 3px rgba(28,25,21,.10),0 12px 30px rgba(30,50,110,.16)}
+.e23-hero{position:relative}
+.e23-hero:before{content:"";position:absolute;left:14px;right:14px;top:0;height:6px;border-radius:0 0 6px 6px;background:var(--e26pat,var(--e26a)) 0 0/24px 6px repeat-x;opacity:.9;pointer-events:none}
+.e23-hero .e23-k{color:var(--e26a)}
+/* tarjetas que se levantan al tocarlas */
+html body :is(.h60-li,.e23-pt,.e23-go,.e11s,.e11d,.gm-o,.e23-ov .btn,.e23-rep,.e23-map){transition:transform .16s cubic-bezier(.2,.8,.3,1)}
+@media (hover:hover){html body :is(.h60-li,.e23-pt,.e23-go,.e11s,.e11d,.gm-o):hover{transform:translateY(-2px)}}
+html body :is(.h60-li,.e23-pt,.e23-go,.e11s,.e11d,.gm-o):active{transform:translateY(1px) scale(.985)}
+/* 3 · transiciones entre pantallas */
+#view.e26-slide>*{animation:e26slide .28s cubic-bezier(.22,1,.36,1) both}
+#view.e26-page>*{animation:e26page .42s cubic-bezier(.22,1,.36,1) both;transform-origin:0 50%}
+:is(.gm-p,.e23-sh){animation:e26up .26s cubic-bezier(.22,1,.36,1) both}
+@keyframes e26slide{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+@keyframes e26page{from{opacity:0;transform:perspective(900px) rotateY(-14deg) translateX(10px)}to{opacity:1;transform:none}}
+@keyframes e26up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+/* 4 y 5 · ficha de vocabulario: banda del idioma, letra dibujada, la palabra grande y la pronunciación debajo */
+html.th-brut:root body .wcard{background-image:var(--e26grain),linear-gradient(180deg,var(--e26w1) 0,#FFFDF8 150px)!important;background-size:256px 256px,auto!important}
+html.th-brut:root body .wcard::before{left:0;right:0;height:14px;background:var(--e26pat,var(--e26a)) 0 0/24px 14px repeat-x;-webkit-mask:var(--e26cut) 0 0/100% 100%;mask:var(--e26cut) 0 0/100% 100%;opacity:.95}
+html:is([data-e26l=tr],[data-e26l=en],[data-e26l=fr]) body .wcard .word{font-family:"HKalam","HKalamX",var(--fh)!important;font-weight:700!important;font-size:clamp(46px,13vw,64px)!important;line-height:1.05;color:var(--ink)}
+.wcard .rom{color:var(--e26a)!important;font-weight:600;letter-spacing:.02em}
+.wcard.e26w .word{animation:e26word .5s cubic-bezier(.2,.9,.3,1.2) both}
+.wcard.e26w .rom{animation:e26fade .4s .14s both}
+.wcard.e26w .mean{animation:e26fade .4s .26s both}
+@keyframes e26word{from{opacity:0;transform:translateY(10px) rotate(-2deg) scale(.96)}to{opacity:1;transform:none}}
+@keyframes e26fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* 6 · destellos al acertar */
+.e26sp{position:fixed;width:10px;height:10px;pointer-events:none;z-index:9999;opacity:0;animation:e26sp .8s cubic-bezier(.2,.8,.3,1) forwards}
+.e26sp:before{content:"";position:absolute;inset:0;background:var(--e26b);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.e26sp.c2:before{background:var(--e26c)}.e26sp.c3:before{background:#F5C542}
+@keyframes e26sp{0%{opacity:0;transform:translate(0,0) scale(.4)}20%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1) rotate(90deg)}}
+@media (prefers-reduced-motion: reduce){
+  #view.e26-slide>*,#view.e26-page>*,.gm-p,.e23-sh,.wcard.e26w .word,.wcard.e26w .rom,.wcard.e26w .mean{animation:none!important}
+  .e26sp{display:none!important}
+  html body :is(.h60-li,.e23-pt,.e23-go,.e11s,.e11d,.gm-o){transition:none!important}
+}
+</style>
+<script id="e26-js">/* e26 · las 6 mejoras en la app. Todo se arma después de abrir: nada de esto retrasa el arranque. */
+(function(){
+var D=document.documentElement;
+function lg(){try{return S.lang}catch(_){return ""}}
+function tod(){var h=new Date().getHours();return h<7?"night":h<17?"day":h<20?"eve":"night"}
+function svg(s){return 'url("data:image/svg+xml,'+encodeURIComponent(s)+'")'}
+/* patrones dibujados a mano en SVG, uno por idioma: Iznik, jayamiya del Cairo, celosía de Pekín, hierro de París, azulejo del metro de Nueva York */
+var PAT={
+ tr:'<svg xmlns="http://www.w3.org/2000/svg" width="24" height="14"><rect width="24" height="14" fill="#1F4E9E"/><path d="M12 1l2.2 4.8L19 7l-4.8 2.2L12 14l-2.2-4.8L5 7l4.8-1.2z" fill="#2BA6A0"/><circle cx="12" cy="7" r="1.6" fill="#D2553A"/><circle cx="0" cy="7" r="2" fill="#FFFDF8"/><circle cx="24" cy="7" r="2" fill="#FFFDF8"/></svg>',
+ ar:'<svg xmlns="http://www.w3.org/2000/svg" width="24" height="14"><rect width="24" height="14" fill="#2C3E73"/><path d="M0 14L6 2l6 12 6-12 6 12z" fill="#B8322A"/><path d="M3 14l3-6 3 6zM15 14l3-6 3 6z" fill="#D9A441"/></svg>',
+ zh:'<svg xmlns="http://www.w3.org/2000/svg" width="24" height="14"><rect width="24" height="14" fill="#C8352B"/><path d="M3 3h8v8H5V5h4v4H7" fill="none" stroke="#E3B23C" stroke-width="1.4"/><path d="M15 3h8M15 11h8M19 3v8" stroke="#E3B23C" stroke-width="1.4"/></svg>',
+ fr:'<svg xmlns="http://www.w3.org/2000/svg" width="24" height="14"><rect width="24" height="14" fill="#2B4C9B"/><path d="M0 14V9a6 6 0 0 1 12 0v5M12 14V9a6 6 0 0 1 12 0v5" fill="none" stroke="#C9A227" stroke-width="1.5"/><circle cx="6" cy="4" r="1.3" fill="#C9A227"/><circle cx="18" cy="4" r="1.3" fill="#C9A227"/></svg>',
+ en:'<svg xmlns="http://www.w3.org/2000/svg" width="24" height="14"><rect width="24" height="14" fill="#2D5DA1"/><rect x="1" y="2" width="10" height="4" rx="1" fill="#F1F4FA"/><rect x="13" y="2" width="10" height="4" rx="1" fill="#F1F4FA"/><rect x="7" y="8" width="10" height="4" rx="1" fill="#E0B400"/></svg>'};
+/* borde de abajo cortado a mano (máscara) */
+D.style.setProperty("--e26cut",svg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 14" preserveAspectRatio="none"><path d="M0 0H200V10L196 12 191 9.5 186 12.5 180 10 174 12 169 9 163 12.8 157 10.5 151 12 146 9.6 140 12.6 134 10.2 128 12.4 123 9.8 117 12.9 111 10.4 105 12.2 100 9.7 94 12.7 88 10.1 82 12.3 77 9.9 71 12.6 65 10.3 59 12.1 54 9.6 48 12.8 42 10.2 36 12.4 31 9.8 25 12.5 19 10 13 12.6 8 9.9 3 12.2 0 10Z" fill="#000"/></svg>'));
+var lastL="";
+function deco(){var l=lg();if(l&&l!==lastL){lastL=l;D.dataset.e26l=l;if(PAT[l])D.style.setProperty("--e26pat",svg(PAT[l]))}D.dataset.e26t=tod()}
+/* sonido de papel hecho en el teléfono (sin grabaciones): respeta el interruptor de sonido y nunca suena encima del audio de la lección */
+var ac=null,busy=0;
+function ctx(){if(ac)return ac;try{var C=window.AudioContext||window.webkitAudioContext;if(C)ac=new C()}catch(_){}return ac}
+["pointerdown","keydown"].forEach(function(t){document.addEventListener(t,function(){var c=ctx();if(c&&c.state==="suspended")try{c.resume()}catch(_){}},{capture:true,passive:true})});
+try{var mp=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){var d=isFinite(this.duration)&&this.duration>0?this.duration:2.5;busy=Math.max(busy,Date.now()+d*1000+250);return mp.apply(this,arguments)}}catch(_){}
+function ok(){if(typeof S!=="undefined"&&S.snd===false)return false;if(Date.now()<busy)return false;try{if(window.speechSynthesis&&speechSynthesis.speaking)return false}catch(_){}return true}
+var NB=null;
+function paper(kind){if(!ok())return;var c=ctx();if(!c||c.state!=="running")return;try{
+  var dur=kind==="turn"?.34:.14,t=c.currentTime+.01;if(!NB||NB.sampleRate!==c.sampleRate){var n=Math.floor(c.sampleRate*.4);NB=c.createBuffer(1,n,c.sampleRate);var d=NB.getChannelData(0);for(var i=0;i<n;i++)d[i]=Math.random()*2-1}
+  var s=c.createBufferSource();s.buffer=NB;var hp=c.createBiquadFilter();hp.type="highpass";hp.frequency.value=900;
+  var bp=c.createBiquadFilter();bp.type="bandpass";bp.Q.value=.9;bp.frequency.setValueAtTime(kind==="turn"?3000:4200,t);bp.frequency.linearRampToValueAtTime(kind==="turn"?1400:2600,t+dur);
+  var g=c.createGain();g.gain.setValueAtTime(0,t);var st=kind==="turn"?7:3,sp=dur/st,pk=kind==="turn"?.05:.035;
+  for(var k=0;k<st;k++){var tk=t+k*sp+Math.random()*sp*.3;g.gain.linearRampToValueAtTime(pk*(.55+Math.random()*.6),tk+.006);g.gain.linearRampToValueAtTime(pk*.12,tk+sp*.85)}
+  g.gain.linearRampToValueAtTime(0,t+dur+.02);s.connect(hp);hp.connect(bp);bp.connect(g);g.connect(c.destination);s.start(t);s.stop(t+dur+.05)}catch(_){}}
+window.E26={paper:paper};
+var RM=false;try{RM=matchMedia("(prefers-reduced-motion: reduce)").matches}catch(_){}
+/* destellos al acertar */
+function sparks(el){if(RM||!el)return;var r=el.getBoundingClientRect(),cx=r.left+Math.min(70,r.width/2),cy=r.top+18;
+  for(var i=0;i<10;i++){var s=document.createElement("i");s.className="e26sp"+(i%3===1?" c2":i%3===2?" c3":"");var a=Math.PI*2*i/10+Math.random()*.4,dd=34+Math.random()*40;
+    s.style.left=cx+"px";s.style.top=cy+"px";s.style.setProperty("--dx",Math.cos(a)*dd+"px");s.style.setProperty("--dy",Math.sin(a)*dd-10+"px");s.style.animationDelay=(i*18)+"ms";document.body.appendChild(s);setTimeout(function(x){return function(){x.remove()}}(s),1100)}}
+/* pantallas: deslizar al cambiar de pestaña, vuelta de página al abrir un tema dentro de la misma pestaña */
+var lastKey="",lastSp="",lastW="";
+function after(){try{deco();var V=document.getElementById("view");if(!V)return;
+  var les=typeof lesson!=="undefined"&&lesson;
+  if(les){lastKey="L";var fb=document.querySelector(".dock.fb.ok"),k=lesson.u+":"+lesson.part+":"+lesson.i;
+    if(fb&&lastSp!==k){lastSp=k;sparks(fb.querySelector(".fbh")||fb)}
+    var w=V.querySelector(".wcard");if(w&&!w.classList.contains("e26w")){w.classList.add("e26w");if(lastW!==k){lastW=k;setTimeout(function(){paper("tap")},40)}}
+    return}
+  var t=typeof tab!=="undefined"?tab:"",h=V.querySelector("h1,h2"),key=t+"|"+(h?h.textContent.trim().slice(0,40):"");
+  if(key!==lastKey){var prevT=lastKey.split("|")[0],cls=lastKey&&lastKey!=="L"?(prevT===t?"e26-page":"e26-slide"):"";lastKey=key;
+    if(cls&&!RM){V.classList.remove("e26-slide","e26-page");void V.offsetWidth;V.classList.add(cls);setTimeout(function(){V.classList.remove(cls)},480)}
+    if(cls)paper(cls==="e26-page"?"turn":"tap")}}catch(_){}}
+var _r=render;render=function(){var r=_r.apply(this,arguments);after();return r};
+deco();
 })();
 </script>
 <script id="e15-js" src="content/app/f46895b8fcf4.js"></script>
