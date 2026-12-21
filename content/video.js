@@ -525,7 +525,7 @@ render=function(){_r.apply(this,arguments);
     else if(h1&&h1.closest(".lh"))h1.closest(".lh").insertAdjacentHTML("afterend",h);
     else stg.insertAdjacentHTML("afterbegin",h);
     const k=S.lang+":"+lesson.u;
-    if(part===0&&!sn&&!autoDone[k]){autoDone[k]=1;setTimeout(()=>{try{if(okLes()&&/^(intro|scene)$/.test(lesson.steps[lesson.i].k))open(S.lang,lesson.u,{auto:true})}catch(e){}},450)}
+    if(!1/* v336: el video ya no se abre solo encima del ejercicio */&&part===0&&!sn&&!autoDone[k]){autoDone[k]=1;setTimeout(()=>{try{if(okLes()&&/^(intro|scene)$/.test(lesson.steps[lesson.i].k))open(S.lang,lesson.u,{auto:true})}catch(e){}},450)}
   }catch(e){console.warn("v216 póster",e)}};
 document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("[data-hvpost]");if(!b)return;e.stopPropagation();e.preventDefault();
   try{open(S.lang,lesson.u,{})}catch(x){}},true);
@@ -1152,7 +1152,7 @@ render=function(){_r.apply(this,arguments);
     const h1=sceneStep?null:stg.querySelector("h1");
     if(h1&&h1.parentElement===stg)h1.insertAdjacentHTML("afterend",h);else if(h1&&h1.closest(".lh"))h1.closest(".lh").insertAdjacentHTML("afterend",h);else stg.insertAdjacentHTML("afterbegin",h);
     const k=S.lang+":"+lesson.u;
-    if(part===0&&!sn&&!autoDone[k]){autoDone[k]=1;try{window.HV&&HV.P&&(HV.P.__noauto=1)}catch(e){}setTimeout(()=>{try{if(okLes()&&/^(intro|scene)$/.test(lesson.steps[lesson.i].k)&&!document.getElementById("hv"))open3(S.lang,lesson.u,{auto:true})}catch(e){}},450)}
+    if(!1/* v336: el video ya no se abre solo encima del ejercicio */&&part===0&&!sn&&!autoDone[k]){autoDone[k]=1;try{window.HV&&HV.P&&(HV.P.__noauto=1)}catch(e){}setTimeout(()=>{try{if(okLes()&&/^(intro|scene)$/.test(lesson.steps[lesson.i].k)&&!document.getElementById("hv"))open3(S.lang,lesson.u,{auto:true})}catch(e){}},450)}
   }catch(e){console.warn("v223 póster",e)}};
 document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("[data-hv3post]");if(!b)return;e.stopPropagation();e.preventDefault();try{open3(S.lang,lesson.u,{})}catch(x){}},true);
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&P.el)close3()});
@@ -6202,7 +6202,7 @@ if(typeof render==='function'){var _r=render;render=function(){_r.apply(this,arg
     var h1=sceneStep?null:stg.querySelector('h1');
     if(h1&&h1.parentElement===stg)h1.insertAdjacentHTML('afterend',h);else if(h1&&h1.closest('.lh'))h1.closest('.lh').insertAdjacentHTML('afterend',h);else stg.insertAdjacentHTML('afterbegin',h);
     if(!postLog[k]){postLog[k]=1;log('v4_post',{l:S.lang,u:lesson.u,sn:sn})}var pc=stg.querySelector('.hv4-post canvas');pc&&(function(L0,U0){fontsReady().then(function(){thumb(pc,L0,U0)})})(S.lang,lesson.u);
-    if(part===0&&!sn&&!autoDone[k]){clearTimeout(autoT);autoT=setTimeout(function(){try{if(!autoDone[k]&&okLes()&&S.lang+':'+lesson.u===k&&(lesson.part|0)===0&&/^(intro|scene)$/.test(lesson.steps[lesson.i].k)&&document.querySelector('.lesson .stage .hv4-post')&&!document.getElementById('hv4')){autoDone[k]=1;open(S.lang,lesson.u,{auto:true})}}catch(e){}},700)}
+    if(!1/* v336: el video ya no se abre solo encima del ejercicio */&&part===0&&!sn&&!autoDone[k]){clearTimeout(autoT);autoT=setTimeout(function(){try{if(!autoDone[k]&&okLes()&&S.lang+':'+lesson.u===k&&(lesson.part|0)===0&&/^(intro|scene)$/.test(lesson.steps[lesson.i].k)&&document.querySelector('.lesson .stage .hv4-post')&&!document.getElementById('hv4')){autoDone[k]=1;open(S.lang,lesson.u,{auto:true})}}catch(e){}},700)}
   }catch(e){console.warn('v4 póster',e)}}}
 document.addEventListener('click',function(e){var b=e.target&&e.target.closest&&e.target.closest('[data-hv4post]');if(!b)return;e.stopPropagation();e.preventDefault();try{open(S.lang,lesson.u,{})}catch(x){}},true);
 

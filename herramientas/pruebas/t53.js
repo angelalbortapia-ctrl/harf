@@ -4,6 +4,9 @@ const d=n=>{const z=new Date(Date.now()-n*864e5);return new Date(z.getTime()-z.g
 const b=lazyLoad(process.argv[2],{'harf-v2':JSON.stringify({onboarded:true,lang:'tr',mascot:'pamuk',prog:{tr:prog},xp:0,mode:'normal',streak:8,last:d(1)})});const W=b.dom.window;
 setTimeout(async()=>{const E=c=>W.eval(c),out=[],ok=(c,m)=>out.push((c?'OK  ':'FAIL')+' '+m);const sl=ms=>new Promise(r=>setTimeout(r,ms));
  try{await W.eval('HCL.load("tr")');E('S.lang="tr";tab="path";lesson=null;render()');
+  /* v336: al abrir, la racha espera en una línea de Inicio; la ventana sale solo al terminar una lección */
+  ok(!E('!!document.querySelector(".e45ms")')&&/7 días seguidos/.test(E('(document.querySelector(".e60n")||{}).textContent||""')),'al abrir no tapa: '+E('(document.querySelector(".e60n")||{}).textContent'));
+  E('S.e45ms=[];window.__fin60=Date.now();E45.milestone()');
   ok(E('!!document.querySelector(".e45ms")'),'celebra la racha: '+E('(document.querySelector(".e45ms h2")||{}).textContent'));
   E('document.querySelector("[data-e45rest=\\"3\\"]").click()');ok(E('S.restDay===3'),'día libre elegido');E('document.querySelector("[data-e45=\\"msok\\"]").click()');
   // rest day logic
