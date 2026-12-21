@@ -39,7 +39,7 @@ function path(items,o){o=o||{};const ST=o.step||96;let y=(o.top||52)+(items[0]&&
   const stars=u.done?`<span class="nm-st">${[0,1,2].map(n=>`<em class="${n<u.stars?"y":""}">${I.star}</em>`).join("")}</span>`:"";
   html+=`<button class="nm-n ${st}" data-nm="u" data-i="${u.i}" aria-label="Unidad ${u.i+1}: ${E(u.t)}${st==="lock"?" · bloqueada":""}" style="left:${x}%;top:${y}px;--c:${c};--cl:${cl};--pp:${(u.parts||0)/(u.np||3)}"><span>${u.done?I.chk:(window.E30?E30.ico(u):u.i+1)}${st==="lock"?`<i class="nm-lk">${I.lock}</i>`:""}</span>${stars}</button>`;
   const side=right?`left:calc(${x}% + ${u.cur?50:42}px);right:12px`:`right:calc(${100-x}% + ${u.cur?50:42}px);left:12px`;
-  if(u.cur){html+=`<div class="nm-cc ${right?"":"r"}" style="top:${y}px;${side};--c:${c};--cl:${cl}"><small>Aquí vas · Parte ${u.parts+1} de ${u.np||3}</small><b>${E(u.t)}</b><button class="nm-go" data-nm="go" data-i="${u.i}">${u.parts?"Seguir":"Empezar"}</button></div>`;
+  if(u.cur){html+=`<div class="nm-cc ${right?"":"r"}" style="top:${y}px;${side};--c:${c};--cl:${cl}"><small>Aquí vas · Parte ${(window.E35mid&&E35mid(u.i))||u.parts+1} de ${u.np||3}</small><b>${E(u.t)}</b><button class="nm-go" data-nm="go" data-i="${u.i}">${u.parts||(window.E35mid&&E35mid(u.i))?"Seguir":"Empezar"}</button></div>`;
    html+=`<div class="nm-mz" style="top:${y}px;left:calc(${x}% ${right?"-":"+"} 78px)">${mascot()}</div>`}
   else html+=`<div class="nm-lb e33l ${right?"":"r"} ${st}" style="top:${y}px;${side};--c:${c}"><span class="e33k"><b><span class="e33u">U${u.i+1}</span> · ${E(u.t)}</b><small>${u.np||3} partes · ${(u.np||3)*5} min</small></span></div>`});
  return `<div class="nm-path" style="height:${H}px"><svg viewBox="0 0 100 ${H}" preserveAspectRatio="none" style="height:${H}px" aria-hidden="true">${svg}</svg>${html}</div>`}
@@ -77,7 +77,7 @@ document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.targ
  if(a==="shx")return closeSheet();
  if(a==="u")return sheetU(+b.dataset.i);
  if(a==="x")return sheetX(b.dataset.lv);
- if(a==="go"){const i=+b.dataset.i;closeOv();try{goTab("path")}catch(_){}try{startLesson(i)}catch(err){console.error(err)}try{render()}catch(_){}window.scrollTo(0,0);return}
+ if(a==="go"){const i=+b.dataset.i;closeOv();try{goTab("path")}catch(_){}try{if(!(window.E35go&&E35go(i)))startLesson(i)}catch(err){console.error(err)}try{render()}catch(_){}window.scrollTo(0,0);return}
  if(a==="exam"){const lv=b.dataset.lv;closeOv();try{goTab("path")}catch(_){}try{startExam(lv)}catch(err){console.error(err)}try{render()}catch(_){}window.scrollTo(0,0)}
 },true);
 H54.mount=function(host){if(!host)return open();try{inline(host)}catch(err){console.error(err)}};
