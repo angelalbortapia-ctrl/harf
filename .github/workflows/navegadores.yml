@@ -1,0 +1,32 @@
+name: Probar en Safari y Chrome de Android
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['video/**','audio/**','img/**','fonts/**','herramientas/tablero.json']
+  workflow_dispatch:
+jobs:
+  navegadores:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Instalar Playwright
+        working-directory: herramientas/navegadores
+        run: npm install --no-audit --no-fund && npx playwright install --with-deps webkit chromium
+      - name: Probar
+        working-directory: herramientas/navegadores
+        run: mkdir -p capturas && npx playwright test
+      - name: Guardar capturas y reporte
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: navegadores
+          path: |
+            herramientas/navegadores/capturas
+            herramientas/navegadores/reporte
+            herramientas/navegadores/test-results

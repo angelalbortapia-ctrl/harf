@@ -1,0 +1,1 @@
+{"name":"harf-navegadores","private":true,"devDependencies":{"@playwright/test":"1.66.1","@axe-core/playwright":"4.14.1"}}

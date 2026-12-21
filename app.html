@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- VER="v326" -->
+<!-- VER="v327" -->
 <html data-app="1" lang="es">
 <meta charset="utf-8">
 <script>/* v216 · guarda los errores que pasan antes de que exista el registro */window.__eb=[];window.addEventListener("error",function(e){try{if(window.__eb&&window.__eb.length<8)window.__eb.push([String(e.message||"").slice(0,200),String(e.filename||"").split("/").pop().slice(0,40),e.lineno|0])}catch(_){}});</script>
@@ -865,7 +865,7 @@ const _rlearn=render;render=function(){
 };
 </script>
 <script src="content/app/7cf8f9f1784a.js"></script>
-<script src="content/app/650c7d7fbc2f.js"></script><script src="content/app/97ad73ca35cc.js"></script>
+<script src="content/app/650c7d7fbc2f.js"></script><script src="content/app/2ac3d3c9bdbd.js"></script>
 <div class="asst" id="asst" hidden></div>
 <style>.blurt{filter:blur(7px);user-select:none;-webkit-user-select:none;opacity:.6}
 .aud1{font-size:15px;line-height:1.45;color:var(--ink2);margin:2px 0 12px}
@@ -995,7 +995,7 @@ if(typeof nowState==="function"){const _nw=nowState;nowState=function(){const N=
 .pstats b{display:block;font-size:22px}.pstats small{color:var(--ink2);font-size:12px}
 .plrow{display:flex;justify-content:space-between;padding:10px 4px;border-bottom:1px solid var(--line);font-size:15px}.plrow:last-child{border-bottom:0}
 </style>
-<script src="content/app/38574c096c58.js"></script>
+<script src="content/app/dc273dd2b7ea.js"></script>
 <style>.avc{display:inline-grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;box-shadow:0 1px 2px rgba(60,30,10,.18)}
 .avc svg{width:100%;height:100%;display:block}
 .avc.hdr{width:32px;height:32px}.avc.big{width:56px;height:56px}.avc.huge{width:76px;height:76px;box-shadow:0 3px 10px rgba(60,30,10,.16)}
@@ -7155,6 +7155,22 @@ window.E35mid=function(ui){var c=mid(ui);return c?(c.part|0)+1:0};
 window.E35go=function(ui){try{if(!window.E23||!E23.startPart)return false;var c=mid(ui);if(c){E23.startPart(ui,c.part|0,true);return true}
   var p=(prog(S.lang)[ui]&&prog(S.lang)[ui].parts)||[],n=(typeof npOf==="function"?npOf(HARF[S.lang].units[ui]):3)||3,k=p.findIndex(function(x,j){return !x&&j<n});if(k<0)k=0;
   E23.startPart(ui,k,false);return true}catch(_){return false}};
+})();
+</script>
+<script id="e36-js">/* e36 · mide de verdad el arranque y lo rápido que responde cada toque (web-vitals 6.2.3, Apache 2.0, archivo propio en lib/).
+   Se carga cuando la app ya está quieta, así no frena el arranque. Manda un evento «vital» por métrica: nombre, valor, calificación,
+   qué se tocó (para INP) y en qué ejercicio estabas. */
+(function(){if(window.__e36)return;window.__e36=1;
+function kind(){try{if(typeof lesson!=="undefined"&&lesson&&lesson.steps){var s=lesson.steps[lesson.i];return s&&s.k||"leccion"}return (typeof tab!=="undefined"&&tab)||""}catch(_){return ""}}
+function cut(s,n){s=String(s==null?"":s);return s.length>n?s.slice(0,n):s}
+function send(m){try{var a=m.attribution||{},o={n:m.name,v:Math.round(m.name==="CLS"?m.value*1000:m.value),r:m.rating||"",k:kind()};
+  if(m.name==="INP"){o.el=cut(a.interactionTarget||"",60);o.ty=a.interactionType||"";o.dly=Math.round(a.inputDelay||0);o.pro=Math.round(a.processingDuration||0)}
+  if(m.name==="LCP")o.el=cut(a.target||"",60);
+  if(window.H82&&H82.log)H82.log("vital",o)}catch(_){}}
+function go(){if(window.webVitals)return run();var s=document.createElement("script");s.src="lib/web-vitals-6.2.3.attribution.iife.js";s.async=true;s.onload=run;document.head.appendChild(s)}
+function run(){try{var W=window.webVitals;if(!W)return;W.onLCP(send);W.onINP(send,{reportAllChanges:false});W.onCLS(send);W.onFCP(send);W.onTTFB(send)}catch(_){}}
+function later(){if("requestIdleCallback" in window)requestIdleCallback(go,{timeout:4000});else setTimeout(go,1500)}
+if(document.readyState==="complete")later();else addEventListener("load",later);
 })();
 </script>
 <script id="e15-js" src="content/app/f46895b8fcf4.js"></script>
