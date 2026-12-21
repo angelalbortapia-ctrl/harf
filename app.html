@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- VER="v310" -->
+<!-- VER="v311" -->
 <html data-app="1" lang="es">
 <meta charset="utf-8">
 <script>/* v216 · guarda los errores que pasan antes de que exista el registro */window.__eb=[];window.addEventListener("error",function(e){try{if(window.__eb&&window.__eb.length<8)window.__eb.push([String(e.message||"").slice(0,200),String(e.filename||"").split("/").pop().slice(0,40),e.lineno|0])}catch(_){}});</script>
@@ -995,7 +995,7 @@ if(typeof nowState==="function"){const _nw=nowState;nowState=function(){const N=
 .pstats b{display:block;font-size:22px}.pstats small{color:var(--ink2);font-size:12px}
 .plrow{display:flex;justify-content:space-between;padding:10px 4px;border-bottom:1px solid var(--line);font-size:15px}.plrow:last-child{border-bottom:0}
 </style>
-<script src="content/app/4145795c0b69.js"></script>
+<script src="content/app/31bc91a241b4.js"></script>
 <style>.avc{display:inline-grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;box-shadow:0 1px 2px rgba(60,30,10,.18)}
 .avc svg{width:100%;height:100%;display:block}
 .avc.hdr{width:32px;height:32px}.avc.big{width:56px;height:56px}.avc.huge{width:76px;height:76px;box-shadow:0 3px 10px rgba(60,30,10,.16)}
@@ -6664,6 +6664,26 @@ function after(){try{deco();var V=document.getElementById("view");if(!V)return;
     if(cls)paper(cls==="e26-page"?"turn":"tap")}}catch(_){}}
 var _r=render;render=function(){var r=_r.apply(this,arguments);after();return r};
 deco();
+})();
+</script>
+<style id="e27-css">.e27v{margin:14px 0 4px;padding:12px;border-radius:18px;background:#FFFDF8;box-shadow:inset 0 0 0 1px rgba(28,25,21,.08)}
+.e27k{margin:0 0 8px;font:700 15px/1.2 var(--f);color:var(--ink)}
+.e27p{display:block;width:100%;max-height:62vh;border-radius:12px;background:#F4EFE6;color-scheme:light}
+.e27n{margin:8px 2px 0;font:500 13px/1.35 var(--f);color:var(--ink2,#5B6275)}
+</style>
+<script id="e27-js">/* e27 · video de la clase: turco A1, unidad 1 (video/tr-a1-u01.mp4). Sale en el selector de partes de la unidad solo cuando el archivo ya está publicado. */
+(function(){
+var VID={tr:{0:"video/tr-a1-u01.mp4"}},ok={};
+function lg(){try{return S.lang}catch(_){return ""}}
+function exists(src){if(ok[src]!=null)return Promise.resolve(ok[src]);
+  return fetch(src,{method:"HEAD",cache:"no-store"}).then(function(r){var t=r.headers.get("content-type")||"";ok[src]=r.ok&&!/html/.test(t);return ok[src]}).catch(function(){return false})}
+function box(src){return '<div class="e27v"><p class="e27k">La clase en video · 13 min</p><video class="e27p" controls playsinline webkit-playsinline preload="metadata" src="'+src+'#t=0.5"></video><p class="e27n">Opcional: puedes verla antes o después de las partes.</p></div>'}
+function add(ov){if(!ov||ov.__e27)return;ov.__e27=1;var ui=+ov.dataset.u,src=(VID[lg()]||{})[ui];if(!src)return;
+  exists(src).then(function(y){if(!y||!document.body.contains(ov))return;var sh=ov.querySelector(".e23-sh");if(!sh||sh.querySelector(".e27v"))return;sh.insertAdjacentHTML("beforeend",box(src));
+    var v=sh.querySelector(".e27p");if(v){v.addEventListener("play",function(){try{lg_("e27_play",{u:ui})}catch(_){}},{once:true})}})}
+new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1&&n.classList&&n.classList.contains("e23-ov"))add(n)})})}).observe(document.body,{childList:true});
+/* al cerrar el selector, el video se detiene */
+document.addEventListener("click",function(e){var x=e.target&&e.target.closest&&e.target.closest(".e23-ov [data-e23x],.e23-ov [data-e23p]");if(x){var v=document.querySelector(".e27p");if(v)try{v.pause()}catch(_){}}},true);
 })();
 </script>
 <script id="e15-js" src="content/app/f46895b8fcf4.js"></script>
