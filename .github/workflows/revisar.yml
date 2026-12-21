@@ -1,0 +1,33 @@
+name: Revisar código y tamaño
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['video/**','audio/**','img/**','fonts/**','herramientas/tablero.json','herramientas/navegadores/fotos/**']
+  workflow_dispatch:
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Instalar ESLint y size-limit
+        working-directory: herramientas/revisar
+        run: npm install --no-audit --no-fund
+      - name: Tamaño de la app (C20)
+        working-directory: herramientas/revisar
+        run: npx size-limit
+      - name: Revisión del código (C17)
+        if: always()
+        working-directory: herramientas/revisar
+        run: node lint.js
+      - name: Guardar la revisión
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: revision
+          path: herramientas/revisar/revision.json

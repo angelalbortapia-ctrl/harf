@@ -1,0 +1,2 @@
+{"name":"harf-revisar","private":true,"description":"C17 y C20 de la auditoría del código: ESLint con no-unsanitized y límite de tamaño con size-limit. Corren en GitHub Actions, no en la app.",
+ "devDependencies":{"eslint":"10.17.0","eslint-plugin-no-unsanitized":"4.1.5","size-limit":"14.3.0","@size-limit/file":"14.3.0"}}

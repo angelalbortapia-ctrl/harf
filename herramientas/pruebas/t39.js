@@ -1,0 +1,27 @@
+const fs=require('fs');eval(fs.readFileSync('lzt.js','utf8').split('const strip=')[0]);
+const b=lazyLoad(process.argv[2],{'harf-v2':JSON.stringify({onboarded:true,lang:'tr',mascot:'pamuk',prog:{tr:{}},xp:0,mode:'normal'})});const W=b.dom.window;
+setTimeout(async()=>{const E=c=>W.eval(c),out=[],ok=(c,m)=>out.push((c?'OK  ':'FAIL')+' '+m);
+ try{await W.eval('HCL.load("tr")');E('S.lang="tr";tab="path";lesson=null;render()');
+  ok(E('!!window.E31'),'E31 cargado');
+  ok(E('["tr","fr","en","ar","zh"].map(l=>E12.SHOP[l].filter(x=>x[1]!=="f").length).join()')==='10,10,10,10,10','cosas no comestibles por idioma: '+E('["tr","fr","en","ar","zh"].map(l=>E12.SHOP[l].filter(x=>x[1]!=="f").length).join()'));
+  E('const s=E12.st();s.w.tr=2000;s.sp.tr=0');
+  E('E12.openShop("w")');let h=E('document.querySelector(".e12-ov").innerHTML');
+  ok(/<svg viewBox="0 0 24 24"/.test(h.split('e12-x')[1]||''),'× dibujada');ok(!/✕/.test(h),'sin el signo ✕');ok(/Tu ropero/.test(h),'pestaña Tu ropero');ok(/data-e31try="gozluk"/.test(h),'Probar en lentes');
+  E('document.querySelector(\'[data-e12tab="r"]\').click()');h=E('document.querySelector(".e12-ov").innerHTML');ok(/Tu ropero está vacío/.test(h),'ropero vacío explica');
+  E('document.querySelector(\'[data-e12tab="w"]\').click()');E('document.querySelector(\'[data-e31try="yelek"]\').click()');
+  ok(E('!document.querySelector(".e12-ov")'),'probar cierra la hoja');
+  ok(E('!!document.querySelector(\'.h60-mz [data-e12id="yelek"]\')'),'el chaleco se ve puesto al probar');ok(E('!!document.querySelector(".e31-tbar")'),'barrita de probar: '+E('(document.querySelector(".e31-tt")||{}).textContent'));
+  ok(E('document.querySelector(".h60-mz svg.mz").dataset.rx')==='pet','reacciona al probar');
+  E('document.querySelector("[data-e31buy]").click()');
+  ok(E('E12.st().own.tr.includes("yelek")&&E12.st().wear.tr.includes("yelek")'),'comprar desde la barrita: comprado y puesto');ok(E('!document.querySelector(".e31-tbar")&&!document.querySelector(".e12-ov")'),'barrita y hoja cerradas');
+  E('E12.openShop("d")');E('document.querySelector(\'[data-e12buy="kilim"]\').click()');E('document.querySelector(\'[data-e12buy="kedi"]\').click()');
+  E('document.querySelector(\'[data-e12tab="r"]\').click()');h=E('document.querySelector(".e12-ov").innerHTML');ok((h.match(/data-e12use=/g)||[]).length===3,'ropero con 3 cosas');
+  E('document.querySelector(\'[data-e12use="yelek"]\').click()');ok(E('document.querySelector(".e12-tab.on").dataset.e12tab')==='r','quitar desde el ropero se queda en el ropero');ok(!E('E12.st().wear.tr.includes("yelek")'),'chaleco quitado');
+  E('E12.close()');ok(E('!!document.querySelector(\'.h60-room [data-e12obj="shop:kilim"].e12-r\')&&!!document.querySelector(\'.h60-room .e12-p\')'),'kilim y gato en el cuarto');
+  E('E12.openPc()');h=E('document.querySelector(".e12-ov").innerHTML');ok((h.match(/e31-pcl/g)||[]).length===3,'3 postales por venir');ok(/La primera llega/.test(h),'mensaje de la primera');E('E12.close()');
+  const sn=E('JSON.stringify(snapshot().data.e12||null)');ok(/kilim/.test(sn),'el respaldo lleva lo comprado');
+  E('mergeRemote({app:"harf",data:{e12:{w:{fr:500},sp:{fr:3},own:{fr:["chat"]},deco:{fr:["chat"]},wear:{},pc:{},ep:{}}}})');ok(E('E12.st().own.fr.includes("chat")&&E12.st().deco.fr[0]==="chat"&&E12.st().w.fr>=500&&E12.st().own.tr.includes("kilim")'),'restaurar de otro aparato suma sin borrar');
+  E('document.querySelector(".h60-mz").dispatchEvent(new MouseEvent("click",{bubbles:true}))');ok(E('document.querySelector(".h60-mz svg.mz").dataset.rx')==='pet','caricia al tocarlo');
+  ok(E('!document.querySelector(".v89h-pill")&&!document.querySelector(".v75-bowl")'),'sin elementos ocultos muertos');
+ }catch(e){out.push('EXC '+e.stack)}
+ out.push('errs '+JSON.stringify(b.errs.filter(x=>!/HTMLMediaElement|nofetch|getContext/.test(x)).slice(0,5)));console.log(out.join('\n'));process.exit(0)},9000);

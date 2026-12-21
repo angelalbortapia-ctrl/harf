@@ -1,0 +1,1 @@
+{"name":"harf-pruebas","private":true,"description":"C10 · recorridos de Harf en jsdom (lecciones de los 5 idiomas, mapa, repaso, juegos). Corren en GitHub Actions con node correr.js ../..","dependencies":{"jsdom":"^24.1.3"}}

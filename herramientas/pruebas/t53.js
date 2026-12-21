@@ -1,0 +1,22 @@
+const fs=require('fs');eval(fs.readFileSync('lzt.js','utf8').split('const strip=')[0]);
+const prog={};for(let i=0;i<5;i++)prog[i]={done:true,best:1,parts:[true,true,true]};
+const d=n=>{const z=new Date(Date.now()-n*864e5);return new Date(z.getTime()-z.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const b=lazyLoad(process.argv[2],{'harf-v2':JSON.stringify({onboarded:true,lang:'tr',mascot:'pamuk',prog:{tr:prog},xp:0,mode:'normal',streak:8,last:d(1)})});const W=b.dom.window;
+setTimeout(async()=>{const E=c=>W.eval(c),out=[],ok=(c,m)=>out.push((c?'OK  ':'FAIL')+' '+m);const sl=ms=>new Promise(r=>setTimeout(r,ms));
+ try{await W.eval('HCL.load("tr")');E('S.lang="tr";tab="path";lesson=null;render()');
+  ok(E('!!document.querySelector(".e45ms")'),'celebra la racha: '+E('(document.querySelector(".e45ms h2")||{}).textContent'));
+  E('document.querySelector("[data-e45rest=\\"3\\"]").click()');ok(E('S.restDay===3'),'día libre elegido');E('document.querySelector("[data-e45=\\"msok\\"]").click()');
+  // rest day logic
+  const yd=new Date(Date.now()-864e5).getDay();E(`S.restDay=${yd};S.last="${d(2)}";S.streak=8;render()`);ok(E('S.streak')===8&&E(`S.last==="${d(1)}"`),'día libre no rompe la racha');
+  // tramo pause chest
+  E(`(function(){lesson=buildLesson(4,0);S.cur.tr=lesson;render();lesson.i=E42.cutOf(lesson);lesson.x={};render()})()`);
+  ok(E('!!document.querySelector(".e42cp .e45ch")'),'cofre en la pausa');const c0=E('(S.e12&&S.e12.w.tr)|0');
+  E('document.querySelector("[data-e45=\\"chest\\"]").click()');out.push('cofre: '+E('document.querySelector(".e45got").textContent')+' w '+c0+'→'+E('(S.e12&&S.e12.w.tr)|0'));
+  ok(E('!!document.querySelector(".e45g")'),'botón de juego en la pausa');
+  // wrap
+  E(`(function(){lesson=buildLesson(4,2);S.cur.tr=lesson;render();lesson.i=lesson.steps.findIndex(s=>s.k==="wrap");lesson.ans=null;render()})()`);
+  ok(E('document.querySelectorAll(".e45can .e45s").length')>0,'final: ya puedes decir '+E('document.querySelectorAll(".e45can .e45s").length'));
+  ok(E('!!document.querySelector(".e45can ~ .e45ch")'),'cofre al final de la parte');
+  ok(E('!!document.querySelector(".e45g")'),'juegos y jefe al cerrar la unidad');
+ }catch(e){out.push('EXC '+e.stack)}
+ out.push('errs '+JSON.stringify(b.errs.filter(x=>!/HTMLMediaElement|nofetch|getContext|clearRect/.test(x)).slice(0,5)));console.log(out.join('\n'));process.exit(0)},9000);
