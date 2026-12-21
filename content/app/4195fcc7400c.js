@@ -200,7 +200,7 @@ async function turn(){
     t.msgs.push({who:"t",reply,es:String(r.es||"").trim(),ideas,p:t.p||""});if(t.msgs.length>40)t.msgs=t.msgs.slice(-40);
     save();if(S.lang===l0&&tab==="tutor")sayReply(reply);
     log("ia_msg",{l:l0,u:String(t.u),ms:Date.now()-t0,n:t.msgs.length,s:src()});
-    if(last&&last.who==="me"){if(last.better)mz("sad");else mz("happy")}
+    if(last&&last.who==="me"){if(last.better)mz("sad");else{mz("happy");setTimeout(()=>mz("heartPop"),900)}}
   }catch(e){tErr=String(e&&e.message)==="timeout"?"Me tardé demasiado pensando. ¿Lo intentamos otra vez?":"No me llegó la respuesta (Google está muy ocupado). Toca Reintentar.";log("ia_msg",{l:l0,ok:false,ms:Date.now()-t0})}
   A.busy=false;think(false);draw();scrollEnd();
 }
@@ -383,7 +383,7 @@ function homeCard(){
   const b=document.createElement("button");b.className="v89h";b.type="button";b.dataset.v89h="card";
   b.innerHTML=`<span class="v89h-i">${CHAT}</span><span class="v89h-t"><b>Platica con ${E(NAME())}</b><small>Tu tutor con IA. Gratis y en tu idioma.</small></span><span class="v89h-go" aria-hidden="true">›</span>`;
   room.after(b);
-  if(!room.querySelector(".v89h-pill")){const p=document.createElement("button");p.className="v89h-pill";p.type="button";p.dataset.v89h="pill";p.textContent="Platica conmigo";room.appendChild(p)}
+  room.querySelectorAll(".v89h-pill").forEach(p=>p.remove());
 }
 function tabDot(){const t=document.getElementById("tb-tutor");if(!t)return;const on=!ls().tu;let d=t.querySelector(".v89h-dot");
   if(on&&!d){d=document.createElement("span");d.className="v89h-dot";d.textContent="IA";t.appendChild(d)}else if(!on&&d)d.remove()}

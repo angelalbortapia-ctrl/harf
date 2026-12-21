@@ -160,11 +160,11 @@ function city(){const w=document.querySelector(".h60-win");if(!w)return;const l=
 
 /* ---------- lo que compraste en el cuarto y en tu compañero ---------- */
 function dress(){const room=document.querySelector(".h60-room");if(!room)return;const l=LG(),s=st(),items=SHOP[l]||[];
-  const wear=(s.wear[l]||[]),deco=(s.deco[l]||[]);const sig=l+"|"+wear.join(",")+"|"+deco.join(",");
+  let wear=(s.wear[l]||[]).slice(),deco=(s.deco[l]||[]).slice();const TRY=window.E31&&E31.trying(l);if(TRY){if(TRY[1]==="w"){wear=wear.filter(x=>{const o=items.find(y=>y[0]===x);return !o||o[8]!==TRY[8]});wear.push(TRY[0])}else if(!deco.includes(TRY[0]))deco.push(TRY[0])}const sig=l+"|"+wear.join(",")+"|"+deco.join(",")+"|"+(TRY?TRY[0]:"");
   if(room.dataset.e12d===sig&&room.querySelector(".e12-deco,.e12-chips"))return;room.dataset.e12d=sig;
   room.querySelectorAll(".e12-deco,.e12-wear").forEach(x=>x.remove());
   for(const id of deco){const it=items.find(x=>x[0]===id);if(!it)continue;const b=document.createElement("button");b.type="button";b.className="e12-deco e12-"+(it[8]||"f");b.dataset.e12obj="shop:"+id;b.setAttribute("aria-label",it[5]);b.innerHTML=svg(it[2],it[7]);room.appendChild(b)}
-  const mz=room.querySelector(".h60-mz");if(mz)for(const id of wear){const it=items.find(x=>x[0]===id);if(!it)continue;const w=document.createElement("span");w.className="e12-wear e12-"+(it[8]||"h");w.innerHTML=svg(it[2],it[7]);mz.appendChild(w)}}
+  const mz=room.querySelector(".h60-mz");if(mz)for(const id of wear){const it=items.find(x=>x[0]===id);if(!it)continue;const w=document.createElement("span");w.className="e12-wear e12-"+(it[8]||"h");w.dataset.e12id=id;w.innerHTML=svg(it[2],it[7]);mz.appendChild(w)}}
 function chips(){const room=document.querySelector(".h60-room");if(!room)return;const l=LG(),n=coins(l),pc=doneIdx(l).length,s=st(),seen=s.pc[l]|0;
   let c=room.querySelector(".e12-chips");if(!c){c=document.createElement("div");c.className="e12-chips";room.appendChild(c)}
   const h=`<button type="button" data-e12="ep" class="${s.ep[l]===dayKey()?"":"e12-new"}">Mi día</button><button type="button" data-e12="shop" aria-label="Tienda: ${E(moneyW(l,n))}">${E(money(l,n))}</button><button type="button" data-e12="pc" class="${pc>seen?"e12-new":""}">Postales ${pc}</button>`;
@@ -184,7 +184,7 @@ function touch(k){const l=LG();if(k.startsWith("shop:")){const it=(SHOP[l]||[]).
 let ov=null,timers=[];
 function close(){timers.forEach(clearTimeout);timers=[];try{speechSynthesis.cancel()}catch(_){}if(ov){ov.remove();ov=null}document.documentElement.classList.remove("e12-lock")}
 function sheet(title,body,cls){close();ov=document.createElement("div");ov.className="e12-ov "+(cls||"");ov.setAttribute("role","dialog");ov.setAttribute("aria-label",title);
-  ov.innerHTML=`<div class="e12-pan"><div class="e12-top"><b>${E(title)}</b><button type="button" class="e12-x" data-e12="x" aria-label="Cerrar">✕</button></div><div class="e12-body">${body}</div></div>`;
+  ov.innerHTML=`<div class="e12-pan"><div class="e12-top"><b>${E(title)}</b><button type="button" class="e12-x" data-e12="x" aria-label="Cerrar"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg></button></div><div class="e12-body">${body}</div></div>`;
   document.body.appendChild(ov);document.documentElement.classList.add("e12-lock");return ov}
 
 function openEp(){const l=LG(),ep=episode(l);const name=nm();
@@ -209,12 +209,12 @@ function answer(b){const q=b.closest(".e12-q");if(!q||q.dataset.done)return;q.da
   const l=LG();if(ok&&q.dataset.first==="1"){const s=st();s.w[l]=(s.w[l]||0)+10;persist()}
   q.insertAdjacentHTML("beforeend",`<p class="e12-fb">${ok?(q.dataset.first==="1"?`Bien. Ganaste ${E(moneyW(l,2))} para su tienda.`:"Bien."):"Era la que quedó marcada. Escucha la escena otra vez."}</p>`);ui(ok?"correct":"wrong")}
 
-function openShop(tabk){const l=LG(),s=st(),items=SHOP[l]||[],k=tabk||"f",n=coins(l),name=nm();
+function openShop(tabk){window.__e31tab=tabk||"f";const l=LG(),s=st(),items=SHOP[l]||[],k=tabk||"f",n=coins(l),name=nm();
   const own=s.own[l]||[],wear=s.wear[l]||[],deco=s.deco[l]||[];
-  const tabs=[["f","Comida"],["w","Ropa"],["d","Cuarto"]].map(([t,lab])=>`<button type="button" class="e12-tab${t===k?" on":""}" data-e12tab="${t}">${lab}</button>`).join("");
-  const rows=items.filter(x=>x[1]===k).map(it=>{const has=own.includes(it[0]),on=(it[1]==="w"?wear:deco).includes(it[0]);
+  const tabs=[["f","Comida"],["w","Ropa"],["d","Cuarto"],["r","Tu ropero"]].map(([t,lab])=>`<button type="button" class="e12-tab${t===k?" on":""}" data-e12tab="${t}">${lab}</button>`).join("");
+  const rows=k==="r"&&window.E31?E31.closet(l,s,items):items.filter(x=>x[1]===k).map(it=>{const has=own.includes(it[0]),on=(it[1]==="w"?wear:deco).includes(it[0]);
     const act=it[1]==="f"?`<button type="button" class="e12-buy" data-e12buy="${it[0]}" ${n<it[6]?"disabled":""}>Darle · ${E(money(l,it[6]))}</button>`:
-      has?`<button type="button" class="e12-buy e12-alt" data-e12use="${it[0]}">${on?"Quitar":it[1]==="w"?"Ponérselo":"Ponerlo"}</button>`:`<button type="button" class="e12-buy" data-e12buy="${it[0]}" ${n<it[6]?"disabled":""}>Comprar · ${E(money(l,it[6]))}</button>`;
+      has?`<button type="button" class="e12-buy e12-alt" data-e12use="${it[0]}">${on?"Quitar":it[1]==="w"?"Ponérselo":"Ponerlo"}</button>`:`<span class="e31-act"><button type="button" class="e12-buy e12-alt e31-try" data-e31try="${it[0]}">Probar</button><button type="button" class="e12-buy" data-e12buy="${it[0]}" ${n<it[6]?"disabled":""}>Comprar · ${E(money(l,it[6]))}</button></span>`;
     return `<li class="e12-it"><span class="e12-ic">${svg(it[2],it[7])}</span><span class="e12-nm"><button type="button" class="e12-say" data-e12say="${E(it[3])}">${T(l,it[3])}</button><small>${E(it[4])} · ${E(it[5])}</small></span>${act}</li>`}).join("");
   sheet(`Tienda de ${CITY[l]||""}`,`<p class="e12-wal">Tienes <b>${E(moneyW(l,n))}</b>. Ganas al estudiar ${E(({tr:"turco",fr:"francés",en:"inglés",ar:"árabe",zh:"chino"})[l]||"")}: cada clase, repaso o juego suma.</p><div class="e12-tabs">${tabs}</div><ul class="e12-its">${rows}</ul>`,"e12-shop")}
 function buy(id){const l=LG(),s=st(),it=(SHOP[l]||[]).find(x=>x[0]===id);if(!it)return;const n=coins(l);if(n<it[6]){ui("wrong");return}
@@ -225,7 +225,7 @@ function buy(id){const l=LG(),s=st(),it=(SHOP[l]||[]).find(x=>x[0]===id);if(!it)
   persist();openShop(it[1]);home()}
 function use(id){const l=LG(),s=st(),it=(SHOP[l]||[]).find(x=>x[0]===id);if(!it)return;const key=it[1]==="w"?"wear":"deco";let arr=s[key][l]||[];
   if(arr.includes(id))arr=arr.filter(x=>x!==id);else{if(it[1]==="w"){const same=(SHOP[l]||[]).filter(x=>x[1]==="w"&&x[8]===it[8]).map(x=>x[0]);arr=arr.filter(x=>!same.includes(x))}arr.push(id);talk(it[3])}
-  s[key][l]=arr;persist();openShop(it[1]);home()}
+  s[key][l]=arr;persist();openShop(window.__e31tab==="r"?"r":it[1]);home()}
 function feed(it,l){const room=document.querySelector(".h60-room");if(!room)return;show(l,it[3],it[4],it[5]);
   const f=document.createElement("span");f.className="e12-food";f.innerHTML=svg(it[2],it[7]);room.appendChild(f);
   room.classList.add("v75-eating");const sv=room.querySelector(".h60-mz svg.mz");if(sv){sv.dataset.rx="happy";sv.dataset.rxt=performance.now()}
@@ -236,7 +236,7 @@ function openPc(){const l=LG(),U=units(l),dn=doneIdx(l),s=st();s.pc[l]=dn.length
   const cards=dn.map(i=>{const u=U[i];if(!u)return"";const ph=(u.s&&u.s.find(x=>x&&x[0]&&!/ · /.test(x[2]||"")))||null;
     return `<li class="e12-pc"><span class="e12-pcart"><svg viewBox="0 0 120 44" preserveAspectRatio="xMidYMid slice"><rect width="120" height="64" fill="${["#CFE3F5","#FDE7C8","#E3F0D9","#F5D9E3"][i%4]}"/>${SKY[l]||""}</svg><em>${E(CITY[l]||"")} · ${i+1}</em></span><span class="e12-pctx"><b>${E(u.t)}</b>${ph?`<button type="button" class="e12-say" data-e12say="${E(ph[0])}">${T(l,ph[0])}</button><small>${E(ph[2]||"")}</small>`:""}</span></li>`}).join("");
   const next=U.findIndex((u,k)=>!dn.includes(k));
-  sheet(`Postales de ${CITY[l]||""}`,`${dn.length?`<ul class="e12-pcs">${cards}</ul>`:""}${next>=0?`<p class="e12-mut">${dn.length?"La siguiente":"La primera"} llega al terminar «${E(U[next].t)}».</p>`:""}`,"e12-pcv")}
+  sheet(`Postales de ${CITY[l]||""}`,`${dn.length?`<ul class="e12-pcs">${cards}</ul>`:(window.E31?E31.pcLocked(l,U):"")}${next>=0?`<p class="e12-mut">${dn.length?"La siguiente":"La primera"} llega al terminar «${E(U[next].t)}».</p>`:""}`,"e12-pcv")}
 
 /* ---------- tutor: empieza por su día, con toques, sin hablar ---------- */
 function tutor(){if(typeof tab==="undefined"||tab!=="tutor")return;if(typeof lesson!=="undefined"&&lesson)return;const v=document.getElementById("view");if(!v||v.querySelector(".e12-tut"))return;
@@ -263,5 +263,5 @@ window.addEventListener("keydown",e=>{if(ov&&e.key==="Escape")close()});
 if(typeof render==="function"){const _r=render;render=function(){const x=_r.apply(this,arguments);try{home();tutor()}catch(err){console.warn("e12",err)}setTimeout(()=>{try{tutor()}catch(_){}},60);return x}}
 if(typeof save==="function"){const _s=save;save=function(){try{earn()}catch(_){}return _s.apply(this,arguments)}}
 setInterval(()=>{try{home()}catch(_){}},30000);
-window.E12={tutor,episode,coins,today,SHOP,OBJ,openEp,openShop,openPc,close,buy,use,home,st};
+window.E12={IC,svg,SKY,CITY,money,coins,dress,chips,tutor,episode,coins,today,SHOP,OBJ,openEp,openShop,openPc,close,buy,use,home,st};
 })();

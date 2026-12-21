@@ -33,7 +33,7 @@ function eat(room,host){room.classList.add("v75-eating");const sv=host&&host.que
   play("eat");setTimeout(()=>play(voiceKey()),1000);hearts(room,4);setTimeout(()=>room.classList.remove("v75-eating"),1600)}
 function pet(){const room=document.querySelector(".h60-room");if(!room)return;const f=food(),lv=level(f),host=room.querySelector(".h60-mz");
   room.classList.remove("v75-top","v75-ok","v75-hun","v75-weak");room.classList.add("v75-"+lv);
-  let bowl=room.querySelector(".v75-bowl");if(!bowl){bowl=document.createElement("button");bowl.className="v75-bowl";bowl.setAttribute("aria-label","Plato de comida");room.appendChild(bowl)}
+  let bowl=room.querySelector(".v75-bowl");if(bowl)bowl.remove();bowl=document.createElement("button");bowl.className="v75-bowl";
   if(bowl.dataset.f!==String(f)){bowl.dataset.f=f;bowl.innerHTML=BOWL(f)}
   const nb=room.querySelector(".h60-bub > b");if(nb){let m=nb.querySelector(".v75-meter");if(!m){m=document.createElement("span");m.className="v75-meter";nb.appendChild(m)}
     const mh=`<span>Pancita</span><i><u style="width:${f}%"></u></i><em>${NM[lv]}</em>`;if(m.innerHTML!==mh)m.innerHTML=mh;m.setAttribute("aria-label",`Pancita ${f}%: ${NM[lv]}`)}
