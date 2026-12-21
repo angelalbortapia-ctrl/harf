@@ -51,7 +51,7 @@ setTimeout(async()=>{const E=c=>W.eval(c),ERR=[],WARN=[],T={v:null,fecha:new Dat
       /* títulos de partes del selector: nunca «Parte N · Parte N» */
       for(let p=0;p<u.np;p++){let nm='';try{nm=E(`E23pname(${u.i},${p})`)}catch(_){}if(nm===`Parte ${p+1}`)pe(u.i,`título de parte repetido: Parte ${p+1} · Parte ${p+1}`)}
       /* lecciones: se arman, obligan a escribir y sin rachas pasivas largas */
-      let prodU=0;for(let p=0;p<u.np;p++){let ks;try{ks=JSON.parse(E(`(function(){var s=srs("${l}");var b=JSON.stringify(s);var x=buildLesson(${u.i},${p});var Q=srs("${l}");for(var k in Q)delete Q[k];Object.assign(Q,JSON.parse(b));return JSON.stringify(x.steps.map(function(z){return z.k}))})()`))}catch(e){pe(u.i,`parte ${p+1} no se arma: ${String(e.message).slice(0,80)}`);continue}
+      let prodU=0;for(let p=0;p<u.np;p++){let ks;try{ks=JSON.parse(E(`(function(){var s=srs("${l}");var b=JSON.stringify(s);var x=buildLesson(${u.i},${p});var Q=srs("${l}");for(var k in Q)delete Q[k];Object.assign(Q,JSON.parse(b));return JSON.stringify(x.steps.map(function(z){return z.k}))})()`))}catch(e){pe(u.i,`parte ${p+1} no se arma: ${String(e.message).slice(0,80)} @ ${String((e.stack||"").split("\n")[1]||"").trim().slice(0,120)}`);continue}
         const pr=ks.filter(k=>PROD.has(k)).length;prodU+=pr;if(!pr&&!u.read)L.partes_sin_produccion++;
         let run=0,mx=0;ks.forEach(k=>{if(PASSIVE.has(k)){run++;mx=Math.max(mx,run)}else run=0});L.racha_pasiva_max=Math.max(L.racha_pasiva_max,mx)}
       L.produccion_por_parte+=prodU/u.np;

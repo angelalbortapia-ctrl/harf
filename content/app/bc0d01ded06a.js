@@ -53,7 +53,7 @@ function bar(){const r=room();if(!r)return;let b=r.querySelector(".e31-tbar");co
   const n=E12.coins(l),miss=it[6]-n;
   const h=`<span class="e31-tt"><b>Probando: ${l==="ar"?`<bdi dir="rtl" lang="ar">${E(it[3])}</bdi>`:E(it[3])}</b><small>${E(it[5])}${miss>0?` · te faltan ${E(E12.money(l,miss))}`:""}</small></span><button type="button" class="e31-tb" data-e31buy="${E(it[0])}" ${miss>0?"disabled":""}>Comprar · ${E(E12.money(l,it[6]))}</button><button type="button" class="e31-tb e31-tq" data-e31untry="1" aria-label="Quitar lo que estás probando"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg></button>`;
   if(!b){b=document.createElement("div");b.className="e31-tbar";b.setAttribute("role","status");r.appendChild(b)}
-  if(b.innerHTML!==h)b.innerHTML=h;
+  if(b._h!==h){b._h=h;b.innerHTML=h}
   r.querySelectorAll(`[data-e12obj="shop:${it[0]}"],[data-e12id="${it[0]}"]`).forEach(x=>x.classList.add("e31-trying"))}
 function tryOn(id){const l=LG(),it=item(l,id);if(!it)return;TRY={l,id,until:Date.now()+25000};E12.close();
   try{if(typeof tab!=="undefined"&&tab!=="path"&&typeof goTab==="function")goTab("path")}catch(_){}

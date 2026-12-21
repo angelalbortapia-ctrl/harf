@@ -4255,7 +4255,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v317",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v318",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -20709,15 +20709,15 @@ html body .e12-x:active{transform:scale(.94)}
 /* probar: se marca lo que estás probando y aparece una barrita para comprarlo o quitarlo */
 .e31-trying{outline:2px dashed var(--acc,#3D6BE4);outline-offset:3px;border-radius:10px}
 .e12-wear.e31-trying{outline:0;filter:drop-shadow(0 0 0 var(--acc,#3D6BE4)) drop-shadow(0 0 4px rgba(61,107,228,.55))}
-.e31-tbar{position:absolute;left:10px;right:10px;bottom:10px;z-index:8;display:flex;align-items:center;gap:8px;padding:8px 8px 8px 12px;border-radius:16px;background:#FFFDF8;border:1.5px solid rgba(28,32,51,.14);box-shadow:0 6px 18px rgba(28,32,51,.18)}
+.e31-tbar{position:absolute;left:10px;right:10px;top:10px;z-index:8;display:flex;align-items:center;gap:8px;padding:8px 8px 8px 12px;border-radius:16px;background:#FFFDF8;border:1.5px solid rgba(28,32,51,.14);box-shadow:0 6px 18px rgba(28,32,51,.18)}
 .e31-tt{flex:1;min-width:0;display:flex;flex-direction:column}
 .e31-tt b{font:800 15px/1.2 var(--f,inherit);color:var(--ink,#1C2033);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .e31-tt small{font:500 12px/1.3 var(--f,inherit);color:#5B6170}
 .e31-tb{flex:none;min-height:44px;padding:8px 12px;border-radius:12px;border:0;background:var(--acc,#3D6BE4);color:#FFFDF8;font:700 14px var(--f,inherit);cursor:pointer}
 .e31-tb:disabled{opacity:.45;cursor:default}
 .e31-tq{inline-size:44px;padding:0;display:inline-flex;align-items:center;justify-content:center;background:#F2EEE7;color:#1C2033}
-.h60-room:has(.e31-tbar) .e12-chips{visibility:hidden}
-@media (prefers-reduced-motion:no-preference){.e31-tbar{animation:e31in .22s cubic-bezier(.2,.9,.3,1) both}@keyframes e31in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}}
+.h60-room:has(.e31-tbar) .h60-bub{visibility:hidden}
+@media (prefers-reduced-motion:no-preference){.e31-tbar{animation:e31in .22s cubic-bezier(.2,.9,.3,1) both}@keyframes e31in{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}}
 /* postales que todavía no llegan */
 .e31-pcl .e12-pcart svg{filter:blur(3px) grayscale(.6);opacity:.75}
 .e31-pcl .e12-pctx b{color:#5B6170}
@@ -20778,7 +20778,7 @@ function bar(){const r=room();if(!r)return;let b=r.querySelector(".e31-tbar");co
   const n=E12.coins(l),miss=it[6]-n;
   const h=`<span class="e31-tt"><b>Probando: ${l==="ar"?`<bdi dir="rtl" lang="ar">${E(it[3])}</bdi>`:E(it[3])}</b><small>${E(it[5])}${miss>0?` · te faltan ${E(E12.money(l,miss))}`:""}</small></span><button type="button" class="e31-tb" data-e31buy="${E(it[0])}" ${miss>0?"disabled":""}>Comprar · ${E(E12.money(l,it[6]))}</button><button type="button" class="e31-tb e31-tq" data-e31untry="1" aria-label="Quitar lo que estás probando"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg></button>`;
   if(!b){b=document.createElement("div");b.className="e31-tbar";b.setAttribute("role","status");r.appendChild(b)}
-  if(b.innerHTML!==h)b.innerHTML=h;
+  if(b._h!==h){b._h=h;b.innerHTML=h}
   r.querySelectorAll(`[data-e12obj="shop:${it[0]}"],[data-e12id="${it[0]}"]`).forEach(x=>x.classList.add("e31-trying"))}
 function tryOn(id){const l=LG(),it=item(l,id);if(!it)return;TRY={l,id,until:Date.now()+25000};E12.close();
   try{if(typeof tab!=="undefined"&&tab!=="path"&&typeof goTab==="function")goTab("path")}catch(_){}
