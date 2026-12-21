@@ -4266,7 +4266,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v330",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v331",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -21679,7 +21679,7 @@ function checkGoal(){try{if(!st||!st.pareja||st.espera)return;var tot=(st.semana
 function weekKey(){var d=new Date(),day=(d.getDay()+6)%7;d.setDate(d.getDate()-day);return dayStr(d)}
 function card(){var m=me();if(!m)return "";var h='<div class="e46c" aria-live="polite"><p class="e46h">Estudiar juntos</p>';
   if(!st){h+='<p class="e46t">'+(err?"Sin conexión por ahora.":"Cargando…")+'</p>'}
-  else if(!st.pareja){h+='<p class="e46t">Haz racha con alguien: cada quien ve si el otro ya practicó hoy, y tienen una meta juntos cada semana.</p><div class="e46row"><button class="btn" data-e46="crear">Crear código</button><button class="btn sec" data-e46="tengo">Tengo un código</button></div><div class="e46in" hidden><input id="e46code" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Código de 6 letras" aria-label="Código de 6 letras"><button class="btn" data-e46="unir">Unirme</button></div><p class="e46m" role="status"></p>'}
+  else if(!st.pareja){h+='<p class="e46t">Haz racha con alguien: cada quien ve si el otro ya practicó hoy, y tienen una meta juntos cada semana.</p><div class="e46row"><button class="btn sec" data-e46="crear">Crear código</button><button class="btn sec" data-e46="tengo">Tengo un código</button></div><div class="e46in" hidden><input id="e46code" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Código de 6 letras" aria-label="Código de 6 letras"><button class="btn" data-e46="unir">Unirme</button></div><p class="e46m" role="status"></p>'}
   else if(st.espera){h+='<p class="e46t">Tu código es <b class="e46k">'+esc(st.codigo)+'</b>. Pásaselo a quien va a estudiar contigo; en su Harf toca «Tengo un código».</p><div class="e46row"><button class="btn sec" data-e46="copiar">Copiar código</button><button class="linkbtn" data-e46="salir">Cancelar</button></div><p class="e46m" role="status"></p>'}
   else{var tot=(st.semana_yo|0)+(st.semana_otro|0),pc=Math.min(100,Math.round(tot/st.meta*100));
     h+='<div class="e46top"><div><b class="e46n">'+st.racha+'</b><small>'+(st.racha===1?"día juntos":"días juntos")+'</small></div><ul class="e46who"><li class="'+(st.yo_hoy?"ok":"")+'">Tú'+(st.yo_hoy?" ya practicaste hoy":" todavía no practicas hoy")+'</li><li class="'+(st.otro_hoy?"ok":"")+'">'+esc(st.otro)+(st.otro_hoy?" ya practicó hoy":" todavía no practica hoy")+'</li></ul></div>'+

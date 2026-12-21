@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- VER="v330" -->
+<!-- VER="v331" -->
 <html data-app="1" lang="es">
 <meta charset="utf-8">
 <script>/* v216 · guarda los errores que pasan antes de que exista el registro */window.__eb=[];window.addEventListener("error",function(e){try{if(window.__eb&&window.__eb.length<8)window.__eb.push([String(e.message||"").slice(0,200),String(e.filename||"").split("/").pop().slice(0,40),e.lineno|0])}catch(_){}});</script>
@@ -1006,7 +1006,7 @@ if(typeof nowState==="function"){const _nw=nowState;nowState=function(){const N=
 .pstats b{display:block;font-size:22px}.pstats small{color:var(--ink2);font-size:12px}
 .plrow{display:flex;justify-content:space-between;padding:10px 4px;border-bottom:1px solid var(--line);font-size:15px}.plrow:last-child{border-bottom:0}
 </style>
-<script src="content/app/7796f93af051.js"></script>
+<script src="content/app/a0c62bf3791f.js"></script>
 <style>.avc{display:inline-grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;box-shadow:0 1px 2px rgba(60,30,10,.18)}
 .avc svg{width:100%;height:100%;display:block}
 .avc.hdr{width:32px;height:32px}.avc.big{width:56px;height:56px}.avc.huge{width:76px;height:76px;box-shadow:0 3px 10px rgba(60,30,10,.16)}
@@ -7546,7 +7546,7 @@ function checkGoal(){try{if(!st||!st.pareja||st.espera)return;var tot=(st.semana
 function weekKey(){var d=new Date(),day=(d.getDay()+6)%7;d.setDate(d.getDate()-day);return dayStr(d)}
 function card(){var m=me();if(!m)return "";var h='<div class="e46c" aria-live="polite"><p class="e46h">Estudiar juntos</p>';
   if(!st){h+='<p class="e46t">'+(err?"Sin conexión por ahora.":"Cargando…")+'</p>'}
-  else if(!st.pareja){h+='<p class="e46t">Haz racha con alguien: cada quien ve si el otro ya practicó hoy, y tienen una meta juntos cada semana.</p><div class="e46row"><button class="btn" data-e46="crear">Crear código</button><button class="btn sec" data-e46="tengo">Tengo un código</button></div><div class="e46in" hidden><input id="e46code" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Código de 6 letras" aria-label="Código de 6 letras"><button class="btn" data-e46="unir">Unirme</button></div><p class="e46m" role="status"></p>'}
+  else if(!st.pareja){h+='<p class="e46t">Haz racha con alguien: cada quien ve si el otro ya practicó hoy, y tienen una meta juntos cada semana.</p><div class="e46row"><button class="btn sec" data-e46="crear">Crear código</button><button class="btn sec" data-e46="tengo">Tengo un código</button></div><div class="e46in" hidden><input id="e46code" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Código de 6 letras" aria-label="Código de 6 letras"><button class="btn" data-e46="unir">Unirme</button></div><p class="e46m" role="status"></p>'}
   else if(st.espera){h+='<p class="e46t">Tu código es <b class="e46k">'+esc(st.codigo)+'</b>. Pásaselo a quien va a estudiar contigo; en su Harf toca «Tengo un código».</p><div class="e46row"><button class="btn sec" data-e46="copiar">Copiar código</button><button class="linkbtn" data-e46="salir">Cancelar</button></div><p class="e46m" role="status"></p>'}
   else{var tot=(st.semana_yo|0)+(st.semana_otro|0),pc=Math.min(100,Math.round(tot/st.meta*100));
     h+='<div class="e46top"><div><b class="e46n">'+st.racha+'</b><small>'+(st.racha===1?"día juntos":"días juntos")+'</small></div><ul class="e46who"><li class="'+(st.yo_hoy?"ok":"")+'">Tú'+(st.yo_hoy?" ya practicaste hoy":" todavía no practicas hoy")+'</li><li class="'+(st.otro_hoy?"ok":"")+'">'+esc(st.otro)+(st.otro_hoy?" ya practicó hoy":" todavía no practica hoy")+'</li></ul></div>'+
