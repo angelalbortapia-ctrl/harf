@@ -3,7 +3,18 @@
 <meta charset="utf-8">
 <script>/* v216 · guarda los errores que pasan antes de que exista el registro */window.__eb=[];window.addEventListener("error",function(e){try{if(window.__eb&&window.__eb.length<8)window.__eb.push([String(e.message||"").slice(0,200),String(e.filename||"").split("/").pop().slice(0,40),e.lineno|0])}catch(_){}});</script>
 <title>Harf</title>
-<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Harf"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" href="icons/icon-192.png"><meta name="theme-color" content="#F7F3EB"><script>document.documentElement.classList.add("th-brut")</script><style id="hboot">html.hboot body{visibility:hidden!important}html.hboot{background:#F8F6F1}html.hboot::after{content:"";position:fixed;left:50%;top:46%;width:88px;height:88px;margin:-44px 0 0 -44px;border-radius:22px;background:url(icons/apple-touch-icon.png) center/cover no-repeat;box-shadow:0 8px 24px rgba(40,30,20,.12);visibility:visible}</style><script>/* v191 · tapa de arranque: la app arma su pantalla en varias capas; se tapa hasta la última para no mostrar el diseño viejo */document.documentElement.classList.add("hboot");setTimeout(function(){document.documentElement.classList.remove("hboot")},8000)</script><script>(function(){function fit(){try{var d=document.documentElement,sw=Math.min(screen.width||0,screen.height||0)||screen.width,iw=window.innerWidth,phone=sw>0&&sw<=600&&(matchMedia("(pointer:coarse)").matches||"ontouchstart" in window);if(phone&&iw>sw*1.25){d.style.zoom=(iw/sw).toFixed(3);d.classList.add("pfit")}else{d.style.zoom="";d.classList.remove("pfit")}}catch(e){}}fit();addEventListener("resize",fit);addEventListener("orientationchange",function(){setTimeout(fit,200)})})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Harf"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" href="icons/icon-192.png"><meta name="theme-color" content="#F7F3EB"><script>document.documentElement.classList.add("th-brut")</script><style id="hboot">html.hboot body{visibility:hidden!important}html.hboot{background:#F8F6F1}html.hboot::after{content:"";position:fixed;left:50%;top:46%;width:88px;height:88px;margin:-44px 0 0 -44px;border-radius:22px;background:url(icons/apple-touch-icon.png) center/cover no-repeat;box-shadow:0 8px 24px rgba(40,30,20,.12);visibility:visible}</style>
+<style id="e40-boot">html.hboot.hb2::before{content:attr(data-hbmsg);position:fixed;left:50%;top:calc(46% + 64px);transform:translateX(-50%);width:min(260px,80vw);padding:0 0 12px;text-align:center;font:600 15px/1.4 -apple-system,system-ui,sans-serif;color:#5B4A3A;visibility:visible;background:linear-gradient(#B44123,#B44123) 0 100%/var(--hbp,8%) 4px no-repeat,linear-gradient(rgba(59,42,26,.12),rgba(59,42,26,.12)) 0 100%/100% 4px no-repeat;border-radius:2px}</style>
+<script id="e40-boot-js">/* e40 · U9: si abrir tarda más de 2 s, una línea dice qué está pasando y una barra avanza */
+(function(){var N={tr:"turco",ar:"árabe",en:"inglés",fr:"francés",zh:"chino"},l="";try{var s=JSON.parse(localStorage.getItem("harf-v2")||"null");l=s&&N[s.lang]||""}catch(e){}
+ var R=document.documentElement,t0=Date.now(),p=8;
+ setTimeout(function tick(){if(!R.classList.contains("hboot"))return;
+  if(!R.classList.contains("hb2")){R.setAttribute("data-hbmsg",l?"Abriendo tu clase de "+l+"…":"Abriendo Harf…");R.classList.add("hb2")}
+  var sec=(Date.now()-t0)/1000;p=Math.min(92,8+84*(1-Math.exp(-sec/6)));R.style.setProperty("--hbp",p.toFixed(1)+"%");
+  if(sec>5)R.setAttribute("data-hbmsg","Sigue abriendo. La primera vez tarda más; luego es más rápido.");
+  setTimeout(tick,250)},2000);
+})();</script>
+<script>/* v191 · tapa de arranque: la app arma su pantalla en varias capas; se tapa hasta la última para no mostrar el diseño viejo */document.documentElement.classList.add("hboot");setTimeout(function(){document.documentElement.classList.remove("hboot")},8000)</script><script>(function(){function fit(){try{var d=document.documentElement,sw=Math.min(screen.width||0,screen.height||0)||screen.width,iw=window.innerWidth,phone=sw>0&&sw<=600&&(matchMedia("(pointer:coarse)").matches||"ontouchstart" in window);if(phone&&iw>sw*1.25){d.style.zoom=(iw/sw).toFixed(3);d.classList.add("pfit")}else{d.style.zoom="";d.classList.remove("pfit")}}catch(e){}}fit();addEventListener("resize",fit);addEventListener("orientationchange",function(){setTimeout(fit,200)})})();</script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="theme-color" content="#F7F3EB" data-old="#FAF7F2">
 <meta name="color-scheme" content="light">
@@ -4079,7 +4090,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
 {const _hv=hasVoice;hasVoice=function(code){const l=String(code||"").slice(0,2);if(AUD.idx[l]&&Object.keys(AUD.idx[l]).length)return true;return _hv(code)};}
 /* Ajustes: explicar qué voz suena dónde */
 {const _vs=voiceSection;voiceSection=function(){const l=S.lang,n=AUD.idx[l]?Object.keys(AUD.idx[l]).length:0;
-  const top=n?`<p class="sgh">Voz grabada</p><div class="sbox"><div class="field"><div class="qual good">Incluida: ${n} audios de ${esc(L().name.toLowerCase())}</div></div><div class="field"><p class="muted" style="margin:0;font-size:14px;line-height:1.45">Las palabras, frases y diálogos del curso suenan con la misma voz en cualquier celular, sin instalar nada. Si una frase todavía no tiene audio grabado, suena la voz del dispositivo de abajo. La mascota del tutor habla con una voz natural en la nube cuando hay internet.</p></div><div class="field"><p class="muted" style="margin:0;font-size:12px">Voces: Supertonic 3 (Supertone; código MIT, modelo OpenRAIL-M), Kokoro (Apache 2.0) y MeloTTS (MyShell, MIT); voz del tutor: Google Gemini. Íconos: Lucide (ISC). Repaso: ts-fsrs (MIT). Medición de velocidad: web-vitals (Apache 2.0). Confeti: canvas-confetti (ISC). Sonidos de interfaz: websfx (MIT). Letra árabe de respaldo: Vazirmatn (OFL). Tipografías: Plus Jakarta Sans e Inter (OFL). Trazos: Hanzi Writer (MIT) con datos de Make Me a Hanzi (Arphic Public License). Cuentos: African Storybook y Global Storybooks (CC BY y CC BY-NC), con los créditos de cada uno al final del cuento. Lista HSK: complete-hsk-vocabulary (MIT). Pinyin de los cuentos: pinyin-pro (MIT). Voz de las palabras en chino: audio-cmn (grabaciones de Chen Wang y Yue Tan, CC BY-SA). Dibujos: Fluent Emoji (Microsoft, MIT) y banderas de Twemoji (CC BY 4.0). Efectos de sonido: Kenney (CC0). Voces de diálogos en chino: Kokoro (Apache 2.0). Animación: GSAP, anime.js (MIT) y auto-animate (MIT). Maullidos: grabaciones de dominio público (ESC-50 / Freesound). Ladridos, maullido y gruñido de los compañeros: Blip (Apache-2.0).</p></div></div>`:"";
+  const top=n?`<p class="sgh">Voz grabada</p><div class="sbox"><div class="field"><div class="qual good">Incluida: ${n} audios de ${esc(L().name.toLowerCase())}</div></div><div class="field"><p class="muted" style="margin:0;font-size:14px;line-height:1.45">Las palabras, frases y diálogos del curso suenan con la misma voz en cualquier celular, sin instalar nada. Si una frase todavía no tiene audio grabado, suena la voz del dispositivo de abajo. La mascota del tutor habla con una voz natural en la nube cuando hay internet.</p></div><div class="field"><p class="muted" style="margin:0;font-size:12px">Voces: Supertonic 3 (Supertone; código MIT, modelo OpenRAIL-M), Kokoro (Apache 2.0) y MeloTTS (MyShell, MIT); voz del tutor: Google Gemini. Íconos: Lucide (ISC). Repaso: ts-fsrs (MIT). Medición de velocidad: web-vitals (Apache 2.0). Foco en las hojas: focus-trap y tabbable (MIT). Confeti: canvas-confetti (ISC). Sonidos de interfaz: websfx (MIT). Letra árabe de respaldo: Vazirmatn (OFL). Tipografías: Plus Jakarta Sans e Inter (OFL). Trazos: Hanzi Writer (MIT) con datos de Make Me a Hanzi (Arphic Public License). Cuentos: African Storybook y Global Storybooks (CC BY y CC BY-NC), con los créditos de cada uno al final del cuento. Lista HSK: complete-hsk-vocabulary (MIT). Pinyin de los cuentos: pinyin-pro (MIT). Voz de las palabras en chino: audio-cmn (grabaciones de Chen Wang y Yue Tan, CC BY-SA). Dibujos: Fluent Emoji (Microsoft, MIT) y banderas de Twemoji (CC BY 4.0). Efectos de sonido: Kenney (CC0). Voces de diálogos en chino: Kokoro (Apache 2.0). Animación: GSAP, anime.js (MIT) y auto-animate (MIT). Maullidos: grabaciones de dominio público (ESC-50 / Freesound). Ladridos, maullido y gruñido de los compañeros: Blip (Apache-2.0).</p></div></div>`:"";
   let h=_vs.apply(this,arguments);if(n)h=h.replace('>Voz de ','>Voz del dispositivo · ').replace('Sin voz para este idioma en tu dispositivo','Tu dispositivo no tiene voz de este idioma (solo afecta A2+ y tutor)');return top+h}}
 </script>
 <div class="asst" id="asst" hidden></div>
@@ -4255,7 +4266,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v328",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v329",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -21257,6 +21268,237 @@ function post(){try{
   var h=dk.querySelector(".fbh");if(h&&h.nextSibling)h.parentNode.insertBefore(d,h.nextSibling);else dk.prepend(d)}catch(_){}}
 var _r=render;render=function(){var r=_r.apply(this,arguments);post();return r};
 window.E38={charDiff:charDiff};
+})();
+</script>
+<style id="e39-css">.e39hint{display:flex;flex-direction:column;align-items:center;gap:4px;margin:8px 0 0}
+.e39ht{margin:0;padding:6px 12px;border-radius:10px;background:#F4EFE6;color:#33261A;font-size:15px;border:1px dashed rgba(180,65,35,.35)}
+.e39hb{min-height:44px;color:#8F3219!important;font-weight:700}
+</style>
+<script id="e39-js">/* e39 · aprendizaje lote 1
+   L1  opción múltiple menos obvia: 2 de las 3 opciones falsas se parecen a la buena (letras en común), sin repetir significado
+   L5  dificultad viva hacia 80-85 % de aciertos: sube a escribir desde 90 %, baja a elegir bajo 75 %
+   L6  botón «Pista» antes de responder al escribir, armar la palabra u ordenar la frase (la pista cuenta como ayuda)
+   L7  el repaso trae 2 o 3 palabras viejas que ya sabías, antes de que se te olviden
+   L16 una misma palabra con el mismo significado en todo el curso (artículo igual; si cambia el sentido, «también: …») */
+(function(){
+var lev=function(a,b){a=String(a).toLowerCase();b=String(b).toLowerCase();var m=a.length,n=b.length;if(!m)return n;if(!n)return m;var p=[],c,i,j;for(j=0;j<=n;j++)p[j]=j;
+  for(i=1;i<=m;i++){c=[i];for(j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]};
+function sim(a,b){var d=lev(a,b);return d/Math.max(String(a).length,String(b).length,1)}
+/* L1 */
+if(typeof vOpts==="function"){var _vo=vOpts;vOpts=function(v,vi,read){var o=_vo.apply(this,arguments);
+  try{if(S.mode==="facil"||(S.lang==="zh"&&read)||!v||v.length<6||!v[vi])return o;
+    var c=vcat(v[vi],read),me=v[vi],pool=[];
+    for(var i=0;i<v.length;i++){if(i===vi||vcat(v[i],read)!==c)continue;if(v[i][0]===me[0]||clash(v[i][2],me[2]))continue;pool.push([sim(v[i][0],me[0]),i])}
+    pool.sort(function(a,b){return a[0]-b[0]});
+    var pick=[];for(var k=0;k<pool.length&&pick.length<2;k++){var j=pool[k][1];if(pool[k][0]>=.75)break;
+      if(pick.some(function(q){return v[q][0]===v[j][0]||clash(v[q][2],v[j][2])}))continue;pick.push(j)}
+    if(!pick.length)return o;
+    var rest=o.filter(function(q){return q!==vi&&pick.indexOf(q)<0&&!pick.some(function(p){return clash(v[p][2],v[q][2])})});
+    var out=[vi].concat(pick,rest).slice(0,o.length);
+    if(out.length<o.length){o.forEach(function(q){if(out.length<o.length&&out.indexOf(q)<0)out.push(q)})}
+    return shuffle(out)}catch(_){return o}}}
+/* L5: corre después de la «dificultad viva» de v21 y la ajusta a la meta de 80-85 % */
+if(typeof answer==="function"){var _a=answer;answer=function(ok){var les=lesson,i=les&&les.i,r=_a.apply(this,arguments);
+  try{if(!les||les.exam||les.review||les.warm)return r;var A=les._acc||[];if(A.length<5)return r;
+    var acc=A.reduce(function(x,y){return x+y},0)/A.length,nx=les.steps[i+1];if(!nx||nx.e21||nx.e39)return r;
+    var u=HARF[les.lang||S.lang].units[les.u];if(!u||u.read)return r;
+    if(acc>=.9&&nx.k==="mc"&&nx.type==="meaning"&&typeof canTypeW==="function"&&(HARF[les.lang||S.lang]||{}).typing&&canTypeW(u.v[nx.vi])){les.steps[i+1]={k:"type",vi:nx.vi,e39:"up"}}
+    else if(acc<.75&&(nx.k==="type"||nx.k==="spell")&&nx.vi!=null){les.steps[i+1]={k:"mc",vi:nx.vi,type:"meaning",opts:vOpts(u.v,nx.vi,u.read),e39:"down"}}
+    if(les.steps[i+1]&&les.steps[i+1].e39&&window.H82)H82.log("dific",{d:les.steps[i+1].e39,acc:Math.round(acc*100)})}catch(_){}return r}}
+/* L6 */
+function hintTxt(s,u,n){var t;
+  if(s.k==="type")t=u.v[s.vi][0];else if(s.k==="typeS")t=joinT(toks(u.s[s.si][0]));else if(s.k==="spell")t=typeof spellBase==="function"?spellBase(u.v[s.vi]):u.v[s.vi][0];
+  if(t){var ch=Array.from(t),k=Math.max(1,Math.min(ch.length-1,n===1?(ch.length>5?2:1):Math.ceil(ch.length/2)));return "Empieza con «"+ch.slice(0,k).join("")+"…»"+(n===1?"":" · son "+ch.filter(function(c){return c!==" "}).length+" letras")}
+  return ""}
+function hintOrder(s,u,n){var want=toks(u.s[s.si][0]).map(nt),x=lesson.x;x.p=x.p||[];var used={},p=[];
+  for(var k=0;k<Math.min(n,want.length-1);k++){var j=s.bank.findIndex(function(b,bi){return !used[bi]&&nt(b)===want[k]});if(j<0)break;used[j]=1;p.push(j)}
+  x.p=p.concat(x.p.filter(function(bi){return !used[bi]}))}
+function postHint(){try{if(typeof lesson==="undefined"||!lesson||lesson.ans||lesson.exam||tab!=="path")return;var s=lesson.steps[lesson.i];if(!s||s.pre)return;
+  if(!/^(type|typeS|spell|order|listen)$/.test(s.k))return;var st=document.querySelector(".stage");if(!st||st.querySelector(".e39hint"))return;
+  var n=s.e39h||0,box=document.createElement("div");box.className="e39hint";
+  box.innerHTML=(n&&/^(type|typeS|spell)$/.test(s.k)?'<p class="e39ht">'+esc(hintTxt(s,LU(),n))+'</p>':"")+(n<2?'<button type="button" class="linkbtn e39hb" data-e39="pista">'+(n?"Otra pista":"Pista")+'</button>':"");
+  var anchor=st.querySelector("#typef,.answer,.spans")||st.querySelector(".lh");if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(box,anchor.nextSibling);else st.appendChild(box)}catch(_){}}
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest('[data-e39="pista"]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();
+  try{var s=lesson.steps[lesson.i];s.e39h=(s.e39h||0)+1;s.helped=true;var keep=null,inp=document.getElementById("ans");if(inp)keep=inp.value;
+    if(s.k==="order"||s.k==="listen")hintOrder(s,LU(),s.e39h);
+    render();if(keep!=null){var i2=document.getElementById("ans");if(i2){i2.value=keep;i2.focus()}}
+    if(window.H82)H82.log("pista",{k:s.k,n:s.e39h})}catch(_){}},true);
+/* L7 */
+if(typeof startReview==="function"&&typeof pedPick==="function"){var _sr=startReview;startReview=function(all){
+  try{if(all)return _sr.apply(this,arguments);var l=S.lang,Q=srs(l),now=Date.now(),N=PED.REVIEW_N,due=shuffle(pedDue(l));if(!due.length)return _sr.apply(this,arguments);
+    var old=Object.keys(Q).filter(function(k){return Q[k].due>now&&(Q[k].box|0)>=3&&pedResolve(l,k)&&due.indexOf(k)<0}).sort(function(a,b){return Q[a].due-Q[b].due});
+    var nOld=Math.min(old.length,due.length>=6?3:2),keys=due.slice(0,N-nOld).concat(old.slice(0,nOld));
+    var les=pedSession(shuffle(keys),"review");if(!les)return _sr.apply(this,arguments);les.e39old=nOld;
+    stopAuto();lesson=les;tab="path";window.scrollTo(0,0);render();autoAudio();if(window.H82&&nOld)H82.log("rep_viejas",{n:nOld,due:due.length})}catch(_){return _sr.apply(this,arguments)}}}
+/* L16 */
+var ART=/^(el|la|los|las|un|una|unos|unas)\s+/i;
+function cosm(m){return String(m).trim().toLowerCase().replace(/[.]+$/,"").replace(/\s+/g," ").replace(ART,"")}
+function glossFix(l){var H=HARF[l];if(!H||!H.units||H._e39g)return;var U=H.units,first={},n=0;
+  try{var tot=typeof totalUnits==="function"?totalUnits(l):U.length;
+    for(var i=0;i<Math.min(tot,U.length);i++){var v=U[i]&&U[i].v;if(!v)continue;
+      for(var j=0;j<v.length;j++){var w=v[j];if(!w||!w[0]||!w[2])continue;var k=String(w[0]).replace(/[.!?¿¡,]/g,"").trim().toLowerCase(),f=first[k];
+        if(!f){first[k]=w;continue}var a=f[2],b=w[2];if(a===b||w._e39)continue;
+        if(cosm(a)===cosm(b)){var withArt=ART.test(a)?a:ART.test(b)?b:a;w[2]=withArt;if(!ART.test(f[2])&&ART.test(withArt))f[2]=withArt;n++}
+        else if(!mparts(a).some(function(x){return mparts(b).indexOf(x)>=0})&&cosm(a).indexOf(cosm(b))<0&&cosm(b).indexOf(cosm(a))<0){w[2]=b+" (también: "+String(a).replace(/\s*\([^)]*\)/g,"")+")";n++}
+        w._e39=1}}
+    H._e39g=n||1}catch(_){H._e39g=1}}
+window.E39={vo0:typeof _vo!=="undefined"?_vo:null,lev:lev,glossFix:glossFix,hintTxt:hintTxt};
+var _r=render;render=function(){try{if(typeof S!=="undefined"&&S.lang&&HARF[S.lang]&&!HARF[S.lang]._e39g&&(!window.HCL||!HCL.pend||!HCL.pend[S.lang]))glossFix(S.lang)}catch(_){}var r=_r.apply(this,arguments);postHint();return r};
+})();
+</script>
+<style id="e41-css">/* U3 ordenar la frase: un hueco por palabra, fichas de 44 px, arrastrar para cambiar de lugar */
+html body .answer .tok,html body .bank .tok{min-height:44px}
+html body .answer{min-height:56px;align-items:center}
+.e41slot{display:inline-block;min-width:44px;height:40px;margin:2px 4px;border-radius:10px;border:2px dashed rgba(59,42,26,.22);vertical-align:middle;pointer-events:none}
+html body .answer .tok{touch-action:none}
+.e41drag{opacity:.85;transform:scale(1.06);box-shadow:0 8px 18px rgba(59,42,26,.25)!important;z-index:5;position:relative}
+.e41ins{outline:3px solid #B44123;outline-offset:2px}
+/* U4 parejas: las que ya uniste bajan */
+html body .match .colm{display:flex;flex-direction:column}
+html body .match .colm .opt.gone{order:2;opacity:.45}
+/* U5 deslizar hacia abajo para salir */
+html.e41pull #view{transition:none}
+.e41pullh{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:60;padding:6px 12px;border-radius:999px;background:#33261A;color:#FFFDF8;font-size:13px;font-weight:700;pointer-events:none;opacity:0;transition:opacity .15s}
+.e41pullh.on{opacity:1}
+/* U6 partes en la hoja de la unidad */
+.e41parts{display:flex;gap:8px;margin:10px 0 4px;flex-wrap:wrap}
+.e41parts button{flex:1 1 0;min-width:84px;min-height:44px;border-radius:12px;border:1.5px solid rgba(59,42,26,.18);background:#FFFDF8;color:#33261A;font-weight:700;font-size:14px}
+.e41parts button[disabled]{opacity:.45}
+.e41parts button .ok{color:#13774A;margin-left:4px}
+/* U10 sin internet */
+.e41off{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 6px);transform:translateX(-50%);z-index:70;max-width:min(92vw,520px);padding:8px 14px;border-radius:12px;background:#33261A;color:#FFFDF8;font-size:14px;line-height:1.35;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+</style>
+<script id="e41-js">/* e41 · interfaz lotes 2 y 3: U3 huecos y arrastre al ordenar, U4 parejas que bajan, U5 deslizar para salir,
+   U6 partes en la hoja de la unidad, U7/U13 foco dentro de hojas y ventanas (focus-trap), U10 aviso sin internet */
+(function(){
+function q(s,r){return (r||document).querySelector(s)}
+/* U3 huecos */
+function slots(){try{if(typeof lesson==="undefined"||!lesson||lesson.ans)return;var s=lesson.steps[lesson.i];if(!s||(s.k!=="order"&&s.k!=="listen"))return;
+  var an=q(".stage .answer");if(!an||an.querySelector(".e41slot"))return;var want=toks(LU().s[s.si][0]).length,have=(lesson.x.p||[]).length;
+  for(var i=have;i<want;i++){var e=document.createElement("span");e.className="e41slot";e.setAttribute("aria-hidden","true");an.appendChild(e)}}catch(_){}}
+/* U3 arrastrar una ficha ya puesta */
+var dg=null,justDragged=0;
+document.addEventListener("pointerdown",function(e){var t=e.target.closest&&e.target.closest(".answer .tok[data-pick]");if(!t||t.disabled||!lesson||lesson.ans)return;
+  dg={el:t,from:+t.dataset.pick,x:e.clientX,y:e.clientY,on:false,id:e.pointerId}},true);
+document.addEventListener("pointermove",function(e){if(!dg||e.pointerId!==dg.id)return;var dx=e.clientX-dg.x,dy=e.clientY-dg.y;
+  if(!dg.on&&Math.abs(dx)+Math.abs(dy)<10)return;if(!dg.on){dg.on=true;dg.el.classList.add("e41drag");try{dg.el.setPointerCapture(e.pointerId)}catch(_){}}
+  dg.el.style.transform="translate("+dx+"px,"+dy+"px) scale(1.06)";var to=target(e.clientX,e.clientY);
+  document.querySelectorAll(".answer .e41ins").forEach(function(n){n.classList.remove("e41ins")});if(to&&to.el)to.el.classList.add("e41ins");e.preventDefault()},{passive:false});
+function target(x,y){var ts=[].slice.call(document.querySelectorAll(".answer .tok[data-pick]")).filter(function(n){return n!==dg.el});var best=null,bd=1e9;
+  ts.forEach(function(n){var r=n.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,d=Math.hypot(cx-x,(cy-y)*2);if(d<bd){bd=d;best={el:n,i:+n.dataset.pick,after:x>cx}}});
+  return best}
+function endDrag(e){if(!dg)return;var d=dg;dg=null;if(!d.on)return;justDragged=Date.now();d.el.classList.remove("e41drag");d.el.style.transform="";
+  document.querySelectorAll(".answer .e41ins").forEach(function(n){n.classList.remove("e41ins")});
+  try{var t=target(e.clientX,e.clientY);if(!t)return;var p=lesson.x.p.slice(),v=p.splice(d.from,1)[0],i=t.i>d.from?t.i-1:t.i;if(t.after)i++;p.splice(Math.max(0,Math.min(p.length,i)),0,v);
+    if(p.join()!==lesson.x.p.join()){lesson.x.p=p;render();if(window.H82)H82.log("arrastre",{k:"order"})}}catch(_){}}
+document.addEventListener("pointerup",endDrag,true);document.addEventListener("pointercancel",function(){if(dg){dg.el.classList.remove("e41drag");dg.el.style.transform="";dg=null}},true);
+document.addEventListener("click",function(e){if(Date.now()-justDragged<350&&e.target.closest&&e.target.closest(".answer")){e.stopImmediatePropagation();e.preventDefault()}},true);
+/* U5 deslizar la lección hacia abajo para salir */
+var pl=null,hint=null;
+document.addEventListener("touchstart",function(e){try{if(!lesson||tab!=="path"||document.body.classList.contains("sheetopen")||e.touches.length!==1)return;var t=e.target;
+  if(t.closest(".answer,.bank,.match,.sptiles,.keys,input,textarea,.e27,video,.dock,[role=dialog]"))return;if((window.scrollY||document.documentElement.scrollTop)>2)return;
+  var y=e.touches[0].clientY;if(y>window.innerHeight*.45)return;pl={y:y,x:e.touches[0].clientX,dy:0}}catch(_){}},{passive:true});
+document.addEventListener("touchmove",function(e){if(!pl)return;var t=e.touches[0],dy=t.clientY-pl.y,dx=Math.abs(t.clientX-pl.x);if(dx>dy){pl=null;return}pl.dy=dy;
+  var v=q("#view");if(v&&dy>0){v.style.transform="translateY("+Math.min(dy*.5,90)+"px)";document.documentElement.classList.add("e41pull")}
+  if(!hint){hint=document.createElement("div");hint.className="e41pullh";document.body.appendChild(hint)}hint.textContent=dy>140?"Suelta para salir":"Desliza para salir";hint.classList.toggle("on",dy>40)},{passive:true});
+document.addEventListener("touchend",function(){if(!pl)return;var go=pl.dy>140;pl=null;var v=q("#view");if(v)v.style.transform="";document.documentElement.classList.remove("e41pull");if(hint)hint.classList.remove("on");
+  if(go){var x=q('[data-act="quit"]');if(x){x.click();if(window.H82)H82.log("salir_desliza",{})}}},{passive:true});
+/* U6 partes en la hoja de la unidad del mapa */
+function sheetParts(){try{var go=q('.nm-sh [data-nm="go"][data-i]');if(!go||go.parentNode.querySelector(".e41parts"))return;var i=+go.dataset.i,l=S.lang,U=HARF[l].units[i];if(!U)return;
+  var np=typeof npOf==="function"?npOf(U):3,P=(prog(l)||{})[i]||{},ps=P.parts||[],done=!!P.done;if(np<2)return;
+  var h='<div class="e41parts" role="group" aria-label="Elegir parte">';
+  for(var k=0;k<np;k++){var en=done||k===0||ps[k-1]||ps[k];h+='<button type="button" data-e41p="'+i+':'+k+'" '+(en?"":"disabled")+' aria-label="Parte '+(k+1)+(ps[k]?" hecha":en?"":" bloqueada")+'">Parte '+(k+1)+(ps[k]?'<span class="ok" aria-hidden="true">✓</span>':"")+'</button>'}
+  go.insertAdjacentHTML("beforebegin",h+"</div>")}catch(_){}}
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-e41p]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();
+  var a=b.dataset.e41p.split(":"),i=+a[0],k=+a[1];var x=q('[data-nm="close"]');if(x)x.click();
+  try{if(window.E23&&E23.startPart){var c=(S.cur||{})[S.lang];E23.startPart(i,k,!!(c&&c.u===i&&c.part===k))}if(window.H82)H82.log("parte_mapa",{u:i,p:k})}catch(_){}},true);
+/* U7/U13 el foco entra a la hoja y regresa al cerrar */
+var trap=null,trapEl=null,lastOut=null;
+function vis(n){return n&&n.isConnected&&n.getClientRects().length>0&&getComputedStyle(n).visibility!=="hidden"}
+function topDialog(){var ds=[].slice.call(document.querySelectorAll('[role="dialog"],.e23-ov,.nm-shw .nm-sh')).filter(vis);return ds.length?ds[ds.length-1]:null}
+function syncTrap(){try{if(!window.focusTrap)return;var d=topDialog();if(d===trapEl&&trap)return;
+  if(trap){var ok=trapEl&&trapEl.isConnected;try{trap.deactivate({returnFocus:!d&&!ok?false:!d})}catch(_){}trap=null;trapEl=null;
+    if(!d&&lastOut&&lastOut.isConnected&&document.activeElement===document.body){try{lastOut.focus({preventScroll:true})}catch(_){}}}
+  if(!d)return;if(!d.hasAttribute("tabindex"))d.setAttribute("tabindex","-1");
+  var act=document.activeElement;if(!d.contains(act)&&act&&act!==document.body)lastOut=act;
+  trap=focusTrap.createFocusTrap(d,{initialFocus:function(){var a=document.activeElement;if(d.contains(a))return a;return d.querySelector("h1,h2,h3,h4,[autofocus]")?d:(d.querySelector("button,[href],input,select,textarea")||d)},
+    fallbackFocus:d,escapeDeactivates:false,allowOutsideClick:true,clickOutsideDeactivates:false,returnFocusOnDeactivate:true,preventScroll:true});
+  trap.activate();trapEl=d}catch(_){trap=null;trapEl=null}}
+var tq=0;function soon(){if(tq)return;tq=setTimeout(function(){tq=0;syncTrap();sheetParts()},60)}
+function loadFT(){if(window.focusTrap||loadFT.s)return;loadFT.s=1;var s=document.createElement("script");s.src="lib/focus-trap-8.2.6.js";s.async=true;s.onload=soon;document.head.appendChild(s)}
+/* U10 sin internet */
+function offline(){try{var b=q(".e41off");if(navigator.onLine!==false){if(b)b.remove();return}
+  var L=HARF[S.lang]&&HARF[S.lang].name||"tu idioma",saved=S.offline&&S.offline[S.lang];
+  var t=saved?"Sin internet. Guardaste "+L.toLowerCase()+" en este teléfono: puedes seguir con tus lecciones y su audio.":"Sin internet. Puedes seguir con tus lecciones; el audio grabado y los videos vuelven cuando te conectes.";
+  if(!b){b=document.createElement("div");b.className="e41off";b.setAttribute("role","status");document.body.appendChild(b)}b.textContent=t}catch(_){}}
+window.addEventListener("offline",function(){offline();if(window.H82)H82.log("sin_red",{})});window.addEventListener("online",offline);
+var _r=render;render=function(){var r=_r.apply(this,arguments);slots();soon();return r};
+function start(){new MutationObserver(soon).observe(document.body,{childList:true,subtree:true});offline();
+  (window.requestIdleCallback||function(f){setTimeout(f,1500)})(loadFT)}
+if(document.body)start();else document.addEventListener("DOMContentLoaded",start);
+window.E41={syncTrap:syncTrap,offline:offline,sheetParts:sheetParts};
+})();
+</script>
+<style id="e42-css">.e42st{text-align:center;padding-top:28px}
+.e42st h2{font-family:var(--h-f-title,'Fraunces',Georgia,serif);margin:6px 0 12px}
+.e42big{font-size:28px;font-weight:800;color:#13774A;margin:8px 0}
+.e42cp .dock .dockin{display:flex;flex-direction:column;gap:8px}
+.wcard.e42hid .mean,.wcard.e42hid ~ .ctx .e{visibility:hidden}
+.e42rv{display:block;margin:10px auto 0;min-height:44px;padding:8px 16px;border-radius:12px;border:1.5px dashed rgba(180,65,35,.45);background:#F4EFE6;color:#8F3219;font-weight:700;font-size:15px}
+.e42dc{margin-top:8px}.e42n{font-size:14px;color:#5B6170}
+</style>
+<script id="e42-js">/* e42 · aprendizaje lotes 2 y 3 (parte de la app)
+   L2  cada parte larga se parte en tramos de 12 a 18 pasos, con una pausa para seguir o dejarlo para luego (no cambia cuántas partes tiene una unidad ni el avance guardado)
+   L3  intentar antes de ver: si una palabra ya la viste antes, la tarjeta te pregunta qué significa antes de enseñártelo
+   L11 en el diccionario al tocar una palabra, «Mandar al repaso» la mete a tu repaso (FSRS) si está en el curso */
+(function(){
+function q(s,r){return (r||document).querySelector(s)}
+/* L2 */
+function fix(les,c){var st=les.steps;while(c<st.length-6&&st[c]&&(st[c].pre||st[c].k==="check"||st[c].k==="wrap"||(st[c-1]&&st[c-1].k==="teach")))c++;return c}
+function cutsOf(les){if(!les||les.exam||les.review||les.warm||les.place||les.syn||les.drill)return [];if(les.e42cuts)return les.e42cuts;
+  var st=les.steps||[],orig=st.filter(function(s){return !s.retry}).length,n=Math.ceil(orig/18),out=[];
+  if(orig>=24&&n>1)for(var k=1;k<n;k++){var c=fix(les,Math.round(orig*k/n));if(c>=8&&c<orig-4&&(!out.length||c-out[out.length-1]>=8))out.push(c)}
+  return les.e42cuts=out}
+function cutOf(les){var c=cutsOf(les);return c.length?c[0]:-1}
+function cp(){try{if(typeof lesson==="undefined"||!lesson||tab!=="path"||lesson.ans)return false;var cs=cutsOf(lesson),j=cs.indexOf(lesson.i);if(j<0)return false;
+  lesson.e42d=lesson.e42d||[];if(lesson.e42d.indexOf(lesson.i)>=0)return false;
+  var v=q("#view");if(!v)return false;var ok=0,n=0;for(var k in (lesson.res||{})){n++;if(lesson.res[k]===true)ok++}
+  var N=cs.length+1,c=lesson.i,left=(j+1<cs.length?cs[j+1]:lesson.steps.filter(function(s){return !s.retry}).length)-c;
+  v.innerHTML='<div class="lesson e42cp"><div class="lhead"><button class="x" data-act="quit" aria-label="Salir de la lección">'+(typeof XI!=="undefined"?XI:"×")+'</button>'+(typeof segBar==="function"?segBar():"")+'</div>'+
+   '<div class="stage e42st"><p class="steplab">Tramo '+(j+1)+' de '+N+' listo</p><h2>'+(j+2===N?"Te queda el último tramo":"Sigue el tramo "+(j+2)+" de "+N)+'</h2>'+
+   (n?'<p class="e42big">'+ok+' de '+n+' bien</p>':'')+'<p class="sub">Si lo dejas aquí, al volver sigues en este punto. El siguiente tramo tiene '+left+' pasos.</p></div>'+
+   '<div class="dock"><div class="dockin"><button class="btn wide" data-e42="seguir">Seguir</button><button class="btn sec wide" data-e42="hoy">Dejarlo aquí por hoy</button></div></div></div>';
+  if(!lesson.e42log||lesson.e42log!==c){lesson.e42log=c;if(window.H82)H82.log("tramo",{u:lesson.u,p:lesson.part,i:c,t:j+1,n:N,ok:ok,r:n})}
+  return true}catch(_){return false}}
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-e42]");if(!b)return;var a=b.dataset.e42;
+  if(a==="seguir"||a==="hoy"){e.preventDefault();e.stopImmediatePropagation();if(!lesson)return;lesson.e42d=lesson.e42d||[];if(lesson.e42d.indexOf(lesson.i)<0)lesson.e42d.push(lesson.i);try{save()}catch(_){}
+    if(window.H82)H82.log("tramo_"+a,{u:lesson.u,p:lesson.part});
+    if(a==="seguir"){render();window.scrollTo(0,0)}else{var f=document.createElement("button");f.setAttribute("data-act","quitok");f.style.display="none";document.body.appendChild(f);f.click();f.remove()}}},true);
+/* L3 */
+function seen(w){try{var Q=srs(S.lang);return !!(Q&&w&&Q[w[0]])}catch(_){return false}}
+function card(){try{if(!lesson||lesson.ans)return;var s=lesson.steps[lesson.i];if(!s||s.k!=="card")return;var u=LU(),w=u.v[s.i];if(!w||u.read||!seen(w))return;
+  var x=lesson.x||(lesson.x={});if(x.e42r)return;var wc=q(".stage .wcard");if(!wc||wc.classList.contains("e42hid"))return;wc.classList.add("e42hid");
+  var m=wc.querySelector(".mean");if(m)m.insertAdjacentHTML("beforebegin",'<button type="button" class="e42rv" data-e42="ver">¿Te acuerdas qué significa? Toca para ver</button>');
+  var d=q(".dock .btn:not(.sec)");if(d){d.dataset.e42orig=d.textContent;d.textContent="Ver el significado"}}catch(_){}}
+function reveal(){var x=lesson.x||(lesson.x={});x.e42r=1;if(window.H82)H82.log("intenta",{k:"card"});render()}
+document.addEventListener("click",function(e){if(typeof lesson==="undefined"||!lesson)return;var hid=q(".stage .wcard.e42hid");if(!hid)return;
+  var b=e.target.closest&&e.target.closest('[data-e42="ver"],.dock .btn:not(.sec)');if(!b)return;e.preventDefault();e.stopImmediatePropagation();reveal()},true);
+/* L11 */
+var IDX={};
+function nrm(l,w){w=String(w||"").trim();w=l==="tr"?w.replace(/I/g,"ı").replace(/İ/g,"i").toLowerCase():w.toLowerCase();if(l==="ar")w=w.replace(/[\u064B-\u0652\u0670\u0640]/g,"");return w.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu,"").replace(/^(le|la|les|l'|un|une|the|a|an|to)\s+/,"")}
+function index(l){if(IDX[l])return IDX[l];var m={},U=HARF[l]&&HARF[l].units||[],t=typeof totalUnits==="function"?totalUnits(l):U.length;
+  for(var i=0;i<Math.min(t,U.length);i++)(U[i].v||[]).forEach(function(w){var k=nrm(l,w[0]);if(k&&!m[k])m[k]=w});return IDX[l]=m}
+function find(l,word){var m=index(l),k=nrm(l,word);if(m[k])return m[k];try{var r=window.H38&&H38.lookup(l,word);if(r&&r.ents&&r.ents[0]){var k2=nrm(l,r.ents[0][0]);if(m[k2])return m[k2]}}catch(_){}return null}
+function dcard(){try{var c=q(".dcard");if(!c||c.querySelector(".e42dc"))return;var l=S.lang,w=find(l,c.dataset.w),b=c.querySelector(".dc-b");if(!b)return;var h;
+  if(!w)h='<p class="e42dc e42n">Esta palabra todavía no está en tus unidades.</p>';
+  else if(srs(l)[w[0]])h='<p class="e42dc e42n">«'+esc(w[0])+'» ya está en tu repaso.</p>';
+  else h='<button class="btn e42dc" data-e42="rep" data-w="'+esc(w[0])+'">Mandar al repaso</button>';
+  b.insertAdjacentHTML("beforeend",h)}catch(_){}}
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest('[data-e42="rep"]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();
+  try{var l=S.lang,k=b.dataset.w;if(!srs(l)[k]){srsPut(srs(l),k,1,Date.now());save()}b.outerHTML='<p class="e42dc e42n">Listo: «'+esc(k)+'» sale en tu próximo repaso.</p>';if(window.H82)H82.log("al_repaso",{w:k})}catch(_){}},true);
+var _r=render;render=function(){var r=_r.apply(this,arguments);if(!cp())card();return r};
+new MutationObserver(function(){if(q(".dcard"))dcard()}).observe(document.body||document.documentElement,{childList:true});
+window.E42={cutOf:cutOf,cutsOf:cutsOf,find:find};
 })();
 </script>
 <script id="e15-js">/* e15 · interacción: salir sin aviso (el avance ya se guarda), candado contra toques dobles, «Deshacer» 1.5 s tras un error

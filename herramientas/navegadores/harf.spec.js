@@ -1,11 +1,13 @@
 // v327 · Prueba lo que el entorno de jsdom no puede: dibujo real, tamaños de toque, contraste y tiempo de arranque
 const {test,expect}=require('@playwright/test');const AxeBuilder=require('@axe-core/playwright').default;
-const PERFIL={onboarded:true,lang:'tr',mascot:'pamuk',prog:{tr:{}},xp:0,mode:'normal',profile:{name:'Prueba',av:0}};
+const PERFIL={onboarded:true,lang:'tr',mascot:'pamuk',prog:{tr:{}},xp:0,mode:'normal',profile:{name:'Prueba',av:0},place48:{tr:'no'}};
 async function abrir(page){const errores=[];
   /* las pruebas no escriben en la base de datos de Harf */
   await page.route(/supabase\.co/,r=>r.abort());page.on('pageerror',e=>errores.push(String(e.message||e)));
   await page.addInitScript(p=>{try{if(!localStorage.getItem('harf-v2'))localStorage.setItem('harf-v2',JSON.stringify(p))}catch(_){}},PERFIL);
   const t0=Date.now();await page.goto('index.html');await page.waitForSelector('#view .hm, #view .e23-hero',{timeout:60000});
+  /* avisos de primera vez que tapan la pantalla */
+  for(const sel of ['[data-h48="pl0"]','[data-act="pfsave"]']){const b=page.locator(sel).first();if(await b.isVisible().catch(()=>false))await b.click().catch(()=>{})}
   return {errores,ms:Date.now()-t0}}
 test('abre sin errores y en un tiempo razonable',async({page},info)=>{const r=await abrir(page);
   info.annotations.push({type:'arranque',description:r.ms+' ms'});
