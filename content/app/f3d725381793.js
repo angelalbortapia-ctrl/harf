@@ -3,7 +3,7 @@
 if(!window.H54)return;
 const OLDCLOSE=H54.close;
 const LN={A1:"Primeros pasos",A2:"Lo básico",B1:"Intermedio: primeros temas",B2:"Intermedio alto: primeros temas",C1:"Avanzado: una muestra",C2:"Dominio: una muestra"};
-const LC={A1:["#16A34A","#DCFCE7"],A2:["#0D9488","#CCFBF1"],B1:["#2563EB","#DBEAFE"],B2:["#7C3AED","#EDE9FE"],C1:["#DB2777","#FCE7F3"],C2:["#D97706","#FEF3C7"]};
+const LC={A1:["#B44123","#F6E3DB"],A2:["#0F5C99","#DDE8F3"],B1:["#1D7A74","#D8ECE9"],B2:["#8E6400","#F5E8C8"],C1:["#8A3A5A","#F3DFE7"],C2:["#5A4636","#ECE3D8"]};
 const col=lv=>LC[lv]||LC.B1;
 const E=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const I={
@@ -27,7 +27,7 @@ function path(items,o){o=o||{};const ST=o.step||96;let y=(o.top||52)+(items[0]&&
   if(it.x||it.m)x=50;else{const s=Math.sin((k+(o.phase||0))*1.05);x=50+21*s;if(isCur)x=s>=0?67:33;k++}
   P.push({x,y,it});y+=ST;if(isCur)y+=34});
  const H=y-ST+(o.bottom||64);let svg="",html="";
- const seg=(a,b,cls,c)=>`<path d="M${a.x} ${a.y}C${a.x} ${(a.y+b.y)/2} ${b.x} ${(a.y+b.y)/2} ${b.x} ${b.y}" class="${cls}"${c?` style="stroke:${c}"`:""} vector-effect="non-scaling-stroke"/>`;
+ const seg=(a,b,cls,c)=>{const d=`M${a.x} ${a.y}C${a.x} ${(a.y+b.y)/2} ${b.x} ${(a.y+b.y)/2} ${b.x} ${b.y}`;return `<path d="${d}" class="${cls}"${c?` style="stroke:${c}"`:""} vector-effect="non-scaling-stroke"/><path d="${d}" class="e33s e33${cls}" vector-effect="non-scaling-stroke"/>`};
  if(o.lead&&P[0])svg+=seg({x:P[0].x,y:-10},P[0],P[0].it.u&&(P[0].it.u.done||P[0].it.u.cur)?"on":"off",P[0].it.u&&(P[0].it.u.done||P[0].it.u.cur)?col(P[0].it.u.lv)[0]:"");
  for(let j=1;j<P.length;j++){const b=P[j].it,g0=b.x||b.m,on=b.u?(b.u.done||b.u.cur):(g0.all||g0.done);svg+=seg(P[j-1],P[j],on?"on":"off",on?col(b.u?b.u.lv:g0.lv)[0]:"")}
  if(o.tail&&P.length){const a=P[P.length-1];svg+=seg(a,{x:a.x,y:H+10},"off")}
@@ -37,11 +37,11 @@ function path(items,o){o=o||{};const ST=o.step||96;let y=(o.top||52)+(items[0]&&
    html+=`<button class="nm-x ${st}" data-nm="x" data-lv="${E(g.lv)}" style="left:${x}%;top:${y}px;--c:${c};--cl:${cl}"><i>${g.exam?I.chk:st==="lock"?I.lock:I.medal}</i>Examen ${E(g.lv)}</button>`;return}
   const u=it.u,[c,cl]=col(u.lv),st=u.cur?"cur":u.done?"done":u.open?"open":"lock",right=x<=50;
   const stars=u.done?`<span class="nm-st">${[0,1,2].map(n=>`<em class="${n<u.stars?"y":""}">${I.star}</em>`).join("")}</span>`:"";
-  html+=`<button class="nm-n ${st}" data-nm="u" data-i="${u.i}" aria-label="Unidad ${u.i+1}: ${E(u.t)}" style="left:${x}%;top:${y}px;--c:${c};--cl:${cl};--pp:${(u.parts||0)/(u.np||3)}"><span>${u.done?I.chk:(window.E30?E30.ico(u):u.i+1)}${st==="lock"?`<i class="nm-lk">${I.lock}</i>`:""}</span>${stars}</button>`;
+  html+=`<button class="nm-n ${st}" data-nm="u" data-i="${u.i}" aria-label="Unidad ${u.i+1}: ${E(u.t)}${st==="lock"?" · bloqueada":""}" style="left:${x}%;top:${y}px;--c:${c};--cl:${cl};--pp:${(u.parts||0)/(u.np||3)}"><span>${u.done?I.chk:(window.E30?E30.ico(u):u.i+1)}${st==="lock"?`<i class="nm-lk">${I.lock}</i>`:""}</span>${stars}</button>`;
   const side=right?`left:calc(${x}% + ${u.cur?50:42}px);right:12px`:`right:calc(${100-x}% + ${u.cur?50:42}px);left:12px`;
   if(u.cur){html+=`<div class="nm-cc ${right?"":"r"}" style="top:${y}px;${side};--c:${c};--cl:${cl}"><small>Aquí vas · Parte ${u.parts+1} de ${u.np||3}</small><b>${E(u.t)}</b><button class="nm-go" data-nm="go" data-i="${u.i}">${u.parts?"Seguir":"Empezar"}</button></div>`;
    html+=`<div class="nm-mz" style="top:${y}px;left:calc(${x}% ${right?"-":"+"} 78px)">${mascot()}</div>`}
-  else html+=`<div class="nm-lb ${right?"":"r"} ${st}" style="top:${y}px;${side}"><small>${window.E30?E30.ico(u):""}Unidad ${u.i+1} · ${u.np||3} partes · ~${(u.np||3)*5} min</small>${E(u.t)}</div>`});
+  else html+=`<div class="nm-lb e33l ${right?"":"r"} ${st}" style="top:${y}px;${side};--c:${c}"><span class="e33k"><b><span class="e33u">U${u.i+1}</span> · ${E(u.t)}</b><small>${u.np||3} partes · ${(u.np||3)*5} min</small></span></div>`});
  return `<div class="nm-path" style="height:${H}px"><svg viewBox="0 0 100 ${H}" preserveAspectRatio="none" style="height:${H}px" aria-hidden="true">${svg}</svg>${html}</div>`}
 function lvChips(D){if(D.groups.length<2)return "";const cg=D.groups.find(g=>g.cur)||D.groups[D.groups.length-1];
  return `<div class="nm-lvs">${D.groups.map(g=>{const [c,cl]=col(g.lv),pct=Math.round(g.done/g.units.length*100);return `<button class="nm-lc ${g===cg?"on":""} ${g.all?"ok":""}" data-nm="lv" data-lv="${E(g.lv)}" aria-label="Ver el nivel ${E(g.lv)}" style="--c:${c};--cl:${cl}">${E(g.lv)}<i><u style="width:${pct}%"></u></i></button>`}).join("")}</div>`}
