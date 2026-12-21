@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- VER="v313" -->
+<!-- VER="v314" -->
 <html data-app="1" lang="es">
 <meta charset="utf-8">
 <script>/* v216 · guarda los errores que pasan antes de que exista el registro */window.__eb=[];window.addEventListener("error",function(e){try{if(window.__eb&&window.__eb.length<8)window.__eb.push([String(e.message||"").slice(0,200),String(e.filename||"").split("/").pop().slice(0,40),e.lineno|0])}catch(_){}});</script>
@@ -995,7 +995,7 @@ if(typeof nowState==="function"){const _nw=nowState;nowState=function(){const N=
 .pstats b{display:block;font-size:22px}.pstats small{color:var(--ink2);font-size:12px}
 .plrow{display:flex;justify-content:space-between;padding:10px 4px;border-bottom:1px solid var(--line);font-size:15px}.plrow:last-child{border-bottom:0}
 </style>
-<script src="content/app/74744e77edef.js"></script>
+<script src="content/app/9608355a576f.js"></script>
 <style>.avc{display:inline-grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;box-shadow:0 1px 2px rgba(60,30,10,.18)}
 .avc svg{width:100%;height:100%;display:block}
 .avc.hdr{width:32px;height:32px}.avc.big{width:56px;height:56px}.avc.huge{width:76px;height:76px;box-shadow:0 3px 10px rgba(60,30,10,.16)}
@@ -6498,26 +6498,6 @@ function live(){if(window.__achLive)return;setTimeout(function(){window.__achLiv
 document.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest(".gm-drop .e25aud");if(!b)return;e.preventDefault();e.stopPropagation();try{speak(b.dataset.t)}catch(_){}},true);
 })();
 </script>
-<style id="e27-css">.e27v{margin:14px 0 4px;padding:12px;border-radius:18px;background:#FFFDF8;box-shadow:inset 0 0 0 1px rgba(28,25,21,.08)}
-.e27k{margin:0 0 8px;font:700 15px/1.2 var(--f);color:var(--ink)}
-.e27p{display:block;width:100%;max-height:62vh;border-radius:12px;background:#F4EFE6;color-scheme:light}
-.e27n{margin:8px 2px 0;font:500 13px/1.35 var(--f);color:var(--ink2,#5B6275)}
-</style>
-<script id="e27-js">/* e27 · video de la clase: turco A1, unidad 1 (video/tr-a1-u01.mp4). Sale en el selector de partes de la unidad solo cuando el archivo ya está publicado. */
-(function(){
-var VID={tr:{0:"video/tr-a1-u01.mp4"}},ok={};
-function lg(){try{return S.lang}catch(_){return ""}}
-function exists(src){if(ok[src]!=null)return Promise.resolve(ok[src]);
-  return fetch(src,{method:"HEAD",cache:"no-store"}).then(function(r){var t=r.headers.get("content-type")||"";ok[src]=r.ok&&!/html/.test(t);return ok[src]}).catch(function(){return false})}
-function box(src){return '<div class="e27v"><p class="e27k">La clase en video · 13 min</p><video class="e27p" controls playsinline webkit-playsinline preload="metadata" src="'+src+'#t=0.5"></video><p class="e27n">Opcional: puedes verla antes o después de las partes.</p></div>'}
-function add(ov){if(!ov||ov.__e27)return;ov.__e27=1;var ui=+ov.dataset.u,src=(VID[lg()]||{})[ui];if(!src)return;
-  exists(src).then(function(y){if(!y||!document.body.contains(ov))return;var sh=ov.querySelector(".e23-sh");if(!sh||sh.querySelector(".e27v"))return;sh.insertAdjacentHTML("beforeend",box(src));
-    var v=sh.querySelector(".e27p");if(v){v.addEventListener("play",function(){try{lg_("e27_play",{u:ui})}catch(_){}},{once:true})}})}
-new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1&&n.classList&&n.classList.contains("e23-ov"))add(n)})})}).observe(document.body,{childList:true});
-/* al cerrar el selector, el video se detiene */
-document.addEventListener("click",function(e){var x=e.target&&e.target.closest&&e.target.closest(".e23-ov [data-e23x],.e23-ov [data-e23p]");if(x){var v=document.querySelector(".e27p");if(v)try{v.pause()}catch(_){}}},true);
-})();
-</script>
 <style id="e26-css">/* e26 · las 6 mejoras en la app: papel, luz, transiciones, paleta por idioma, fichas con letra dibujada, sonido y destellos */
 @font-face{font-family:"HKalam";src:url(fonts/kalam-700-latin.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:"HKalamX";src:url(fonts/kalam-700-latin-ext.woff2) format("woff2");font-weight:700;font-display:swap}
@@ -6686,6 +6666,96 @@ bdi:not([dir="ltr"]),[lang="ar"],.ar-text,:lang(ar){font-family:var(--f-ar,"HPle
 html.th-brut body .h60on .h60>.e23-hero,html body .h60on .h60>.e23-hero{order:2}
 </style>
 <script id="e23-js" src="content/app/1b53a1a87f11.js"></script>
+<style id="e27-css">.e27v{margin:14px 0 4px;padding:12px;border-radius:18px;background:#FFFDF8;box-shadow:inset 0 0 0 1px rgba(28,25,21,.08)}
+.e27k{margin:0 0 8px;font:700 15px/1.2 var(--f);color:var(--ink)}
+.e27p{display:block;width:100%;max-height:62vh;border-radius:12px;background:#F4EFE6;color-scheme:light}
+.e27n{margin:8px 2px 0;font:500 13px/1.35 var(--f);color:var(--ink2,#5B6275)}
+/* tarjeta Continuar, mapa y pantalla completa (v314) */
+.e27hb{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;margin-top:10px;padding:10px 14px;border:0;border-radius:14px;background:#FFFDF8;color:var(--accd,#1F4E9E);font:700 15px/1.2 var(--f);box-shadow:inset 0 0 0 1.5px currentColor;cursor:pointer}
+.e27hb svg{flex:none}
+@media (hover:hover){.e27hb:hover{transform:translateY(-1px)}}
+.e27hb:active{transform:scale(.98)}
+.e27vb{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--accd,#1F4E9E);box-shadow:0 1px 3px rgba(16,24,40,.18);pointer-events:none}
+.e27vb svg{width:12px;height:12px}
+.e27full{position:fixed;inset:0;z-index:9000;display:flex;flex-direction:column;gap:10px;padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom));background:#F6F3EC;color-scheme:light}
+@media (prefers-reduced-motion:no-preference){.e27full{animation:e27in .22s ease both}}
+@keyframes e27in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.e27fh{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.e27fk{margin:0;font:700 16px/1.2 var(--f);color:var(--ink,#14213D)}
+.e27fn{margin:2px 0 0;font:500 13px/1.2 var(--f);color:var(--ink2,#5B6275)}
+.e27x{width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:var(--ink,#14213D);font:400 28px/1 var(--f);box-shadow:0 1px 3px rgba(16,24,40,.14);cursor:pointer}
+.e27fv{flex:1;min-height:0;width:100%;object-fit:contain;border-radius:14px;background:#EDE7DC}
+body.e27open{overflow:hidden}
+</style>
+<script id="e27-js">/* e27 · videos de las clases. Para agregar uno: una línea en VID (idioma → índice de unidad → archivo y minutos).
+   src puede ser una ruta del sitio (video/…) o una dirección completa (por ejemplo Cloudflare R2).
+   Se ve en: la tarjeta «Continuar» del inicio, un ícono en la unidad del mapa y el selector de partes. Solo aparece cuando el archivo responde. */
+(function(){
+var VID={tr:{0:{src:"video/tr-a1-u01.mp4",min:13}}},ok={};
+window.E27={VID:VID,open:openFull};
+function L_(){try{return S.lang}catch(_){return ""}}
+function log(k,o){try{window.H82&&H82.log(k,o)}catch(_){}}
+function vOf(l,ui){var v=(VID[l]||{})[ui];if(typeof v==="string")v={src:v,min:13};return v||null}
+function exists(src){if(ok[src]!=null)return Promise.resolve(ok[src]);
+  if(/^https?:\/\//.test(src)&&src.indexOf(location.origin)!==0){ok[src]=true;return Promise.resolve(true)}
+  return fetch(src,{method:"HEAD",cache:"no-store"}).then(function(r){var t=r.headers.get("content-type")||"";ok[src]=r.ok&&!/html/.test(t);return ok[src]}).catch(function(){return false})}
+var PLAY='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>';
+/* reproductor a pantalla completa */
+function openFull(l,ui){var v=vOf(l,ui);if(!v)return;closeFull();
+  var d=document.createElement("div");d.className="e27full";d.setAttribute("role","dialog");d.setAttribute("aria-label","Video de la clase");
+  d.innerHTML='<div class="e27fh"><div><p class="e27fk">Unidad '+(ui+1)+' · la clase en video</p><p class="e27fn">'+v.min+' min · opcional</p></div><button class="e27x" data-e27x aria-label="Cerrar video">×</button></div>'+
+    '<video class="e27fv" controls playsinline webkit-playsinline preload="metadata" src="'+v.src+'#t=0.5"></video>';
+  document.body.appendChild(d);document.body.classList.add("e27open");var vid=d.querySelector("video");
+  try{var p=vid.play();if(p&&p.catch)p.catch(function(){})}catch(_){}
+  vid.addEventListener("play",function(){log("e27_play",{u:ui,w:"full"})},{once:true})}
+function closeFull(){var d=document.querySelector(".e27full");if(!d)return;var v=d.querySelector("video");try{v.pause()}catch(_){}d.remove();document.body.classList.remove("e27open")}
+/* selector de partes (como antes) */
+function box(v){return '<div class="e27v"><p class="e27k">La clase en video · '+v.min+' min</p><video class="e27p" controls playsinline webkit-playsinline preload="metadata" src="'+v.src+'#t=0.5"></video><p class="e27n">Opcional: puedes verla antes o después de las partes.</p></div>'}
+function add(ov){if(!ov||ov.__e27)return;ov.__e27=1;var ui=+ov.dataset.u,v=vOf(L_(),ui);if(!v)return;
+  exists(v.src).then(function(y){if(!y||!document.body.contains(ov))return;var sh=ov.querySelector(".e23-sh");if(!sh||sh.querySelector(".e27v"))return;sh.insertAdjacentHTML("beforeend",box(v));
+    var p=sh.querySelector(".e27p");if(p){p.addEventListener("play",function(){log("e27_play",{u:ui,w:"sel"})},{once:true})}})}
+/* tarjeta Continuar: el video de esta unidad, o el último de las unidades anteriores */
+function hero(){var h=document.querySelector(".e23-hero");if(!h||h.querySelector(".e27hb"))return;var l=L_(),m=(h.textContent||"").match(/Unidad\s+(\d+)/);if(!m)return;
+  var cur=+m[1]-1,list=Object.keys(VID[l]||{}).map(Number).filter(function(i){return i<=cur}).sort(function(a,b){return b-a}),ui=list[0];if(ui==null)return;var v=vOf(l,ui);
+  exists(v.src).then(function(y){if(!y||!document.body.contains(h)||h.querySelector(".e27hb"))return;
+    var t=ui===cur?"Ver la clase en video · "+v.min+" min":"Video de la unidad "+(ui+1)+" · "+v.min+" min";
+    var b='<button class="e27hb" data-e27v="'+ui+'">'+PLAY+'<span>'+t+'</span></button>',pts=h.querySelector(".e23-pts");
+    if(pts)pts.insertAdjacentHTML("afterend",b);else h.insertAdjacentHTML("beforeend",b)})}
+/* mapa: ícono de video en las unidades que tienen uno */
+function map(root){var l=L_(),V=VID[l];if(!V)return;(root||document).querySelectorAll('button[aria-label^="Unidad "]').forEach(function(b){if(b.querySelector(".e27vb"))return;
+  var m=b.getAttribute("aria-label").match(/^Unidad (\d+)\b/);if(!m)return;var ui=+m[1]-1,v=vOf(l,ui);if(!v)return;
+  exists(v.src).then(function(y){if(!y||b.querySelector(".e27vb"))return;if(getComputedStyle(b).position==="static")b.style.position="relative";
+    b.insertAdjacentHTML("beforeend",'<span class="e27vb" title="Tiene video">'+PLAY+'</span>');b.setAttribute("aria-label",b.getAttribute("aria-label")+" · con video")})})}
+var pend=0;function deco(){if(pend)return;pend=1;(window.requestAnimationFrame||setTimeout)(function(){pend=0;try{hero();map()}catch(_){}})}
+new MutationObserver(function(ms){var any=0;ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.classList&&n.classList.contains("e23-ov"))add(n);any=1})});if(any)deco()}).observe(document.body,{childList:true,subtree:true});
+deco();
+document.addEventListener("click",function(e){var t=e.target&&e.target.closest;if(!t)return;
+  var b=e.target.closest("[data-e27v]");if(b){e.preventDefault();e.stopPropagation();openFull(L_(),+b.dataset.e27v);return}
+  if(e.target.closest("[data-e27x]")||e.target.classList&&e.target.classList.contains("e27full")){closeFull();return}
+  var x=e.target.closest(".e23-ov [data-e23x],.e23-ov [data-e23p]");if(x){var v=document.querySelector(".e27p");if(v)try{v.pause()}catch(_){}}},true);
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&document.querySelector(".e27full")){e.stopImmediatePropagation();closeFull()}},true);
+})();
+</script>
+<style id="e28-css">/* e28 · repaso: par lado a lado, regla y etiqueta de repaso (tema claro, solo transform/opacity) */
+.e28tag{margin:0 0 8px;font-size:13px;font-weight:700;letter-spacing:.02em;color:var(--accd,#1F4E9E);text-transform:uppercase}
+.stage.e28 .lh h2{margin-bottom:6px}
+.e28pair{display:flex;flex-direction:column;gap:10px;margin:14px 0}
+.e28w{position:relative;background:var(--card,#fff);border-radius:16px;padding:14px 56px 14px 16px;box-shadow:0 1px 2px rgba(16,24,40,.06),0 4px 14px rgba(16,24,40,.06)}
+.e28w.ok{border-left:4px solid var(--ok,#2E8B6E)}.e28w.no{border-left:4px solid var(--no,#D2553A)}
+.e28w .abtn.round{position:absolute;right:10px;top:50%;transform:translateY(-50%)}
+.e28t1{font-size:24px;line-height:30px;font-weight:700;color:var(--ink,#14213D);word-break:break-word}
+.e28r1{font-size:14px;color:var(--ink2,#5A6478);margin-top:2px}
+.e28m1{font-size:15px;color:var(--ink2,#5A6478);margin-top:4px}
+.e28vs{align-self:center;font-size:13px;font-weight:700;color:var(--ink2,#5A6478);text-transform:uppercase;letter-spacing:.06em}
+mark.e28m{background:#FFE7A3;color:inherit;border-radius:4px;padding:0 1px}
+.e28tip{font-size:15px;line-height:21px;color:var(--ink2,#5A6478);margin:6px 0}
+.e28k{font-size:13px;font-weight:700;color:var(--ink2,#5A6478);margin:14px 0 0;text-transform:uppercase;letter-spacing:.04em}
+.e28rule{display:flex;flex-direction:column;gap:4px;background:var(--page,#F6F3EC);border-radius:14px;padding:12px 14px;margin:8px 0;font-size:15px;line-height:21px;color:var(--ink,#14213D)}
+.e28rule b{font-size:14px}
+@media (prefers-reduced-motion:no-preference){.stage.e28 .e28w{animation:e28in .32s ease both}.stage.e28 .e28w+.e28vs+.e28w{animation-delay:.08s}}
+@keyframes e28in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+</style>
+<script id="e28-js" src="content/app/cd4bc384e45a.js"></script>
 <script id="e15-js" src="content/app/f46895b8fcf4.js"></script>
 <script>/* arranque: valida el estado guardado contra los datos ya cargados y pinta una sola vez */
 try{sanitizeState()}catch(e){}
