@@ -4255,7 +4255,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v323",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v324",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -20996,8 +20996,8 @@ html.th-brut body .nm-ov .nm-lt small{color:#5A4636!important}
 html.th-brut body .nm-bar,html.th-brut body .nm-lc i{background:#EFE7DA!important}
 /* la ruta: un hilo grueso cosido; terracota lo hecho, kraft lo que falta */
 html.th-brut body .nm-path>svg path{stroke-width:9px!important;stroke-linecap:round!important;stroke-dasharray:none!important}
-html.th-brut body .nm-path>svg path.on{stroke:var(--pp-terra,#B44123)!important}
-html.th-brut body .nm-path>svg path.off{stroke:#DCCFB9!important}
+html.th-brut body .nm-path>svg path.on{stroke:var(--pp-terra,#B44123)!important;stroke-dasharray:none!important}
+html.th-brut body .nm-path>svg path.off{stroke:#DCCFB9!important;stroke-dasharray:none!important}
 html.th-brut body .nm-path>svg path.e33s{stroke-width:2px!important;stroke-dasharray:6 7!important;stroke-linecap:butt!important}
 html.th-brut body .nm-path>svg path.e33s.e33on{stroke:rgba(255,253,248,.75)!important}
 html.th-brut body .nm-path>svg path.e33s.e33off{stroke:rgba(90,70,54,.3)!important}
@@ -21018,8 +21018,8 @@ html.th-brut body .nm-path .nm-lb .e33k{display:inline-block;max-width:100%;text
 html.th-brut body .nm-path .nm-lb .e33k b{display:block;font-size:15px;font-weight:800;line-height:1.25;color:#1C1915}
 html.th-brut body .nm-path .nm-lb .e33k b .e33u{color:var(--c,#B44123);margin-inline-end:2px}
 html.th-brut body .nm-path .nm-lb .e33k small{display:inline-block!important;margin:5px 0 0!important;padding:2px 8px!important;border-radius:99px!important;background:#F4EFE6!important;color:#5A4636!important;font-size:12px!important;font-weight:700!important;letter-spacing:0!important;text-transform:none!important}
-html.th-brut body .nm-path .nm-lb.lock .e33k b{color:#3B2A1A}
-html.th-brut body .nm-path .nm-lb.lock .e33k b .e33u{color:#6E5B49}
+html.th-brut body .nm-path .nm-lb.lock .e33k b,html.th-brut body .nm-path .nm-lb.lock .e33k b *{color:#3B2A1A!important}
+html.th-brut body .nm-path .nm-lb.lock .e33k b .e33u{color:#6E5B49!important}
 /* burbuja de la unidad en curso */
 html.th-brut body .nm-path .nm-cc{background:#FFFDF8!important;border:1px solid rgba(59,42,26,.16)!important;border-radius:14px!important;box-shadow:var(--paper-shadow,0 1px 0 rgba(59,42,26,.07),2px 3px 0 rgba(59,42,26,.1))!important}
 html.th-brut body .nm-path .nm-cc b{color:#1C1915!important}
@@ -21044,6 +21044,9 @@ html.th-brut body .nm-path .nm-x.lock i{background:#EADFCD!important;color:#6E5B
   html body .nm-ov .nm-sc{padding-inline-start:calc(max(24px,50% - 580px) + 240px)!important;padding-inline-end:max(24px,calc(50% - 580px))!important}
   html body .nm-ov .nm-sc>section,html body .nm-ov .nm-sc>p{max-width:900px!important}
 }
+/* el color del nivel también en «Aquí vas» y en los chips A1–C2 de Inicio (antes fijo en verde) */
+html.th-brut body .nm-path .nm-cc>small,html.th-brut body .nm-lvs .nm-lc.on,html.th-brut body .nm-lvs .nm-lc.ok{color:var(--c)!important}
+html.th-brut body .nm-lvs .nm-lc:not(.on):not(.ok){color:#6E5B49!important}
 </style>
 <script id="e33-js">/* e33 · mapa en papel: etiqueta VIDEO solo en la unidad en curso y la tarjeta de cada unidad también la abre */
 (function(){
