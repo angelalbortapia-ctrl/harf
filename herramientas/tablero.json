@@ -1,6 +1,6 @@
 {
  "v": "v316",
- "fecha": "2026-12-21T02:18:22.527Z",
+ "fecha": "2026-12-21T02:32:06.933Z",
  "idiomas": {
   "tr": {
    "unidades": 80,
@@ -36,7 +36,7 @@
    "con_audio": 70,
    "con_alineacion": 0,
    "con_ipa": 0,
-   "produccion_por_parte": 5.5,
+   "produccion_por_parte": 5.6,
    "partes_sin_produccion": 0,
    "racha_pasiva_max": 8,
    "b1b2": 22,
@@ -104,21 +104,23 @@
   }
  },
  "codigo": {
-  "css_kb": 439,
-  "hex": 1977,
-  "hex_distintos": 730,
+  "css_kb": 443,
+  "hex": 1997,
+  "hex_distintos": 731,
   "clases_vNN": 215,
-  "fisicas_left_right": 439,
+  "fisicas_left_right": 449,
   "logicas": 14,
   "radios_distintos": 87,
-  "sombras_distintas": 289,
+  "sombras_distintas": 293,
   "vh_sin_dvh": 3,
   "dvh": 14,
   "safe_area": 23
  },
- "errores": 0,
+ "errores": 1,
  "avisos": 2,
- "lista_errores": [],
+ "lista_errores": [
+  "zh U2: parte 3 no se arma: Cannot read properties of null (reading '2')"
+ ],
  "lista_avisos": [
   "tr: 3 partes sin un solo ejercicio de escritura",
   "ar: hay lecciones con 8 pantallas seguidas sin pregunta"
