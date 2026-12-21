@@ -1,7 +1,9 @@
 // v327 · Prueba lo que el entorno de jsdom no puede: dibujo real, tamaños de toque, contraste y tiempo de arranque
 const {test,expect}=require('@playwright/test');const AxeBuilder=require('@axe-core/playwright').default;
-const PERFIL={onboarded:true,lang:'tr',mascot:'pamuk',prog:{tr:{}},xp:0,mode:'normal'};
-async function abrir(page){const errores=[];page.on('pageerror',e=>errores.push(String(e.message||e)));
+const PERFIL={onboarded:true,lang:'tr',mascot:'pamuk',prog:{tr:{}},xp:0,mode:'normal',profile:{name:'Prueba',av:0}};
+async function abrir(page){const errores=[];
+  /* las pruebas no escriben en la base de datos de Harf */
+  await page.route(/supabase\.co/,r=>r.abort());page.on('pageerror',e=>errores.push(String(e.message||e)));
   await page.addInitScript(p=>{try{if(!localStorage.getItem('harf-v2'))localStorage.setItem('harf-v2',JSON.stringify(p))}catch(_){}},PERFIL);
   const t0=Date.now();await page.goto('index.html');await page.waitForSelector('#view .hm, #view .e23-hero',{timeout:60000});
   return {errores,ms:Date.now()-t0}}
