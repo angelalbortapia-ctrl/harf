@@ -46,7 +46,7 @@ function lid(L){if(!L._t82)L._t82=Math.random().toString(36).slice(2,9);return L
 function unitOf(L){try{return L.syn||(HARF[L.lang||S.lang]||HARF[S.lang]).units[L.u]}catch(_){return null}}
 function base(L){const u=unitOf(L);return {l:L.lang||S.lang,u:L.syn?"x":L.u,p:L.part!=null?L.part:(L.p!=null?L.p:""),tit:cut(u&&u.t,40)}}
 function tipo(L){return L.exam?"examen":L.warm?"calentamiento":L.review?"repaso":L.syn?"practica":"leccion"}
-function item(L,s){try{const u=unitOf(L);if(!u||!s)return "";
+function item(L,s){try{if(s&&s.k==="g2ab")return cut(s.pair?s.pair.join(" / "):(s.say||"")+" · fuerza",70);const u=unitOf(L);if(!u||!s)return "";
   if(s.vi!=null&&u.v&&u.v[s.vi])return cut(u.v[s.vi][0]+" = "+(u.v[s.vi][2]||""),70);
   if(s.si!=null&&u.s&&u.s[s.si])return cut(u.s[s.si][0],70);
   if(s.li!=null&&u.d&&u.d.l&&u.d.l[s.li])return cut(u.d.l[s.li][1],70);

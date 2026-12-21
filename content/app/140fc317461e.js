@@ -870,7 +870,7 @@ HARF.tr.units.push(
  s:[["Hava nasıl","ja-vá na-sıl","¿Cómo está el clima?"],["Bugün hava çok sıcak","bu-gǘn ja-vá chok sı-yák","Hoy hace mucho calor."],["Yağmur yağıyor","yaa-múr yaa-ı́-yor","Está lloviendo."],["Yarın hava soğuk","yá-rın ja-vá so-úk","Mañana hace frío."],["Kışın kar yağar","kı́-shın kar ya-ár","En invierno nieva."],["Hava bulutlu","ja-vá bu-lut-lú","Está nublado."],["Yazın hava sıcak","yá-zın ja-vá sı-yák","En verano hace calor."]],
  c:"Estambul tiene inviernos fríos y húmedos, y a veces nieva; en verano pasa de los 30 °C. El viento frío del norte que llega del mar Negro se llama «poyraz» y en invierno se siente en toda la ciudad."},
 {t:"El cuerpo y la salud", goal:"Decir qué te duele, que estás enfermo o cansado, y pedir ayuda en la farmacia.",
- v:[["baş","bash","cabeza"],["göz","göz","ojo"],["kulak","ku-lák","oreja"],["ağız","aa-ı́z","boca"],["diş","dish","diente, muela"],["kol","kol","brazo"],["bacak","ba-yák","pierna"],["el","el","mano"],["karın","ka-rın","panza"],["doktor","dok-tór","doctor, doctora"],["eczane","ech-za-né","farmacia"],["ilaç","i-lách","medicina"]],
+ v:[["baş","bash","cabeza"],["göz","göz","ojo"],["kulak","ku-lák","oreja"],["ağız","aa-ı́z","boca"],["diş","dish","diente, muela"],["kol","kol","brazo"],["bacak","ba-yák","pierna"],["el","el","mano"],["karın","ka-rın","panza"],["doktor","dok-tór","doctor, doctora"],["eczane","edy-za-né","farmacia"],["ilaç","i-lách","medicina"]],
  g:[
   {h:"Me duele: … ağrıyor", b:"<b>Başım ağrıyor</b> = me duele la cabeza (literal: «mi cabeza duele»). La parte del cuerpo lleva el sufijo de «mi» (<b>-ım, -im, -um, -üm</b>) y después <b>ağrıyor</b>. Algunas palabras pierden una vocal: karın → <b>karnım</b> (mi panza). Para preguntar: <b>Neren ağrıyor?</b> (¿qué te duele?).",
    tb:[["Parte","Mi…","Me duele…"],["baş","başım","Başım ağrıyor."],["diş","dişim","Dişim ağrıyor."],["karın","karnım","Karnım ağrıyor."]],
@@ -887,7 +887,7 @@ HARF.tr.units.push(
   ["Ana","Hayır, yok. Sadece yorgunum.","já-yır, yok. sá-de-ye yor-gu-núm","No. Solo estoy cansada."],
   ["Farmacéutico","Bu ilacı alın. Günde iki kere.","bu i-la-yı́ a-lın. gün-dé i-kí ke-ré","Tome esta medicina. Dos veces al día."],
   ["Farmacéutico","Geçmiş olsun!","gech-mísh ol-sún","¡Que se mejore!"]]},
- s:[["Başım ağrıyor","ba-shım aa-rı́-yor","Me duele la cabeza."],["Dişim çok ağrıyor","di-shím chok aa-rı́-yor","Me duele mucho la muela."],["Bugün hastayım","bu-gǘn jas-tá-yım","Hoy estoy enfermo."],["Eczane nerede","ech-za-né ne-re-dé","¿Dónde está la farmacia?"],["Doktor lazım","dok-tór la-zım","Necesito un doctor."],["Çok yorgunum","chok yor-gu-núm","Estoy muy cansado."],["Geçmiş olsun","gech-mísh ol-sún","Que te mejores."]],
+ s:[["Başım ağrıyor","ba-shım aa-rı́-yor","Me duele la cabeza."],["Dişim çok ağrıyor","di-shím chok aa-rı́-yor","Me duele mucho la muela."],["Bugün hastayım","bu-gǘn jas-tá-yım","Hoy estoy enfermo."],["Eczane nerede","edy-za-né ne-re-dé","¿Dónde está la farmacia?"],["Doktor lazım","dok-tór la-zım","Necesito un doctor."],["Çok yorgunum","chok yor-gu-núm","Estoy muy cansado."],["Geçmiş olsun","gech-mísh ol-sún","Que te mejores."]],
  c:"Las farmacias turcas (eczane) tienen una «E» roja en el letrero. De noche siempre hay una de guardia, la «nöbetçi eczane», y en la puerta de las demás se anuncia cuál es."}
 );
 HARF.en.units.push(

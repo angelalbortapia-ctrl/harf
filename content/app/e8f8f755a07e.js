@@ -54,7 +54,7 @@ function welcome(){if(document.querySelector(".e23-ov"))return;var n=nxt(),u=U()
     (d?'<button class="e23-ch" data-e23w="repaso"><b>Repasar 2 min</b><small>'+d+' listas para repasar</small></button>':"")+'</div>';
   document.body.appendChild(ov);lg_("e23_hoy",{d:d})}
 function checkAway(boot){try{if(!S||!S.profile&&!S.onboarded)return;var last=st.at||0,now=Date.now();
-  if(last&&now-last>AWAY&&hasHistory()){if(lesson&&!lesson.exam&&tab==="path"){lesson=null;tab="path";render()}if(typeof tab!=="undefined"&&tab==="path")welcome()}
+  if(last&&now-last>AWAY&&hasHistory()){if(lesson&&!lesson.exam&&tab==="path"){lesson=null;tab="path";render()}if(typeof tab!=="undefined"&&tab==="path"&&window.__e34hoy)welcome()}
   touch()}catch(_){}}
 document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")checkAway();else touch()});
 window.addEventListener("pagehide",touch);
@@ -71,7 +71,7 @@ document.addEventListener("click",function(ev){var b=ev.target&&ev.target.closes
     if(w==="seguir"){var c=S.cur&&S.cur[S.lang];if(c&&curMid(c.u)){startPart(c.u,c.part|0,true)}else{var n=nxt();openParts(n.c)}}
     else if(w==="nuevo"){tab="path";lesson=null;render();setTimeout(function(){var m=document.querySelector(".m55-map");if(m)m.scrollIntoView({behavior:"smooth",block:"start"})},80)}
     else if(w==="repaso"){daily()}return}
-  if(b.dataset.e23h){var a=b.dataset.e23h;if(a==="go"){openParts(nxt().c)}else if(a==="part"){var nn=nxt(),pp=+b.dataset.p,cc=curMid(nn.c);startPart(nn.c,pp,!!(cc&&(cc.part|0)===pp))}else if(a==="rep"){daily()}else if(a==="map"){var m=document.querySelector(".m55-map");if(m)m.scrollIntoView({behavior:"smooth",block:"start"})}}},true);
+  if(b.dataset.e23h){var a=b.dataset.e23h;if(a==="go"){var n0=nxt(),c0=curMid(n0.c);startPart(n0.c,c0?(c0.part|0):n0.k,!!c0)}else if(a==="part"){var nn=nxt(),pp=+b.dataset.p,cc=curMid(nn.c);startPart(nn.c,pp,!!(cc&&(cc.part|0)===pp))}else if(a==="rep"){daily()}else if(a==="map"){var m=document.querySelector(".m55-map");if(m)m.scrollIntoView({behavior:"smooth",block:"start"})}}},true);
 function daily(){var x=document.createElement("button");x.dataset.lr="daily";x.hidden=true;document.body.appendChild(x);x.click();x.remove()}
 
 /* ---------- Aprender: tarjeta de continuar ---------- */
