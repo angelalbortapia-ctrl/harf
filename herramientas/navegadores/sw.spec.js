@@ -4,7 +4,7 @@ test.use({serviceWorkers:'allow'});
 test('el service worker guarda app.html como la página y todos sus archivos',async({page,browserName})=>{test.skip(browserName!=='chromium','se revisa en Chrome');test.setTimeout(180000);
   await page.route(/supabase\.co|r2\.dev/,r=>r.abort());
   await page.goto('index.html');
-  const r=await page.evaluate(async()=>{const reg=await navigator.serviceWorker.ready;const t0=Date.now();
+  const r=await page.evaluate(async()=>{/* la app solo lo registra en https o localhost; aquí se sirve en 127.0.0.1 */if(!navigator.serviceWorker.controller)await navigator.serviceWorker.register('sw.js',{updateViaCache:'none'});const reg=await navigator.serviceWorker.ready;const t0=Date.now();
     while(!reg.active&&Date.now()-t0<120000)await new Promise(ok=>setTimeout(ok,500));
     const src=await (await fetch('sw.js',{cache:'no-store'})).text();const V=src.match(/const V="([^"]+)"/)[1];
     const files=JSON.parse(src.match(/const CORE_FILES=(\[[^\]]*\]);/)[1]);
