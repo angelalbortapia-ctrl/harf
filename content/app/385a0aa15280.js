@@ -13,8 +13,8 @@ var DAY=864e5,TERCA=3,MIXN=3,GAPS=[0,1,2,4,8,16,32,64,120];
 function mig(c,now){return c||{box:1,due:now}}
 function seenOf(c){return !!(c&&((c.f&&c.f.reps>0)||(c.box||1)>=2))}
 function grade(c,g,now,keep){c=c||{box:1,due:now};var fx=(c.fx||0)+(g===1?1:0),o;
-  if(keep&&c.f){var sd=Math.max(1,Math.round((c.f.scheduled_days||1)/2));o=Object.assign({},c,{due:now+sd*DAY});o.fx=fx;return o}
-  var Q={k:c};try{if(typeof fsGrade==="function"&&fsGrade(Q,"k",g>1,g===2,now)){o=Q.k;o.fx=fx;return o}}catch(_){}
+  if(keep&&c.f){var sd=Math.max(1,Math.round((c.f.scheduled_days||1)/2));o=Object.assign({},c,{due:now+sd*DAY});o.fx=fx;o.lok=true;return o}
+  var Q={k:c};try{if(typeof fsGrade==="function"&&fsGrade(Q,"k",g>1,g===2,now)){o=Q.k;o.fx=fx;o.lok=g>1;return o}}catch(_){}
   var b=g>1?Math.min((c.box||1)+1,8):1;return {box:b,due:g>1?now+GAPS[b]*DAY:now+DAY/2,fx:fx}}
 window.E28={grade:grade,mig:mig,seenOf:seenOf};
 

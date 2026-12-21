@@ -1,0 +1,28 @@
+name: Validar contenido
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['video/**','audio/**','img/**','fonts/**','herramientas/tablero.json']
+  pull_request:
+  workflow_dispatch:
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Instalar jsdom
+        run: npm install --prefix herramientas/validar --no-audit --no-fund
+      - name: Validar los 5 idiomas
+        run: node herramientas/validar/validar.js .
+      - name: Guardar el tablero
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tablero
+          path: herramientas/tablero.json

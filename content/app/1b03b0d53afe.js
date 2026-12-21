@@ -144,7 +144,8 @@ const LVL_HOW={A1:"very simple: at most 8 words per sentence, present tense, onl
 function lvlU(i){try{if(typeof lvlOf==="function"){const x=lvlOf(S.lang,i);if(LVL_HOW[x])return x}}catch(e){}try{const x=LV();if(LVL_HOW[x])return x}catch(e){}return "A1"}
 const nick=()=>{try{return String(S.profile&&S.profile.name||"").trim().slice(0,24)}catch(e){return ""}};
 /* lo fijo de la plática (va como instrucción del sistema) */
-function convSys(t){
+function convSys(t){return (window.E29sys||function(x){return x})(convSys0(t),t)}
+function convSys0(t){
   const l=S.lang,u=U()[t.u],me=NAME(),who=t.p||"",lv=lvlU(t.u),nk=nick(),LN=LANG_EN[l];
   const set=String(u.d&&u.d.set||"").replace(/[.\s]+$/,""),topic=String(u.t).replace(/[.\s]+$/,"");
   const vv=(u.v||[]).slice(0,18).map(w=>`${w[0]} (${cleanEs(w[2])})`).join("; ");

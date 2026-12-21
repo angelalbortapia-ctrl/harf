@@ -13,7 +13,8 @@ function nxt(){var l=S.lang,u=U(),p=prog(l),c=u.findIndex(function(x,k){return !
 function curMid(ui){var c=S.cur&&S.cur[S.lang];if(c&&c.u===ui&&Array.isArray(c.steps)&&c.i>0&&c.i<c.steps.length-1&&!c.exam&&!c.review&&!c.warm&&!c.syn)return c;return null}
 function due(){try{return dueList(S.lang).filter(function(k){return typeof findWord!=="function"||findWord(S.lang,k)}).length}catch(_){return 0}}
 function np(ui){try{return npOf(U()[ui])}catch(_){return 3}}
-function pname(ui,p){try{if(S.lang==="tr"&&ui===0&&window.G2GUION){var t=G2GUION.partes[p].titulo;return t.split("·").slice(1).join("·").trim()||t}}catch(_){}return np(ui)===3?PN3[p]:"Parte "+(p+1)}
+var PN2=["Las letras nuevas","Leer y escribir"];window.E23pname=function(ui,p){return pname(ui,p)};
+function pname(ui,p){try{if(S.lang==="tr"&&ui===0&&window.G2GUION){var t=G2GUION.partes[p].titulo;return t.split("·").slice(1).join("·").trim()||t}}catch(_){}return np(ui)===3?PN3[p]:(PN2[p]||"Más práctica")}
 function progOf(c){var tot=c.steps.filter(function(s){return !s.retry&&s.k!=="intro"&&s.k!=="wrap"}).length,pos=c.steps.slice(0,c.i).filter(function(s){return !s.retry&&s.k!=="intro"&&s.k!=="wrap"}).length+1;return {pos:Math.min(pos,tot),tot:tot}}
 function lg_(n,d){try{lg(n,d||{})}catch(_){}}
 

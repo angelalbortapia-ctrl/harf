@@ -1,0 +1,1 @@
+{"name":"harf-validar","private":true,"description":"Validador de contenido de Harf (corre antes de publicar y en GitHub Actions)","dependencies":{"jsdom":"^24.1.3"}}

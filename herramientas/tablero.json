@@ -1,0 +1,126 @@
+{
+ "v": "v315",
+ "fecha": "2026-12-21T02:11:54.496Z",
+ "idiomas": {
+  "tr": {
+   "unidades": 80,
+   "niveles": {
+    "A1": 19,
+    "A2": 25,
+    "B1": 14,
+    "B2": 12,
+    "C1": 6,
+    "C2": 4
+   },
+   "con_cefr": 80,
+   "con_audio": 60,
+   "con_alineacion": 0,
+   "con_ipa": 0,
+   "produccion_por_parte": 6.9,
+   "partes_sin_produccion": 3,
+   "racha_pasiva_max": 4,
+   "b1b2": 26,
+   "b1b2_con_produccion": 26
+  },
+  "ar": {
+   "unidades": 79,
+   "niveles": {
+    "A1": 21,
+    "A2": 22,
+    "B1": 11,
+    "B2": 11,
+    "C1": 9,
+    "C2": 5
+   },
+   "con_cefr": 79,
+   "con_audio": 70,
+   "con_alineacion": 0,
+   "con_ipa": 0,
+   "produccion_por_parte": 5.5,
+   "partes_sin_produccion": 0,
+   "racha_pasiva_max": 8,
+   "b1b2": 22,
+   "b1b2_con_produccion": 22
+  },
+  "en": {
+   "unidades": 74,
+   "niveles": {
+    "A1": 16,
+    "A2": 22,
+    "B1": 14,
+    "B2": 12,
+    "C1": 6,
+    "C2": 4
+   },
+   "con_cefr": 74,
+   "con_audio": 60,
+   "con_alineacion": 0,
+   "con_ipa": 0,
+   "produccion_por_parte": 6.4,
+   "partes_sin_produccion": 0,
+   "racha_pasiva_max": 4,
+   "b1b2": 26,
+   "b1b2_con_produccion": 26
+  },
+  "fr": {
+   "unidades": 74,
+   "niveles": {
+    "A1": 16,
+    "A2": 22,
+    "B1": 14,
+    "B2": 12,
+    "C1": 6,
+    "C2": 4
+   },
+   "con_cefr": 74,
+   "con_audio": 64,
+   "con_alineacion": 0,
+   "con_ipa": 0,
+   "produccion_por_parte": 4.8,
+   "partes_sin_produccion": 0,
+   "racha_pasiva_max": 4,
+   "b1b2": 26,
+   "b1b2_con_produccion": 26
+  },
+  "zh": {
+   "unidades": 75,
+   "niveles": {
+    "A1": 17,
+    "A2": 22,
+    "B1": 14,
+    "B2": 12,
+    "C1": 6,
+    "C2": 4
+   },
+   "con_cefr": 75,
+   "con_audio": 60,
+   "con_alineacion": 0,
+   "con_ipa": 0,
+   "produccion_por_parte": 3,
+   "partes_sin_produccion": 0,
+   "racha_pasiva_max": 6,
+   "b1b2": 26,
+   "b1b2_con_produccion": 26
+  }
+ },
+ "codigo": {
+  "css_kb": 435,
+  "hex": 1960,
+  "hex_distintos": 727,
+  "clases_vNN": 215,
+  "fisicas_left_right": 439,
+  "logicas": 7,
+  "radios_distintos": 87,
+  "sombras_distintas": 284,
+  "vh_sin_dvh": 3,
+  "dvh": 14,
+  "safe_area": 23
+ },
+ "errores": 0,
+ "avisos": 2,
+ "lista_errores": [],
+ "lista_avisos": [
+  "tr: 3 partes sin un solo ejercicio de escritura",
+  "ar: hay lecciones con 8 pantallas seguidas sin pregunta"
+ ]
+}
