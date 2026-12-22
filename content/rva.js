@@ -296,7 +296,7 @@ const avSet=o=>{try{localStorage.setItem(AVK,JSON.stringify(Object.assign(avCfg(
 const pushOK=()=>"serviceWorker" in navigator&&"PushManager" in window&&"Notification" in window;
 const tz=()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||"America/Mexico_City"}catch(_){return "America/Mexico_City"}};
 const mins=h=>{const m=/^(\d{1,2}):(\d{2})/.exec(h||"");return m?Math.min(1439,(+m[1])*60+(+m[2])):1200};
-function pend(){const o={};LANGS.forEach(l=>{if(!has(l)||!S.srs||!S.srs[l])return;const Q=S.srs[l],ds=keysOf(l).map(k=>Math.round(Q[k].due)).sort((a,b)=>a-b).slice(0,300);if(ds.length)o[l]=ds});return o}
+function pend(){const o={};LANGS.forEach(l=>{if(!has(l)||!S.srs||!S.srs[l])return;const Q=S.srs[l],ds=keysOf(l).map(k=>Math.round(Q[k].due)).concat(window.E80?E80.pend(l):[]).sort((a,b)=>a-b).slice(0,300);if(ds.length)o[l]=ds});return o}
 function sig(p){let h=0;const s=JSON.stringify(p);for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return h}
 function u8(b64){const p="=".repeat((4-b64.length%4)%4),s=atob((b64+p).replace(/-/g,"+").replace(/_/g,"/")),o=new Uint8Array(s.length);for(let i=0;i<s.length;i++)o[i]=s.charCodeAt(i);return o}
 function b64u(buf){const a=new Uint8Array(buf);let s="";for(let i=0;i<a.length;i++)s+=String.fromCharCode(a[i]);return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
@@ -305,6 +305,14 @@ async function avSync(force){const c=avCfg(),m=me();if(!c.on||!m||!HS())return;
   try{const r=await HSB.rpc("harf_avisos_guardar",{p_id:m.id,p_key:m.key,p_tz:tz(),p_pend:p},12000);if(r&&r.ok)avSet({sig:g,at:Date.now()});else if(r&&r.why==="sin_sub")avSet({on:false})}catch(_){}}
 let avT=0;function avSoon(){clearTimeout(avT);avT=setTimeout(()=>avSync(false),4000)}
 R.avSync=avSync;
+/* v351 · lo usa la tarjeta del inicio: activar con la hora elegida, sin entrar a Ajustes */
+R.av={ok:()=>pushOK()&&(!isIOS||standalone)&&!!me(),on:()=>!!avCfg().on,activa:async hora=>{const m=me();
+  if(!m)return {ok:false,t:"Para avisarte, Harf necesita tu perfil. Ábrelo en Ajustes y vuelve a intentar."};
+  let perm="default";try{perm=await Notification.requestPermission()}catch(_){perm=Notification.permission}
+  if(perm!=="granted"){logE("avisos",{on:0,perm});return {ok:false,t:"El iPhone no dio permiso. Puedes darlo en Ajustes → Notificaciones → Harf."}}
+  try{const sub=await subscribe(),p=pend(),r=await HSB.rpc("harf_avisos_guardar",{p_id:m.id,p_key:m.key,p_sub:sub,p_hora:mins(hora),p_tz:tz(),p_on:true,p_pend:p},15000);
+    if(r&&r.ok){avSet({on:true,hora,sig:sig(p),at:Date.now()});logE("avisos",{on:1,h:mins(hora),inicio:1});return {ok:true,t:`Listo. Te aviso a las ${hora} los días que tengas algo por repasar. Se cambia en Ajustes → Recordatorios.`}}}catch(e){logE("avisos",{on:0,why:String(e&&e.name||e).slice(0,40)})}
+  return {ok:false,t:"No se pudo activar. Revisa tu internet y toca la hora otra vez."}}};
 async function subscribe(){const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();
   if(sub){try{const k=sub.options&&sub.options.applicationServerKey;if(k&&b64u(k)!==VAPID){await sub.unsubscribe();sub=null}}catch(_){}}
   if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(VAPID)});

@@ -1,6 +1,6 @@
 {
- "v": "v350",
- "fecha": "2026-12-22T13:14:00.203Z",
+ "v": "v351",
+ "fecha": "2026-12-22T16:03:01.679Z",
  "idiomas": {
   "tr": {
    "unidades": 80,
@@ -56,7 +56,7 @@
    "con_audio": 60,
    "con_alineacion": 0,
    "con_ipa": 0,
-   "produccion_por_parte": 5.9,
+   "produccion_por_parte": 5.8,
    "partes_sin_produccion": 0,
    "racha_pasiva_max": 4,
    "b1b2": 26,
@@ -104,11 +104,11 @@
   }
  },
  "codigo": {
-  "css_kb": 542,
-  "hex": 2521,
-  "hex_distintos": 789,
+  "css_kb": 545,
+  "hex": 2537,
+  "hex_distintos": 801,
   "clases_vNN": 218,
-  "fisicas_left_right": 504,
+  "fisicas_left_right": 506,
   "logicas": 31,
   "radios_distintos": 99,
   "sombras_distintas": 361,

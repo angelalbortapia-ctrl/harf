@@ -4271,7 +4271,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v350",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v351",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -23103,6 +23103,98 @@ function entrada(){if(lesson||tab!=="lib"||typeof libTab!=="function"||libTab()!
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-pz70]");if(!b)return;e.preventDefault();carga().then(function(){P.abre()}).catch(function(x){hc(x);try{toast("No se pudo abrir. Revisa tu internet.")}catch(_){hc(_)}})});
 var _r=render;render=function(){var r=_r.apply(this,arguments);try{entrada();monta()}catch(_){hc(_)}return r};
 try{entrada()}catch(_){hc(_)}
+})();
+</script>
+<style id="e80-css">/* e80 · v351 · Palabras de diario, memoria y avisos */
+html.th-brut:root body #view .pal80{order:1;display:flex;align-items:center;gap:14px;width:100%;min-height:104px;padding:14px 16px;border:0;border-radius:24px;text-align:left;color:#1C1915;background:linear-gradient(#CFE3DC,#F3ECD2);box-shadow:0 1px 3px rgba(59,42,26,.12);transition:transform .36s cubic-bezier(.3,1.7,.5,1)}
+html.th-brut:root body #view .pal80:active{transform:scale(.97)}
+html.th-brut:root body #view .pal80.chica{min-height:88px;margin-top:14px}
+.pal80>span{flex:1;min-width:0}.pal80 b{display:block;font:600 22px/1.15 var(--f-disp)}.pal80.chica b{font-size:19px}.pal80 small{display:block;margin-top:4px;font:500 14.5px/1.35 var(--f);color:#2F4A41}.pal80 em{font-style:normal;font-weight:700;color:#8f2f16;white-space:nowrap}
+.pal80 svg{flex:none;width:104px;height:70px}.pal80.chica svg{width:78px;height:53px}
+.m80{display:grid;gap:10px;padding:16px}.m80 i{display:block;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--acc) var(--p),var(--sunk,#EFE9DC) var(--p))}.m80 span{font-size:15px;line-height:1.45}
+html.th-brut:root body #view .av80{margin:14px 0 0;padding:16px;border-radius:22px;background:#FFFDF8;box-shadow:0 1px 3px rgba(59,42,26,.12);display:grid;gap:8px}
+.av80 b{font:600 19px/1.2 var(--f-disp)}.av80 small{font:500 14.5px/1.4 var(--f);color:#5A4A3A}.av80 div{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+html.th-brut:root body #view .av80 div button{text-align:center;display:block;padding:8px 4px;min-height:56px;border:1px solid #E4D8C2;border-radius:16px;background:#FFF8EA;font:600 15px/1.2 var(--f);color:#1C1915}.av80 i{display:block;font:500 13px/1.3 var(--f);color:#6B5A48}
+.av80 .no80{justify-self:start;min-height:44px;padding:0 4px;border:0;background:none;font:600 15px/1 var(--f);color:var(--accd)}
+</style>
+<script id="e80-js">/* e80 · v351 · Palabras de uso diario, oído con varias voces, repaso a tu memoria y avisos a la vista.
+   Las pantallas viven en content/palabras.js y content/oido.js (se cargan al abrirlas). Aquí: entradas, memoria y respaldo. */
+(function(){"use strict";if(window.E80)return;var hc=window.__hc||function(){},DAY=864e5;
+var NP={tr:1885},E=window.E80={NP:NP};
+/* ---------- cargar aparte ---------- */
+var pide={};
+function trae(f){if(pide[f])return pide[f];return pide[f]=new Promise(function(si,no){var s=document.createElement("script");s.src="content/"+f+".js";s.onload=si;s.onerror=function(){delete pide[f];s.remove();no(new Error(f))};document.head.appendChild(s)})}
+E.trae=trae;
+function abre(f,q){trae(f).then(q).catch(function(x){hc(x);try{toast("No se pudo abrir. Revisa tu internet.")}catch(_){hc(_)}})}
+/* los paquetes de voz nuevos (w…: palabras, o…: pares) no están en el índice de siempre */
+var C={},_ab=audBundle;audBundle=function(l,b){b=String(b);if(!/^[wo]\d/.test(b))return _ab.apply(this,arguments);var k=l+"-"+b;if(C[k])return Promise.resolve(C[k]);
+  if(!pide["a:"+k])pide["a:"+k]=fetch("audio/"+k+".json").then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){var ks=Object.keys(C);if(ks.length>24)delete C[ks[0]];delete pide["a:"+k];return C[k]=j}).catch(function(){delete pide["a:"+k];return null});return pide["a:"+k]};
+/* ---------- 1 · tus palabras: baraja propia, compacta ---------- */
+E.voc=function(l){l=l||S.lang;S.voc=S.voc||{};var v=S.voc[l]=S.voc[l]||{};v.c=v.c||{};v.k=v.k||{};return v};
+/* tarjeta guardada: [vence, estabilidad, dificultad, último repaso, repasos, olvidos] */
+E.califica=function(l,w,ok,dura,now){now=now||Date.now();var v=E.voc(l),a=v.c[w],Q={x:a?{box:2,due:a[0],f:{due:a[0],stability:a[1],difficulty:a[2],elapsed_days:0,scheduled_days:Math.max(0,Math.round((a[0]-a[3])/DAY)),reps:a[4],lapses:a[5],learning_steps:0,state:2,last_review:a[3]}}:{box:1,due:now}};
+  if(!fsGrade(Q,"x",!!ok,!!dura,now))Q.x={box:1,due:now+(ok?2:.5)*DAY};var f=Q.x.f||{},r=function(n){return Math.round((n||0)*100)/100};
+  v.c[w]=[Math.round(ok?Q.x.due:Math.min(Q.x.due,now+DAY*.6)),r(f.stability||1),r(f.difficulty||5),now,f.reps||1,f.lapses||0];delete v.k[w];save();return v.c[w]};
+E.vencidas=function(l,t){var c=((S.voc||{})[l||S.lang]||{}).c||{};t=t||Date.now();return Object.keys(c).filter(function(w){return c[w][0]<=t}).sort(function(a,b){return (c[a][0]-c[b][0])})};
+E.pend=function(l){var c=((S.voc||{})[l]||{}).c||{};return Object.keys(c).map(function(w){return c[w][0]})};
+E.cuenta=function(l){var v=(S.voc||{})[l||S.lang]||{};return {ap:Object.keys(v.c||{}).length,ya:Object.keys(v.k||{}).length}};
+/* respaldo y sincronía */
+if(typeof snapshot==="function"){var _s=snapshot;snapshot=function(){var x=_s.apply(this,arguments);try{if(x&&x.data&&(S.voc||S.mem80||S.oido80))x.data.e80=JSON.parse(JSON.stringify({voc:S.voc||{},mem:S.mem80||{},oido:S.oido80||{}}))}catch(e){hc(e)}return x}}
+function une(d){if(!d||typeof d!=="object")return;var l,w;
+  for(l in d.voc||{}){var a=d.voc[l]||{},v=E.voc(l);for(w in a.c||{}){var n=a.c[w];if(Array.isArray(n)&&n.length>=6&&n.every(isFinite)&&(!v.c[w]||n[3]>v.c[w][3]))v.c[w]=n}for(w in a.k||{})if(!v.c[w])v.k[w]=1}
+  S.mem80=S.mem80||{};for(l in d.mem||{}){var m=d.mem[l];if(m&&Array.isArray(m.o)&&m.o.length>((S.mem80[l]||{}).o||[]).length)S.mem80[l]=m}
+  S.oido80=S.oido80||{};for(l in d.oido||{}){var o=S.oido80[l]=S.oido80[l]||{};for(w in d.oido[l])if(!o[w]||(d.oido[l][w][1]||0)>(o[w][1]||0))o[w]=d.oido[l][w]}}
+E.une=une;
+if(typeof mergeRemote==="function"){var _m=mergeRemote;mergeRemote=function(r){try{une(r&&r.data&&r.data.e80)}catch(e){hc(e)}return _m.apply(this,arguments)}}
+/* ---------- 2 · el repaso se ajusta a tu memoria ----------
+   FSRS predice cuándo se te olvida algo con el promedio de mucha gente. Cada vez que repasas se guarda cuánto esperó
+   la tarjeta (en múltiplos de lo previsto) y si la recordaste. Con eso se busca el factor que mejor explica TUS respuestas,
+   con un freno hacia 1 que pesa mucho al principio y se suelta con los datos (estimación bayesiana de un solo parámetro). */
+var D=.5;try{D=FS.parameters.w[20]||.5}catch(_){D=.5}var FA=Math.pow(.9,-1/D)-1,SIG=.25,MIN=20;
+function R(x,m){return Math.pow(1+FA*x/m,-D)}
+function ajusta(o){var best=0,bl=-1e9,i,g,L,m,p;for(g=-14;g<=12;g++){L=g*.05;m=Math.exp(L);p=-L*L/(2*SIG*SIG);for(i=0;i<o.length;i++){var r=Math.min(.995,Math.max(.02,R(o[i][0],m)));p+=o[i][1]?Math.log(r):Math.log(1-r)}if(p>bl){bl=p;best=m}}return Math.round(best*100)/100}
+function mem(l){S.mem80=S.mem80||{};var x=S.mem80[l]=S.mem80[l]||{};x.o=x.o||[];x.m=x.m||1;return x}
+var ult={};
+function factor(l){var x=((S.mem80||{})[l]);return x&&x.o&&x.o.length>=MIN?x.m||1:1}
+E.mem={R:R,ajusta:ajusta,factor:factor,de:mem,MIN:MIN};
+if(typeof fsGrade==="function"){var _fg=fsGrade;fsGrade=function(Q,key,ok,helped,now){var l=(typeof lesson!=="undefined"&&lesson&&lesson.lang)||S.lang,c=Q&&Q[key],f=c&&c.f,t=now||Date.now();
+  try{if(f&&f.last_review&&f.stability>0){var dias=(t-(+f.last_review))/DAY,id=l+(+f.last_review)+"|"+f.stability+"|"+(f.difficulty||0);
+    if(dias>=.6&&!ult[id]){ult[id]=1;var x=mem(l);x.o.push([Math.round(Math.min(20,dias/f.stability)*1000)/1000,ok?1:0]);if(x.o.length>600)x.o=x.o.slice(-600);if(x.o.length>=MIN)x.m=ajusta(x.o)}}}catch(e){hc(e)}
+  var r=_fg.apply(this,arguments);
+  try{var m=factor(l),n=Q&&Q[key];if(r&&ok&&m!==1&&n&&n.due>t+DAY*.5){n.due=Math.round(t+Math.min(365*DAY,Math.max(DAY*.9,(n.due-t)*m)));if(n.f){n.f.due=n.due}}}catch(e){hc(e)}
+  return r}}
+function tuMem(){var x=(S.mem80||{})[S.lang],n=x&&x.o?x.o.length:0,m=factor(S.lang),p=Math.round((m-1)*100),t;
+  if(n<MIN)t="Harf está midiendo tu memoria: "+n+" de "+MIN+" repasos hechos en otro día. Con eso empieza a calcular cuándo se te olvidan las cosas a ti.";
+  else if(Math.abs(p)<4)t="Con "+n+" repasos tuyos, tu memoria va como lo previsto. No hizo falta mover nada.";
+  else t="Con "+n+" repasos tuyos, "+(p>0?"recuerdas más de lo previsto: tus tarjetas vuelven "+p+" % más tarde y repasas menos.":"se te olvidan un poco antes de lo previsto: tus tarjetas vuelven "+(-p)+" % antes, justo a tiempo.");
+  return '<p class="sgh rva-h">A tu medida</p><div class="card m80"><i style="--p:'+Math.min(100,Math.round(n/MIN*100))+'%"></i><span>'+t+"</span></div>"}
+/* ---------- 3 · entradas ---------- */
+function fmt(n){return n.toLocaleString("es-MX")}
+var LIB='<svg viewBox="0 0 112 76" aria-hidden="true"><path d="M10 14c16-6 32-5 45 3v50c-13-8-29-9-45-3z" fill="#FFFDF8" stroke="#8a5a34" stroke-width="2"/><path d="M102 14c-16-6-32-5-47 3v50c14-8 31-9 47-3z" fill="#FFF6E2" stroke="#8a5a34" stroke-width="2"/><g stroke="#d9b98d" stroke-width="2" stroke-linecap="round"><path d="M18 26c10-3 20-3 29 1M18 36c10-3 20-3 29 1M18 46c7-2 13-2 19-1M64 27c10-4 20-4 30-1M64 37c10-4 20-4 30-1"/></g><path d="M84 8v26l-6-5-6 5V10" fill="#B44123"/><circle cx="88" cy="56" r="13" fill="#17706a"/><path d="m82 56 4 4 8-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function practicar(){if(lesson||tab!=="lib"||typeof libTab!=="function"||libTab()!=="prac"||!NP[S.lang])return;var h=document.querySelector("#view .phome");if(!h||h.querySelector(".pal80"))return;
+  var n=E.vencidas(S.lang).length,c=E.cuenta(S.lang),b=document.createElement("button");b.className="pal80";b.dataset.e80="pal";
+  b.innerHTML="<span><b>Palabras de diario</b><small>"+(c.ap||c.ya?"Llevas "+fmt(c.ap+c.ya)+" de "+fmt(NP[S.lang])+".":fmt(NP[S.lang])+" palabras más, de las que más se usan, con frase y voz.")+(n?" <em>"+n+" por repasar</em>":"")+"</small></span>"+LIB;
+  var q=h.querySelector(".q62");if(q)q.after(b);else h.prepend(b)}
+function repaso(){if(lesson||tab!=="review")return;var v=document.getElementById("view");if(!v)return;
+  if(NP[S.lang]&&!v.querySelector(".pal80")){var n=E.vencidas(S.lang).length;if(n){var a=v.querySelector(".rva-main")||v.querySelector(".phead");if(a)a.insertAdjacentHTML("afterend",'<button class="pal80 chica" data-e80="palrep"><span><b>'+n+(n===1?" palabra":" palabras")+" de diario</b><small>Ya les toca repaso · unos "+Math.max(1,Math.round(n*.15))+" min</small></span>"+LIB+"</button>")}}
+  if(!v.querySelector(".m80")){var m=v.querySelector(".rva-mem");if(m)m.insertAdjacentHTML("afterend",tuMem())}}
+/* aviso: los avisos ya existían en Ajustes y nadie los veía. Se ofrecen una vez en el inicio, solo donde sí funcionan */
+function avisos(){var A=window.RVA&&RVA.av;if(lesson||tab!=="path"||!A||!A.ok()||A.on()||document.querySelector(".av80"))return;
+  if(S.av80&&Date.now()-S.av80<30*DAY)return;var q=S.srs&&S.srs[S.lang]?Object.keys(S.srs[S.lang]).length:0;if(q+E.cuenta().ap<10)return;
+  var h=document.querySelector("#view .e23-hero")||document.querySelector("#view .h60on");if(!h)return;var hs=[["Mañana","08:00"],["Tarde","14:00"],["Noche","20:00"]];
+  var d=document.createElement("section");d.className="av80";d.innerHTML="<b>¿Te aviso cuando toque repasar?</b><small>Una notificación al día y solo si hay algo pendiente. Elige tu hora:</small><div>"+hs.map(function(x){return '<button data-e80="av" data-h="'+x[1]+'">'+x[0]+"<i>"+x[1]+"</i></button>"}).join("")+'</div><button class="no80" data-e80="avno">Ahora no</button>';
+  h.after(d)}
+/* número en el ícono de la app instalada */
+function globo(){try{if(!navigator.setAppBadge)return;var n=(window.RVA&&RVA.pendN?RVA.pendN(S.lang):0)+E.vencidas(S.lang).length;if(n)navigator.setAppBadge(n).catch(function(){});else navigator.clearAppBadge&&navigator.clearAppBadge().catch(function(){})}catch(_){hc(_)}}
+document.addEventListener("visibilitychange",function(){if(document.hidden)globo()});setTimeout(globo,6000);
+document.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest("[data-e80]");if(!b)return;var a=b.dataset.e80;e.preventDefault();
+  if(a==="pal")abre("palabras",function(){PAL.abre()});else if(a==="palrep")abre("palabras",function(){PAL.abre("rep")});
+  else if(a==="avno"){S.av80=Date.now();save();var x=document.querySelector(".av80");x&&x.remove()}
+  else if(a==="av"){var c=b.closest(".av80"),m=c.querySelector("small");m.textContent="Activando…";RVA.av.activa(b.dataset.h).then(function(r){m.textContent=r.t;if(r.ok){S.av80=Date.now();save();c.querySelector("div").remove();c.querySelector(".no80").textContent="Listo"}})}});
+/* «Entrena el oído» abre la versión con varias voces; si no carga, queda la de siempre */
+window.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest('[data-mp="start"]');if(!b||b.dataset.viejo)return;e.preventDefault();e.stopImmediatePropagation();
+  trae("oido").then(function(){if(!OID.abre())throw new Error("idioma")}).catch(function(x){hc(x);b.dataset.viejo=1;b.click();delete b.dataset.viejo})},true);
+var _r=render;render=function(){var r=_r.apply(this,arguments);try{practicar();repaso();avisos()}catch(_){hc(_)}return r};
 })();
 </script>
 <script>/* arranque: valida el estado guardado contra los datos ya cargados y pinta una sola vez */
