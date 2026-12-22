@@ -19407,6 +19407,9 @@ if(typeof buildLesson==="function"){const _b=buildLesson;buildLesson=function(){
 /* ---- respuestas: pretest no cuenta, acierto lento no sube, dificultad viva, terminar en acierto ---- */
 let t0=0,ti=-1;
 function mark(){try{if(lesson&&lesson.i!==ti){ti=lesson.i;t0=Date.now()}}catch(_){window.__hc&&__hc(_)}}
+/* en una pregunta mezclada lesson.u apunta a la unidad de donde viene; esto da la unidad de la pregunta k, sea o no mezclada */
+window.uniDe=(les,k)=>{const i=les.i;try{les.i=k;return HARF[les.lang||S.lang].units[les.u]}finally{les.i=i}};
+window.deMezcla=s=>s&&s.xu!=null?{xu:s.xu,key:s.key,mix:1}:{};
 const SLOW={mc:9000,check:14000,sceneq:12000,order:20000,listen:20000,type:20000,typeS:25000,spell:20000};
 if(typeof answer==="function"){const _a=answer;answer=function(ok,extra){const les=lesson,i=les&&les.i,st=les&&les.steps[i],n=les&&les.steps.length;mark();
   const ms=Date.now()-t0;const r=_a.apply(this,arguments);
@@ -19416,9 +19419,9 @@ if(typeof answer==="function"){const _a=answer;answer=function(ok,extra){const l
     if(ok&&SLOW[st.k]&&ms>SLOW[st.k])st.helped=true;
     les._acc=(les._acc||[]).concat(ok?1:0).slice(-8);const a=les._acc,acc=a.reduce((x,y)=>x+y,0)/a.length;
     const nx=les.steps[i+1];
-    if(a.length>=6&&nx&&!nx.e21){const u=HARF[les.lang||S.lang].units[les.u];
-      if(acc>=.95&&nx.k==="mc"&&nx.type==="meaning"&&typeof canTypeW==="function"&&(HARF[les.lang||S.lang]||{}).typing&&!u.read&&canTypeW(u.v[nx.vi])){les.steps[i+1]={k:"type",vi:nx.vi,e21:"up"}}
-      else if(acc<.65&&(nx.k==="type"||nx.k==="spell")&&nx.vi!=null&&typeof vOpts==="function"){les.steps[i+1]={k:"mc",vi:nx.vi,type:"meaning",opts:vOpts(u.v,nx.vi,u.read),e21:"down"}}}
+    if(a.length>=6&&nx&&!nx.e21){const u=uniDe(les,i+1),mz=deMezcla(nx);/* la unidad de la pregunta que sigue: puede ser de una unidad pasada */
+      if(acc>=.95&&nx.k==="mc"&&nx.type==="meaning"&&typeof canTypeW==="function"&&(HARF[les.lang||S.lang]||{}).typing&&!u.read&&canTypeW(u.v[nx.vi])){les.steps[i+1]=Object.assign({k:"type",vi:nx.vi,e21:"up"},mz)}
+      else if(acc<.65&&(nx.k==="type"||nx.k==="spell")&&nx.vi!=null&&typeof vOpts==="function"){les.steps[i+1]={k:"mc",vi:nx.vi,type:"meaning",opts:vOpts(u.v,nx.vi,u.read),e21:"down",...mz}}}
     if(!ok&&nx&&nx.k==="wrap"&&!les.exam){const j=Object.keys(les.res).map(Number).filter(k=>les.res[k]===true&&les.steps[k]&&/^(mc|check)$/.test(les.steps[k].k)&&!les.steps[k].pre).pop();
       if(j!=null){const c=JSON.parse(JSON.stringify(les.steps[j]));c.e21="fin";delete c.retry;les.steps.splice(les.steps.length-1,0,c)}}
   }catch(_){window.__hc&&__hc(_)}return r}}
@@ -21048,9 +21051,9 @@ if(typeof vOpts==="function"){var _vo=vOpts;vOpts=function(v,vi,read){var o=_vo.
 if(typeof answer==="function"){var _a=answer;answer=function(ok){var les=lesson,i=les&&les.i,r=_a.apply(this,arguments);
   try{if(!les||les.exam||les.review||les.warm)return r;var A=les._acc||[];if(A.length<5)return r;
     var acc=A.reduce(function(x,y){return x+y},0)/A.length,nx=les.steps[i+1];if(!nx||nx.e21||nx.e39)return r;
-    var u=HARF[les.lang||S.lang].units[les.u];if(!u||u.read)return r;
-    if(acc>=.9&&nx.k==="mc"&&nx.type==="meaning"&&typeof canTypeW==="function"&&(HARF[les.lang||S.lang]||{}).typing&&canTypeW(u.v[nx.vi])){les.steps[i+1]={k:"type",vi:nx.vi,e39:"up"}}
-    else if(acc<.75&&(nx.k==="type"||nx.k==="spell")&&nx.vi!=null){les.steps[i+1]={k:"mc",vi:nx.vi,type:"meaning",opts:vOpts(u.v,nx.vi,u.read),e39:"down"}}
+    var u=uniDe(les,i+1),mz=deMezcla(nx);if(!u||u.read)return r;
+    if(acc>=.9&&nx.k==="mc"&&nx.type==="meaning"&&typeof canTypeW==="function"&&(HARF[les.lang||S.lang]||{}).typing&&canTypeW(u.v[nx.vi])){les.steps[i+1]=Object.assign({k:"type",vi:nx.vi,e39:"up"},mz)}
+    else if(acc<.75&&(nx.k==="type"||nx.k==="spell")&&nx.vi!=null){les.steps[i+1]=Object.assign({k:"mc",vi:nx.vi,type:"meaning",opts:vOpts(u.v,nx.vi,u.read),e39:"down"},mz)}
     if(les.steps[i+1]&&les.steps[i+1].e39&&window.H82)H82.log("dific",{d:les.steps[i+1].e39,acc:Math.round(acc*100)})}catch(_){window.__hc&&__hc(_)}return r}}
 /* L6 */
 function hintTxt(s,u,n){var t;
