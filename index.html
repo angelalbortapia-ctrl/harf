@@ -4266,7 +4266,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v338",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v339",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -14087,7 +14087,7 @@ render=function(){const out=_r.apply(this,arguments);
   async function saveOffline(btn){const l=S.lang;btn.disabled=true;
     try{const F=await (await fetch("files.json",{cache:"no-store"})).json();
       const want=Object.keys(F).filter(p=>{if(p==="_core"||p==="app.html"||p==="sw.js"||p==="files.json"||p.startsWith("ai/")||!Array.isArray(F[p]))return false;
-        const m=p.match(/^audio\/([a-z]{2})-/);if(m)return m[1]===l;
+        const m=p.replace("audio/nx-","audio/").replace(/^(audio\/)(tr|ar|en|zh|fr)\.json$/,"$1$2-").match(/^audio\/([a-z]{2})-/);if(m)return m[1]===l;
         const s=p.match(/^stories\/\d{4}-([a-z]{2})\.json$/);if(s)return s[1]===l;
         if(/^stories\/\d{4}\.json$/.test(p)){return true}
         if(p.startsWith("hanzi/"))return l==="zh";
@@ -22220,7 +22220,7 @@ function oido(){var l=S.lang,d=due();if(O.src==="repaso"&&!d||O.src==="auto")O.s
 var AC=null;function dec(b64){var s=atob(b64),n=s.length,u=new Uint8Array(n);while(n--)u[n]=s.charCodeAt(n);
   AC=AC||new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,SR,SR);
   return new Promise(function(ok,no){var p=AC.decodeAudioData(u.buffer,function(b){ok(b.getChannelData(0))},no);if(p&&p.catch)p.catch(no)})}
-var ESB={};function esB(l,u){var k=l+"-"+u;return ESB[k]=ESB[k]||fetch("audio/es-"+k+".json").then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){delete ESB[k];return {}})}
+var ESB={};function esB(l,u){var k=l+"-e"+u;return ESB[k]=ESB[k]||fetch("audio/"+k+".json").then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){delete ESB[k];return {}})}
 function clip(x){var n=audNorm(x.l,x.t),h=audHit(x.l,x.t);if(!h)return Promise.resolve(null);
   return Promise.all([audBundle(x.l,h[0]),esB(x.l,x.u)]).then(function(r){var a=r[0]&&r[0][h[1]],e=r[1]&&r[1][n];if(!a||!e)return null;return Promise.all([dec(a),dec(e)]).then(function(c){return {a:c[0],e:c[1]}})}).catch(function(){return null})}
 function wav(parts,len){var b=new ArrayBuffer(44+len*2),v=new DataView(b),w=function(o,s){for(var i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};

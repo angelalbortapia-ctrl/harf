@@ -1,6 +1,6 @@
 {
- "v": "v338",
- "fecha": "2026-12-21T23:53:31.939Z",
+ "v": "v339",
+ "fecha": "2026-12-22T00:23:46.357Z",
  "idiomas": {
   "tr": {
    "unidades": 80,
@@ -16,7 +16,7 @@
    "con_audio": 60,
    "con_alineacion": 0,
    "con_ipa": 0,
-   "produccion_por_parte": 7.2,
+   "produccion_por_parte": 7.1,
    "partes_sin_produccion": 3,
    "racha_pasiva_max": 4,
    "b1b2": 26,
