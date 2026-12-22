@@ -3630,7 +3630,7 @@ function ensureGx(u,lang){
   const key=x=>toks(x).map(t=>t.replace(PED_PUNCT,"").toLocaleLowerCase(lang==="tr"?"tr":"en")).join(" ");
   const have=new Map(u.s.map((s,i)=>[key(s[0]),i]));
   (u.g||[]).forEach((g,gi)=>(g.ex||[]).forEach(e=>{
-    if(!Array.isArray(e)||!e[0])return;
+    if(!Array.isArray(e)||!e[0]||/\s[·→=+|]\s/.test(e[0]))return; /* «kır · kir» compara dos palabras: no es una frase para ordenar */
     const tk=lang==="zh"?zhSeg(String(e[0])):String(e[0]).replace(PED_PUNCT," ").split(/\s+/).filter(Boolean);
     if(tk.length<2||tk.length>9)return;const t=tk.join(" "),k=key(t);
     if(have.has(k)){u._gx.push({gi,si:have.get(k)});return}
