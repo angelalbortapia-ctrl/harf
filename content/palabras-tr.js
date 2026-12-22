@@ -1,4 +1,4 @@
-/* Harf · content/palabras-tr.js (v351) · palabra | español | frase (* marca la forma) | traducción. Orden: de la más usada a la menos usada. */
+/* Harf · content/palabras-tr.js (v352) · palabra | español | frase (* marca la forma) | traducción. Orden: de la más usada a la menos usada. */
 PAL.pon("tr",[["olmak","ser, volverse, suceder","Doktor *olmak* istiyorum.","Quiero ser doctor."],
 ["şey","cosa","Sana bir *şey* söyleyeceğim.","Te voy a decir una cosa."],
 ["söylemek","decir","Bana gerçeği *söyle*.","Dime la verdad."],

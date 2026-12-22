@@ -22,6 +22,22 @@ setTimeout(async()=>{const E=c=>W.eval(c),out=[],ok=(c,m)=>out.push((c?'OK  ':'F
   E('(function(){var v=S.voc.tr.c;Object.keys(v).forEach(function(k){v[k][0]=Date.now()-1;v[k][3]-=2592e5;v[k][1]=9})})();document.querySelector(".pd80 [data-p=ini]").click();document.querySelector(".pd80 [data-p=rep]").click()');
   ok(E('PAL._.ses().P[0].k')==='esc','la firme se escribe');E('(function(){var s=PAL._.ses(),i=document.querySelector(".pd80 input");i.value=s.P[0].x.f.toUpperCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").replace("İ","I");PAL._.revisa()})()');ok(E('PAL._.ses().P[0].r')===true,'sin signos se acepta');
   E('PAL.cierra()');ok(!E('document.querySelector(".pd80")')&&!E('document.body.classList.contains("con80")'),'cierra limpio');
+  /* v352 · los otros idiomas */
+  for(const l of ['en','fr','ar','zh']){try{await W.eval('HCL.load("'+l+'")')}catch(_){}E(lee('content/palabras-'+l+'.js'));
+   const D=JSON.parse(E('JSON.stringify(PAL._.D.'+l+')')),lo=x=>x.normalize('NFC').replace(/[\u064b-\u0652\u0670]/g,'').toLowerCase(),V=new Set(JSON.parse(E('JSON.stringify(HARF.'+l+'?[].concat.apply([],HARF.'+l+'.units.map(function(u){return (u.v||[]).map(function(w){return w[0]})})):[])')).map(lo));
+   ok(D.length>=400&&D.length===E('E80.NP.'+l),l+': '+D.length+' palabras');ok(new Set(D.map(x=>lo(x.w))).size===D.length,l+' sin repetidas');
+   ok(D.filter(x=>V.has(lo(x.w))).length<=3,l+' no repite las de las clases');
+   ok(D.every(x=>x.w&&x.es&&x.t&&x.f&&x.s.includes(x.f)&&!/[*|]/.test(x.s+x.t+x.es)),l+' cada una con frase, forma y traducción');
+   if(l==='ar'||l==='zh')ok(D.every(x=>x.rw&&x.rs&&!/[\u0600-\u06ff\u4e00-\u9fff]/.test(x.rw+x.rs)),l+' con lectura en letras latinas');
+   let falta=0;for(let k=0;k*8<D.length;k++){let j={};try{j=JSON.parse(lee('audio/'+l+'-w'+k+'.json'))}catch(_){}for(let i=k*8;i<Math.min(D.length,k*8+8);i++)if(!(j['a'+i]||'').length||!(j['b'+i]||'').length)falta++}ok(!falta,l+' todas con voz, faltan '+falta);
+   E('S.lang="'+l+'"');await E('PAL.abre()');await sl(40);E('document.querySelector(".pd80 [data-p=apr]").click()');
+   if(l==='ar')ok(E('document.querySelector(".pd80 .pal b").getAttribute("dir")')==='rtl','árabe de derecha a izquierda');
+   if(l==='ar'||l==='zh')ok(!!E('document.querySelector(".pd80 .pal .ro80")'),l+' enseña cómo se lee');
+   for(let i=0;i<80&&E('PAL._.vista()')==='ses';i++)E('(function(){var s=PAL._.ses(),p=s.P[s.i];if(p.k!=="ver"&&p.r==null){document.querySelectorAll(".o80 button")[p.o.indexOf(p.x)].click()}else document.querySelector(".pd80 [data-p=sig]").click()})()');
+   ok(E('E80.cuenta("'+l+'").ap')===8,l+' guarda 8');
+   E('(function(){var v=S.voc["'+l+'"].c;Object.keys(v).forEach(function(k){v[k][0]=Date.now()-1;v[k][3]-=2592e5;v[k][1]=9})})();document.querySelector(".pd80 [data-p=ini]").click();document.querySelector(".pd80 [data-p=rep]").click()');
+   const k=E('PAL._.ses().P[0].k');ok(l==='ar'||l==='zh'?k!=='esc':k==='esc',l+' repaso firme: '+k);E('PAL.cierra()')}
+  E('S.lang="tr"');
   /* respaldo */
   const sn=E('JSON.stringify(snapshot())');E('S.voc={};S.oido80={}');E('mergeRemote('+sn+')');ok(E('E80.cuenta("tr").ap')===8,'el respaldo y el otro celular llevan tus palabras');
   E('E80.une({voc:{tr:{c:{mal:"x",peor:[1,2]}}}})');ok(E('E80.cuenta("tr").ap')===8,'un respaldo dañado no entra');

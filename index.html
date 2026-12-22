@@ -4271,7 +4271,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v351",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v352",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -23120,7 +23120,7 @@ html.th-brut:root body #view .av80 div button{text-align:center;display:block;pa
 <script id="e80-js">/* e80 · v351 · Palabras de uso diario, oído con varias voces, repaso a tu memoria y avisos a la vista.
    Las pantallas viven en content/palabras.js y content/oido.js (se cargan al abrirlas). Aquí: entradas, memoria y respaldo. */
 (function(){"use strict";if(window.E80)return;var hc=window.__hc||function(){},DAY=864e5;
-var NP={tr:1885},E=window.E80={NP:NP};
+var NP={"tr": 1885, "en": 1217, "fr": 916, "ar": 433, "zh": 683},E=window.E80={NP:NP};
 /* ---------- cargar aparte ---------- */
 var pide={};
 function trae(f){if(pide[f])return pide[f];return pide[f]=new Promise(function(si,no){var s=document.createElement("script");s.src="content/"+f+".js";s.onload=si;s.onerror=function(){delete pide[f];s.remove();no(new Error(f))};document.head.appendChild(s)})}
