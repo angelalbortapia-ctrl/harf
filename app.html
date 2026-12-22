@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- VER="v340" -->
+<!-- VER="v341" -->
 <html data-app="1" lang="es">
 <meta charset="utf-8">
 <script>/* v216 · guarda los errores que pasan antes de que exista el registro */window.__eb=[];/* C9 · errores atrapados: los try/catch que antes callaban el error ahora llaman a __hc (release.py los cambia). Uno por mensaje, 300 llamadas como máximo; se mandan desde el registro v82 *//* C7 · los temporizadores que se repiten no corren mientras la app está en segundo plano (ahorra batería); al volver siguen solos */(function(){var si=window.setInterval;window.setInterval=function(f,ms){if(typeof f!=="function")return si.apply(window,arguments);var a=Array.prototype.slice.call(arguments,2);return si.call(window,function(){if(document.hidden)return;return f.apply(this,a)},ms)}})();/* C6 · cuando ya cargó todo, mide cada pintada; las que tardan más de 120 ms se anotan (render_lento, 5 por sesión) para saber qué capa hacer más rápida */window.addEventListener("load",function(){try{if(typeof render!=="function")return;var _r=render,n=0;render=function(){var t=performance.now();try{return _r.apply(this,arguments)}finally{try{var d=performance.now()-t;if(d>120&&n<5&&window.H82&&H82.log){n++;var k="";try{k=lesson&&lesson.steps&&lesson.steps[lesson.i]?lesson.steps[lesson.i].k:""}catch(_){void 0}H82.log("render_lento",{ms:Math.round(d),tab:typeof tab!=="undefined"?String(tab):"",k:k})}}catch(_){void 0}}}}catch(_){void 0}});window.__hq=[];window.__hn=0;window.__hs={};window.__hc=function(e){try{if(window.__hin||++window.__hn>300)return;var m=String((e&&e.message)||e).slice(0,160);if(window.__hs[m])return;window.__hs[m]=1;var st="";try{st=String(e&&e.stack||"").split("\n").slice(1,3).join(" | ").replace(/https?:\/\/[^\s)]*\//g,"").slice(0,200)}catch(_){void 0}var it=[m,st];if(window.__hcLog){window.__hin=1;try{window.__hcLog(it)}finally{window.__hin=0}}else if(window.__hq.length<20)window.__hq.push(it)}catch(_){void 0}};window.addEventListener("error",function(e){try{if(window.__eb&&window.__eb.length<8)window.__eb.push([String(e.message||"").slice(0,200),String(e.filename||"").split("/").pop().slice(0,40),e.lineno|0])}catch(_){window.__hc&&__hc(_)}});</script>
@@ -838,7 +838,7 @@ document.addEventListener("input",e=>{if(e.target&&e.target.id==="vrate"){const 
 <script src="content/app/725daa7cd08a.js"></script>
 <script src="content/app/2f62c6504fa5.js"></script>
 <script src="content/app/75e9f8a6dedd.js"></script>
-<script src="content/app/7c79540e5a13.js"></script>
+<script src="content/app/c74dc12974f5.js"></script>
 <script src="content/app/b6e3e1a3e01b.js"></script>
 <script>/* ================= APRENDER MEJOR: mapa de la lección, contexto, tonos y cierre ================= */
 function ctxFor(u,w){
@@ -1006,7 +1006,7 @@ if(typeof nowState==="function"){const _nw=nowState;nowState=function(){const N=
 .pstats b{display:block;font-size:22px}.pstats small{color:var(--ink2);font-size:12px}
 .plrow{display:flex;justify-content:space-between;padding:10px 4px;border-bottom:1px solid var(--line);font-size:15px}.plrow:last-child{border-bottom:0}
 </style>
-<script src="content/app/6ec4702ae361.js"></script>
+<script src="content/app/664d6e0457d3.js"></script>
 <style>.avc{display:inline-grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;box-shadow:0 1px 2px rgba(60,30,10,.18)}
 .avc svg{width:100%;height:100%;display:block}
 .avc.hdr{width:32px;height:32px}.avc.big{width:56px;height:56px}.avc.huge{width:76px;height:76px;box-shadow:0 3px 10px rgba(60,30,10,.16)}
@@ -7781,6 +7781,161 @@ html.th-brut body :is(.e60ov,#e60z,#e60z #e60z) input:is(input,#e60z){border:0!i
 .e60ov input::-webkit-search-cancel-button{display:none}
 </style>
 <script id="e60-js" src="content/app/b5872b6230ef.js"></script>
+<style id="e61-css">/* e61 · v341 · «cada idioma es un lugar»: el cuarto a todo lo ancho, el cartel de la ciudad y papel en vez de cajas */
+html.th-brut{--t61:#B44123;--td61:#8F3219;--k61:#5A4636;--r61:rgba(59,42,26,.14)}
+/* ---------- Inicio: el cuarto, sin nada encima ---------- */
+html.th-brut:root body #view .h60on .h60>.h60-room{margin:-66px -16px var(--bh61,78px)!important;height:326px!important;border-radius:0 0 34px 34px!important;box-shadow:none!important;overflow:visible!important}
+html.th-brut:root body #view .h60-room .v74-floor,html.th-brut:root body #view .h60-room::after{border-radius:0 0 34px 34px!important}
+@media (min-width:900px){html.th-brut:root body #view .h60on .h60>.h60-room{margin:0 0 var(--bh61,78px)!important;border-radius:30px!important}html.th-brut:root body #view .h60-room .v74-floor,html.th-brut:root body #view .h60-room::after{border-radius:0 0 30px 30px!important}html.th-brut:root body #view .h60-room::after{border-radius:30px!important}}
+html.th-brut:root body #view .h60-room .h60-bub{position:absolute!important;top:calc(100% + 14px)!important;left:20px!important;right:20px!important;bottom:auto!important;padding:0!important;background:none!important;box-shadow:none!important;border:0!important;animation:none!important}
+html.th-brut:root body #view .h60-room .h60-bub::before,html.th-brut:root body #view .h60-room .h60-bub::after{display:none!important}
+html.th-brut:root body #view .h60-bub>b:first-child{display:none!important}
+html.th-brut:root body #view .h60-bub .e12-say{font:600 25px/1.2 var(--f-disp)!important;letter-spacing:-.015em!important;color:#1C1915!important;text-wrap:balance;min-height:0!important}
+html.th-brut:root body[data-lang=ar] #view .h60-bub .e12-say{font:600 27px/1.45 var(--f-ar,"HPlexAr","Geeza Pro",sans-serif)!important;letter-spacing:0!important}
+html.th-brut:root body[data-lang=zh] #view .h60-bub .e12-say{font:600 26px/1.3 "HNotoSC","PingFang SC",sans-serif!important;letter-spacing:.02em!important}
+html.th-brut:root body #view .h60-bub .e12-let{gap:4px!important}
+html.th-brut:root body #view .h60-bub .e12-let small{font:500 15px/1.35 var(--f)!important;color:var(--k61)!important}
+html.th-brut:root body #view .h60-bub :is(.e12-r2 .e12-lnk,.e48al){display:none!important}
+/* lo que se puede tocar del cuarto, a la derecha, sin tapar a nadie */
+html.th-brut:root body #view .h60-room .e12-chips{left:auto!important;right:14px!important;bottom:14px!important;transform:none!important;flex-direction:column!important;align-items:flex-end!important;gap:7px!important}
+html.th-brut:root body #view .h60-room .e12-chips button{min-height:32px!important;padding:5px 13px!important;border:0!important;background:rgba(255,253,248,.92)!important;box-shadow:0 2px 6px rgba(90,50,20,.16)!important;font:700 13px/1.2 var(--f)!important;color:#3B2A1A!important;animation:none!important}
+html.th-brut:root body #view .h60-room .e12-chips button::before{content:"";position:absolute;inset:-4px -10px}
+html.th-brut:root body #view .h60-room .e12-chips button.e12-new::after{background:var(--t61)!important;right:3px!important;top:3px!important}
+html.th-brut:root body #view .h60-room .e48coach{display:none!important}
+/* ---------- el cartel de la ciudad ---------- */
+html.th-brut:root body #view .h60on .h60>.e23-hero{order:1!important}
+html.th-brut:root body #view .e23-hero{padding:0 0 14px!important;border:0!important;border-radius:28px!important;overflow:hidden;background:#FFFDF8!important;box-shadow:0 1px 2px rgba(59,42,26,.08),0 18px 36px -20px rgba(59,42,26,.45)!important;margin:0 0 22px!important}
+html.th-brut:root body #view .e23-hero::before,html.th-brut:root body #view .e23-hero>.e23-k{display:none!important}
+html.th-brut:root body #view .e23-go{position:relative;display:flex!important;justify-content:flex-start!important;gap:5px!important;width:100%;min-height:300px!important;padding:18px 20px 194px!important;border-radius:0!important;box-shadow:none!important;color:#1C1915!important;transform:none!important;
+ background:var(--esc61) center bottom 34px/100% auto no-repeat,linear-gradient(var(--ag61),var(--ag61)) bottom/100% 36px no-repeat,linear-gradient(var(--c161),var(--c261) 78%)!important}
+html.th-brut:root body #view .e23-go span{font:600 14px/1.3 var(--f)!important;color:#3B2A1A!important;opacity:.86!important}
+html.th-brut:root body #view .e23-go b{font:600 30px/1.1 var(--f-disp)!important;letter-spacing:-.02em!important;color:#1C1915!important;text-wrap:balance;max-width:100%}
+html.th-brut:root body #view .e23-go small{font:500 14.5px/1.35 var(--f)!important;color:#3B2A1A!important;opacity:.86!important}
+html.th-brut:root body #view .e23-go::after{content:attr(data-v61);position:absolute;left:14px;right:14px;bottom:14px;height:56px;display:grid;place-items:center;border-radius:18px;background:var(--t61);color:#FFFDF8;font:700 17px/1 var(--f);box-shadow:0 4px 0 var(--td61);transition:transform .14s,box-shadow .14s}
+html.th-brut:root body #view .e23-go:active::after{transform:translateY(3px);box-shadow:0 1px 0 var(--td61)}
+/* las tres partes, como tramos de un camino */
+html.th-brut:root body #view .e23-hero .e23-pts{margin:14px 16px 0!important;gap:6px!important}
+html.th-brut:root body #view .e23-hero .e23-pt{position:relative;border:0!important;background:none!important;border-radius:0!important;min-height:44px!important;padding:10px 0 0!important;font:600 13.5px/1 var(--f)!important;color:var(--k61)!important}
+html.th-brut:root body #view .e23-hero .e23-pt::before{content:"";position:absolute;left:0;right:0;top:4px;height:6px;border-radius:9px;background:#EADFCE}
+html.th-brut:root body #view .e23-hero .e23-pt.ok::before{background:#1F7A4A}
+html.th-brut:root body #view .e23-hero .e23-pt.ok{color:#12452B!important}
+html.th-brut:root body #view .e23-hero .e23-pt.mid{color:var(--td61)!important}
+html.th-brut:root body #view .e23-hero .e23-pt.mid::before{background:linear-gradient(90deg,var(--t61) 50%,#EADFCE 50%)}
+html.th-brut:root body #view .e23-hero .e27hb{width:auto!important;margin:8px 16px 0!important;border:0!important;border-top:1px solid var(--r61)!important;border-radius:0!important;background:none!important;box-shadow:none!important;padding:12px 0 8px!important;align-self:stretch}
+html.th-brut:root body #view .e23-hero .e23-map{display:block;margin:0 16px -4px!important;width:calc(100% - 32px)!important;border-top:1px solid var(--r61)!important;border-radius:0!important;font:600 14.5px/1 var(--f)!important;color:var(--td61)!important}
+/* accesos: tres papeles de color con su dibujo */
+html.th-brut:root body #view .e60q{gap:10px!important;margin:0 0 26px!important}
+html.th-brut:root body #view .e60q button{border:0!important;box-shadow:none!important;border-radius:22px!important;padding:12px 12px 14px!important;min-height:132px!important;color:#1C1915!important}
+html.th-brut:root body #view .e60q button:nth-child(1){background:#F8DCCF!important}
+html.th-brut:root body #view .e60q button:nth-child(2){background:#F9E6B8!important}
+html.th-brut:root body #view .e60q button:nth-child(3){background:#D5E6DA!important}
+html.th-brut:root body #view .e60q svg{width:56px!important;height:56px!important;margin:0 0 8px -2px!important}
+html.th-brut:root body #view .e60q b{font:600 18px/1.15 var(--f-disp)!important}
+html.th-brut:root body #view .e60q small{color:#3B2A1A!important}
+html.th-brut:root body #view .h60on .h60>.e60n{order:2!important}
+html.th-brut:root body #view .e60n{margin:0 0 22px!important;border:0!important;border-radius:22px!important;background:#FBF0D6!important}
+/* sobre el papel, sin caja */
+html.th-brut:root body #view .h60-note{background:none!important;border:0!important;box-shadow:none!important;padding:0 4px!important;margin:0 0 30px!important}
+html.th-brut:root body #view .h60-note::before,html.th-brut:root body #view .h60-note::after,html.th-brut:root body #view .h60-note h3::before{display:none!important}
+html.th-brut:root body #view :is(.h60-note,.nm-inl) h3{font:600 25px/1.15 var(--f-disp)!important;letter-spacing:-.015em!important;padding:0!important;margin:0 0 6px!important;background:none!important}
+html.th-brut:root body #view .h60-note .h60-li{border-bottom:1px solid var(--r61)!important;min-height:58px!important;font-size:16px!important}
+html.th-brut:root body #view .h60-note .h60-li:last-child{border-bottom:0!important}
+html.th-brut:root body #view .h60-note .h60-li small{background:none!important;box-shadow:none!important;border:0!important;padding:0!important;font:600 13.5px/1 var(--f)!important;color:#7A5410!important}
+html.th-brut:root body #view .nm-inl{border:0!important;border-radius:28px!important;box-shadow:0 1px 2px rgba(59,42,26,.08),0 18px 36px -24px rgba(59,42,26,.4)!important}
+html.th-brut:root body #view .nm-inl .nm-all{background:#F4EBDC!important;color:var(--td61)!important;box-shadow:none!important;border:0!important}
+html.th-brut:root body #view .nm-inl .nm-ih small{color:var(--k61)!important}
+html.th-brut:root body #view .v180s{background:none!important;border:0!important;box-shadow:none!important;padding:8px 4px 0!important;margin-top:24px!important}
+html.th-brut:root body #view .v180s-r>div{border-color:var(--r61)!important}
+html.th-brut:root body #view .v180s-r svg{color:var(--t61)!important;stroke:currentColor}
+html.th-brut:root body #view .v180s-r b{font:600 28px/1.1 var(--f-disp)!important;color:#1C1915!important}
+html.th-brut:root body #view .v180s-r small{color:var(--k61)!important}
+html.th-brut:root body #view .e5wk{border-color:var(--r61)!important;color:#3B2A1A!important}
+html.th-brut:root body #view .e5wk-d i.on{background:var(--t61)!important;border-color:var(--t61)!important;box-shadow:none!important}
+html.th-brut:root body #view :is(.v180s-more,.e5wk button){color:var(--td61)!important;background:none!important}
+/* ---------- Repaso y Biblioteca: título sobre la ciudad ---------- */
+html.th-brut:root body #view .cab61{position:relative;margin:-8px -16px 18px!important;padding:26px 20px 0!important;min-height:158px;background:var(--esc61) right -34px bottom -46px/330px auto no-repeat,linear-gradient(var(--c161),var(--c261) 80%)!important;border-radius:0 0 34px 34px;overflow:hidden;isolation:isolate}
+html.th-brut:root body #view .cab61::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--c261) 26%,color-mix(in srgb,var(--c261) 78%,transparent) 46%,transparent 72%)}
+html.th-brut:root body #view .cab61 h1,html.th-brut:root body #view h1.cab61{font:600 36px/1.08 var(--f-disp)!important;letter-spacing:-.025em!important;color:#1C1915!important}
+html.th-brut:root body #view .cab61 h1{background:none!important;margin:0 0 6px!important;padding:0!important}
+html.th-brut:root body #view .cab61 h1::before,html.th-brut:root body #view .cab61 h1::after,html.th-brut:root body #view h1.cab61::after{display:none!important}
+html.th-brut:root body #view .cab61 p{max-width:52%;margin:0!important;font:500 15px/1.35 var(--f)!important;color:#3B2A1A!important}
+/* ---------- Tutor: tu compañero frente a la ciudad ---------- */
+html.th-brut:root body main#view:has(>.e12-tut){display:flex!important;flex-direction:column}
+html.th-brut:root body #view>.e12-tut{order:2;margin:22px 0 0!important;border:0!important;box-shadow:none!important;background:#FBF0D6!important;border-radius:24px!important}
+html.th-brut:root body #view .e12-tut .e12-say{font:600 19px/1.25 var(--f-disp)!important}
+html.th-brut:root body #view .e12-tut .e12-btn{background:#FFFDF8!important;border:0!important;color:var(--td61)!important;text-align:center!important}
+html.th-brut:root body #view .v89-hero{position:relative;align-items:flex-end!important;margin:-8px -16px 16px!important;min-height:272px!important;padding:0 20px 14px 12px!important;border:0!important;border-radius:0 0 34px 34px!important;box-shadow:none!important;overflow:hidden;
+ background:var(--esc61) center bottom -2px/100% auto no-repeat,linear-gradient(var(--c161),var(--c261) 80%)!important}
+html.th-brut:root body #view .v89-hero::before,html.th-brut:root body #view .v89-hero::after{display:none!important}
+html.th-brut:root body #view .v89-hero .v89-hi{position:absolute!important;left:20px;right:20px;top:18px;width:auto!important;margin:0!important;padding:0!important}
+html.th-brut:root body #view .v89-hero .eyebrow{display:none!important}
+html.th-brut:root body #view .v89-hero h2{font:600 34px/1.08 var(--f-disp)!important;letter-spacing:-.025em!important;margin:0 0 4px!important;color:#1C1915!important}
+html.th-brut:root body #view .v89-hero p{font:500 15px/1.35 var(--f)!important;color:#3B2A1A!important;margin:0!important}
+html.th-brut:root body #view .v89-hero .v89-mz{width:138px!important;height:154px!important;margin:0!important}
+html.th-brut:root body #view .v89-hero .v89-mz *{max-height:none}
+html.th-brut:root body #view .v89-hero .mzwrap{width:138px!important;height:154px!important}
+html.th-brut:root body #view .v89-guide .v58-tb{border:0!important;border-bottom:1px solid var(--r61)!important;border-radius:0!important;background:none!important;box-shadow:none!important;margin:0!important;padding:12px 0!important}
+html.th-brut:root body #view .v89-guide .v58-tb:last-child{border-bottom:0!important}
+html.th-brut:root body #view .v89-guide .v58-ti{color:#3B2A1A!important;width:46px!important;height:46px!important;border-radius:15px!important}
+html.th-brut:root body #view .v89-guide .v58-tb:nth-of-type(3n+1) .v58-ti{background:#F8DCCF!important}
+html.th-brut:root body #view .v89-guide .v58-tb:nth-of-type(3n+2) .v58-ti{background:#D5E6DA!important}
+html.th-brut:root body #view .v89-guide .v58-tb:nth-of-type(3n) .v58-ti{background:#F9E6B8!important}
+html.th-brut:root body #view .m48-map>svg:first-of-type{background:#D5E6DA!important;color:#1F5A42!important}
+html.th-brut:root body #view .seg button[aria-pressed=true],html.th-brut:root body #view .seg button[aria-selected=true],html.th-brut:root body #view .seg button.on,html.th-brut:root body #view .seg button[aria-current]{background:#F6E3DB!important;color:var(--td61)!important;box-shadow:none!important}
+/* que lo que va de orilla a orilla no se recorte */
+@media (max-width:899px){html.th-brut:root body main#view{overflow-x:visible!important}}
+/* ---------- la lección pasa en la ciudad ---------- */
+html.th-brut:root body.inlesson #view .stage .h60-ask{position:relative!important;isolation:isolate}
+html.th-brut:root body.inlesson #view .stage .h60-ask::after{content:"";display:block!important;position:absolute;z-index:-1;left:-16px;right:-16px;top:auto;bottom:-14px;width:auto;height:236px;border:0;pointer-events:none;background:var(--esc61) center bottom/100% auto no-repeat;opacity:.42;-webkit-mask:linear-gradient(transparent,#000 40%,#000 78%,transparent),linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(transparent,#000 40%,#000 78%,transparent),linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-composite:intersect}
+/* pasos con poco que mostrar: la ciudad al fondo, en el papel */
+@media (max-width:899px){html.th-brut:root body.inlesson main#view{isolation:isolate}html.th-brut:root body.inlesson main#view:has(.dock:not(.fb)):not(:has(.opts,.opt,.sptiles,.match,.bank,.h60-ask,input,textarea,.dlg,canvas,.b53,.result,.wrapv,.wcard))::before{content:"";position:fixed;z-index:-1;left:0;right:0;bottom:calc(76px + env(safe-area-inset-bottom));height:250px;pointer-events:none;background:var(--esc61) center bottom/100% auto no-repeat;opacity:.42;-webkit-mask:linear-gradient(transparent,#000 45%);mask:linear-gradient(transparent,#000 45%)}}
+html.th-brut:root body.inlesson #view .b53-hero{border:0!important;border-radius:26px!important;box-shadow:none!important;background:var(--esc61) center bottom -40px/112% auto no-repeat,linear-gradient(var(--c161),var(--c261))!important}
+html.th-brut:root body.inlesson .segbar>span{background:#E9DFCF!important}
+html.th-brut:root body.inlesson .segbar>span>i{background:#1F7A4A!important}
+html.th-brut:root body.inlesson #view .e2-ask{background:#FBF0D6!important;color:#3B2A1A!important}
+html.th-brut:root body.inlesson #view .e2-ask button{color:var(--td61)!important}
+html.th-brut:root body.inlesson #view .sca{background:linear-gradient(var(--c161),var(--c261) 62%,#E3C49A 62%)!important;border:0!important}
+html.th-brut:root body.inlesson #view .wcard.e26w{border:0!important;background:linear-gradient(var(--c161),#FFFDF8 46%)!important;box-shadow:0 1px 2px rgba(59,42,26,.08),0 18px 36px -22px rgba(59,42,26,.45)!important}
+html.th-brut:root body.inlesson #view .wcard.e26w::before{opacity:.0!important}
+html.th-brut:root body.inlesson #view .e21-pq{color:var(--k61)!important;font:500 14px/1.4 var(--f)!important}
+html.th-brut:root body.inlesson #view .linkbtn{color:var(--td61)!important}
+/* fin de parte, sobre la ciudad */
+html.th-brut:root body.inlesson #view .v192h{border:0!important;border-radius:28px!important;box-shadow:0 1px 2px rgba(59,42,26,.08),0 18px 36px -22px rgba(59,42,26,.45)!important;background:linear-gradient(transparent 96px,rgba(255,253,248,.82) 178px,#FFFDF8 232px),var(--esc61) center top 6px/100% auto no-repeat,linear-gradient(var(--c161),var(--c261) 230px)!important}
+html.th-brut:root body.inlesson #view .wstats{gap:0!important;background:none!important;border:0!important}
+html.th-brut:root body.inlesson #view .wstats>div{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important}
+html.th-brut:root body.inlesson #view .wstats>div+div{border-left:1px solid var(--r61)!important}
+/* hojas: idioma, ajustes, perfil */
+html.th-brut:root body #sheet .sheet{border:0!important;outline:0!important}
+html.th-brut:root body #sheet .shh h2{font:600 26px/1.15 var(--f-disp)!important;letter-spacing:-.015em!important}
+html.th-brut:root body #sheet .seg button[aria-pressed=true],html.th-brut:root body #sheet .seg button[aria-checked=true],html.th-brut:root body #sheet .seg button.on{background:#F6E3DB!important;color:var(--td61)!important;box-shadow:none!important}
+html.th-brut:root body #sheet .shb :is(h3,.sgt){color:var(--td61)!important}
+html.th-brut:root body #sheet .lrow{min-height:92px!important}
+html.th-brut:root body #sheet .lmini.m61{width:92px!important;height:70px!important;border-radius:16px!important;border:0!important;overflow:hidden;background-size:158% auto,auto!important;background-position:var(--px,50%) calc(100% + 16px),0 0!important;background-repeat:no-repeat!important}
+html.th-brut:root body #sheet .lmini.m61>*{display:none!important}
+html.th-brut:root body #sheet .lrow b{font:600 19px/1.2 var(--f-disp)!important}
+html.th-brut:root body #sheet .lrow>svg{color:var(--t61)!important}
+/* ---------- una sola familia de color ---------- */
+html.th-brut:root body :is(#view,#sheet) .btn.sec{background:#FFFDF8!important;color:var(--td61)!important;border:1.5px solid rgba(143,50,25,.35)!important;box-shadow:0 3px 0 rgba(143,50,25,.16)!important}
+html.th-brut:root body .top{border-bottom-color:transparent!important;box-shadow:none!important}
+html.th-brut:root body .top .v72-brand i{background:var(--t61)!important}
+@media (max-height:770px) and (max-width:899px){
+html.th-brut:root body #view .h60on .h60>.h60-room{height:274px!important;margin-top:-80px!important;margin-bottom:calc(var(--bh61,78px) - 14px)!important}
+html.th-brut:root body #view .h60-room .h60-mz{transform:scale(.8);transform-origin:50% 100%}
+html.th-brut:root body #view .h60-room .h60-win{top:78px!important}html.th-brut:root body #view .h60-room .v74-sill{top:164px!important;bottom:auto!important}
+html.th-brut:root body #view .h60-room .h60-bub{top:calc(100% + 10px)!important}
+html.th-brut:root body #view .h60-bub .e12-say{font-size:21px!important}
+html.th-brut:root body #view .h60-bub .e12-let small{font-size:14px!important}
+html.th-brut:root body #view .e23-go{min-height:234px!important;padding:14px 18px 138px!important;background:linear-gradient(var(--ag61),var(--ag61)) bottom/100% 40px no-repeat,linear-gradient(90deg,var(--c261) 24%,transparent 58%) 0 100%/100% 62% no-repeat,var(--esc61) right -8px bottom 26px/272px auto no-repeat,linear-gradient(var(--c161),var(--c261) 38%)!important}
+html.th-brut:root body #view .h60-room .h60-shelf{display:none!important}
+html.th-brut:root body #view .e23-go b{font-size:27px!important;max-width:100%}
+html.th-brut:root body #view .e23-go::after{height:52px;bottom:12px}
+}
+@media (min-width:900px){html.th-brut:root body #view .cab61{margin:8px 0 18px!important;border-radius:28px}html.th-brut:root body #view .v89-hero{margin-inline:0!important;border-radius:28px!important;min-height:440px!important}html.th-brut:root body #view .h60-room .v73-lamp.v74-pend{top:0!important}html.th-brut:root body #view .e23-go{min-height:290px!important;padding:24px 28px 170px!important;background:linear-gradient(var(--ag61),var(--ag61)) bottom/100% 48px no-repeat,linear-gradient(90deg,var(--c261) 34%,transparent 62%) 0 100%/100% 70% no-repeat,var(--esc61) right bottom 24px/420px auto no-repeat,linear-gradient(var(--c161),var(--c261) 30%)!important}}
+/* tienda */
+html.th-brut:root body .e12-ov .e12-buy:not(:disabled){background:var(--t61)!important;color:#FFFDF8!important;border-color:var(--t61)!important}
+html.th-brut:root body .e12-ov h2{font:600 24px/1.15 var(--f-disp)!important}
+</style>
+<script id="e61-js" src="content/app/f166343cbee6.js"></script>
 <script>/* arranque: valida el estado guardado contra los datos ya cargados y pinta una sola vez */
 try{sanitizeState()}catch(e){window.__hc&&__hc(e)}
 window.__boot1=0;render();</script>
