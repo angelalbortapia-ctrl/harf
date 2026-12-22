@@ -1,6 +1,6 @@
 {
- "v": "v342",
- "fecha": "2026-12-22T01:27:24.634Z",
+ "v": "v343",
+ "fecha": "2026-12-22T02:00:05.381Z",
  "idiomas": {
   "tr": {
    "unidades": 80,
@@ -36,7 +36,7 @@
    "con_audio": 70,
    "con_alineacion": 0,
    "con_ipa": 0,
-   "produccion_por_parte": 5.6,
+   "produccion_por_parte": 5.5,
    "partes_sin_produccion": 0,
    "racha_pasiva_max": 8,
    "b1b2": 22,
@@ -56,7 +56,7 @@
    "con_audio": 60,
    "con_alineacion": 0,
    "con_ipa": 0,
-   "produccion_por_parte": 6.4,
+   "produccion_por_parte": 6.3,
    "partes_sin_produccion": 0,
    "racha_pasiva_max": 4,
    "b1b2": 26,
@@ -104,17 +104,17 @@
   }
  },
  "codigo": {
-  "css_kb": 517,
-  "hex": 2408,
-  "hex_distintos": 775,
-  "clases_vNN": 216,
-  "fisicas_left_right": 486,
+  "css_kb": 526,
+  "hex": 2440,
+  "hex_distintos": 777,
+  "clases_vNN": 217,
+  "fisicas_left_right": 491,
   "logicas": 31,
   "radios_distintos": 95,
-  "sombras_distintas": 348,
+  "sombras_distintas": 352,
   "vh_sin_dvh": 3,
-  "dvh": 16,
-  "safe_area": 33
+  "dvh": 17,
+  "safe_area": 34
  },
  "errores": 0,
  "avisos": 2,

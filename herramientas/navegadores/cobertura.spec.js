@@ -13,7 +13,7 @@ test('cobertura del código en un recorrido',async({page,browserName})=>{test.sk
   await page.locator('[data-e23h="go"]').first().click().catch(()=>{});
   for(let i=0;i<25;i++){const b=page.locator('.stage .opt:not(.gone), .dock [data-act], .dock .btn').first();if(!await b.isVisible().catch(()=>false))break;await b.click({timeout:3000}).catch(()=>{});await page.waitForTimeout(250)}
   await page.locator('[data-act="quit"]').first().click().catch(()=>{});await page.waitForTimeout(500);
-  for(const n of ['Repaso','Tutor','Biblioteca','Aprender']){await nav(n);await page.waitForTimeout(1200)}
+  for(const n of ['Practicar','Tutor','Biblioteca','Aprender']){await nav(n);await page.waitForTimeout(1200)}
   await page.locator('[data-e23h="map"], button:has-text("Ver mapa")').first().click().catch(()=>{});await page.waitForTimeout(1200);
   const cov=await page.coverage.stopJSCoverage();
   const res=[];let tot=0,used=0;

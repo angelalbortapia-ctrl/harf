@@ -15,6 +15,6 @@ const foto={maxDiffPixelRatio:0.02,animations:'disabled',caret:'hide'};
 test('foto: Inicio',async({page})=>{await abrir(page);await expect(page).toHaveScreenshot('inicio.png',foto)});
 test('foto: primer paso de la lección',async({page})=>{await abrir(page);await page.locator('[data-e23h="go"]').first().click();
   await expect(page.locator('.lhead')).toBeVisible();await page.waitForTimeout(800);await expect(page).toHaveScreenshot('leccion.png',foto)});
-for(const [nom,tab] of [['repaso','Repaso'],['tutor','Tutor'],['biblioteca','Biblioteca']])
+for(const [nom,tab] of [['repaso','Practicar'],['tutor','Tutor'],['biblioteca','Biblioteca']])
   test('foto: '+tab,async({page})=>{await abrir(page);await page.getByRole('navigation',{name:'Secciones'}).getByRole('button',{name:tab}).click();
     await page.waitForTimeout(1000);await expect(page).toHaveScreenshot(nom+'.png',foto)});
