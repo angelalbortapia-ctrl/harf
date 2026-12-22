@@ -13713,7 +13713,10 @@ function leaveEv(L){if(T.fin)return;const s=L.steps[L.i]||{};const r=graded(L);
 let pauseAt=0;function pauseEv(){const L=lesson;if(!L||T.fin||Date.now()-pauseAt<1500)return;pauseAt=Date.now();const s=L.steps[L.i]||{};log("lec_pausa",Object.assign(base(L),{i:L.i,k:s.k||"",n:L.steps.length}))}
 function watch(){const L=(typeof lesson!=="undefined")?lesson:null;
   if(T.L&&T.L!==L&&L&&L._t82&&L._t82===T.L._t82){T.L=L}
-  if(T.L&&T.L!==L){const P=T.L,ps=P.steps&&P.steps[P.i];if(P.result||(ps&&ps.k==="wrap"))finEv(P);else leaveEv(P);T.L=null}
+  if(T.L&&T.L!==L){const P=T.L,ps=P.steps&&P.steps[P.i];if(P.result||(ps&&ps.k==="wrap"))finEv(P);
+    /* «Tus errores de esta semana» abre un repaso a media clase y luego regresa: es una pausa, no una salida */
+    else if(L&&ps&&ps.k==="x55")log("lec_pausa",Object.assign(base(P),{i:P.i,k:"x55",n:P.steps.length,why:"libreta"}));
+    else leaveEv(P);T.L=null}
   if(!L||!Array.isArray(L.steps))return;
   if(T.L!==L){const seen=!!L._t82;const id=lid(L);T.L=L;T.i=-1;T.ansSeen=L.ans||null;T.fin=false;T.at0=Date.now();
     const done=loc.lec&&loc.lec[id];
