@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- VER="v341" -->
+<!-- VER="v342" -->
 <html data-app="1" lang="es">
 <meta charset="utf-8">
 <script>/* v216 · guarda los errores que pasan antes de que exista el registro */window.__eb=[];/* C9 · errores atrapados: los try/catch que antes callaban el error ahora llaman a __hc (release.py los cambia). Uno por mensaje, 300 llamadas como máximo; se mandan desde el registro v82 *//* C7 · los temporizadores que se repiten no corren mientras la app está en segundo plano (ahorra batería); al volver siguen solos */(function(){var si=window.setInterval;window.setInterval=function(f,ms){if(typeof f!=="function")return si.apply(window,arguments);var a=Array.prototype.slice.call(arguments,2);return si.call(window,function(){if(document.hidden)return;return f.apply(this,a)},ms)}})();/* C6 · cuando ya cargó todo, mide cada pintada; las que tardan más de 120 ms se anotan (render_lento, 5 por sesión) para saber qué capa hacer más rápida */window.addEventListener("load",function(){try{if(typeof render!=="function")return;var _r=render,n=0;render=function(){var t=performance.now();try{return _r.apply(this,arguments)}finally{try{var d=performance.now()-t;if(d>120&&n<5&&window.H82&&H82.log){n++;var k="";try{k=lesson&&lesson.steps&&lesson.steps[lesson.i]?lesson.steps[lesson.i].k:""}catch(_){void 0}H82.log("render_lento",{ms:Math.round(d),tab:typeof tab!=="undefined"?String(tab):"",k:k})}}catch(_){void 0}}}}catch(_){void 0}});window.__hq=[];window.__hn=0;window.__hs={};window.__hc=function(e){try{if(window.__hin||++window.__hn>300)return;var m=String((e&&e.message)||e).slice(0,160);if(window.__hs[m])return;window.__hs[m]=1;var st="";try{st=String(e&&e.stack||"").split("\n").slice(1,3).join(" | ").replace(/https?:\/\/[^\s)]*\//g,"").slice(0,200)}catch(_){void 0}var it=[m,st];if(window.__hcLog){window.__hin=1;try{window.__hcLog(it)}finally{window.__hin=0}}else if(window.__hq.length<20)window.__hq.push(it)}catch(_){void 0}};window.addEventListener("error",function(e){try{if(window.__eb&&window.__eb.length<8)window.__eb.push([String(e.message||"").slice(0,200),String(e.filename||"").split("/").pop().slice(0,40),e.lineno|0])}catch(_){window.__hc&&__hc(_)}});</script>
@@ -1006,7 +1006,7 @@ if(typeof nowState==="function"){const _nw=nowState;nowState=function(){const N=
 .pstats b{display:block;font-size:22px}.pstats small{color:var(--ink2);font-size:12px}
 .plrow{display:flex;justify-content:space-between;padding:10px 4px;border-bottom:1px solid var(--line);font-size:15px}.plrow:last-child{border-bottom:0}
 </style>
-<script src="content/app/664d6e0457d3.js"></script>
+<script src="content/app/c85db6368d23.js"></script>
 <style>.avc{display:inline-grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;box-shadow:0 1px 2px rgba(60,30,10,.18)}
 .avc svg{width:100%;height:100%;display:block}
 .avc.hdr{width:32px;height:32px}.avc.big{width:56px;height:56px}.avc.huge{width:76px;height:76px;box-shadow:0 3px 10px rgba(60,30,10,.16)}
@@ -7888,7 +7888,7 @@ html.th-brut:root body #view .seg button[aria-pressed=true],html.th-brut:root bo
 html.th-brut:root body.inlesson #view .stage .h60-ask{position:relative!important;isolation:isolate}
 html.th-brut:root body.inlesson #view .stage .h60-ask::after{content:"";display:block!important;position:absolute;z-index:-1;left:-16px;right:-16px;top:auto;bottom:-14px;width:auto;height:236px;border:0;pointer-events:none;background:var(--esc61) center bottom/100% auto no-repeat;opacity:.42;-webkit-mask:linear-gradient(transparent,#000 40%,#000 78%,transparent),linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(transparent,#000 40%,#000 78%,transparent),linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-composite:intersect}
 /* pasos con poco que mostrar: la ciudad al fondo, en el papel */
-@media (max-width:899px){html.th-brut:root body.inlesson main#view{isolation:isolate}html.th-brut:root body.inlesson main#view:has(.dock:not(.fb)):not(:has(.opts,.opt,.sptiles,.match,.bank,.h60-ask,input,textarea,.dlg,canvas,.b53,.result,.wrapv,.wcard))::before{content:"";position:fixed;z-index:-1;left:0;right:0;bottom:calc(76px + env(safe-area-inset-bottom));height:250px;pointer-events:none;background:var(--esc61) center bottom/100% auto no-repeat;opacity:.42;-webkit-mask:linear-gradient(transparent,#000 45%);mask:linear-gradient(transparent,#000 45%)}}
+@media (max-width:899px){html.th-brut:root body.inlesson main#view{isolation:isolate}html.th-brut:root body.inlesson main#view.aire61::before{content:"";position:fixed;z-index:-1;left:0;right:0;bottom:calc(76px + env(safe-area-inset-bottom));height:250px;pointer-events:none;background:var(--esc61) center bottom/100% auto no-repeat;opacity:.42;-webkit-mask:linear-gradient(transparent,#000 45%);mask:linear-gradient(transparent,#000 45%)}}
 html.th-brut:root body.inlesson #view .b53-hero{border:0!important;border-radius:26px!important;box-shadow:none!important;background:var(--esc61) center bottom -40px/112% auto no-repeat,linear-gradient(var(--c161),var(--c261))!important}
 html.th-brut:root body.inlesson .segbar>span{background:#E9DFCF!important}
 html.th-brut:root body.inlesson .segbar>span>i{background:#1F7A4A!important}
@@ -7934,8 +7934,9 @@ html.th-brut:root body #view .e23-go::after{height:52px;bottom:12px}
 /* tienda */
 html.th-brut:root body .e12-ov .e12-buy:not(:disabled){background:var(--t61)!important;color:#FFFDF8!important;border-color:var(--t61)!important}
 html.th-brut:root body .e12-ov h2{font:600 24px/1.15 var(--f-disp)!important}
+html.th-brut:root body .tabs{background:rgba(255,253,248,.985)!important}
 </style>
-<script id="e61-js" src="content/app/f166343cbee6.js"></script>
+<script id="e61-js" src="content/app/b3bad3f1a3f9.js"></script>
 <script>/* arranque: valida el estado guardado contra los datos ya cargados y pinta una sola vez */
 try{sanitizeState()}catch(e){window.__hc&&__hc(e)}
 window.__boot1=0;render();</script>
