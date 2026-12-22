@@ -2584,7 +2584,7 @@ function mergeRemote(r){
     for(const l in add){const P=d.prog[l];if(P&&Object.keys(P).length){const n={};for(const k in P)n[+k+add[l]]=P[k];for(let i=0;i<add[l];i++)n[i]={done:true,best:1};d.prog[l]=n}if(d.cur)delete d.cur[l];if(d.tutor)delete d.tutor[l]}}
   S.xp=Math.max(S.xp||0,Number.isFinite(d.xp)?d.xp:0);
   if((d.streak||0)>(S.streak||0)){S.streak=d.streak;S.last=d.last}
-  for(const l in d.prog||{}){if(!HARF[l]||!isObj(d.prog[l]))continue;const P=prog(l);for(const u in d.prog[l]){const a=P[u]||{},b=d.prog[l][u];if(!isObj(b))continue;const n={done:!!(a.done||b.done),best:Math.max(a.best||0,b.best||0)};{const pa=a.parts||[],pb=b.parts||[];if(pa.length||pb.length){n.parts=[0,1,2].map(i=>!!(pa[i]||pb[i]));if(String(n.parts)!==String(pa.map(Boolean)))changed=true}}if(n.done!==a.done||n.best!==a.best){P[u]=n;changed=true}}}
+  for(const l in d.prog||{}){if(!HARF[l]||!isObj(d.prog[l]))continue;const P=prog(l);for(const u in d.prog[l]){const a=P[u]||{},b=d.prog[l][u];if(!isObj(b))continue;const nw=(+b.at||0)>(+a.at||0),n=Object.assign({},nw?a:b,nw?b:a,{done:!!(a.done||b.done),best:Math.max(a.best||0,b.best||0)});{const pa=a.parts||[],pb=b.parts||[];if(pa.length||pb.length){n.parts=[0,1,2].map(i=>!!(pa[i]||pb[i]));if(String(n.parts)!==String(pa.map(Boolean)))changed=true}}if(n.done!==a.done||n.best!==a.best||nw){P[u]=n;changed=true}}}
   for(const l in d.srs||{}){if(!HARF[l]||!isObj(d.srs[l]))continue;const Q=srs(l);for(const k in d.srs[l]){const a=Q[k],b=d.srs[l][k];if(!isObj(b)||!Number.isFinite(b.box)||!Number.isFinite(b.due))continue;if(!a||b.box>a.box||(b.box===a.box&&b.due>a.due)){Q[k]=b;changed=true}}}
   for(const l in d.cur||{})if(!S.cur[l]&&d.cur[l]){S.cur[l]=d.cur[l];changed=true}
   for(const l in d.tutor||{})if(!S.tutor[l]&&d.tutor[l]){S.tutor[l]=d.tutor[l];changed=true}
@@ -23054,6 +23054,18 @@ window.E64={pend:pend,sigue:sigue,mide:mide,vivo:vivo,suelta:suelta,falladas:fal
 try{mide();addEventListener("resize",function(){mide()})}catch(x){hc(x)}
 })();
 </script>
+<script id="avance-completo">/* respaldo: también viajan los cuentos leídos, los logros, los protectores de racha y lo que trae puesto tu mascota.
+   Los protectores y la ropa solo se toman en un celular sin avance: si no, al abrir volvería el protector que ya gastaste. */
+(function(){"use strict";
+const obj=x=>x&&typeof x==="object"&&!Array.isArray(x),copia=x=>JSON.parse(JSON.stringify(x));
+if(typeof snapshot==="function"){const _s=snapshot;snapshot=function(){const x=_s.apply(this,arguments);try{if(x&&x.data){const o={};if(obj(S.storyDone))o.cuentos=copia(S.storyDone);if(obj(S.ach58))o.logros=copia(S.ach58);if(Number.isFinite(S.frz))o.prot=S.frz;if(Array.isArray(S.eq48))o.ropa=S.eq48.slice();x.data.mas=o}}catch(e){window.__hc&&__hc(e)}return x}}
+function junta(d,nuevo){
+  if(obj(d.cuentos)){S.storyDone=S.storyDone||{};for(const l in d.cuentos)if(HARF[l]&&obj(d.cuentos[l]))S.storyDone[l]=Object.assign({},d.cuentos[l],S.storyDone[l]||{})}
+  if(obj(d.logros))S.ach58=Object.assign({},S.ach58||{},d.logros);
+  if(nuevo){if(Number.isFinite(d.prot))S.frz=Math.max(0,Math.min(2,d.prot|0));if(Array.isArray(d.ropa))S.eq48=d.ropa.filter(k=>typeof k==="string").slice(0,12)}}
+if(typeof mergeRemote==="function"){const _m=mergeRemote;mergeRemote=function(r){let nuevo=false;try{nuevo=!(S.xp>0)&&!Object.values(S.prog||{}).some(p=>p&&Object.keys(p).length)}catch(e){window.__hc&&__hc(e)}
+  const z=_m.apply(this,arguments);try{const d=r&&r.data&&r.data.mas;if(obj(d))junta(d,nuevo)}catch(e){window.__hc&&__hc(e)}return z}}
+})();</script>
 <script>/* arranque: valida el estado guardado contra los datos ya cargados y pinta una sola vez */
 try{sanitizeState()}catch(e){window.__hc&&__hc(e)}
 window.__boot1=0;render();</script>
