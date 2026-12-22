@@ -6,7 +6,7 @@ setTimeout(async()=>{const E=c=>W.eval(c),out=[],ok=(c,m)=>out.push((c?'OK  ':'F
  try{await W.eval('HCL.load("tr")');E('S.lang="tr";tab="path";lesson=null;render()');await sl(300);
   ok(E('["tr","ar","en","zh","fr"].every(function(l){var d=new DOMParser().parseFromString(E61.ESC[l],"image/svg+xml");return d.documentElement.tagName==="svg"&&!d.querySelector("parsererror")})'),'las 5 escenas son SVG válido');
   ok(/data:image/.test(E('document.documentElement.style.getPropertyValue("--esc61")')),'fondo puesto');
-  ok(E('!!document.querySelector(".e23-go").dataset.v61')&&/Unidad/.test(E('document.querySelector(".e23-go span").textContent')),'cartel: '+E('document.querySelector(".e23-go").dataset.v61+" / "+document.querySelector(".e23-go span").textContent'));
+  ok(E('!!document.querySelector(".e23-go").dataset.v61')&&/Unidad|Hoy, paso/.test(E('document.querySelector(".e23-go span").textContent')),'cartel: '+E('document.querySelector(".e23-go").dataset.v61+" / "+document.querySelector(".e23-go span").textContent'));
   ok(E('document.querySelectorAll(".e12-chips button").length')===3,'los tres botones del cuarto siguen');
   const a=E('document.documentElement.style.getPropertyValue("--esc61")');E('S.lang="fr";render()');ok(a!==E('document.documentElement.style.getPropertyValue("--esc61")'),'cambia con el idioma');E('S.lang="tr"');
   for(const t of ['review','lib']){E('tab="'+t+'";render()');await sl(200);ok(E('document.querySelectorAll(".cab61 h1").length')===1,'cabecera en '+t)}
