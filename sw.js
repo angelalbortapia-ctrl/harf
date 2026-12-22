@@ -35,7 +35,8 @@ self.addEventListener("install",e=>{e.waitUntil((async()=>{
   self.skipWaiting()})())});
 /* al activarse borra las cachés de versiones viejas (no toca el audio guardado harf-voz-* ni la IA) */
 self.addEventListener("activate",e=>{e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith("harf-")&&!k.startsWith("harf-voz-")&&!KEEP.includes(k))await caches.delete(k);await self.clients.claim()})())});
-const fromCore=key=>caches.open(CORE).then(c=>c.match(key,{ignoreSearch:true})).then(h=>h||caches.match(key,{ignoreSearch:true}));
+/* primero la dirección exacta: con ignoreSearch, Chrome revisa todas las entradas guardadas en cada búsqueda, y al abrir son más de 100 búsquedas */
+const fromCore=key=>caches.open(CORE).then(c=>c.match(key).then(h=>h||c.match(key,{ignoreSearch:true}))).then(h=>h||caches.match(key,{ignoreSearch:true}));
 const net=(url,key,ms)=>Promise.race([fetch(url,{cache:"no-cache",credentials:"same-origin"}).then(res=>{if(!res.ok)throw 0;const cp=res.clone();caches.open(CORE).then(c=>c.put(key,cp));return res}),new Promise((_,no)=>setTimeout(no,ms||6000))]).catch(()=>caches.match(key,{ignoreSearch:true}).then(h=>h||fetch(url)));
 self.addEventListener("fetch",e=>{const r=e.request;if(r.method!=="GET")return;const u=new URL(r.url);
   if(u.hostname==="fonts.googleapis.com"||u.hostname==="fonts.gstatic.com"){e.respondWith(caches.open(FONTS).then(async c=>{const hit=await c.match(r);const up=fetch(r).then(res=>{if(res.ok||res.type==="opaque")c.put(r,res.clone());return res}).catch(()=>hit);if(hit){if(u.hostname==="fonts.googleapis.com")e.waitUntil(up);return hit}return up}));return}
@@ -43,11 +44,12 @@ self.addEventListener("fetch",e=>{const r=e.request;if(r.method!=="GET")return;c
   const isPage=r.mode==="navigate"||u.pathname.endsWith("/")||u.pathname.endsWith("/index.html");
   /* página y contenido: primero lo guardado (al instante); solo si no hay copia se pide a la red */
   if(isPage){e.respondWith(fromCore("index.html").then(h=>h||net(r.url,"index.html",15000)));return}
-  if(/\/content\/[a-z0-9-]+\.js$/.test(u.pathname)){const k="content/"+u.pathname.split("/").pop();e.respondWith(fromCore(k).then(h=>h||net(u.href,k)));return}
+  if(/\/content\/(app\/)?[a-z0-9-]+\.js$/.test(u.pathname)){const k=u.pathname.slice(u.pathname.indexOf("/content/")+1);e.respondWith(fromCore(k).then(h=>h||net(u.href,k)));return}
   if(u.pathname.endsWith("files.json")||u.pathname.endsWith("sw.js"))return;
   if(/\/video\/[^/]+\.(mp4|m4v|webm)$/.test(u.pathname))return; /* e27 · video: directo a la red, sin caché */
-  e.respondWith((async()=>{const hit=await caches.match(r,{ignoreSearch:true});if(hit)return hit;
-    const res=await fetch(r);if(res.ok){const cp=res.clone();caches.open(ASSETS).then(c=>c.put(r,cp))}return res})())});
+  e.respondWith((async()=>{const hit=await (await caches.open(CORE)).match(r)||await (await caches.open(ASSETS)).match(r)||await caches.match(r);if(hit)return hit;
+    let res;try{res=await fetch(r)}catch(x){const h=await caches.match(r,{ignoreSearch:true});if(h)return h;throw x}
+    if(res.ok){const cp=res.clone();caches.open(ASSETS).then(c=>c.put(r,cp))}return res})())});
 /* v259 · avisos de repaso (Web Push): se muestran y al tocarlos abren el repaso */
 self.addEventListener("push",e=>{let d={};try{d=e.data?e.data.json():{}}catch(x){try{d={body:e.data.text()}}catch(y){}}
   e.waitUntil(self.registration.showNotification(d.title||"Harf",{body:d.body||"Tienes tarjetas por repasar.",tag:d.tag||"harf-repaso",icon:"icons/icon-192.png",badge:"icons/icon-192.png",data:{url:d.url||"./?rep=1"}}))});
