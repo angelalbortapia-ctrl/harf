@@ -35,3 +35,20 @@ test('app.html (la página que guarda el teléfono) abre sin errores',async({pag
   for(const sel of ['[data-h48="pl0"]','[data-act="pfsave"]']){const b=page.locator(sel).first();if(await b.isVisible().catch(()=>false))await b.click().catch(()=>{})}
   await page.locator('[data-e23h="go"]').first().click();await expect(page.locator('.lhead')).toBeVisible();
   expect(errores.filter(e=>!/ResizeObserver|AbortError|NotAllowedError|play\(\)/.test(e)),'errores de JavaScript').toEqual([]);});
+/* v348 · la pantalla se ajusta con cualquier tamaño de letra, también en Safari */
+for(const z of [1,1.12,1.24])test('todo cabe con letra '+z,async({page})=>{await abrir(page);
+  await page.evaluate(v=>{S.fs55=v;applyZoom();lesson=null;tab='path';render()},z);await page.waitForTimeout(500);
+  const mide=()=>page.evaluate(()=>{const W=innerWidth,H=innerHeight,z=parseFloat(document.documentElement.style.zoom)||1,o=[];
+    /* Safari y Chrome no reportan igual las medidas con aumento: se comparan contra una caja del tamaño de la ventana */
+    const d=document.createElement('div');d.style.cssText='position:fixed;inset:0;visibility:hidden';document.body.appendChild(d);const r0=d.getBoundingClientRect();d.remove();
+    document.querySelectorAll('header.top button,.tabs button,.dock button,.lhead .x').forEach(b=>{const r=b.getBoundingClientRect();if(r.width&&(r.right>r0.right+1.5||r.left<-1.5||(b.closest('.tabs,.dock')&&r.bottom>r0.bottom+2)))o.push((b.getAttribute('aria-label')||b.innerText)+' '+[r.left,r.right,r.bottom].map(Math.round)+' de '+Math.round(r0.right)+'x'+Math.round(r0.bottom))});
+    return {o,zv:document.documentElement.style.getPropertyValue('--zv'),z,sh:document.documentElement.scrollHeight,ch:document.documentElement.clientHeight}});
+  let r=await mide();console.log('inicio',JSON.stringify(r));expect(r.o,'botones cortados en el inicio').toEqual([]);
+  await page.evaluate(()=>{lesson={lang:S.lang,u:6,part:0,np:3,steps:[{k:'intro'},{k:'mc',vi:0,type:'meaning',opts:[0,1,2,3]},{k:'wrap'}],i:1,res:{},ans:null,x:{},_x55:1,e42cuts:[]};tab='path';render()});await page.waitForTimeout(600);
+  r=await mide();console.log('clase',JSON.stringify(r));expect(r.o,'botones cortados en la clase').toEqual([]);expect(r.sh-r.ch,'la pregunta cabe casi sin deslizar').toBeLessThan(60);
+  await page.screenshot({path:`capturas/letra-${z}-${test.info().project.name.replace(/\W+/g,'-')}.png`});});
+test('terminar una unidad y cerrar la hoja nunca deja la pantalla muerta',async({page})=>{await abrir(page);
+  await page.evaluate(()=>{const p=prog(S.lang);for(let i=0;i<6;i++)p[i]={done:true,best:1,parts:[true,true,true]};p[6]={parts:[true,true]};lesson=buildLesson(6,2);S.cur[S.lang]=lesson;tab='path';render();lesson.e42cuts=[];lesson.steps.forEach((s,i)=>{if(!/^(intro|card|teach|scene|story|wrap|x7g|x55|g2card|g2look|g2gram|match|say)$/.test(s.k))lesson.res[i]=true});lesson.i=lesson.steps.length-1;render()});
+  await page.waitForTimeout(500);await page.evaluate(()=>[...document.querySelectorAll('.dock .btn')].find(b=>/Siguiente unidad/.test(b.innerText)).click());
+  await page.waitForTimeout(600);await page.evaluate(()=>document.querySelector('.e23-ov [data-e23x]').click());await page.waitForTimeout(900);
+  await expect(page.locator('#view .e23-hero')).toBeVisible();expect(await page.evaluate(()=>document.body.classList.contains('inlesson'))).toBe(false);});

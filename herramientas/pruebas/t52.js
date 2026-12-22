@@ -13,7 +13,7 @@ setTimeout(async()=>{const E=c=>W.eval(c),out=[],ok=(c,m)=>out.push((c?'OK  ':'F
   out.push('np '+E('npOf(HARF.tr.units[4])')+' part '+E('lesson.part')+' i '+E('lesson.i')+'/'+E('lesson.steps.length')+' view '+E('document.getElementById("view").innerHTML.slice(0,200)')+' wrap k '+E('lesson.steps[lesson.i].k')+' btn '+E('!!document.querySelector(".e44w")'));
   // map sheet hook
   E('lesson=null;render()');E('prog("tr")[2]={done:true,parts:[true,true,true]};render()');
-  E(`[...document.querySelectorAll('[data-nm="u"][data-i="2"]')].pop()?.click()`);await sl(150);ok(E('!!document.querySelector(".nm-sh .e44b")'),'botón en la hoja del mapa');
+  E("H54.open()");await sl(400);E(`[...document.querySelectorAll('[data-nm="u"][data-i="2"]')].pop()?.click()`);await sl(150);ok(E('!!document.querySelector(".nm-sh .e44b")'),'botón en la hoja del mapa');
   // all units build with readings words check: every token known? skip
  }catch(e){out.push('EXC '+e.stack)}
  out.push('errs '+JSON.stringify(b.errs.filter(x=>!/HTMLMediaElement|nofetch|getContext/.test(x)).slice(0,5)));console.log(out.join('\n'));process.exit(0)},9000);

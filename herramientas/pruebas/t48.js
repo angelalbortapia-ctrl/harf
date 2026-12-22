@@ -3,7 +3,7 @@ const prog={};for(let i=0;i<3;i++)prog[i]={done:true,best:1,parts:[true,true,tru
 const b=lazyLoad(process.argv[2],{'harf-v2':JSON.stringify({onboarded:true,lang:'tr',mascot:'pamuk',prog:{tr:prog},xp:0,mode:'normal'})});const W=b.dom.window;
 setTimeout(async()=>{const E=c=>W.eval(c),out=[],ok=(c,m)=>out.push((c?'OK  ':'FAIL')+' '+m);const sl=ms=>new Promise(r=>setTimeout(r,ms));
  try{await W.eval('HCL.load("tr")');E('S.lang="tr";tab="path";lesson=null;render()');
-  let f=E(`(function(){for(let u=1;u<8;u++){for(let p=0;p<3;p++){try{const L=buildLesson(u,p);const i=L.steps.findIndex(s=>s.k==="order");if(i>0){lesson=L;lesson.i=i;lesson.e34i=1;S.cur[S.lang]=lesson;render();return u+"/"+p+"/"+i}}catch(e){}}}return ""})()`);
+  let f=E(`(function(){for(let u=1;u<8;u++){for(let p=0;p<3;p++){try{const L=buildLesson(u,p);const i=L.steps.findIndex(s=>s.k==="order");if(i>0){lesson=L;L.e42cuts=[];lesson.i=i;lesson.e34i=1;S.cur[S.lang]=lesson;render();return u+"/"+p+"/"+i}}catch(e){}}}return ""})()`);
   const w=E('toks(LU().s[lesson.steps[lesson.i].si][0]).length');
   ok(E('document.querySelectorAll(".answer .e41slot").length')===w,'huecos = palabras ('+w+')');
   E('document.querySelector(".bank .tok").click()');ok(E('document.querySelectorAll(".answer .e41slot").length')===w-1,'un hueco menos al poner una');
