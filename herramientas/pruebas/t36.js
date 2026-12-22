@@ -7,7 +7,7 @@ setTimeout(async()=>{const E=c=>W.eval(c);const out=[];const ok=(c,m)=>out.push(
  await W.eval(`HCL.load("tr")`);
  E(`S.lang="tr";tab="path"`);
  // armar tarjetas: palabras viejas en cajas, una frase terca, una gramática
- const info=JSON.parse(E(`(function(){const U=HARF.tr.units;let sk=null,su=-1;for(let i=0;i<12;i++){const s=U[i].s.find(x=>x[0]==="Ablanın adı ne");if(s){sk=s[0];su=i}}
+ const info=JSON.parse(E(`(function(){const U=HARF.tr.units;let sk=null,su=-1;for(let i=0;i<12;i++){const s=U[i].s.find(x=>x[0]==="Kardeşin var mı");if(s){sk=s[0];su=i}}
    const w=[];for(let i=1;i<6;i++)U[i].v.slice(0,3).forEach(x=>w.push(x[0]));
    let g=null;for(let i=1;i<6&&!g;i++)if(U[i].g.length&&U[i].g[0].q.length){g="g:"+gKey(U[i].g[0].q[0])}
    return JSON.stringify({sk,su,w,g})})()`));
