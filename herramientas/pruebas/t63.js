@@ -1,0 +1,21 @@
+// v346 · director de clase, ejercicios nuevos, escena viva y juegos
+const fs=require('fs');eval(fs.readFileSync('lzt.js','utf8').split('const strip=')[0]);
+const prog={};for(let i=0;i<9;i++)prog[i]={done:true,best:1,parts:[true,true,true]};
+const b=lazyLoad(process.argv[2],{'harf-v2':JSON.stringify({onboarded:true,lang:'tr',mascot:'pamuk',profile:{name:'P',av:2},comp48:1,at62:1,prog:{tr:prog},xp:50,mode:'normal',streak:3})});const W=b.dom.window;
+setTimeout(async()=>{const E=c=>W.eval(c),out=[],ok=(c,m)=>out.push((c?'OK  ':'FAIL')+' '+m);const sl=ms=>new Promise(r=>setTimeout(r,ms));
+ try{
+  for(const l of ['tr','ar','en','zh','fr']){await W.eval('HCL.load("'+l+'")');
+   const r=JSON.parse(E(`(function(){S.lang="${l}";var o={n:0,max:0,mal:[],k:{}};[2,9,20,33,48,60,70].forEach(function(u){for(var p=0;p<3;p++){var L=buildLesson(u,p);if(!L)continue;o.n++;o.max=Math.max(o.max,L.steps.length);var v={};L.steps.forEach(function(s){o.k[s.k]=(o.k[s.k]||0)+1;if((s.k==="mc"||s.k==="spell"||s.k==="type")&&!s.retry)v[s.vi]=(v[s.vi]||0)+1;
+     if(s.k==="e63imp"){var t=HARF.${l}.units[u].s[s.si][0].split(/\\s+/);if(!s.mw||!t[s.mi]||s.mw===t[s.mi])o.mal.push("imp"+u)}
+     if(s.k==="e63esc"){var D=HARF.${l}.units[u].d.l;for(var n in s.op)if(s.op[n].indexOf(D[n][1])<0||s.op[n].length!==3)o.mal.push("esc"+u)}});
+     for(var x in v)if(v[x]>4)o.mal.push("repite "+u+"."+p+" "+v[x]);if(L.steps[L.steps.length-1].k!=="wrap")o.mal.push("fin"+u)}});return JSON.stringify(o)})()`));
+   ok(r.n>=18&&!r.mal.length&&r.max<=62,l+': '+r.n+' partes, máx '+r.max+' pasos '+r.mal.slice(0,4));ok(r.k.e63imp&&r.k.e63bor&&r.k.e63esc&&r.k.x7g,l+' trae los ejercicios nuevos')}
+  const pon=(k,p)=>E(`(function(){S.lang="tr";tab="path";for(var q=0;q<20;q++){lesson=buildLesson(9,${p});var i=lesson.steps.findIndex(function(s){return s.k==="${k}"});if(i>0)break}var s=lesson.steps[i];lesson.steps=[lesson.steps[0],s,lesson.steps[lesson.steps.length-1]];S.cur.tr=lesson;lesson.res={};lesson.i=1;lesson.ans=null;lesson.x={};render()})()`);
+  pon('e63imp',2);await sl(60);E('document.querySelectorAll("[data-e63=imp]")[lesson.steps[1].mi].click()');ok(E('lesson.ans&&lesson.ans.ok')===true,'corrige: acierta');
+  pon('e63imp',2);await sl(60);E('document.querySelectorAll("[data-e63=imp]")[lesson.steps[1].mi?0:1].click()');ok(E('lesson.ans.ok')===false&&E('lesson.steps.length')===4,'corrige: falla y vuelve al final');
+  pon('e63bor',2);for(let i=0;i<30&&!E('!!lesson.ans');i++){E('(function(){var s=lesson.steps[1],b=lesson.x.b,h=s.r[b.r];document.querySelectorAll("[data-e63=bor]")[b.bk.findIndex(function(x){return x.i===h[b.p.length]})].click()})()')}ok(E('lesson.ans&&lesson.ans.ok')===true,'se borra: completa las vueltas');
+  pon('e63esc',2);for(let i=0;i<12&&!E('!!lesson.ans');i++)E('(function(){var s=lesson.steps[1],n=lesson.x.e.n;document.querySelectorAll("[data-e63=esc]")[s.op[n].indexOf(HARF.tr.units[9].d.l[n][1])].click()})()');ok(E('lesson.ans.ok&&lesson.x.e.v')===3,'escena: toda bien, 3 corazones');
+  pon('e63esc',2);for(let i=0;i<12&&!E('!!lesson.ans');i++)E('(function(){var s=lesson.steps[1],n=lesson.x.e.n,L=HARF.tr.units[9].d.l,q=[].slice.call(document.querySelectorAll("[data-e63=esc]"));var b=q.filter(function(e,k){return s.op[n][k]!==L[n][1]&&!e.disabled})[0]||q[s.op[n].indexOf(L[n][1])];b.click()})()');ok(E('lesson.ans&&lesson.ans.ok')===false&&/Se cortó/.test(E('document.getElementById("view").textContent')),'escena: sin corazones se corta y lo dice');
+  E('lesson.ans=null');pon('x7g',0);E('lesson.steps[1].g="puesto";render();document.querySelector("[data-j63]").click()');await sl(1000);ok(!!E('document.querySelector(".mer63")')&&E('document.querySelectorAll(".caj63").length')===6,'puesto: 6 cajas');E('H45.st.da(H45.st._cu().i)');ok(E('H45.st.ok')===1,'puesto: atiende');E('document.querySelector(".gm-x").click()');await sl(500);ok(E('lesson&&lesson.x.g7')===1&&/Seguir con la clase/.test(E('document.querySelector(".dock").textContent')),'vuelve a la clase');
+ }catch(e){out.push('EXC '+(e.stack||e).toString().slice(0,600))}
+ console.log(out.join('\n'));console.log('errs '+JSON.stringify((b.errs||[]).filter(x=>!/HTMLMediaElement|getContext/.test(x))));process.exit(0)},6000);
