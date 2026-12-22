@@ -27,6 +27,11 @@ for m in re.finditer(r'<script([^>]*)>(.*?)</script>',s,re.S):
     out.append(s[pos:m.start()]);out.append(f'<script{attrs} src="{fn}"></script>');pos=m.end();n+=1;nb+=len(body.encode('utf-8'))
 out.append(s[pos:]);a=''.join(out)
 a=a.replace('<html','<html data-app="1"',1)
+# v344 · los estilos van sin comentarios ni saltos (solo en app.html; index.html, la fuente, no cambia)
+def css_chico(m):
+    c=re.sub(r"""("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'|url\([^)"']*\))|/\*.*?\*/""",lambda k:k.group(1) or '',m.group(2),flags=re.S)
+    return m.group(1)+re.sub(r'\s*\n\s*',lambda k:'' if c[k.start()-1:k.start()] in ('{','}',';',',','') else ' ',c)+'</style>'
+a=re.sub(r'(<style[^>]*>)(.*?)</style>',css_chico,a,flags=re.S)
 vm=re.search(r'VER="v\d+"',s);a=a.replace('<html',f'<!-- {vm.group(0)} -->\n<html',1)
 open(f'{R}/app.html','w',encoding='utf-8').write(a)
 for f in glob.glob(f'{D}/*.js'):
