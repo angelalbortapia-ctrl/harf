@@ -3209,7 +3209,7 @@ const _rg=render;render=function(){
 const _gc=gradeCard;gradeCard=function(ok){S.done.review=true;_gc(ok)};
 document.addEventListener("click",e=>{
   const t=e.target.closest("button");if(!t)return;const d=t.dataset;
-  if(d.onb){const v=d.onb;
+  if(d.onb){if(!onb)return;/* «Empezar sin avance» desde el perfil toca un botón de una bienvenida ya cerrada */const v=d.onb;
     if(v==="next"){onb.step++;renderOnb();onbTop()}
     else if(v==="back"){onb.step=Math.max(0,onb.step-1);renderOnb();onbTop()}
     else if(v.startsWith("lang:")){onb.lang=v.slice(5);S.lang=onb.lang;render()}
@@ -11479,7 +11479,7 @@ function chatStep(){const C=H.ch;if(!C)return;
    <div class="m48-opts">${C.opts.map((o,k)=>`<button class="m48-op ${C.bad===k?"bad":""}" data-h48="chop" data-k="${k}" ${C.bad===k?"disabled":""}><span class="${S.lang}" lang="${S.lang}"${dirA(S.lang)}>${esc(o[1])}</span></button>`).join("")}</div>
    ${sr?`<button class="btn sec wide m48-mic" data-h48="chmic">${ic("mic",20)} Decirlo en voz alta</button>`:""}`);
   const c=ov.querySelector(".rp-chat");if(c)c.scrollTop=c.scrollHeight}
-function chatPick(k){const C=H.ch,z=C.L[C.i],o=C.opts[k];C.tries++;
+function chatPick(k){const C=H.ch;if(!C||!C.opts||!C.opts[k])return;/* segundo toque mientras llega la siguiente línea: antes tronaba y bajaba la calificación */const z=C.L[C.i],o=C.opts[k];C.tries++;
   if(o[1]===z[1]){C.ok++;try{sfx("ok")}catch(e){window.__hc&&__hc(e)}C.log.push({who:"me",z});C.i++;C.opts=null;C.bad=null;speak(z[1]);setTimeout(chatStep,350)}
   else{try{sfx("no")}catch(e){window.__hc&&__hc(e)}C.bad=k;chatStep()}}
 function chatMic(){const C=H.ch,z=C.L[C.i];const b=ov.querySelector(".m48-mic");if(b)b.textContent="Te escucho…";
