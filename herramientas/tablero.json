@@ -1,6 +1,6 @@
 {
- "v": "v348",
- "fecha": "2026-12-22T04:21:24.084Z",
+ "v": "v349",
+ "fecha": "2026-12-22T13:14:00.203Z",
  "idiomas": {
   "tr": {
    "unidades": 80,
@@ -112,7 +112,7 @@
   "logicas": 31,
   "radios_distintos": 99,
   "sombras_distintas": 361,
-  "vh_sin_dvh": 4,
+  "vh_sin_dvh": 5,
   "dvh": 21,
   "safe_area": 34
  },

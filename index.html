@@ -4271,7 +4271,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v348",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v349",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -22172,7 +22172,7 @@ function results(q,l){q=fold(q);if(!q)return '<h3>Ir a</h3>'+ACT.map(rowA).join(
   if(by.g.length)h+='<h3>Gramática</h3>'+by.g.slice(0,6).map(rowU).join("");
   if(by.u.length)h+='<h3>Unidades</h3>'+by.u.slice(0,6).map(rowU).join("");
   return h||'<p class="no">No está «'+E(q)+'» en el curso de '+E(HARF[l].name.toLowerCase())+'.<br>Prueba en español o escribe solo el principio.</p>'}
-function goAct(a){close();if(a==="oido")return oido();if(a==="juego")return juego();if(a==="rep")return rep();if(a==="mapa"){try{H48T;}catch(_){}var m=document.querySelector('[data-nm="full"]');if(m){m.click();return}document.querySelector('[data-tab="path"]').click();setTimeout(function(){var n=document.querySelector('[data-nm="full"]');if(n)n.click()},200);return}
+function goAct(a){close();if(a==="oido")return oido();if(a==="juego")return juego();if(a==="rep")return rep();if(a==="mapa"){try{H48T;}catch(_){window.__hc&&__hc(_)}var m=document.querySelector('[data-nm="full"]');if(m){m.click();return}document.querySelector('[data-tab="path"]').click();setTimeout(function(){var n=document.querySelector('[data-nm="full"]');if(n)n.click()},200);return}
   var b=document.querySelector('.top [data-act="'+a+'"],[data-act="'+a+'"]');if(b)b.click()}
 function gram(i){close();document.querySelector('[data-tab="lib"]').click();setTimeout(function(){var s=[].slice.call(document.querySelectorAll(".libhead .seg button")).find(function(b){return /Gram/.test(b.textContent)});if(s)s.click();setTimeout(function(){var g=document.querySelector('[data-gopen="'+i+'"]');if(g){g.click();window.scrollTo(0,0)}},120)},120)}
 function juego(){try{S.e47tf=dayStr();save();H45.open();setTimeout(function(){var t=document.querySelector('[data-gm="play"][data-g="tf"]');if(t&&!t.disabled)t.click()},60)}catch(_){hc(_)}}
@@ -22988,8 +22988,8 @@ html.ba64.th-brut:root body.inlesson #view .lesson>.g2-br{display:none!important
 <script id="e64-js">(function(){"use strict";if(window.E64)return;var hc=window.__hc||function(){},R=document.documentElement;
 /* ---------- 1. La pantalla se ajusta: tamaño de letra, zoom de Safari y pantallas bajas ---------- */
 var MQ=[];
-function reglas(L){for(var i=0;i<L.length;i++){var r=L[i];try{if(r.media&&r.cssRules){var t=r.media.mediaText;if(/max-height:\s*\d/.test(t)||/max-width:\s*[1-5]\d\d(\.\d+)?px/.test(t))MQ.push([r,t]);reglas(r.cssRules)}}catch(x){}}}
-function junta(){MQ=[];for(var i=0;i<document.styleSheets.length;i++){try{var c=document.styleSheets[i].cssRules;c&&reglas(c)}catch(x){}}}
+function reglas(L){for(var i=0;i<L.length;i++){var r=L[i];try{if(r.media&&r.cssRules){var t=r.media.mediaText;if(/max-height:\s*\d/.test(t)||/max-width:\s*[1-5]\d\d(\.\d+)?px/.test(t))MQ.push([r,t]);reglas(r.cssRules)}}catch(x){window.__hc&&__hc(x)}}}
+function junta(){MQ=[];for(var i=0;i<document.styleSheets.length;i++){try{var c=document.styleSheets[i].cssRules;c&&reglas(c)}catch(x){window.__hc&&__hc(x)}}}
 var zA=1;
 function mide(){/* cuánto agranda el navegador «100dvh» cuando la letra es más grande: Safari y Chrome no hacen lo mismo */
   var z=parseFloat(R.style.zoom)||1,k=1;
@@ -22997,7 +22997,7 @@ function mide(){/* cuánto agranda el navegador «100dvh» cuando la letra es m�
     /* a/b no depende de si el navegador reporta las medidas con o sin aumento */
     if(a&&b){var alto=Math.max(document.documentElement.clientHeight,1);k=a/b*1000*z/(innerHeight);k=Math.abs(k-z)<Math.abs(k-1)?z:1}}
   R.style.setProperty("--zv",k);R.classList.toggle("an64",innerWidth/z<368);R.classList.toggle("ba64",innerHeight/z<682&&innerWidth<900);
-  if(z!==zA){zA=z;if(!MQ.length)junta();MQ.forEach(function(m){try{m[0].media.mediaText=z>1.001?m[1].replace(/(max-(?:height|width):\s*)(\d+(?:\.\d+)?)px/g,function(_,p,n){return +n<900||/height/.test(p)?p+Math.round(n*z)+"px":_}):m[1]}catch(x){}})}
+  if(z!==zA){zA=z;if(!MQ.length)junta();MQ.forEach(function(m){try{m[0].media.mediaText=z>1.001?m[1].replace(/(max-(?:height|width):\s*)(\d+(?:\.\d+)?)px/g,function(_,p,n){return +n<900||/height/.test(p)?p+Math.round(n*z)+"px":_}):m[1]}catch(x){window.__hc&&__hc(x)}})}
 }
 /* si Safari se quedó con la página ampliada (doble toque, pellizco o al escribir), vuelve a su tamaño */
 var META=document.querySelector('meta[name="viewport"]'),BASE=META?META.content:"";
@@ -23018,14 +23018,14 @@ function guarda(u,F,st){S.cx64=S.cx64||{};if(st&&st.length)S.cx64[S.lang]={u:u,p
 function pend(u,p){var c=(S.cx64||{})[S.lang];if(!c||c.u!==u||(p!=null&&c.part!==p))return 0;var q=prog(S.lang)[u];if(q&&q.parts&&q.parts[c.part])return 0;return c.st.length}
 function sigue(){var c=(S.cx64||{})[S.lang];if(!c)return false;if(S.cur&&S.cur[S.lang]&&S.cur[S.lang].u===c.u)delete S.cur[S.lang];
   var st=JSON.parse(JSON.stringify(c.st)),h=st.findIndex(function(x){return x.k==="storyq"});if(h>=0)st.splice(h,0,{k:"story"});
-  lesson={lang:S.lang,u:c.u,syn:HARF[S.lang].units[c.u],review:true,fix64:{part:c.part,np:c.np},steps:st.concat([{k:"wrap"}]),i:0,res:{},ans:null,x:{}};tab="path";window.scrollTo(0,0);save();render();try{autoAudio()}catch(x){}return true}
+  lesson={lang:S.lang,u:c.u,syn:HARF[S.lang].units[c.u],review:true,fix64:{part:c.part,np:c.np},steps:st.concat([{k:"wrap"}]),i:0,res:{},ans:null,x:{}};tab="path";window.scrollTo(0,0);save();render();try{autoAudio()}catch(x){window.__hc&&__hc(x)}return true}
 var _an=answer;answer=function(){var r=_an.apply(this,arguments);try{var L=lesson;if(L&&L.fix64&&(L.steps[L.i]||{}).k!=="wrap"){var q=[];L.steps.forEach(function(x,k){if(x.k!=="wrap"&&x.k!=="story"&&x.e21!=="fin"&&L.res[k]!==true){var c=JSON.parse(JSON.stringify(x));delete c.retry;q.push(c)}});guarda(L.u,L.fix64,q)}}catch(x){hc(x)}return r};
 function sig(v){var u=HARF[S.lang].units,p=prog(S.lang),i;if(v!=null)for(i=v+1;i<u.length;i++)if(!(p[i]&&p[i].done))return i;return harfSig(u,p)}
 function B(a,t,c){return '<button class="btn '+(c||"wide")+'" data-j64="'+a+'">'+t+'</button>'}
 function acciones(h,b){return h.replace(/(<div class="dock[^>]*>(?:<div[^>]*>)?)[\s\S]*?<\/button>(?!\s*<button)/,function(_,a){return a+b})}
 function titulo(h,t,s){return h.replace(/<h1>[\s\S]*?<\/h1><p class="sub">[\s\S]*?<\/p>/,"<h1>"+t+'</h1><p class="sub">'+s+"</p>")}
 var _c=commit;commit=function(score){var les=lesson,was=les&&les.f64;_c.apply(this,arguments);
-  try{if(les&&les.fix64&&!was&&score>=.8){les.f64=1;var P=prog(S.lang),c=P[les.u]=P[les.u]||{},pp=c.parts=c.parts||[];pp[les.fix64.part]=true;var n=les.fix64.np||3,all=true;for(var k=0;k<n;k++)if(!pp[k])all=false;if(all){c.done=true;c.best=Math.max(c.best||0,.8);c.at=Date.now()}try{delete S.pfail[S.lang+":"+les.u+":"+les.fix64.part]}catch(_){}guarda(les.u,les.fix64,null)}
+  try{if(les&&les.fix64&&!was&&score>=.8){les.f64=1;var P=prog(S.lang),c=P[les.u]=P[les.u]||{},pp=c.parts=c.parts||[];pp[les.fix64.part]=true;var n=les.fix64.np||3,all=true;for(var k=0;k<n;k++)if(!pp[k])all=false;if(all){c.done=true;c.best=Math.max(c.best||0,.8);c.at=Date.now()}try{delete S.pfail[S.lang+":"+les.u+":"+les.fix64.part]}catch(_){window.__hc&&__hc(_)}guarda(les.u,les.fix64,null)}
     else if(les&&!was&&les.part!=null&&!les.syn&&!les.review&&!les.warm&&!les.exam&&les.verdict&&!les.c64){les.c64=1;if(!les.verdict.pass)guarda(les.u,{part:les.part,np:les.np||3},pasos(les));else if(pend(les.u,les.part)||((S.cx64||{})[S.lang]||{}).u===les.u&&S.cx64[S.lang].part===les.part)guarda(les.u,{part:les.part},null)}}catch(x){hc(x)}};
 var _rw=renderWrap;renderWrap=function(l,u,AI){var h=_rw.apply(this,arguments);try{var L=lesson;if(!L)return h;
   h=h.replace(" que fallaste cuando vuelvan</li>"," que fallaste</li>");
@@ -23045,7 +23045,7 @@ var _rw=renderWrap;renderWrap=function(l,u,AI){var h=_rw.apply(this,arguments);t
     if(f)h=h.replace(/<ul class="need">[\s\S]*?<\/ul>/,function(m){var x=m.match(/<li>Acertar la mitad[\s\S]*?<\/li>|<li class="fpnote">[\s\S]*?<\/li>/g);return x?'<ul class="need">'+x.join("")+"</ul>":""}).replace('<button class="btn text" data-act="finishhome">Volver al panel</button>',"").replace(/<button class="btn wide" data-start="\d+">Repetir (?:esta parte|unidad)<\/button>/,B("corrige",f===1?"Corregir el que fallé":"Corregir los "+f+" que fallé")+'<button class="btn text" data-start="'+L.u+'">Repetir toda la parte</button>').replace(/<p class="sub">Sacaste[\s\S]*?<\/p>/,'<p class="sub">Sacaste '+Math.round(L.verdict.score*100)+"&nbsp;% y se pide 80&nbsp;%. Corrige lo que fallaste y sigues adelante.</p>")}
   }catch(x){hc(x)}return h};
 document.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest("[data-j64]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();
-  var a=b.dataset.j64.split(":"),L=lesson;try{typeof stopAuto==="function"&&stopAuto()}catch(x){}
+  var a=b.dataset.j64.split(":"),L=lesson;try{typeof stopAuto==="function"&&stopAuto()}catch(x){window.__hc&&__hc(x)}
   try{if(a[0]==="casa"){lesson=null;tab="path";render();window.scrollTo(0,0)}
   else if(a[0]==="ir"){lesson=null;tab="path";render();window.scrollTo(0,0);startLesson(+a[1])}
   else if(a[0]==="prueba")H41.startTestOut(+a[1]);
