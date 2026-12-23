@@ -4271,7 +4271,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v356",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v357",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -21925,11 +21925,13 @@ var P={
    '<path d="M114 23Q144 40 178 64Q150 72 118 73Q122 46 114 23Z" '+dk(.18)+'/>'+
    ln("M110 25L66 66M110 25L88 70M110 25L110 72M110 25L132 70M110 25L154 66","#8A5A22",1.6,.38)+
    ln("M62 57Q110 66 158 57","#8A5A22",1.6,.3)+ln("M42 64Q110 78 178 64","#3A1E10",3,.16)+'<circle cx="110" cy="24" r="4" fill="#B47A33"/></g>'}},
- cap:{s:"h",d:function(B){return '<g transform="rotate(-6 110 58)"><path d="M80 59Q46 58 34 66Q52 72 84 66Z" fill="'+B+'"/><path d="M80 59Q46 58 34 66Q52 72 84 66Z" '+dk(.3)+'/>'+
-   '<path d="M78 61Q76 24 110 22Q144 24 142 61Z" fill="'+B+'"/><path d="M125 23.6Q144 29 142 61L130 61Q135 39 125 23.6Z" '+dk(.24)+'/>'+
+ cap:{s:"h",d:function(B){return '<g transform="rotate(-4 110 58)"><path d="M78 61Q76 24 110 22Q144 24 142 61Z" fill="'+B+'"/><path d="M125 23.6Q144 29 142 61L130 61Q135 39 125 23.6Z" '+dk(.24)+'/>'+
    ln("M110 23.5V59","#3A1E10",1.8,.2)+ln("M93 27Q91 42 92 59M127 27Q129 42 128 59","#3A1E10",1.4,.12)+
    ln("M78 58.5Q110 64.5 142 58.5","#3A1E10",3,.18)+'<circle cx="110" cy="22.5" r="3.6" fill="'+B+'"/><circle cx="110" cy="22.5" r="3.6" '+dk(.25)+'/>'+
-   '<circle cx="99" cy="42" r="6" fill="#FFFFFF" fill-opacity=".85"/><circle cx="99" cy="42" r="2.8" fill="'+B+'"/>'+ln("M86 34Q89 28 95 26","#FFFFFF",3.2,.3)+'</g>'}},
+   '<circle cx="99" cy="42" r="6" fill="#FFFFFF" fill-opacity=".85"/><circle cx="99" cy="42" r="2.8" fill="'+B+'"/>'+ln("M86 34Q89 28 95 26","#FFFFFF",3.2,.3)+
+   /* visera al frente: curva, sobre la frente */
+   '<path d="M77 58Q110 67 143 58Q148 62 143.5 66Q110 79 76.5 66Q72 62 77 58Z" fill="'+B+'"/><path d="M77 58Q110 67 143 58Q148 62 143.5 66Q110 79 76.5 66Q72 62 77 58Z" '+dk(.3)+'/>'+
+   '<path d="M76.5 66Q110 79 143.5 66Q142 69.5 138 71Q110 81 82 71Q78 69.5 76.5 66Z" '+dk(.18)+'/>'+ln("M84 62.5Q110 70 136 62.5","#FFFFFF",2,.22)+'</g>'}},
  glasses:{s:"e",d:function(B){return '<g fill="none" stroke="'+B+'" stroke-width="4.4" stroke-linecap="round"><circle cx="90" cy="100" r="19" fill="#FFFFFF" fill-opacity=".14"/><circle cx="130" cy="100" r="19" fill="#FFFFFF" fill-opacity=".14"/>'+
    '<path d="M108.6 97Q110 93.4 111.4 97"/><path d="M71.2 97L52 91.5"/><path d="M148.8 97L168 91.5"/></g>'+ln("M79 92q4-5.5 10.5-6M119 92q4-5.5 10.5-6","#FFFFFF",2.6,.55)}},
  scarf:{s:"n",d:function(B){return '<path d="M117 171Q113.5 192 112 211L127 213Q126.5 192 128.5 173Z" fill="'+B+'"/><path d="M117 171Q113.5 192 112 211L127 213Q126.5 192 128.5 173Z" '+dk(.16)+'/>'+
@@ -21978,7 +21980,7 @@ var HAND={
    '<path d="M20.5 8.5q0 9.5 7.5 12q7.5-2.5 7.5-12q-3.4 2.4-4.6 4.6q-1.3-4.6-2.9-6.6q-1.6 2-2.9 6.6q-1.2-2.2-4.6-4.6z" fill="#E0564B"/><path d="M28 6.5q1.6 2 2.9 6.6q1.2-2.2 4.6-4.6q0 9.5-7.5 12z" fill="#3A1E10" fill-opacity=".13"/><path d="M23.4 12.4q.4 4.4 2.6 6.2" stroke="#FFFFFF" stroke-opacity=".45" stroke-width="1.6" fill="none" stroke-linecap="round"/>'
 };
 /* miniaturas de la tienda: la prenda nueva, en su color (currentColor) */
-var TH={fez:[.78,110,44],beret:[.55,110,40],bowler:[.58,110,43],taqiya:[.62,110,49],beanie:[.54,110,37],douli:[.36,110,47],cap:[.44,89,45],glasses:[.42,110,100],scarf:[.6,110,181],vest:[.5,110,193]};
+var TH={fez:[.78,110,44],beret:[.55,110,40],bowler:[.58,110,43],taqiya:[.62,110,49],beanie:[.54,110,37],douli:[.36,110,47],cap:[.6,110,47],glasses:[.42,110,100],scarf:[.6,110,181],vest:[.5,110,193]};
 var CC={scarf:1,vest:1,glasses:1,cap:1};
 function thumb(k){var t=TH[k],p=P[k];if(!t||!p)return "";return '<g transform="translate('+(28-t[1]*t[0]).toFixed(2)+' '+(28-t[2]*t[0]).toFixed(2)+') scale('+t[0]+')">'+p.d(CC[k]?"currentColor":soft(DEF[k]),"t"+k)+"</g>"}
 function restyle(IC){if(!IC||IC.__e51)return;IC.__e51=1;

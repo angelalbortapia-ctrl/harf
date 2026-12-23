@@ -1,6 +1,6 @@
 {
- "v": "v356",
- "fecha": "2026-12-23T04:29:40.272Z",
+ "v": "v357",
+ "fecha": "2026-12-23T04:44:46.688Z",
  "idiomas": {
   "tr": {
    "unidades": 80,
@@ -16,7 +16,7 @@
    "con_audio": 60,
    "con_alineacion": 0,
    "con_ipa": 0,
-   "produccion_por_parte": 6.3,
+   "produccion_por_parte": 6.4,
    "partes_sin_produccion": 3,
    "racha_pasiva_max": 4,
    "b1b2": 26,
