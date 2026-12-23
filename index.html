@@ -4271,7 +4271,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v354",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v355",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -21871,6 +21871,142 @@ function voice(){try{window.H75&&H75.voice()}catch(e){window.__hc&&__hc(e)}}
 window.Mascota={estados:Object.keys(STATES),react:react,say:say,voz:voice,quieta:function(){return !!(window.E48&&E48.still())},sonido:play,
   dondeVive:"Capas: v28 (animación), v43 (dibujos), v75 (voces), v189 (ladridos), e12 y e31 (cuarto y tienda), e48 a e50 (lotes de la mascota del 21 dic)"};
 })();
+</script>
+<style id="e51-css">/* e51 · la ropa vieja (encimada como calcomanía) ya no se dibuja: ahora va dentro de la mascota */
+.h60-room .e12-wear,svg.mz>svg.e49w{display:none!important}
+svg.mz.e51-nocollar .mz-collar>:not(.e51){display:none}
+svg.mz .e51.e31-trying{filter:drop-shadow(0 0 2px rgba(61,107,228,.9))}
+/* corazones, nubes y gotas de la mascota sin contorno negro */
+svg.mz .mz-fx [stroke="#1C2033"],svg.mz .aura49 [stroke="#1C2033"]{stroke:none}
+/* los objetos del cuarto con una sombra suave, como los muebles */
+.h60-room .e12-deco svg{filter:drop-shadow(0 2px 2px rgba(90,58,30,.2))}
+</style>
+<script id="e51-js">/* e51 · ropero a la medida: cada prenda se dibuja dentro de la mascota (cabeza, cuello, cuerpo), con su forma, sombra suave
+   y sin trazo negro, y se mueve con ella en cada gesto. Los objetos del cuarto pierden el contorno negro. Ids, compras y monedas igual. */
+(function(G){
+"use strict";
+var hc=function(e){try{G.__hc&&G.__hc(e)}catch(_){window.__hc&&__hc(_)}};
+/* ---------- color: la prenda toma un poco del tono cálido del cuarto ---------- */
+function hx(c){c=String(c||"").replace("#","");if(c.length===3)c=c.split("").map(function(x){return x+x}).join("");var v=[0,2,4].map(function(i){return parseInt(c.substr(i,2),16)});return v.some(isNaN)?[200,70,60]:v}
+function mix(a,b,t){var A=hx(a),B=hx(b);return "#"+A.map(function(v,i){return ("0"+Math.round(v+(B[i]-v)*t).toString(16)).slice(-2)}).join("")}
+function soft(c){return mix(c,"#F4E6D4",.14)}
+var DK='fill="#3A1E10"',LT='fill="#FFFFFF"';
+function dk(o){return DK+' fill-opacity="'+o+'"'}function lt(o){return LT+' fill-opacity="'+o+'"'}
+function ln(d,c,w,o){return '<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"'+(o!=null?' stroke-opacity="'+o+'"':"")+'/>'}
+/* ---------- las prendas, en el dibujo de la mascota (220 × 280: cabeza en 110,100, cuello en 150, cuerpo de 146 a 243) ---------- */
+var BODY="M70 205C70 168 88 146 110 146C132 146 150 168 150 205C150 230 132 243 110 243C88 243 70 230 70 205Z";
+var DEF={fez:"#C8463B",beret:"#454C5C",bowler:"#4B505E",taqiya:"#F6F2EA",beanie:"#C8463B",douli:"#E2BC6C",cap:"#2F5FB3",glasses:"#3B2A22",scarf:"#2F6FD0",vest:"#B53A33"};
+var P={
+ fez:{s:"h",d:function(B){return '<g transform="rotate(-6 110 60)"><path d="M80 63L86.5 25Q110 19 133.5 25L140 63Q110 71 80 63Z" fill="'+B+'"/>'+
+   '<path d="M123 22.6Q130 23.4 133.5 25L140 63Q133 66 124 67Q131 44 123 22.6Z" '+dk(.26)+'/><path d="M81.2 56Q110 63.5 138.8 56L140 63Q110 71 80 63Z" '+dk(.18)+'/>'+
+   '<ellipse cx="110" cy="23" rx="23.5" ry="5" fill="'+B+'"/><ellipse cx="110" cy="23" rx="23.5" ry="5" '+lt(.22)+'/>'+
+   ln("M91 31Q92.5 44 90 56","#FFFFFF",4,.35)+ln("M110 22Q125 21 129 34Q131 41 131 47","#4A2C1E",2.6)+'<circle cx="110" cy="22.5" r="3.2" fill="#4A2C1E"/>'+
+   '<path d="M127.5 46Q131 44 134.5 46L136 60Q131 63 126 60Z" fill="#4A2C1E"/></g>'}},
+ beret:{s:"h",d:function(B){return '<g transform="rotate(-9 110 52)"><path d="M66 53Q68 30 108 27Q150 27 154 47Q152 59 110 61Q70 61 66 53Z" fill="'+B+'"/>'+
+   '<path d="M110 61Q152 59 154 47Q149 57 113 55Z" '+dk(.3)+'/>'+ln("M80 57Q110 65 140 57","#3A1E10",5,.25)+ln("M108 27.5q1-6 4.5-8.5",B,4.4)+
+   ln("M79 42Q89 33 103 32","#FFFFFF",3.6,.3)+'</g>'}},
+ bowler:{s:"h",d:function(B){return '<g transform="rotate(-5 110 58)"><path d="M84 59Q82 22 110 20Q138 22 136 59Z" fill="'+B+'"/>'+
+   '<path d="M121 21.2Q138 25 136 59L125 59Q131 37 121 21.2Z" '+dk(.28)+'/><path d="M84 50Q110 55 136 50L136 59Q110 63 84 59Z" fill="#C2553F"/>'+
+   '<ellipse cx="110" cy="60" rx="40" ry="6.6" fill="'+B+'"/><ellipse cx="110" cy="60" rx="40" ry="6.6" '+dk(.32)+'/>'+
+   ln("M73 58.6Q110 65.5 147 58.6","#FFFFFF",2.4,.2)+ln("M92 31Q96 24.5 104 23.5","#FFFFFF",3.4,.3)+'</g>'}},
+ taqiya:{s:"h",d:function(B){return '<g transform="rotate(-4 110 60)"><path d="M73 62Q73 30 110 28Q147 30 147 62Q110 70 73 62Z" fill="'+B+'"/>'+
+   '<path d="M127 30.5Q147 37 147 62Q138 65 128 66Q136 46 127 30.5Z" '+dk(.1)+'/>'+
+   ln("M77 54Q110 61.5 143 54","#86A3C6",2.4,.9)+ln("M80 45Q110 51.5 140 45","#86A3C6",2,.7)+ln("M89 36Q110 40.5 131 36","#86A3C6",1.8,.55)+
+   '<g fill="#C98E5A" fill-opacity=".7"><circle cx="86" cy="50" r="1.8"/><circle cx="98" cy="52.6" r="1.8"/><circle cx="110" cy="53.4" r="1.8"/><circle cx="122" cy="52.6" r="1.8"/><circle cx="134" cy="50" r="1.8"/></g>'+
+   ln("M73 62Q110 70 147 62","#3A1E10",2.6,.12)+'</g>'}},
+ beanie:{s:"h",d:function(B){return '<g transform="rotate(-6 110 58)"><path d="M71 60Q71 22 110 20Q149 22 149 60Z" fill="'+B+'"/>'+
+   '<path d="M127 22.5Q149 29 149 60L134 60Q140 39 127 22.5Z" '+dk(.26)+'/>'+
+   ln("M88 28V58M99 23.5V58M110 22V58M121 23.5V58M132 28V58","#3A1E10",2,.12)+
+   '<rect x="67" y="50" width="86" height="16" rx="8" fill="#E8B84A"/><rect x="67" y="58" width="86" height="8" rx="4" fill="#3A1E10" fill-opacity=".1"/>'+
+   ln("M76 53.5v9M84 53.5v9M92 53.5v9M100 53.5v9M108 53.5v9M116 53.5v9M124 53.5v9M132 53.5v9M140 53.5v9","#3A1E10",1.8,.12)+
+   '<circle cx="110" cy="18" r="9.5" fill="#E8B84A"/><circle cx="106.5" cy="14.5" r="3.2" fill="#FFFFFF" fill-opacity=".45"/><circle cx="113" cy="21" r="5" '+dk(.1)+'/>'+
+   ln("M86 33Q90 27 97 25","#FFFFFF",3.4,.3)+'</g>'}},
+ douli:{s:"h",d:function(B){return '<g transform="rotate(-3 110 60)"><path d="M42 64Q76 40 106 23Q110 21 114 23Q144 40 178 64Q110 78 42 64Z" fill="'+B+'"/>'+
+   '<path d="M114 23Q144 40 178 64Q150 72 118 73Q122 46 114 23Z" '+dk(.18)+'/>'+
+   ln("M110 25L66 66M110 25L88 70M110 25L110 72M110 25L132 70M110 25L154 66","#8A5A22",1.6,.38)+
+   ln("M62 57Q110 66 158 57","#8A5A22",1.6,.3)+ln("M42 64Q110 78 178 64","#3A1E10",3,.16)+'<circle cx="110" cy="24" r="4" fill="#B47A33"/></g>'}},
+ cap:{s:"h",d:function(B){return '<g transform="rotate(-6 110 58)"><path d="M80 59Q46 58 34 66Q52 72 84 66Z" fill="'+B+'"/><path d="M80 59Q46 58 34 66Q52 72 84 66Z" '+dk(.3)+'/>'+
+   '<path d="M78 61Q76 24 110 22Q144 24 142 61Z" fill="'+B+'"/><path d="M125 23.6Q144 29 142 61L130 61Q135 39 125 23.6Z" '+dk(.24)+'/>'+
+   ln("M110 23.5V59","#3A1E10",1.8,.2)+ln("M93 27Q91 42 92 59M127 27Q129 42 128 59","#3A1E10",1.4,.12)+
+   ln("M78 58.5Q110 64.5 142 58.5","#3A1E10",3,.18)+'<circle cx="110" cy="22.5" r="3.6" fill="'+B+'"/><circle cx="110" cy="22.5" r="3.6" '+dk(.25)+'/>'+
+   '<circle cx="99" cy="42" r="6" fill="#FFFFFF" fill-opacity=".85"/><circle cx="99" cy="42" r="2.8" fill="'+B+'"/>'+ln("M86 34Q89 28 95 26","#FFFFFF",3.2,.3)+'</g>'}},
+ glasses:{s:"e",d:function(B){return '<g fill="none" stroke="'+B+'" stroke-width="4.4" stroke-linecap="round"><circle cx="90" cy="100" r="19" fill="#FFFFFF" fill-opacity=".14"/><circle cx="130" cy="100" r="19" fill="#FFFFFF" fill-opacity=".14"/>'+
+   '<path d="M108.6 97Q110 93.4 111.4 97"/><path d="M71.2 97L52 91.5"/><path d="M148.8 97L168 91.5"/></g>'+ln("M79 92q4-5.5 10.5-6M119 92q4-5.5 10.5-6","#FFFFFF",2.6,.55)}},
+ scarf:{s:"n",d:function(B){return '<path d="M117 171Q113.5 192 112 211L127 213Q126.5 192 128.5 173Z" fill="'+B+'"/><path d="M117 171Q113.5 192 112 211L127 213Q126.5 192 128.5 173Z" '+dk(.16)+'/>'+
+   ln("M113.4 195.5l14 1.2M112.8 203.5l14.2 1","#FFFFFF",3,.4)+ln("M113 211.5v5M117.3 212v5.4M121.6 212.4v5.4M125.8 212.8v5",B,2.2)+
+   '<path d="M126 171Q133 189 141 204L129 211Q123 191 119 175Z" fill="'+B+'"/>'+ln("M126.5 193.5l10.5-5.2M130 201.5l10.5-5.4","#FFFFFF",3,.4)+
+   '<path d="M74 146Q110 170 146 146Q150.5 153 147 161Q110 186 73 161Q69.5 153 74 146Z" fill="'+B+'"/>'+ln("M74 153.5Q110 177 146 153.5","#FFFFFF",3.2,.32)+
+   '<path d="M73 161Q110 186 147 161Q148 157 148.4 154.5Q110 181 71.6 154.5Q72 158 73 161Z" '+dk(.14)+'/>'+
+   '<ellipse cx="123" cy="171" rx="9.5" ry="8.5" fill="'+B+'"/><ellipse cx="123" cy="171" rx="9.5" ry="8.5" '+dk(.14)+'/><path d="M118 167q4-3 9-1" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="2.4" stroke-linecap="round"/>'}},
+ vest:{s:"v",d:function(B,u){var L="M58 138L96 147Q104 172 110 197L110 233Q86 230 58 222Z",R="M162 138L124 147Q116 172 110 197L110 233Q134 230 162 222Z";
+   return '<clipPath id="e51b'+u+'"><path d="'+BODY+'"/></clipPath><clipPath id="e51v'+u+'"><path d="'+L+R+'"/></clipPath><g clip-path="url(#e51b'+u+')">'+
+   '<path d="'+L+R+'" fill="'+B+'"/><g clip-path="url(#e51v'+u+')"><path d="M150 205C150 230 132 243 110 243C130 236 142 222 143 200C144 182 139 165 131 154C143 164 150 182 150 205Z" '+dk(.3)+'/>'+
+   '<path d="M58 222Q86 230 110 233Q134 230 162 222L162 228Q134 237 110 240Q86 237 58 228Z" '+dk(.2)+'/>'+ln("M76 176Q73 196 77 214","#FFFFFF",5,.22)+'</g>'+
+   ln("M96 147Q104 172 110 197Q116 172 124 147","#3A1E10",3,.22)+ln("M110 199V232","#3A1E10",1.6,.3)+
+   ln("M80 206q7 2 13 .4M127 206.4q6 1.6 13-.4","#3A1E10",2.4,.28)+
+   '<circle cx="106" cy="207" r="2.8" fill="#F3D9A4"/><circle cx="106" cy="219" r="2.8" fill="#F3D9A4"/><circle cx="105.2" cy="206.2" r="1" fill="#FFFFFF" fill-opacity=".8"/><circle cx="105.2" cy="218.2" r="1" fill="#FFFFFF" fill-opacity=".8"/></g>'}}
+};
+var SLOT={h:".mz-head",e:".mz-head",n:".mz-collar",v:".mz-body"};
+var uid=0;
+/* los sombreros bajan un poco y crecen poquito para asentarse en la cabeza */
+var HT={fez:[3,1.04],beret:[2,1.05],bowler:[4,1.04],taqiya:[4,1.05],beanie:[8,1.06],douli:[1,1],cap:[4,1.05]};
+function piece(k,color,u){var p=P[k];if(!p)return "";try{var h=p.d(soft(color||DEF[k]||"#B53A33"),u==null?"t":u),t=HT[k];
+  return t?'<g transform="translate(0 '+t[0]+') translate(110 60) scale('+t[1]+') translate(-110 -60)">'+h+"</g>":h}catch(e){hc(e);return ""}}
+/* viste un dibujo de mascota (svg.mz) con la lista [[dibujo, color, lugar, id], …] */
+function dressSvg(svg,list,trying){if(!svg)return;var old=svg.querySelectorAll(".e51");for(var i=0;i<old.length;i++)old[i].parentNode.removeChild(old[i]);
+  var hasN=false,doc=svg.ownerDocument||document,NS="http://www.w3.org/2000/svg";
+  /* orden: lentes antes que el sombrero */
+  list=(list||[]).slice().sort(function(a,b){return (a[2]==="h")-(b[2]==="h")});
+  list.forEach(function(it){var k=it[0];if(!P[k])return;var slot=P[k].s,host=svg.querySelector(SLOT[slot]);if(!host)return;if(slot==="n")hasN=true;
+    var g=doc.createElementNS(NS,"g");g.setAttribute("class","e51 e51-"+slot+(trying&&trying===it[3]?" e31-trying":""));if(it[3])g.setAttribute("data-e12id",it[3]);
+    g.innerHTML=piece(k,it[1],++uid);host.appendChild(g)});
+  svg.classList.toggle("e51-nocollar",hasN)}
+/* ---------- objetos del cuarto: sin contorno negro, con su propia sombra suave ---------- */
+function unline(h){return String(h).replace(/<(path|rect|circle|ellipse|g|polygon|line)\b([^>]*?)(\/?)>/g,function(m,tag,a,sl){
+  if(!/stroke="#1C2033"/.test(a)){return m.replace(/fill="#1C2033"/g,'fill="#4A3A33"')}
+  var f=(a.match(/\bfill="([^"]*)"/)||[])[1];var filled=(f&&f!=="none")||(tag==="g"&&!/fill="none"/.test(a));
+  var light=f&&/^#[0-9a-f]{6}$/i.test(f)&&(function(v){return (v[0]*.3+v[1]*.59+v[2]*.11)>225})(hx(f));
+  if(light)a=a.replace(/stroke="#1C2033"/g,'stroke="#D2BC9F"');
+  else if(filled){a=a.replace(/\s*stroke="#1C2033"/g,"").replace(/\s*stroke-width="[^"]*"/g,"").replace(/\s*stroke-linejoin="[^"]*"/g,"")}
+  else a=a.replace(/stroke="#1C2033"/g,'stroke="#6B5444" stroke-opacity=".75"');
+  a=a.replace(/fill="#1C2033"/g,'fill="#4A3A33"');return "<"+tag+a+sl+">"})}
+/* dibujos rehechos a mano, en la misma paleta del cuarto (56 × 56) */
+var HAND={
+ nazar:'<path d="M28 2v8" stroke="#8A6A55" stroke-width="1.6" stroke-linecap="round"/><circle cx="28" cy="29" r="18" fill="#2F64CF"/><path d="M28 11a18 18 0 0 1 0 36a18 18 0 0 0 0-36z" fill="#1F4FAE" fill-opacity=".55"/><circle cx="28" cy="29" r="12" fill="#FFFDF8"/><circle cx="28" cy="29" r="7.6" fill="#7CB3F2"/><circle cx="28" cy="29" r="3.8" fill="#2B3550"/><circle cx="21.5" cy="21.5" r="3" fill="#FFFFFF" fill-opacity=".45"/><circle cx="26.4" cy="27.2" r="1.2" fill="#FFFFFF" fill-opacity=".8"/>',
+ tulip:'<ellipse cx="28" cy="51.5" rx="11" ry="2.4" fill="#3A1E10" fill-opacity=".12"/><path d="M19 37h18l-2.4 12.4Q34 51 32 51h-8q-2 0-2.6-1.6z" fill="#D9825A"/><path d="M28 37h9l-2.4 12.4Q34 51 32 51h-4z" fill="#3A1E10" fill-opacity=".14"/><rect x="17.5" y="34.5" width="21" height="5" rx="2.5" fill="#E79A72"/>'+
+   '<path d="M28 35V19" stroke="#4E9A55" stroke-width="2.6" stroke-linecap="round"/><path d="M28 31q-9-1-11-9q8 0 11 7z" fill="#5DAE63"/><path d="M28 28q8-1 10-8q-7 0-10 6z" fill="#4E9A55"/>'+
+   '<path d="M20.5 8.5q0 9.5 7.5 12q7.5-2.5 7.5-12q-3.4 2.4-4.6 4.6q-1.3-4.6-2.9-6.6q-1.6 2-2.9 6.6q-1.2-2.2-4.6-4.6z" fill="#E0564B"/><path d="M28 6.5q1.6 2 2.9 6.6q1.2-2.2 4.6-4.6q0 9.5-7.5 12z" fill="#3A1E10" fill-opacity=".13"/><path d="M23.4 12.4q.4 4.4 2.6 6.2" stroke="#FFFFFF" stroke-opacity=".45" stroke-width="1.6" fill="none" stroke-linecap="round"/>'
+};
+/* miniaturas de la tienda: la prenda nueva, en su color (currentColor) */
+var TH={fez:[.78,110,44],beret:[.55,110,40],bowler:[.58,110,43],taqiya:[.62,110,49],beanie:[.54,110,37],douli:[.36,110,47],cap:[.44,89,45],glasses:[.42,110,100],scarf:[.6,110,181],vest:[.5,110,193]};
+var CC={scarf:1,vest:1,glasses:1,cap:1};
+function thumb(k){var t=TH[k],p=P[k];if(!t||!p)return "";return '<g transform="translate('+(28-t[1]*t[0]).toFixed(2)+' '+(28-t[2]*t[0]).toFixed(2)+') scale('+t[0]+')">'+p.d(CC[k]?"currentColor":soft(DEF[k]),"t"+k)+"</g>"}
+function restyle(IC){if(!IC||IC.__e51)return;IC.__e51=1;
+  for(var k in IC){if(k==="__e51")continue;try{if(TH[k])IC[k]=thumb(k);else if(HAND[k])IC[k]=HAND[k];else IC[k]=unline(IC[k])}catch(e){hc(e)}}}
+var API={P:P,DEF:DEF,piece:piece,dressSvg:dressSvg,unline:unline,restyle:restyle,thumb:thumb,mix:mix,soft:soft,HAND:HAND};
+if(typeof module!=="undefined"&&module.exports){module.exports=API;return}
+/* ================= en la app ================= */
+if(G.E51||!G.E12)return;G.E51=API;
+var LG=function(){try{return S.lang||"tr"}catch(_){return "tr"}};
+restyle(E12.IC);
+function worn(inRoom){var l=LG(),s=E12.st(),items=E12.SHOP[l]||[],ids=(s.wear[l]||[]).slice(),TRY=inRoom&&G.E31&&E31.trying?E31.trying(l):null,tid=null;
+  if(TRY&&TRY[1]==="w"){ids=ids.filter(function(x){var o=items.find(function(y){return y[0]===x});return !o||o[8]!==TRY[8]});ids.push(TRY[0]);tid=TRY[0]}
+  var out=[];ids.forEach(function(id){var it=items.find(function(x){return x[0]===id});if(it&&P[it[2]])out.push([it[2],it[7],it[8],it[0]])});return [out,tid]}
+function all(){try{var room=null,a=null,b=null;
+  document.querySelectorAll("svg.mz").forEach(function(sv){if(sv.closest(".m48-pb,.m52-gm,.m48-pg,.e12-shop"))return;var inRoom=!!sv.closest(".h60-room");
+    var w=inRoom?(a||(a=worn(true))):(b||(b=worn(false))),sig=LG()+"|"+w[0].map(function(x){return x[3]+x[1]}).join(",")+"|"+(w[1]||"");
+    if(sv.dataset.e51===sig&&(!w[0].length||sv.querySelector(".e51")))return;
+    dressSvg(sv,w[0],w[1]);sv.dataset.e51=sig})}catch(e){hc(e)}}
+/* estrellitas y corazones que se quedaron a medio camino (su animación ya no corre): fuera */
+var seen=typeof WeakMap!=="undefined"?new WeakMap():null;
+function sweep(){if(!seen||typeof gsap==="undefined")return;var now=Date.now();
+  document.querySelectorAll("svg.mz .mz-fx>*").forEach(function(el){if(!el._gsap)return;var t=seen.get(el);if(t==null){seen.set(el,now);return}
+    var busy=false;try{busy=gsap.isTweening(el)}catch(_){window.__hc&&__hc(_)}if(busy){seen.set(el,now);return}if(now-t>2500)el.parentNode&&el.parentNode.removeChild(el)})}
+var od=E12.dress;if(typeof od==="function"){E12.dress=function(){var r=od.apply(this,arguments);all();return r}}
+var oh=E12.home;if(typeof oh==="function"){E12.home=function(){var r=oh.apply(this,arguments);all();return r}}
+document.addEventListener("click",function(){setTimeout(all,0);setTimeout(all,120)},true);
+setInterval(function(){all();sweep()},700);all();
+})(typeof window!=="undefined"?window:this);
 </script>
 <script id="e15-js">/* e15 · interacción: salir sin aviso (el avance ya se guarda), candado contra toques dobles, «Deshacer» 1.5 s tras un error
    de opción, atajos R y L, audio lento al mantener presionado, letra que falló resaltada, aviso para lector de pantalla
