@@ -1,3 +1,5 @@
 [
- {"name": "index.html (comprimida)", "path": "../../index.html", "limit": "1800 kB", "gzip": true, "brotli": false}, {"name": "app.html (comprimida)", "path": "../../app.html", "limit": "220 kB", "gzip": true, "brotli": false}, {"name": "scripts de app.html (comprimidos)", "path": "../../content/app/*.js", "limit": "1600 kB", "gzip": true, "brotli": false}
+ {"name":"index.html (comprimida)","path":"../../index.html","limit":"1780 kB","gzip":true,"brotli":false},
+ {"name":"app.html (comprimida)","path":"../../app.html","limit":"220 kB","gzip":true,"brotli":false},
+ {"name":"scripts de app.html (comprimidos)","path":"../../content/app/*.js","limit":"1600 kB","gzip":true,"brotli":false}
 ]
