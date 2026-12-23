@@ -21,7 +21,7 @@ setTimeout(async()=>{const E=c=>W.eval(c),out=[],ok=(c,m)=>out.push((c?'OK  ':'F
   /* cada renglón toca su botón de siempre */
   E('S.lang="tr";E62.ir("ej")');await sl(200);
   const r=E('(function(){var o=[],h=function(e){var b=e.target.closest("button");if(b&&!b.dataset.r90){o.push(Object.keys(b.dataset).filter(function(k){return /^(h46|e60|mp|e5open|pz70|f39|act|gm|h48)$/.test(k)})[0]||"?");e.stopImmediatePropagation();e.preventDefault()}};window.addEventListener("click",h,true);var B=[...document.querySelectorAll(".re90[data-r90],.su90")];B.forEach(function(b){b.click()});window.removeEventListener("click",h,true);return B.length+"|"+o.join()})()');
-  ok(+r.split('|')[0]-r.split('|')[1].split(',').length<=1/* «Entrena el oído» lo atiende antes la versión de varias voces */&&!r.includes('?'),'todos abren algo: '+r);
+  const su=E('(document.querySelector(".su90 b")||{}).textContent||""');ok(+r.split('|')[0]-r.split('|')[1].split(',').length<=(/Entrena el oído/.test(su)?2:1)/* si la sugerencia del día también es «Entrena el oído», son dos;  «Entrena el oído» lo atiende antes la versión de varias voces */&&!r.includes('?'),'todos abren algo: '+r);
   E('E60.oido&&0;tab="review";render()');await sl(300);
   ok(E('document.querySelectorAll(".rva-main .btn.wide,.rva-main .btn").length')===1,'Repaso: un botón principal');
   E('S.lang="fr"');E('tab="lib";S.libTab="words";render()');await sl(200);ok(!!E('document.querySelector(".cab61.lib90")'),'Biblioteca con su librero');
