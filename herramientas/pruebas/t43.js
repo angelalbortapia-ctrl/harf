@@ -1,5 +1,5 @@
 const fs=require('fs');eval(fs.readFileSync('lzt.js','utf8').split('const strip=')[0]);
-const b=lazyLoad(process.argv[2],{'harf-v2':JSON.stringify({onboarded:true,lang:'tr',mascot:'pamuk',prog:{tr:{}},xp:0,mode:'normal'})});const W=b.dom.window;
+const b=lazyLoad(process.argv[2],{'harf-v2':JSON.stringify({onboarded:true,lang:'tr',mapaTr:'antes',mascot:'pamuk',prog:{tr:{}},xp:0,mode:'normal'})});const W=b.dom.window;
 
 setTimeout(async()=>{const E=c=>W.eval(c),out=[],ok=(c,m)=>out.push((c?'OK  ':'FAIL')+' '+m);
  try{await W.eval('HCL.load("tr")');E('S.lang="tr";tab="path";lesson=null;render()');await new Promise(r=>setTimeout(r,800));out.push("hero:"+E('!!document.querySelector(".e23-hero")')+" txt:"+E('(document.querySelector(".e23-hero")||{}).textContent').slice(0,80));E("try{window.dispatchEvent(new Event('x'))}catch(_){}");
