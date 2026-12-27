@@ -4271,7 +4271,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v364",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v365",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -13990,7 +13990,7 @@ render=function(){const out=_r.apply(this,arguments);
      y cada 20 min; cuando entra una versión nueva se recarga sola (o avisa con una barra si estás a media lección) */
   const hadSW=!!navigator.serviceWorker.controller;let upd=false;
   const goNew=()=>{try{save()}catch(e){window.__hc&&__hc(e)}location.reload()};
-  const isBusy=x=>!!((typeof lesson!=="undefined"&&lesson&&!(x&&S.cur&&S.cur[S.lang]===lesson))||(window.HCALLE&&HCALLE._r())||(window.E97&&E97.ab())||(window.V89&&V89.A&&(V89.A.st==="loading"||V89.A.busy))||(document.activeElement&&/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)));
+  const isBusy=x=>!!(window.__cafe||(typeof lesson!=="undefined"&&lesson&&!(x&&S.cur&&S.cur[S.lang]===lesson))||(window.HCALLE&&HCALLE._r())||(window.E97&&E97.ab())||(window.V89&&V89.A&&(V89.A.st==="loading"||V89.A.busy))||(document.activeElement&&/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)));
   /* v221 · la app abre al instante desde lo guardado en el teléfono. La versión nueva se baja por detrás (el service worker
      la guarda completa antes de activarse) y se cambia sola: de inmediato si acabas de abrir y no has tocado nada,
      o en cuanto sales de la app. Nunca a media lección. */
@@ -15744,6 +15744,7 @@ const CR=[
 ["Letras","Fraunces, Plus Jakarta Sans, JetBrains Mono, IBM Plex Sans Arabic y Noto Sans SC (guardadas dentro de la app)","SIL Open Font License 1.1"],
 ["Aprender","ts-fsrs (repaso con FSRS)","MIT"],
 ["Aprender","Wiktionary (diccionario al tocar)","CC BY-SA"],
+["Aprender","Sonidos del Café de Estambul: game-sound-effects, @fastmotion/sfx y media-cut-workbench","CC0"],
 ["Aprender","Zemberek NLP de Ahmet A. Akın y colaboradores, con zemberek-python de Loodos (partes de las palabras turcas)","Apache 2.0"],
 ["Aprender","FrequencyWords de Hermit Dave, con datos de OpenSubtitles (palabras más usadas)","CC BY-SA 4.0"],
 ["Aprender","complete-hsk-vocabulary (lista HSK)","MIT"],
@@ -23758,6 +23759,7 @@ window.E95={clase:clase,repaso:repaso,visto:visto,faltan:faltan,tk:tk,usa:usa};
 var r=render;render=function(){var x=r.apply(this,arguments);if(!p&&lesson&&S.lang==="tr")setTimeout(function(){E98.carga().catch(function(){})},900);return x}})();
 </script>
 <script id="e96-js" src="content/e96.js"></script>
+<script id="cafe-js" src="content/cafe.js"></script>
 <script>/* arranque: valida el estado guardado contra los datos ya cargados y pinta una sola vez */
 try{sanitizeState()}catch(e){window.__hc&&__hc(e)}
 window.__boot1=0;render();</script>
