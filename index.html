@@ -4271,7 +4271,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v375",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v376",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -11347,7 +11347,7 @@ const ACC=[
  {k:"corona",n:"Corona",r:"llevar 30 días de racha",ok:()=>(S.streak|0)>=30,at:"head",vb:"30 0 160 150",svg:'<g transform="rotate(-8 110 44)"><path d="M78 60L82 28L97 44L110 18L123 44L138 28L142 60Z" fill="#FFC83D"/><path d="M123 44L138 28L142 60H128Z" fill="#F2A91E"/><rect x="77" y="52" width="66" height="11" rx="5" fill="#F2A91E"/><circle cx="82" cy="27" r="4.5" fill="#FFC83D"/><circle cx="110" cy="17" r="5" fill="#FFC83D"/><circle cx="138" cy="27" r="4.5" fill="#FFC83D"/><circle cx="110" cy="57" r="4" fill="#E8453C"/><circle cx="92" cy="57" r="3" fill="#3D7BFF"/><circle cx="128" cy="57" r="3" fill="#3D7BFF"/><path d="M88 52L90 36" stroke="#FFFDF8" stroke-width="3" stroke-linecap="round" opacity=".55"/></g>'}];
 function giftCheck(){try{if(lesson||document.querySelector(".m52-gift,.m48-ask,.gm-ov,.ov48")||!S.comp48)return;
   if(!S.acc48s){S.acc48s=ACC.filter(a=>a.ok()&&eq().includes(a.k)).map(a=>a.k)}
-  const a=ACC.find(x=>x.ok()&&!S.acc48s.includes(x.k));if(!a)return;S.acc48s.push(a.k);save();if(window.E60){E60.aviso("eq-"+a.k,SP().name+" se ganó: "+a.n,"Por "+a.r+".","Pónselo",["eq",a.k]);return}
+  const a=ACC.find(x=>x.ok()&&!S.acc48s.includes(x.k));if(!a)return;/* v376 · si la app apenas va cargando, el regalo espera al aviso chico en vez de tapar la pantalla */if(!window.E60&&(giftCheck.n=(giftCheck.n||0)+1)<20){setTimeout(giftCheck,1000);return}S.acc48s.push(a.k);save();if(window.E60){E60.aviso("eq-"+a.k,SP().name+" se ganó: "+a.n,"Por "+a.r+".","Pónselo",["eq",a.k]);return}
   const m=SP(),d=document.createElement("div");d.className="m52-gift";
   d.innerHTML=`<div class="m52-gc"><div class="m52-burst"><svg viewBox="0 0 300 70" width="100%"><text x="150" y="52" text-anchor="middle" font-family="BRIC,sans-serif" font-weight="800" font-size="44" fill="#FFD43B" stroke="#1C2033" stroke-width="7" paint-order="stroke">¡Felicidades!</text></svg></div>
    <div class="m52-gm">${MZ_SPECIES.build(m,"#2E2430",{eq:[a.k]}).replace('<svg class="mz"','<svg class="mz" data-rx="ok" width="100%" height="100%"')}</div>
