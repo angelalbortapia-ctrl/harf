@@ -1,0 +1,9 @@
+
+Running 1 test using 1 worker
+
+mercado a la vista [37,350,390]
+jefe [7,{"j":{"t":"Garson","es":"mesero","premio":60,"por":"fallas"},"k":0,"d":6},["pide","comanda","seguir","platica"]]
+jefe [11,{"j":{"gano":1,"t":"Garson","es":"mesero","premio":60},"k":1,"d":6},["pide","comanda","platica","cobra","sig"]]
+  ✓  1 [iPhone (WebKit)] › cafe.spec.js:76:1 › café · jefe de nivel y calle viva (60.0s)
+
+  1 passed (1.0m)
