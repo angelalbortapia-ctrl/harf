@@ -5,6 +5,7 @@
 
 ## De dónde salió cada cosa
 - Código, reglas y dibujos 3D: propios (Blender, formas hechas por código).
-- Voces: las grabaciones que Harf ya tenía, recortadas y unidas. No se generó ninguna nueva.
+- Voces: SOLO grabaciones en turco que Harf ya tenía (AUD.idx, AUD.vx, nx-tr y tr-w), recortadas y unidas. La voz de mujer de los pedidos es la misma toma llevada a tono y timbre de mujer; las frases enteras son de mujer cuando existen. No se generó ninguna nueva.
+- OJO: `audio/tr-e*.json` son las traducciones en ESPAÑOL. En la v365 el café las usó por error. t103 y cafe.spec fallan si vuelve a pasar.
 - Sonidos: CC0, de los paquetes game-sound-effects, @fastmotion/sfx y media-cut-workbench-sounds-sfx. La radio y la racha se generan en el momento, con música propia.
 - Vistos solo para aprender cómo resuelven turnos y paciencia, sin tomar código, dibujos ni textos: Burger Party (GPL 3), mini-cafe (sin licencia) y el diario de Lost Abroad Café.

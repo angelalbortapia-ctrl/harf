@@ -1,6 +1,6 @@
 /* Café de Estambul · la entrada en Practicar y en Repaso (solo turco), el respaldo de tu café y la carga del juego al abrirlo.
    El juego vive en cafe/ y no se baja hasta que lo tocas. Fuente y licencias: cafe/LEEME.md */
-(function(){"use strict";if(window.CAFE)return;var hc=window.__hc||function(){},J="cafe/cafe-f06196a8.js",P="cafe/portada-872bba26.webp",pide=null,abriendo=0;
+(function(){"use strict";if(window.CAFE)return;var hc=window.__hc||function(){},J="cafe/cafe-668fb149.js",P="cafe/portada-872bba26.webp",pide=null,abriendo=0;
 var C=window.CAFE={
 carga:function(){if(window.CafeEstambul)return Promise.resolve();return pide=pide||new Promise(function(si,no){var s=document.createElement("script");s.src=J;s.onload=function(){window.CafeEstambul?si():no(new Error("cafe"))};s.onerror=function(){pide=null;s.remove();no(new Error("cafe"))};document.head.appendChild(s)})},
 abre:function(){if(abriendo)return Promise.resolve();abriendo=1;return C.carga().then(function(){return window.CafeEstambul.abrir(function(){try{render()}catch(e){hc(e)}})}).then(function(g){abriendo=0;return g},function(e){abriendo=0;hc(e);try{toast("No se pudo abrir el café. Revisa tu internet.")}catch(_){hc(_)}})}};
