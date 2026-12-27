@@ -26,5 +26,9 @@ test('el barrio en 3D',async({page},info)=>{test.setTimeout(420000);const er=awa
   /* repaso adentro del local */
   await page.evaluate(()=>{const r=HCALLE._t().W.q,b=document.createElement('button');b.dataset.c='sel';b.dataset.i=4;r.appendChild(b);b.click();b.remove()});await page.waitForTimeout(1500);await page.evaluate(()=>HCALLE._t().W.q.querySelector('.pie [data-c=p]').click());await page.waitForFunction(()=>HCALLE._r());await cap('10-repaso',3500);
   const s=await page.evaluate(()=>{const q=HCALLE._r().W.q,p=q.querySelector('.pan').getBoundingClientRect();return {cabe:p.bottom<=innerHeight+1&&q.querySelector('.den').scrollHeight<=innerHeight+1,viva:!!q.querySelector('.fte.viva canvas')}});expect(s).toEqual({cabe:true,viva:true});
+  await page.evaluate(()=>HCALLE._r().W.q.querySelector('[data-r=x]').click());
+  /* la misión de la relojería y la calle de A2 */
+  await page.evaluate(()=>HCALLE.mision(8));await cap('12-mision',2500);expect(await page.evaluate(()=>HCALLE._bien())).toBe(true);await page.evaluate(()=>HCALLE._r().W.q.querySelector('[data-r=x]').click());
+  await page.evaluate(()=>HCALLE._t().W.q.querySelector('.nivw [data-lv=A2]').click());await page.waitForFunction(()=>HCALLE._3.k==='A2'&&(HCALLE._3.st===2||HCALLE._3.st<0),null,{timeout:120000});expect(await page.evaluate(()=>[HCALLE._3.st,HCALLE._3.B.N,HCALLE.isOpen()])).toEqual([2,25,true]);await cap('13-balat',3500);
   await page.evaluate(()=>HCALLE.close());await cap('11-otra-vez-inicio',2500);expect(await page.evaluate(()=>!!document.querySelector('.m55-map'))).toBe(true);
   expect(er.filter(e=>!/ResizeObserver|AbortError|NotAllowedError|play\(\)/.test(e))).toEqual([])});
