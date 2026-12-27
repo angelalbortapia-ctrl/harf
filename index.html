@@ -4271,7 +4271,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v360",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v361",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -15743,6 +15743,7 @@ const CR=[
 ["Letras","Fraunces, Plus Jakarta Sans, JetBrains Mono, IBM Plex Sans Arabic y Noto Sans SC (guardadas dentro de la app)","SIL Open Font License 1.1"],
 ["Aprender","ts-fsrs (repaso con FSRS)","MIT"],
 ["Aprender","Wiktionary (diccionario al tocar)","CC BY-SA"],
+["Aprender","Zemberek NLP de Ahmet A. Akın y colaboradores, con zemberek-python de Loodos (partes de las palabras turcas)","Apache 2.0"],
 ["Aprender","FrequencyWords de Hermit Dave, con datos de OpenSubtitles (palabras más usadas)","CC BY-SA 4.0"],
 ["Aprender","complete-hsk-vocabulary (lista HSK)","MIT"],
 ["Aprender","pinyin-pro (pinyin de los cuentos)","MIT"],
@@ -23750,6 +23751,10 @@ document.addEventListener("click",function(e){var t=e.target;if(t&&t.classList&&
 document.addEventListener("keydown",function(e){if(e.key==="Escape")cierra()});
 window.E95={clase:clase,repaso:repaso,visto:visto,faltan:faltan,tk:tk,usa:usa};
 })();
+</script>
+<script id="e98-js">/* e98 · la palabra turca en partes: todo vive en content/partes-tr.js y se baja solo al entrar a una clase o repaso de turco */
+(function(){if(window.E98)return;var p=null;window.E98={carga:function(){return p||(p=new Promise(function(si,no){var s=document.createElement("script");s.src="content/partes-tr.js";s.onload=si;s.onerror=function(){p=null;s.remove();no(new Error("partes-tr"))};document.head.appendChild(s)}))}};
+var r=render;render=function(){var x=r.apply(this,arguments);if(!p&&lesson&&S.lang==="tr")setTimeout(function(){E98.carga().catch(function(){})},900);return x}})();
 </script>
 <script>/* arranque: valida el estado guardado contra los datos ya cargados y pinta una sola vez */
 try{sanitizeState()}catch(e){window.__hc&&__hc(e)}
