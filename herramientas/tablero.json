@@ -1,6 +1,6 @@
 {
- "v": "v357",
- "fecha": "2026-12-23T04:44:46.688Z",
+ "v": "v358",
+ "fecha": "2026-12-27T03:06:39.822Z",
  "idiomas": {
   "tr": {
    "unidades": 80,
@@ -16,9 +16,9 @@
    "con_audio": 60,
    "con_alineacion": 0,
    "con_ipa": 0,
-   "produccion_por_parte": 6.4,
+   "produccion_por_parte": 6.7,
    "partes_sin_produccion": 3,
-   "racha_pasiva_max": 4,
+   "racha_pasiva_max": 6,
    "b1b2": 26,
    "b1b2_con_produccion": 26
   },
@@ -36,9 +36,9 @@
    "con_audio": 70,
    "con_alineacion": 0,
    "con_ipa": 0,
-   "produccion_por_parte": 5.1,
-   "partes_sin_produccion": 0,
-   "racha_pasiva_max": 8,
+   "produccion_por_parte": 5.2,
+   "partes_sin_produccion": 7,
+   "racha_pasiva_max": 4,
    "b1b2": 22,
    "b1b2_con_produccion": 22
   },
@@ -56,7 +56,7 @@
    "con_audio": 60,
    "con_alineacion": 0,
    "con_ipa": 0,
-   "produccion_por_parte": 5.9,
+   "produccion_por_parte": 5.5,
    "partes_sin_produccion": 0,
    "racha_pasiva_max": 4,
    "b1b2": 26,
@@ -76,7 +76,7 @@
    "con_audio": 64,
    "con_alineacion": 0,
    "con_ipa": 0,
-   "produccion_por_parte": 4.3,
+   "produccion_por_parte": 3.6,
    "partes_sin_produccion": 0,
    "racha_pasiva_max": 4,
    "b1b2": 26,
@@ -96,31 +96,31 @@
    "con_audio": 60,
    "con_alineacion": 0,
    "con_ipa": 0,
-   "produccion_por_parte": 2.5,
+   "produccion_por_parte": 2.3,
    "partes_sin_produccion": 0,
-   "racha_pasiva_max": 6,
+   "racha_pasiva_max": 4,
    "b1b2": 26,
    "b1b2_con_produccion": 26
   }
  },
  "codigo": {
-  "css_kb": 558,
-  "hex": 2588,
-  "hex_distintos": 814,
+  "css_kb": 572,
+  "hex": 2610,
+  "hex_distintos": 820,
   "clases_vNN": 218,
-  "fisicas_left_right": 520,
+  "fisicas_left_right": 525,
   "logicas": 31,
   "radios_distintos": 99,
-  "sombras_distintas": 365,
+  "sombras_distintas": 368,
   "vh_sin_dvh": 5,
-  "dvh": 21,
-  "safe_area": 35
+  "dvh": 22,
+  "safe_area": 36
  },
  "errores": 0,
  "avisos": 2,
  "lista_errores": [],
  "lista_avisos": [
   "tr: 3 partes sin un solo ejercicio de escritura",
-  "ar: hay lecciones con 8 pantallas seguidas sin pregunta"
+  "ar: 7 partes sin un solo ejercicio de escritura"
  ]
 }

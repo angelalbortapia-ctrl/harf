@@ -3,7 +3,7 @@ const fs=require('fs');eval(fs.readFileSync('lzt.js','utf8').split('const strip=
 const prog={};for(let i=0;i<9;i++)prog[i]={done:true,best:1,parts:[true,true,true]};
 const b=lazyLoad(process.argv[2],{'harf-v2':JSON.stringify({onboarded:true,lang:'tr',mascot:'pamuk',profile:{name:'P',av:2},comp48:1,at62:1,prog:{tr:prog},xp:50,mode:'normal',streak:3})});const W=b.dom.window;
 setTimeout(async()=>{const E=c=>W.eval(c),out=[],ok=(c,m)=>out.push((c?'OK  ':'FAIL')+' '+m);const sl=ms=>new Promise(r=>setTimeout(r,ms));
- try{
+ try{/* v358 · la clase nueva (e95) ya no mete estos ejercicios; aquí se prueban sobre la clase de antes, que sigue siendo la base */E('E95.off=1');
   for(const l of ['tr','ar','en','zh','fr']){await W.eval('HCL.load("'+l+'")');
    const r=JSON.parse(E(`(function(){S.lang="${l}";var o={n:0,max:0,mal:[],k:{}};[2,9,20,33,48,60,70].forEach(function(u){for(var p=0;p<3;p++){var L=buildLesson(u,p);if(!L)continue;o.n++;o.max=Math.max(o.max,L.steps.length);var v={};L.steps.forEach(function(s){o.k[s.k]=(o.k[s.k]||0)+1;if((s.k==="mc"||s.k==="spell"||s.k==="type")&&!s.retry)v[s.vi]=(v[s.vi]||0)+1;
      if(s.k==="e63imp"){var t=HARF.${l}.units[u].s[s.si][0].split(/\\s+/);if(!s.mw||!t[s.mi]||s.mw===t[s.mi])o.mal.push("imp"+u)}
