@@ -1,6 +1,6 @@
 const fs=require('fs');eval(fs.readFileSync('lzt.js','utf8').split('const strip=')[0]);
 const prog={};for(let i=0;i<3;i++)prog[i]={done:true,best:1,parts:[true,true,true]};prog[3]={parts:[true]};
-const b=lazyLoad(process.argv[2],{'harf-v2':JSON.stringify({onboarded:true,lang:'tr',mascot:'pamuk',prog:{tr:prog},xp:0,mode:'normal'})});const W=b.dom.window;
+const b=lazyLoad(process.argv[2],{'harf-v2':JSON.stringify({onboarded:true,lang:'tr',mapaTr:'antes',mascot:'pamuk',prog:{tr:prog},xp:0,mode:'normal'})});const W=b.dom.window;
 setTimeout(async()=>{const E=c=>W.eval(c),out=[],ok=(c,m)=>out.push((c?'OK  ':'FAIL')+' '+m);const sl=ms=>new Promise(r=>setTimeout(r,ms));
  try{await W.eval('HCL.load("tr")');E('S.lang="tr";tab="path";lesson=null;render()');
   let f=E(`(function(){for(let u=1;u<8;u++){for(let p=0;p<3;p++){try{const L=buildLesson(u,p);const i=L.steps.findIndex(s=>s.k==="order");if(i>0){lesson=L;L.e42cuts=[];lesson.i=i;lesson.e34i=1;S.cur[S.lang]=lesson;render();return u+"/"+p+"/"+i}}catch(e){}}}return ""})()`);
