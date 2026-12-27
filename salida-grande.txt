@@ -1,0 +1,8 @@
+
+Running 1 test using 1 worker
+
+voces mercado {"=kilosu kaç lira":[1.04,22961],"olmaz kırk lira =son fiyat":[2.09,19549],"otuz lira olur mu":[1.4,20363],"iki# kilo elma.":[1.41,18742]}
+mercado grande {"i":58,"v":"fin","vistos":["busca","habla","digo","cuanto","habla-ofrece","trato","pagar","mal-paga","paga","listo","mal-habla","ido","pasa","mal-busca"]}
+  ✓  1 [iPhone (WebKit)] › cafe.spec.js:57:149 › café · mercado · grande (1.8m)
+
+  1 passed (1.9m)
