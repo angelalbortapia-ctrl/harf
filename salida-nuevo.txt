@@ -1,0 +1,8 @@
+
+Running 1 test using 1 worker
+
+voces mercado {"=kilosu kaç lira":[1.04,22961],"olmaz kırk lira =son fiyat":[2.09,19549],"otuz lira olur mu":[1.4,20363],"iki# kilo elma.":[1.41,18742]}
+mercado nuevo {"i":73,"v":"fin","vistos":["busca","habla","digo","habla-ofrece","mal-habla","trato","pagar","listo","pasa","mal-busca","ido","mal-ido","paga","mal-paga","despide"]}
+  ✓  1 [iPhone (WebKit)] › cafe.spec.js:57:149 › café · mercado · nuevo (1.1m)
+
+  1 passed (1.1m)
