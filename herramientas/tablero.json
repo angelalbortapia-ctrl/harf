@@ -1,6 +1,6 @@
 {
- "v": "v359",
- "fecha": "2026-12-27T03:19:32.613Z",
+ "v": "v360",
+ "fecha": "2026-12-27T03:25:14.290Z",
  "idiomas": {
   "tr": {
    "unidades": 80,
@@ -113,8 +113,8 @@
   "radios_distintos": 99,
   "sombras_distintas": 365,
   "vh_sin_dvh": 5,
-  "dvh": 22,
-  "safe_area": 36
+  "dvh": 23,
+  "safe_area": 37
  },
  "errores": 0,
  "avisos": 2,
