@@ -1,0 +1,26 @@
+name: Café (rama de prueba)
+on:
+  push:
+    branches: [claude/cafe-prueba]
+permissions:
+  contents: write
+jobs:
+  cafe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        t: [iphone-safari, iphone-completo, iphone-se, mac, solo, chico, nuevo, grande, jefe]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - working-directory: herramientas/navegadores
+        run: npm install --no-audit --no-fund && npx playwright install --with-deps webkit
+      - working-directory: herramientas/navegadores
+        run: mkdir -p capturas && npx playwright test cafe -g "${{ matrix.t }}" --project="iPhone (WebKit)" --retries=0 2>&1 | grep -v WebServer | tee capturas/salida-${{ matrix.t }}.txt
+      - if: always()
+        run: |
+          mkdir -p /tmp/cap && cp -r herramientas/navegadores/capturas/. /tmp/cap/ && cd /tmp/cap && git init -q && git checkout -q -b c && git add -A && git -c user.name=harf-pruebas -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -q -m capturas && git push -q -f https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} c:claude/cafe-cap-${{ matrix.t }}
