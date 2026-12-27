@@ -1,9 +1,9 @@
-// v361 · la calle de turco en Safari de iPhone y Chrome de Android: Inicio, calle completa, repaso adentro y «Esto no me gusta»; nada se sale ni se encima
+// respaldo sin 3D · la calle de turco en Safari de iPhone y Chrome de Android: Inicio, calle completa, repaso adentro y «Esto no me gusta»; nada se sale ni se encima
 const {test,expect}=require('@playwright/test');
 const at=Date.now()-2*3600e3,P={};for(let i=0;i<6;i++)P[i]={done:true,best:1,parts:[true,true,true],at};P[2].at=at-6*864e5;P[6]={parts:[true],best:.9,at};
 const PERFIL={onboarded:true,lang:'tr',mascot:'pamuk',xp:900,streak:4,mode:'normal',profile:{name:'Prueba',av:3},place48:{tr:'no'},comp48:1,prog:{tr:P},srs:{tr:{anne:{box:3,due:1},baba:{box:3,due:1}}}};
 const nom=i=>i.project.name.replace(/\W+/g,'-');
-async function abrir(page,pf=PERFIL){const er=[];page.on('pageerror',e=>er.push(String(e.message||e)));await page.route(/supabase\.co/,r=>r.abort());
+async function abrir(page,pf=PERFIL){await page.addInitScript(()=>{window.HCALLE_SIN3D=1});const er=[];page.on('pageerror',e=>er.push(String(e.message||e)));await page.route(/supabase\.co/,r=>r.abort());
   await page.addInitScript(p=>{try{if(!localStorage.getItem('harf-v2'))localStorage.setItem('harf-v2',JSON.stringify(p))}catch(_){}},pf);
   await page.goto('app.html');await page.waitForSelector('#view .hm, #view .e23-hero',{timeout:60000});await page.waitForTimeout(1500);
   for(const s of ['[data-h48="pl0"]','[data-act="pfsave"]']){const b=page.locator(s).first();if(await b.isVisible().catch(()=>false))await b.click().catch(()=>{})}return er}
