@@ -1,0 +1,10 @@
+
+Running 1 test using 1 worker
+
+tarjeta [301.59375,176,174]
+voces {"iki# çay+ bir# ekmek. lütfen":[2.46,26297],"üç# kahve. istiyorum":[1.4,20613],"=nerelisin":[0.6,21047]}
+iphone-safari {"i":105,"fin":"resumen","vistos":["pide","bien","charla","traduce","letras","lleno","mal-letras","mal-pide","cobra","mal-cobra","corrige","mal-corrige","ya-corrige","ya-cambio","mal-charla","mal-traduce","platica","mal-platica","mal-espera"]}
+Nivel 5 · 431 liras
+  ✓  1 [iPhone (WebKit)] › cafe.spec.js:28:28 › café · turno completo · iphone-safari (2.0m)
+
+  1 passed (2.1m)
