@@ -1,4 +1,4 @@
-/* Harf · content/queja.js (e97) · «Esto no me gusta»: una pestañita en la orilla: solo la carga e96 en el perfil del dueño. Manda una línea al buzón de Albor (public.queja) con la pantalla y la versión; sin red se guarda y sale después. */
+/* Harf · content/queja.js (e97) · «Esto no me gusta»: una pestañita en la orilla. Manda una línea al buzón de Albor (public.queja) con la pantalla y la versión; sin red se guarda y sale después. */
 (function(){if(window.E97)return;var hc=window.__hc||function(){},LSQ="harf-quejas",W=null,q,va=false;
 var IC='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 14V3M9 18.500 10 14H4.200a2 2 0 0 1-1.900-2.600l2.300-7A2 2 0 0 1 6.500 3H20a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-2.800a2 2 0 0 0-1.800 1.100L12 22a3.100 3.100 0 0 1-3-3.500z"/></svg>';
 function lee(){try{var a=JSON.parse(localStorage.getItem(LSQ)||"[]");return Array.isArray(a)?a:[]}catch(e){return []}}
@@ -19,3 +19,7 @@ function dibuja(){if(W)return;W=document.createElement("div");W.id="e97";W.style
 function quita(){if(W){W.remove();W=null}}
 window.E97={ab:function(){return !!(q&&q.querySelector(".h"))},donde:donde,manda:manda,on:dibuja,off:quita,_:function(){return {q:q}}};
 addEventListener("online",function(){W&&manda()})})();
+/* solo sale en el perfil del dueño: se compara la huella sha-256 del id, nunca el nombre; si se abre otro perfil con su código, se quita */
+(function(){var hc=window.__hc||function(){},DU="c29ff0bf0bad5cb00b20133b1f461aa1d3792a9fd604b0a2b36c2edcb9966f56",yo="";
+function ve(){var m=typeof HSB!=="undefined"&&HSB.on&&HSB.me&&HSB.me(),id=m&&m.id||"";if(!id||id===yo||!(window.crypto&&crypto.subtle))return;yo=id;crypto.subtle.digest("SHA-256",new TextEncoder().encode(id)).then(function(b){if(id===yo)E97[[].map.call(new Uint8Array(b),function(x){return x.toString(16).padStart(2,"0")}).join("")===(window.__due||DU)?"on":"off"]()}).catch(hc)}
+ve();setInterval(ve,4000)})();

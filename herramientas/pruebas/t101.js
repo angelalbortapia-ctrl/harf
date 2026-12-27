@@ -5,7 +5,7 @@ const n0=Date.now(),st={onboarded:true,lang:'tr',profile:{name:'P',av:3},comp48:
 const b=lazyLoad(process.argv[2],{'harf-v2':JSON.stringify(st),'harf-sb':JSON.stringify({id:ID,key:'ABCDEFGHJKMNPQRS',dev:'x'})});const W=b.dom.window,D=W.document;
 W.Image=function(){const i={};Object.defineProperty(i,'src',{set(){setTimeout(()=>i.onload&&i.onload(),5)}});return i};
 setTimeout(async()=>{const E=c=>W.eval(c),out=[],ok=(c,m)=>out.push((c?'OK  ':'FAIL')+' '+m),sl=ms=>new Promise(r=>setTimeout(r,ms));
- try{ok(!!W.E96,'e96 está');ok(!W.E97&&!D.getElementById('e97'),'otro perfil no lo ve, ni se baja');
+ try{ok(!!W.E96,'e96 está');ok(!D.getElementById('e97'),'otro perfil no lo ve');
   if(!W.crypto||!W.crypto.subtle)Object.defineProperty(W,'crypto',{value:cr.webcrypto,configurable:true});if(!W.TextEncoder)W.TextEncoder=TextEncoder;
   const van=[];let red=false;W.eval('window.__van=[]');W.__rpc=(f,a)=>{if(!red)return Promise.reject(new Error('sin red'));van.push([f,a]);return Promise.resolve({ok:true})};
   W.eval('HSB.on=true;HSB.rpc=function(f,a){return f==="queja"?window.__rpc(f,a):Promise.reject(new Error("x"))}');
