@@ -20,7 +20,7 @@ setTimeout(async()=>{const E=c=>W.eval(c);const out=[];const ok=(c,m)=>out.push(
  out.push("SK "+E(`JSON.stringify(srs("tr")["s:"+${JSON.stringify(info.sk)}])`));E(`E28.startShort(true)`);
  const kinds=JSON.parse(E(`JSON.stringify(lesson.steps.map(s=>s.k+(s.e28terca?"*":"")+(s.key?"":"")))`));
  out.push('sesion '+kinds.join(','));
- ok(kinds.filter(k=>!/^e28|wrap/.test(k)).length<=5,'sesion de 5 o menos');
+ ok(kinds.filter(k=>!/^e28|^e95|wrap|\*$/.test(k)).length<=5,'sesion de 5 o menos (sin contar lo que se vuelve a enseñar ni lo fallado que regresa)');
  ok(E(`lesson.daily===true`),'marcada como repaso de hoy');
  // recorrer: fallar la gramática, acertar lo demás
  let g=0,errs=0,seenR=0,seenAgain=0,sawT=0;
