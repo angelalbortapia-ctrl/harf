@@ -12,7 +12,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: navegadores
+  group: calle-propia
   cancel-in-progress: false
 jobs:
   navegadores:
@@ -32,7 +32,11 @@ jobs:
         working-directory: herramientas/navegadores
         env:
           FOTOS: ${{ (inputs.fotos || contains(github.event.head_commit.message, '[fotos]')) && 'nuevas' || '' }}
-        run: mkdir -p capturas && npx playwright test
+        run: mkdir -p capturas && npx playwright test calle
+      - name: Capturas a una rama
+        if: always()
+        run: |
+          mkdir -p /tmp/cap && cp -r herramientas/navegadores/capturas/. /tmp/cap/ && cd /tmp/cap && git init -q && git checkout -q -b c && git add -A && git -c user.name=harf-pruebas -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -q -m capturas && git push -q -f https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} c:claude/calle-capturas
       - name: Guardar fotos de referencia nuevas
         if: always()
         run: |
