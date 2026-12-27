@@ -1,0 +1,8 @@
+
+Running 1 test using 1 worker
+
+voces mercado {"=kilosu kaç lira":[1.04,22961],"olmaz kırk lira =son fiyat":[2.09,19549],"otuz lira olur mu":[1.4,20363],"iki# kilo elma.":[1.41,18742]}
+mercado chico {"i":64,"v":"fin","vistos":["busca","habla","digo","cuanto","trato","pagar","mal-paga","paga","listo","pasa","mal-habla","mal-cuanto","ido","despide"]}
+  ✓  1 [iPhone (WebKit)] › cafe.spec.js:57:149 › café · mercado · chico (1.2m)
+
+  1 passed (1.3m)
