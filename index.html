@@ -4271,7 +4271,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v360",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v361",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -13990,22 +13990,23 @@ render=function(){const out=_r.apply(this,arguments);
      y cada 20 min; cuando entra una versión nueva se recarga sola (o avisa con una barra si estás a media lección) */
   const hadSW=!!navigator.serviceWorker.controller;let upd=false;
   const goNew=()=>{try{save()}catch(e){window.__hc&&__hc(e)}location.reload()};
-  const isBusy=()=>!!((typeof lesson!=="undefined"&&lesson)||(window.V89&&V89.A&&(V89.A.st==="loading"||V89.A.busy))||(document.activeElement&&/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)));
+  const isBusy=x=>!!((typeof lesson!=="undefined"&&lesson&&!(x&&S.cur&&S.cur[S.lang]===lesson))||(window.HCALLE&&HCALLE._r())||(window.E97&&E97.ab())||(window.V89&&V89.A&&(V89.A.st==="loading"||V89.A.busy))||(document.activeElement&&/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)));
   /* v221 · la app abre al instante desde lo guardado en el teléfono. La versión nueva se baja por detrás (el service worker
      la guarda completa antes de activarse) y se cambia sola: de inmediato si acabas de abrir y no has tocado nada,
      o en cuanto sales de la app. Nunca a media lección. */
-  const t0=Date.now();let touched=false,pend=false;
-  addEventListener("pointerdown",()=>{touched=true},{capture:true,passive:true});
+  const t0=Date.now();let touched=false,pend=false,toco=t0;
+  addEventListener("pointerdown",()=>{touched=true;toco=Date.now()},{capture:true,passive:true});
   const cover=()=>{if(document.getElementById("v175cov"))return;const c=document.createElement("div");c.id="v175cov";
     c.style.cssText="position:fixed;inset:0;z-index:2147483000;background:var(--page,#FBF8F3)";document.body.appendChild(c)};
-  const apply=why=>{if(!pend||isBusy())return;pend=false;try{window.H82&&(H82.log("actualiza",{por:why}),H82.flush&&H82.flush())}catch(e){window.__hc&&__hc(e)}
+  const apply=(why,x)=>{if(!pend||isBusy(x))return;pend=false;try{window.H82&&(H82.log("actualiza",{por:why}),H82.flush&&H82.flush())}catch(e){window.__hc&&__hc(e)}
     if(document.visibilityState==="visible")cover();goNew()};
   navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!hadSW||upd)return;upd=true;pend=true;
     if(document.visibilityState!=="visible")apply("fuera");else if(!touched&&Date.now()-t0<12000)apply("al_abrir")});
   window.__hbV=1;
   let hidAt=0;
   document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"){hidAt=Date.now();apply("al_salir");return}
-    if(pend&&hidAt&&Date.now()-hidAt>30000)apply("al_volver");hidAt=0});
+    if(pend&&hidAt&&Date.now()-hidAt>30000)apply("al_volver",Date.now()-hidAt>3e5);hidAt=0});
+  setInterval(()=>{if(pend&&document.visibilityState==="visible"&&tab==="path"&&Date.now()-toco>12000&&!document.querySelector(".nm-shw,.e23-ov,.nm-ov"))apply("quieto")},3000);
   addEventListener("pagehide",()=>apply("al_salir"));
   navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(reg=>{
     const chk=()=>{try{reg.update().catch(()=>{})}catch(e){window.__hc&&__hc(e)}};
@@ -23750,6 +23751,32 @@ document.addEventListener("click",function(e){var t=e.target;if(t&&t.classList&&
 document.addEventListener("keydown",function(e){if(e.key==="Escape")cierra()});
 window.E95={clase:clase,repaso:repaso,visto:visto,faltan:faltan,tk:tk,usa:usa};
 })();
+</script>
+<script id="e96-js">/* e96 · el mapa de turco es la calle de locales (content/calle.js, se carga solo). Si no llega, falla o se elige el mapa de antes, sale el mapa de siempre. */
+(function(){if(window.E96||!window.H54)return;var hc=window.__hc||function(){},H=H54,om=H.mount,oo=H.open,oc=H.close,oi=H.isOpen,pide=null,mal=0;
+function si(){return !mal&&typeof S!=="undefined"&&S.lang==="tr"&&S.mapaTr!=="antes"}
+function falla(e){if(!mal){mal=1;hc(e)}}
+function carga(){return pide||(pide=new Promise(function(ok,no){if(window.HCALLE)return ok();var s=document.createElement("script");s.src="content/calle.js";s.onload=ok;s.onerror=function(){no(new Error("calle"))};document.head.appendChild(s);setTimeout(function(){no(new Error("calle tarda"))},9000)}).then(function(){return HCALLE.lista()}).then(function(){E96.ok=1;HCALLE.viejo=viejo}))}
+/* los niveles que aún no tienen edificios conservan el mapa de antes */
+function viejo(lv){if(!lv)return oo.call(H);var b=document.createElement("button");b.dataset.nm="lv";b.dataset.lv=lv;b.hidden=true;document.body.appendChild(b);b.click();b.remove()}
+function puede(){return !!(window.HCALLE&&HCALLE.puede())}
+function antes(h){om.call(H,h);if(S.lang!=="tr"||mal)return;var i=h&&h.querySelector(".nm-inl");if(i&&(S.mapaTr==="antes"||E96.ok&&!puede()))i.insertAdjacentHTML("beforeend",'<button class="nm-big g" data-e96="calle" style="margin:4px 16px 12px!important;width:calc(100% - 32px)!important">Ver la calle de locales</button>')}
+H.mount=function(h){if(!h)return H.open();if(!si())return antes(h);
+  if(E96.ok){if(!puede())return antes(h);try{return void HCALLE.mount(h)}catch(e){falla(e);return antes(h)}}
+  h.innerHTML='<div class="nm-inl" style="height:540px"></div>';
+  carga().then(function(){if(!si()||!puede())return antes(h);HCALLE.mount(h)}).catch(function(e){falla(e);antes(h)})};
+H.open=function(){if(!si())return oo.apply(H,arguments);carga().then(function(){if(!puede())return viejo();HCALLE.open()}).catch(function(e){falla(e);oo.call(H)})};
+H.close=function(){try{window.HCALLE&&HCALLE.close()}catch(e){hc(e)}return oc.apply(H,arguments)};
+H.isOpen=function(){return !!(window.HCALLE&&HCALLE.isOpen())||oi.apply(H,arguments)};
+window.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest('[data-e23h="map"],[data-e96]');if(!b)return;
+  if(b.dataset.e96){e.preventDefault();e.stopPropagation();delete S.mapaTr;try{save()}catch(x){hc(x)}var m=b.closest(".m55-map");if(E96.ok&&!puede())HCALLE.open("A1");else m&&H.mount(m);return}
+  if(si()){e.preventDefault();e.stopPropagation();H.open()}},true);
+window.E96={ok:0}})();
+/* «Esto no me gusta» (content/queja.js): solo se baja en el perfil del dueño. Se compara la huella sha-256 del id, nunca el nombre; si se abre otro perfil con su código, se quita */
+(function(){var hc=window.__hc||function(){},DU="c29ff0bf0bad5cb00b20133b1f461aa1d3792a9fd604b0a2b36c2edcb9966f56",yo="";
+function pon(es){if(!es)return void(window.E97&&E97.off());if(window.E97)return E97.on();var s=document.createElement("script");s.src="content/queja.js";s.onload=function(){try{E97.on()}catch(e){hc(e)}};s.onerror=function(){yo=""};document.head.appendChild(s)}
+function ve(){var m=typeof HSB!=="undefined"&&HSB.on&&HSB.me&&HSB.me(),id=m&&m.id||"";if(!id||id===yo||!(window.crypto&&crypto.subtle))return;yo=id;crypto.subtle.digest("SHA-256",new TextEncoder().encode(id)).then(function(b){if(id===yo)pon([].map.call(new Uint8Array(b),function(x){return x.toString(16).padStart(2,"0")}).join("")===(window.__due||DU))}).catch(hc)}
+ve();setInterval(ve,4000)})();
 </script>
 <script>/* arranque: valida el estado guardado contra los datos ya cargados y pinta una sola vez */
 try{sanitizeState()}catch(e){window.__hc&&__hc(e)}
