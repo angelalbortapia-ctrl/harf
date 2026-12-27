@@ -1,4 +1,4 @@
-// El barrio de turco en 3D (3d/barrio.js) en Safari de iPhone y Chrome de Android: Inicio, completa, de cerca, repaso adentro y el albañil. Aquí se dibuja por software: los cuadros por segundo no son los del teléfono
+// El barrio de turco en 3D (3d/barrio5.js y 3d/estambul.js) en Safari de iPhone y Chrome de Android: Inicio, completa, de cerca, repaso adentro y el albañil. Aquí se dibuja por software: los cuadros por segundo no son los del teléfono
 const {test,expect}=require('@playwright/test');
 const at=Date.now()-2*3600e3,P={};for(let i=0;i<7;i++)P[i]={done:true,best:1,parts:[true,true,true],at};P[2].at=at-6*864e5;P[7]={parts:[true],best:.9,at};
 const PERFIL={onboarded:true,lang:'tr',mascot:'pamuk',xp:900,streak:4,mode:'normal',profile:{name:'Prueba',av:3},place48:{tr:'no'},comp48:1,prog:{tr:P},calle3:{0:3,1:3,2:3,3:3,4:3,5:3,6:3,7:1},srs:{tr:{anne:{box:3,due:1},baba:{box:3,due:1}}}};
@@ -17,7 +17,7 @@ test('el barrio en 3D',async({page},info)=>{test.setTimeout(420000);const er=awa
   console.log(n,JSON.stringify(await page.evaluate(()=>({...HCALLE._3.B.mide(),ancho:document.documentElement.scrollWidth-innerWidth}))));
   const m=await page.evaluate(q=>{const r=eval(q),b=r.querySelector('.pie').getBoundingClientRect();return {pie:b.bottom<=innerHeight+1,chicos:[...r.querySelectorAll('.top button,.pie button,.nivw button')].map(x=>x.getBoundingClientRect()).filter(r=>r.width<43||r.height<40).length}},Q);expect(m).toEqual({pie:true,chicos:0});
   /* tocar un edificio en la maqueta lo elige */
-  const pt=await page.evaluate(()=>{const B=HCALLE._3.B;for(let j=0;j<60;j++)B.paso(1/30,8e3+j/30);const p=B.punto(2);return {x:p.x,y:p.y+24}});await page.mouse.click(pt.x,pt.y);await page.waitForFunction(()=>HCALLE._t().sel===1,null,{timeout:15000});
+  const pt=await page.evaluate(()=>{const B=HCALLE._3.B;for(let j=0;j<60;j++)B.paso(1/30,8e3+j/30);const p=B.punto(8);return {x:p.x,y:p.y+24}});await page.mouse.click(pt.x,pt.y);await page.waitForFunction(()=>HCALLE._t().sel===7,null,{timeout:15000});
   for(const [u,k] of [[4,'3-local5'],[7,'4-obra8'],[14,'5-local15']]){await page.evaluate(i=>{const B=HCALLE._3.B,t=HCALLE._t();t.sel=i;const r=t.W.q;const b=document.createElement('button');b.dataset.c='sel';b.dataset.i=i;r.appendChild(b);b.click();b.remove();for(let j=0;j<90;j++)B.paso(1/30,9e3+j/30)},u);await cap(k,900)}
   await page.evaluate(()=>{const r=HCALLE._t().W.q;r.querySelector('.pie [data-c=fuera]').click();for(let j=0;j<90;j++)HCALLE._3.B.paso(1/30,9e3+j/30)});await page.waitForTimeout(700);
   for(const [h,k] of [[7,'6-manana'],[19,'7-tarde'],[22,'8-noche']]){await page.evaluate(h=>HCALLE._3.B.ponHora(h),h);await cap(k,900)}await page.evaluate(()=>HCALLE._3.B.ponHora(12));
@@ -37,6 +37,7 @@ const btn=(page,c)=>page.evaluate(c=>HCALLE._t().W.q.querySelector(`.mue [data-c
 for(const [lv,n,N,u] of [['A2',30,25,22],['B1',50,14,46]])test(`${lv==='A2'?'Esmirna':'Capadocia'}, la calle de ${lv}`,async({page},info)=>{test.setTimeout(300000);const er=await abrir(page),k=nom(info);await page.waitForFunction(()=>window.HCALLE);await hasta(page,n);await page.waitForTimeout(800);await page.evaluate(l=>HCALLE.open(l),lv);
   await page.waitForFunction(l=>HCALLE._3.k===l&&(HCALLE._3.st===2||HCALLE._3.st<0),lv,{timeout:150000});expect(await page.evaluate(()=>[HCALLE._3.st,HCALLE._3.B.N,HCALLE.isOpen()])).toEqual([2,N,true]);await page.waitForTimeout(3500);await page.screenshot({path:`capturas/${lv}-calle-${k}.png`,timeout:60000});
   await btn(page,'tran');expect(await page.evaluate(()=>[HCALLE._3.B.modo,!!HCALLE._3.B.ciu.paseo.e.tren])).toEqual(['paseo',true]);await page.evaluate(()=>{const B=HCALLE._3.B;for(let j=0;j<200;j++)B.paso(1/30,9e3+j/30)});await page.waitForTimeout(500);await page.screenshot({path:`capturas/${lv}-paseo-${k}.png`,timeout:60000});
+  await btn(page,'asc');await page.evaluate(()=>{const B=HCALLE._3.B;for(let j=0;j<150;j++)B.paso(1/30,9.5e3+j/30)});expect(await page.evaluate(()=>[HCALLE._3.B.modo,!!HCALLE._3.B.ciu.paseo.e.tren])).toEqual(['paseo',false]);
   const ch=await page.evaluate(()=>[...HCALLE._t().W.q.querySelectorAll('.mue button')].map(x=>x.getBoundingClientRect()).filter(r=>r.height<43||r.right>innerWidth||r.left<0).length);expect(ch).toBe(0);
   await page.evaluate(u=>HCALLE.mision(u),u);await page.waitForTimeout(800);expect(await page.evaluate(()=>HCALLE._bien())).toBe(true);
   expect(er.filter(e=>!/ResizeObserver|AbortError|NotAllowedError|play\(\)/.test(e))).toEqual([])});

@@ -8,6 +8,9 @@ const lugarS=u=>u<=15?[.765+1.53*(u-1),0,.05,0]:[sPiso(u-16),DA,YA,1];
 export const PARADAS=[['Alsancak',2.3],['Gündoğdu',7.6],['Pasaport',12.9],['Konak',18.2],['Karataş',22.6]];
 export const mar=(x,y,z,o)=>{mundo(x,z+1.5,y,o);return gi(x)},marX=[2,19],gaviotas=[0,7.5,0,-1,1.2,6],petalos=[-9,10,-6,8],arriba=false,examen=V=>mundo(ST,-1,YA+2.6,V(0,0,0));
 /* [local, piso, giro de color del local, del piso; quinto: 1 encalada, 2 arena, 3 durazno] */
+/* lugares que no son tienda: [modelo, alto] y su gente [figura, x, z, giro] */
+export const lugares={2:['picnic',1.15],5:['escuela',1.05],7:['cancha',1.1],11:['mirador',1.15],13:['agora',1.15],20:['rosas',1.05],24:['cuentos',1.1],25:['pazar2',1.1]};
+export const gente={2:[['elif_',.36,-.02,-20],['joven',-.30,-.06,30]],5:[['boti',.36,-.72,-10]],7:[['joven',.30,-.10,-20],['zeynep',-.34,.0,25]],11:[['kemal',.18,.06,-10]],13:[['defne',-.12,.10,10]],20:[['tendera',.0,-.05,0]],24:[['ayse',.36,-.62,-10]],25:[['tendera',.42,-.08,-10],['mert',-.36,-.22,10]]};
 export const piezas=[[3,8,-0.0,0,1],[11,2,-2.6,0,2],[2,17,2.6,0,1],[10,15,2.9,0,1],[1,12,0.3,0,3],[18,1,-2.2,0,1],[12,3,-1.9,0,1],[8,10,1.0,0,2],[0,6,0,0,1],[14,2,0,0,1],[8,16,2.3,0,1],[2,8,-2.6,0,3],[9,9,2.8,0,2],[12,19,-1.6,0,1],[4,5,2.7,0,1],[10,2,2.6,0,1],[13,14,0.4,0,1],[15,12,-2.5,0,2],[6,1,0,0,1],[18,16,1.6,0,1],[17,8,2.9,0,3],[8,6,1.2,0,1],[12,3,-1.8,0,1],[1,17,0.35,0,1],[18,14,-2.4,0,2]];
 export const puestos=({mesa,cubo,caja,saco,rollo,libros})=>({0:[['c',[.012,.34],0x3A2A20,0,.17,0],...[0,1,2].flatMap(j=>[-1,0,1].map(i=>['b',[.07,.055,.006],[0x4B9BC4,0xE2A03A,0xC7512F,0x5FA86B][(i+j+4)%4],i*.08,.12+j*.075,.015]))],1:[...mesa(0,0,0xB4351F),['c',[.012,.42],0x3A2A20,-.02,.21,-.05],['k',[.23,.10],0xD9482B,-.02,.45,-.05]],2:[...mesa(0,0,0x3B2114)],3:[['b',[.26,.03,.15],0xB4351F,0,.15,0],['b',[.02,.14,.02],0x3A2A20,-.10,.07,0],['b',[.02,.14,.02],0x3A2A20,.10,.07,0],...[...Array(7)].map((_,i)=>['t',[.028,.011],0xC98436,-.08+(i%4)*.053,.178+(i>>2)*.02,(i%2)*.05-.02,1.57])],
       4:[...libros(-.09,0,[0xC7512F,0x2F7F86,0xE2A03A,0x5B6FB0]),['c',[.035,.09],0x2F7F86,.08,.045,0],...[0xE2A03A,0xC7512F,0x5FA86B].map((c,i)=>['c',[.007,.13],c,.065+i*.017,.12,0,(i-1)*.15])],5:[...caja(-.11,0,0xD9482B),...caja(.11,0,0x7DB04A)],6:[['e',[.06],0xF6F1E6,-.09,.06,0],['e',[.055],0xE07B2F,.03,.055,.03],['e',[.05],0xD8D24A,.13,.05,-.02],['e',[.012],0x222222,-.09,.095,.045]],7:[...saco(-.12,0,0x4A2A17),...saco(0,.02,0x6B3F20),...saco(.12,0,0x3A2012)],
@@ -25,7 +28,7 @@ vec3 li(vec3 c){return pow(c/255.,vec3(2.2));}
 /* losas con junta: tamaño (a,b) y corrimiento de hiladas */
 float losa(vec2 p,vec2 t,float cor,float j,out float id){p/=t;float f=floor(p.y);p.x+=cor*mod(f,2.);vec2 c=floor(p),q=abs(fract(p)-.5)*t;id=h2(c+3.);vec2 w=fwidth(p)*t;float g=max(smoothstep(t.x*.5-j-w.x,t.x*.5-j*.3,q.x),smoothstep(t.y*.5-j-w.y,t.y*.5-j*.3,q.y));return g*clamp(j*2.4/max(w.x+w.y,.0001),0.,1.);}`;
 export function monta(K){const {THREE,V,esc,cam,C,M,lim,sua,tinte,noche,uT,nube1,NUB,FIN,agua,pieza,P,FIJO,ED,modelo,varios,mi,sombra,placa,quieto,op,ciu,encuadra,en,mo,TZ,SU,az,muneco,paso2}=K,q=V(0,0,0),q2=V(0,0,0),sube=new THREE.Vector3(0,1,0);
-  ED.forEach(e=>{if(e&&e.r===1){e.inv=true;e.vp=17;e.vy=-7}else if(e){e.vp=15;e.vy=-9}});
+  ED.forEach(e=>{if(e&&e.r===1){e.inv=true;e.vp=17;e.vy=-7}else if(e){e.vp=15;e.vy=-9}if(e&&e.lug)e.vp=19});
   /* ---- suelo, colina y base ---- */
   const cinta=(per,s0,s1,ds,mat,cierra,solo)=>{/* per: [d,y,región] de adentro hacia el mar */const n=Math.ceil((s1-s0)/ds),p=[],sd=[],ix=[],w=per.length;for(let i=0;i<=n;i++){const s=s0+(s1-s0)*i/n;for(const [d,y,r] of per){mundo(s,d,typeof y==='function'?y(s,d):y,q);p.push(q.x,q.y,q.z);sd.push(s,d,r||0)}}if(!solo)for(let i=0;i<n;i++)for(let j=0;j<w-1;j++){const a=i*w+j;ix.push(a,a+1,a+w,a+1,a+w+1,a+w)}
     if(cierra!=null)for(const s of [s0,s1]){const b=p.length/3;per.forEach(([d,y])=>{const Y=typeof y==='function'?y(s,d):y;mundo(s,d,Y,q);p.push(q.x,q.y,q.z);sd.push(s,d,9);mundo(s,d,cierra,q);p.push(q.x,q.y,q.z);sd.push(s,d,9)});for(let j=0;j<w-1;j++){const a=b+j*2;ix.push(a,a+1,a+2,a+1,a+3,a+2)}}
@@ -91,9 +94,10 @@ gl_FragColor=vec4(c*tinte*nb(),1.);`);cinta(DD.map(d=>[d,alto]),SA,SB,.3,colina,
   let tapa=-1;const cero=new THREE.Matrix4().makeScale(0,0,0),limpiaVista=()=>{const f=K.modo()==='uno'?K.foco():0,e=f&&ED[f],v=e?f:0;if(v===tapa)return;tapa=v;const s=v?lugarS(v)[0]:-99,ar=v>15;estorba.forEach(o=>{o.m.setMatrixAt(o.i,o.a===ar&&Math.abs(o.s-s)<(ar?.8:1.75)?cero:o.b);o.m.instanceMatrix.needsUpdate=true})};
   ciu.humo=(t,h,o)=>{o.set(-.12-.7*t*VP.dir,.62+t*.5,3.55-cv.z).applyMatrix4(FIJO.vapur.G.matrixWorld);return o};
   const posTr=()=>{mundo(TR.s,.98,.028,tr.position);tr.rotation.y=gi(TR.s);str.position.copy(tr.position).y=.04;str.rotation.y=tr.rotation.y};posTr();ponCab(0);
-  ciu.paso=(dt,T)=>{limpiaVista();
+  const tapaT=()=>K.modo()==='uno'&&ED[K.foco()].r===0&&Math.abs(lugarS(K.foco())[0]-TR.s)<2.1;
+  ciu.paso=(dt,T)=>{limpiaVista();tr.visible=str.visible=!tapaT();
     if(cabV){cab=lim(cab+cabV*dt*.75,0,1);if(cab===0||cab===1)cabV=0;ponCab(sua(cab))}else{const u=(T*.05)%1,k=u<.4?sua(u/.4):u<.5?1:u<.9?1-sua((u-.5)/.4):0;cab+=(k-cab)*Math.min(1,dt*2);ponCab(cab)}
-    if(TR.p>0){TR.p-=dt;TR.v=0}else{const [n,m]=PARADAS[TR.k],f=(m-TR.s)*TR.dir;if(f<.02){TR.p=K.modo()==='uno'&&Math.abs(lugarS(K.foco())[0]-TR.s)<2.2&&ED[K.foco()].r===0?.3:3.2;if(PA.tren)op.alParada?.(n);if(TR.k===(TR.dir>0?PARADAS.length-1:0))TR.dir*=-1;TR.k+=TR.dir}else{TR.v+=(Math.min(1.15,.08+f*.9)-TR.v)*Math.min(1,dt*2);TR.s+=TR.v*TR.dir*dt}}posTr();
+    if(TR.p>0){TR.p-=dt;TR.v=0}else{const [n,m]=PARADAS[TR.k],f=(m-TR.s)*TR.dir;if(f<.02){TR.p=tapaT()?.3:3.2;if(PA.tren)op.alParada?.(n);if(TR.k===(TR.dir>0?PARADAS.length-1:0))TR.dir*=-1;TR.k+=TR.dir}else{TR.v+=(Math.min(1.15,.08+f*.9)-TR.v)*Math.min(1,dt*2);TR.s+=TR.v*TR.dir*dt}}posTr();
     const vb=FIJO.vapur.G;VP.p-=dt;if(VP.p<=0){VP.s+=VP.dir*.32*dt;if(VP.s>20||VP.s<2){VP.s=lim(VP.s,2,20);VP.dir*=-1;VP.p=5}}VP.e+=(VP.dir-VP.e)*Math.min(1,dt*1.2);if(Math.abs(VP.e)<.05)VP.e=.05*VP.dir;mundo(VP.s,5.6,Math.sin(T*.9)*.010,vb.position);vb.rotation.y=gi(VP.s);vb.scale.x=VP.e;vb.updateMatrixWorld();
     const bo=FIJO.bote.G,bs=9.3+Math.sin(T*.13)*.6;mundo(bs,3.55,Math.sin(T*1.1)*.012,bo.position);bo.rotation.set(0,gi(bs),Math.sin(T*.9)*.022)};
   if(quieto)ciu.paso(0,0)}
