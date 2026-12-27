@@ -1,0 +1,8 @@
+
+Running 2 tests using 1 worker
+
+fin de lección [338,398,664,745]
+  ✓  1 [iPhone (WebKit)] › cafe.spec.js:45:1 › café · solo un turno corto al terminar la lección, y el reto (25.7s)
+  ✓  2 [iPhone (WebKit)] › cafe.spec.js:53:1 › café · solo en turco y quien empieza también puede (10.8s)
+
+  2 passed (37.6s)
