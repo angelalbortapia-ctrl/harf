@@ -474,3 +474,43 @@ def saatkulesi():
   cil(.19,.05,(.27,0,1.98),CRE,(0,90,0),.01);tor(.19,.022,(.285,0,1.98),ORO,(0,90,0));recto((0,-.31,1.98),(0,-.31,2.11),.014,NEG);recto((0,-.31,1.98),(.09,-.31,1.98),.014,NEG)
   caja((.66,.66,.08),(0,0,2.42),BLA,bev=.02);[cil(.045,.42,(.22*math.cos(a*pi/4),.22*math.sin(a*pi/4),2.66),BLA,bev=.01) for a in range(8)];cil(.32,.06,(0,0,2.88),BLA);torno([(.27,0),(.30,.12),(.16,.32),(.04,.44),(0,.5)],'#7FA9A3',(0,0,2.91));recto((0,0,3.36),(0,0,3.56),.02,ORO)
 op('saatkulesi',elev=10,giro=-24)
+@g
+def gelinlik():
+  torno([(.95,0),(.80,.35),(.52,.9),(.30,1.35),(.27,1.5),(.36,1.75),(.40,2.0),(.33,2.12)],'#F4EEE4',sc=(1,.8,1));tor(.29,.045,(0,0,1.45),'#E7B8C4',sc=(1,.82,1))
+  for i in range(16):a=i*.393;esf(.12,(.93*math.cos(a),.75*math.sin(a),.07),'#FBF7F0')
+  for i in range(9):a=i*.7;esf(.055,(.60*math.cos(a),-abs(.50*math.sin(a))-.05,.55+.06*i),'#E7B8C4')
+  for s in(-1,1):tubo([(s*.30,-.05,2.08),(s*.22,-.02,2.35),(s*.05,0,2.5)],.03,'#E9DFD0')
+  tubo([(-.42,0,2.42),(0,0,2.62),(.42,0,2.42)],.035,MAD);tubo([(0,0,2.6),(0,0,2.85),(.12,0,2.92),(.14,0,2.8)],.022,GRI)
+@g
+def gazete():
+  caja((1.9,.16,2.3),(0,0,1.18),BLA,(-14,0,0),.03);caja((1.9,.10,2.3),(.10,.14,1.16),'#D8D0C0',(-14,0,4),.03)
+  def f(d,x,z,c):caja((d[0],.03,d[1]),(x,-.10,z),c,bev=.006)
+  def h():
+    f((1.6,.30),0,.88,NEG);f((.74,.70),-.42,.25,'#2F6FB8');esf(.16,(-.30,-.13,.36),AMA,(1,.2,1));f((1.6,.04),0,.66,ROJO)
+    for i in range(6):f((.72,.055),.43,.52-i*.11,GRI)
+    for i in range(6):f((.72,.055),-.42,-.25-i*.11,GRI);f((.72,.055),.43,-.25-i*.11,GRI)
+  grupo(h,(0,0,1.18),(-14,0,0))
+@g
+def balon():
+  P=[(.12,0),(.30,.14),(.75,.62),(1.02,1.15),(1.06,1.55),(.90,2.0),(.55,2.32),(0,2.44)];n=48;Q=curva(P,4);v=[];fc=[]
+  for r,z in Q:
+    for i in range(n):a=2*pi*i/n;v.append((r*math.cos(a),r*math.sin(a),z+.95))
+  for j in range(len(Q)-1):
+    for i in range(n):k=(i+1)%n;fc.append((j*n+i,j*n+k,(j+1)*n+k,(j+1)*n+i))
+  me=bpy.data.meshes.new('g');me.from_pydata(v,[],fc);me.update();o=bpy.data.objects.new('g',me);bpy.context.collection.objects.link(o)
+  for c in(ROJO,BLA,AMA):me.materials.append(mat(c,.45))
+  for q,p in enumerate(me.polygons):p.use_smooth=True;j,i=divmod(q,n);p.material_index=2 if len(Q)*.42<j<len(Q)*.56 else (i//6)%2
+  caja((.46,.46,.36),(0,0,.24),MAD,bev=.05);caja((.52,.52,.07),(0,0,.43),MADO,bev=.03);[recto((x,y,.44),(x*.6,y*.6,.98),.018,NEG) for x in(-.2,.2) for y in(-.2,.2)]
+@g
+def testi():
+  torno([(0,0),(.34,0),(.40,.08),(.72,.62),(.74,.95),(.50,1.35),(.22,1.55),(.20,1.85),(.34,2.02),(.30,2.05),(.16,1.9)],'#B9583B',cur=True)
+  for z,c in((.72,'#2A9C94'),(.98,BLA)):tor(.735,.035,(0,0,z),c)
+  for i in range(10):a=i*.628;esf(.075,(.755*math.cos(a),.755*math.sin(a),.85),AMA,(1,1,1))
+  for s in(-1,1):tubo([(s*.20,0,1.75),(s*.62,0,1.80),(s*.78,0,1.40),(s*.60,0,1.15)],.055,'#A34A30')
+@g
+def _peri():
+  import capadocia as K;K.hada(0)();[setattr(o,'scale',(1.3,1.3,1.3)) for o in list(bpy.data.objects)]
+  grupo(K.hada(0),(.85,.3,0),(0,0,40),.85)
+@g
+def asansorcuk():
+  import izmir;izmir.asansor()
