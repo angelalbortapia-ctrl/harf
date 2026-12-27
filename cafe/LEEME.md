@@ -15,3 +15,7 @@
 - v368: el mercado. `src/regateo.js` (reglas: Hasan pide de más, tiene un mínimo escondido, se molesta si ofreces una burla y te llama de regreso si te vas) y `src/mercado.js` (pantalla). Guarda en `S.kf.mk` {d viajes, n dificultad, a ahorrado, m mejor %}. `CAFE.abre({local:"manav"})`. Contrato para el mapa: harf/cafe-juego/MAPA-LOCALES.md.
 - v369: `src/platicas.js` (pláticas con ramas; cada opción lleva a otra respuesta y puede traer un pedido), ayuda en turco (desde el cuarto día), jefe de nivel (`JEFES` en motor.js, `S.kf.jefe` 0 a 3) y calle viva (`imagenes_calle.py`).
 - Pruebas: pruebas/juega.mjs, pruebas/mercado.mjs, t103.js y cafe.spec.js (9 partes en paralelo).
+
+## v372
+- Fachada de la fonda: `CAFE.abre({fachada:"L"})` cambia el fondo (`diaL`, `nocheL`) y el título. La abre el edificio Lokanta de la calle; Çay evi conserva la de siempre.
+- Los objetos del café también se usan en la calle: copias en `img/loc/`, junto a los demás dibujos de las misiones (propios, hechos en Blender con la misma luz; banderas de los pasaportes: Twemoji, CC BY 4.0).

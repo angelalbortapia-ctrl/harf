@@ -1,6 +1,6 @@
 /* Café de Estambul · la entrada en Practicar y en Repaso (solo turco), el respaldo de tu café y la carga del juego al abrirlo.
    El juego vive en cafe/ y no se baja hasta que lo tocas. Fuente y licencias: cafe/LEEME.md */
-(function(){"use strict";if(window.CAFE)return;var hc=window.__hc||function(){},J="cafe/cafe-9ce0316c.js",P="cafe/portada-872bba26.webp",PM="cafe/mk-portada-dfa47591.webp",pide=null,abriendo=0;
+(function(){"use strict";if(window.CAFE)return;var hc=window.__hc||function(){},J="cafe/cafe-99f7335e.js",P="cafe/portada-872bba26.webp",PM="cafe/mk-portada-dfa47591.webp",pide=null,abriendo=0;
 var C=window.CAFE={
 carga:function(){if(window.CafeEstambul)return Promise.resolve();return pide=pide||new Promise(function(si,no){var s=document.createElement("script");s.src=J;s.onload=function(){window.CafeEstambul?si():no(new Error("cafe"))};s.onerror=function(){pide=null;s.remove();no(new Error("cafe"))};document.head.appendChild(s)})},
 abre:function(op){if(abriendo)return Promise.resolve();abriendo=1;return C.carga().then(function(){return window.CafeEstambul.abrir(function(){try{render()}catch(e){hc(e)}window.dispatchEvent(new Event("cafe-cierra"))},op)}).then(function(g){abriendo=0;return g},function(e){abriendo=0;hc(e);try{toast("No se pudo abrir el café. Revisa tu internet.")}catch(_){hc(_)}})}};
@@ -17,7 +17,7 @@ function deLeccion(){var L=lesson,u=L&&HARF.tr.units[L.u],Q=srs("tr"),t="";if(!u
   try{t=JSON.stringify((L.steps||[]).map(function(s){return [s.vi!=null&&u.v[s.vi]?u.v[s.vi][0]:"",s.w||"",s.ws||"",s.t||"",s.a||""]}))}catch(e){t=""}var l=v.filter(function(k){return t.indexOf(JSON.stringify(k))>=0});return (l.length>=3?l:v).slice(0,14)}
 C.deLeccion=deLeccion;
 /* para el mapa: qué edificios ya se juegan. CAFE.abre(CAFE.jugables[titulo]) abre el juego de ese local */
-C.jugables={"Lokanta":{},"Çay evi":{},"Manav":{local:"manav"}};
+C.jugables={"Lokanta":{fachada:"L"},"Çay evi":{},"Manav":{local:"manav"}};
 function alFinal(){if(S.lang!=="tr"||typeof lesson==="undefined"||!lesson||lesson.syn||tab!=="path")return;var ya=document.querySelector("#view .stage>.cafe-fin"),hh=document.querySelector("#view .stage>.v192h");if(ya){if(hh&&!ya._ok){ya._ok=1;hh.after(ya)}return}var s=lesson.steps[lesson.i];if(!s||s.k!=="wrap")return;var x=document.querySelector("#view .stage");if(!x||deLeccion().length<3)return;
   var b=document.createElement("button");b.type="button";b.className="cafe-fin";b.dataset.cafe="fin";b.innerHTML="<i></i><span><b>Turno corto en el café</b><small>Un minuto con lo que acabas de ver</small></span>";b.querySelector("i").style.backgroundImage="url("+P+")";if(hh){b._ok=1;hh.after(b);return}var z=x.querySelector(":scope>.mas95")||x.querySelector(":scope>.e45ch")||x.querySelector(":scope>.wstats");z?z.after(b):x.appendChild(b);var n=0,ve=setInterval(function(){if(++n>40||!b.isConnected||b._ok)return clearInterval(ve);try{alFinal()}catch(e){hc(e)}},150)}
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-cafe]");if(!b)return;e.preventDefault();e.stopPropagation();b.style.opacity=".75";C.abre(b.dataset.cafe==="fin"?{foco:deLeccion()}:b.dataset.cafe==="manav"?{local:"manav"}:{}).then(function(){b.style.opacity=""})},true);
