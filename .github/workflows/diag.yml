@@ -1,0 +1,14 @@
+name: diag
+on: {push: {branches: [diag-3d]}}
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20}
+      - working-directory: herramientas/navegadores
+        run: npm install --no-audit --no-fund && npx playwright install --with-deps webkit
+      - working-directory: herramientas/navegadores
+        run: mkdir -p capturas && npx playwright test calle.spec.js calle3d.spec.js cafe.spec.js -g "la calle. Inicio|barrio en 3D|iphone-safari" --project="iPhone (WebKit)" --retries=1 --workers=2
