@@ -8,6 +8,8 @@ on:
   schedule:
     - cron: '12 1,5,9,13,17,21 * * *'
   workflow_dispatch:
+    inputs:
+      solo: { description: 'Solo estas pantallas, separadas con | (vacío: todas)', required: false, type: string }
 permissions:
   contents: read
   id-token: write
