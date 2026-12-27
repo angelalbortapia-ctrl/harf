@@ -1,4 +1,4 @@
-// El barrio de turco en 3D (3d/barrio5.js y 3d/estambul.js) en Safari de iPhone y Chrome de Android: Inicio, completa, de cerca, repaso adentro y el albañil. Aquí se dibuja por software: los cuadros por segundo no son los del teléfono
+// El barrio de turco en 3D (3d/barrio6.js y 3d/estambul.js) en Safari de iPhone y Chrome de Android: Inicio, completa, de cerca, repaso adentro y el albañil. Aquí se dibuja por software: los cuadros por segundo no son los del teléfono
 const {test,expect}=require('@playwright/test');
 const at=Date.now()-2*3600e3,P={};for(let i=0;i<7;i++)P[i]={done:true,best:1,parts:[true,true,true],at};P[2].at=at-6*864e5;P[7]={parts:[true],best:.9,at};
 const PERFIL={onboarded:true,lang:'tr',mascot:'pamuk',xp:900,streak:4,mode:'normal',profile:{name:'Prueba',av:3},place48:{tr:'no'},comp48:1,prog:{tr:P},calle3:{0:3,1:3,2:3,3:3,4:3,5:3,6:3,7:1},srs:{tr:{anne:{box:3,due:1},baba:{box:3,due:1}}}};

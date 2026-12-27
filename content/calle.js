@@ -157,7 +157,7 @@ const M3={st:0,av:0,B:null,p:null,chico:0,k:"A1",off:0,vio:{}};
 const uno=i=>i-M3.off+1;   /* unidad de Harf → lugar en su calle */
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(_){return null}};
 const puede3=()=>M3.st>=0&&!window.HCALLE_SIN3D&&typeof WebGL2RenderingContext!=="undefined"&&typeof DecompressionStream!=="undefined"&&typeof createImageBitmap!=="undefined";
-function baja3(){if(M3.R)return M3.R;return M3.R=import("../3d/barrio5.js").then(async m=>({m,R:await m.cargar("3d/",{chico:ls("harf-3d")==="chico",avance:x=>{M3.av=x;document.querySelectorAll("body>div,.m55-map div").forEach(d=>{const u=d.shadowRoot&&d.shadowRoot.querySelector(".car u");if(u)u.style.width=Math.round(x*100)+"%"})}})}))}
+function baja3(){if(M3.R)return M3.R;return M3.R=import("../3d/barrio6.js").then(async m=>({m,R:await m.cargar("3d/",{chico:ls("harf-3d")==="chico",avance:x=>{M3.av=x;document.querySelectorAll("body>div,.m55-map div").forEach(d=>{const u=d.shadowRoot&&d.shadowRoot.querySelector(".car u");if(u)u.style.width=Math.round(x*100)+"%"})}})}))}
 /* una sola maqueta a la vez: al cambiar de calle se suelta la otra para no llenar la memoria */
 function tres(k){k=k||M3.k;if(M3.p&&M3.k===k)return M3.p;const t0=Date.now();if(M3.B){try{M3.B.fin()}catch(e){hc(e)}M3.B=null}M3.st=1;M3.k=k;M3.vio[k]=0;
   const g=datos().N.find(x=>x.lv===k);M3.off=g?g.u[0].i:0;
