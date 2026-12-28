@@ -139,7 +139,7 @@ ${P} .wrapv .v192h:not(.con3)>.w3d{height:108px!important;width:96px!important;m
 ${P} .wrapv .v192h:not(.con3)>.lh{margin-top:8px!important}}`;document.head.appendChild(css);
 
 /* foto del local de cada unidad (img/esc), en los idiomas que ya tienen calle */
-const LOCS={tr:58,ar:21},fotoL=u=>u>=0&&u<(LOCS[S.lang]||0)?`url(img/esc/${S.lang==="tr"?"":S.lang+"-"}${u}.webp)`:null;
+const LOCS={tr:70,ar:21},fotoL=u=>u>=0&&u<(LOCS[S.lang]||0)?`url(img/esc/${S.lang==="tr"?"":S.lang+"-"}${u}.webp)`:null;
 const paso=()=>lesson&&tab==="path"&&lesson.steps&&lesson.steps[lesson.i]||null;
 /* la palabra de la que trata el paso: [turco, pronunciación, español] */
 function palabra(s){try{const u=s.ui!=null?HARF[S.lang].units[s.ui]:LU(),i=s.k==="card"?s.i:["mc","spell","type"].includes(s.k)?s.vi:null;return u&&i!=null&&u.v[i]||null}catch(_){return null}}
