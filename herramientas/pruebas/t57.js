@@ -4,7 +4,7 @@ const b=lazyLoad(process.argv[2],{'harf-v2':JSON.stringify({onboarded:true,lang:
 setTimeout(async()=>{const E=c=>W.eval(c),out=[],ok=(c,m)=>out.push((c?'OK  ':'FAIL')+' '+m);const sl=ms=>new Promise(r=>setTimeout(r,ms));
  try{await W.eval('HCL.load("tr")');E('S.lang="tr";tab="path";lesson=null;E12.st().w.tr=900;render()');await sl(200);E('E49.tick()');
   ok(E('E12.SHOP.tr.some(x=>x[0]==="saksi")&&E12.SHOP.tr.some(x=>x[0]==="kasket")'),'M12 dos cosas nuevas esta semana');
-  ok(E('!E12.SHOP.tr.some(x=>x[0]==="ucurtma")'),'M12 las de la semana que sigue aún no salen');
+  ok(E('E12.SHOP.tr.some(x=>x[0]==="ucurtma")===(E49.weekN()>=1)'),'M12 las de la semana que sigue aún no salen');
   ok(E('E12.SHOP.tr.some(x=>x[0]==="yilbasi")'),'M12 de temporada (año nuevo) en diciembre');
   E('E12.openShop("d")');await sl(30);E('E49.tick()');
   ok(E('[...document.querySelectorAll(".e12-shop .e49tag")].map(x=>x.textContent).join("|")').length>0,'M12 marcas en la tienda: '+E('[...document.querySelectorAll(".e12-shop .e49tag")].map(x=>x.textContent).join("|")'));

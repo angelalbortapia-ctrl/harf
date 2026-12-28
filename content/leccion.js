@@ -24,6 +24,9 @@ ${P} .stage.lec3>:is(.opts,.sptiles,.bank,.match){margin-top:0!important}
 /* la escena */
 ${P} .stage.lec3>.esc3{flex:1 1 auto!important;display:flex!important;align-items:flex-end!important;gap:0!important;min-height:0!important;margin:0!important;padding:12px 12px 10px 4px!important;border-radius:26px!important;overflow:hidden!important;isolation:isolate;box-sizing:border-box;
  background:var(--esc3,var(--esc61)) center bottom -2px/max(100%,440px) auto no-repeat,linear-gradient(var(--c161),var(--c261) 88%)!important}
+${P} .stage.lec3.loc3>.esc3{background:var(--loc3) center 88%/cover no-repeat,linear-gradient(var(--c161),var(--c261) 88%)!important}
+${P} .stage.lec3.loc3>.esc3.alta{background-position:60% 100%,center!important}
+${P} .stage.lec3.loc3>.esc3.alta .h60-amz{max-height:min(212px,42%)!important}
 ${P} .stage.lec3>.esc3::after,${P} .stage.lec3>.esc3::before{display:none!important}
 ${P} .esc3 .h60-amz{flex:none!important;width:calc(var(--mz3,140px)*.8)!important;height:var(--mz3,140px)!important;margin:0!important;align-self:flex-end!important;background:none!important}
 ${P} .esc3 .h60-amz::before,${P} .esc3 .h60-amz::after{display:none!important}
@@ -51,14 +54,30 @@ ${P} .esc3.alta .h60-amz{order:2;flex:1 1 0!important;min-height:0!important;max
 ${P} .esc3.alta .h60-amz svg.mz{position:absolute!important;inset:0!important}
 ${P} .esc3.alta .lado{display:block;position:absolute;right:22px;bottom:18px;width:min(168px,40%);aspect-ratio:1;animation:lecPop .5s cubic-bezier(.3,1.5,.5,1) both}
 ${P} .esc3.alta .lado>.d3{width:100%;height:100%}
+/* «Toca lo que oyes»: cuatro dibujos y un audio, sin español de por medio */
+${P} .stage.lec3>.opts.dib3{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important}
+${P} .opts.dib3>.opt{position:relative;display:grid!important;place-items:center!important;height:clamp(92px,17.5dvh,158px)!important;padding:8px!important;overflow:hidden}
+${P} .opts.dib3>.opt .d3{width:auto!important;height:100%!important;max-height:136px;margin:0!important;min-height:0}
+${P} .opts.dib3>.opt .h60-n{display:none!important}
+${P} .opts.dib3>.opt>span:not(.h60-n){position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+${P} .v192h.con3{padding-top:0!important;overflow:hidden!important}
+${P} .v192h.con3>:is(.w3d,.v192b,.sello62){display:none!important}
+${P} .v192h.con3{gap:8px!important}
+${P} .v192h.con3>.lh{margin-top:0!important;padding-top:0!important}
+${P} .v192h.con3::before{display:none!important}
+${P} .sube3{position:relative;align-self:stretch;height:clamp(150px,23dvh,210px);margin:0 -16px;flex:none;overflow:hidden;background:linear-gradient(var(--c161),var(--c261))}
+${P} .sube3::before{content:"";position:absolute;inset:0;background:var(--loc3) center 80%/cover;filter:blur(6px) opacity(.55);transform:scale(1.06);transition:opacity .5s}
+${P} .sube3.ok::before{opacity:0}
+${P} .sube3 canvas{position:absolute;inset:0;width:100%!important;height:100%!important;pointer-events:none}
+${P} .stage:has(.con3)>.foot{display:none!important}
 /* letras y fichas, pegadas a su renglón */
 ${P} .stage.lec3 .spans{margin:0!important;min-height:64px!important}
 ${P} .stage.lec3 .answer{margin:0!important}
 ${P} .stage.lec3 .e39hint{margin:-4px 0!important}
 ${P} .stage.lec3 .lcenter{margin:-4px 0 0!important}
 /* al escribir sube el teclado: la escena se hace chica para que el renglón se vea */
-body.tecl3 ${"#view"} .lec3>.esc3{flex:none!important}
-body.tecl3 ${"#view"} .lec3>.esc3 .h60-amz,body.tecl3 ${"#view"} .lec3>.esc3 .lado{display:none!important}
+html.th-brut:root body.inlesson.inlesson.inlesson.inlesson.tecl3 #view .stage.lec3>.esc3{flex:none!important}
+html.th-brut:root body.inlesson.inlesson.inlesson.inlesson.tecl3 #view .lec3>.esc3 :is(.h60-amz,.lado){display:none!important}
 /* parejas: los renglones se reparten el alto */
 ${P} .stage.lec3>.match{flex:1 1 auto!important;align-content:stretch!important;grid-auto-rows:minmax(48px,1fr)!important;max-height:660px}
 ${P} .stage.lec3>.match>*{height:auto!important;align-self:stretch!important}
@@ -95,10 +114,11 @@ ${P} .stage.lec3>.esc3:not(.alta){padding:8px 8px 6px 2px!important}
 ${P} .stage.lec3 .answer{min-height:112px!important}
 }`;document.head.appendChild(css);
 
+const LOCS=58;
 const paso=()=>lesson&&tab==="path"&&lesson.steps&&lesson.steps[lesson.i]||null;
 /* la palabra de la que trata el paso: [turco, pronunciación, español] */
 function palabra(s){try{const u=s.ui!=null?HARF[S.lang].units[s.ui]:LU(),i=s.k==="card"?s.i:["mc","spell","type"].includes(s.k)?s.vi:null;return u&&i!=null&&u.v[i]||null}catch(_){return null}}
-const img=(k,c)=>{const i=new Image();i.className="d3"+(c?" "+c:"");i.alt="";i.decoding="async";i.src=D.url(k);i.onerror=()=>i.remove();return i};
+const img=(k,c)=>{const i=new Image();i.className="d3"+(c?" "+c:"");i.alt="";i.decoding="async";i.src=D.url(k);/* sin internet y sin guardar: vuelve el texto */i.onerror=()=>{const o=i.closest(".dib3");o&&o.classList.remove("dib3");i.remove()};return i};
 const moncho=()=>window.H60&&H60.body?H60.body():"";
 function escena(st,s){
   let a=st.querySelector(":scope>.h60-ask");
@@ -113,18 +133,24 @@ function junto(a,s,w){if(!a||a.querySelector(".lado")||!w)return;const k=D.de(w[
   const l=document.createElement("span");l.className="lado";l.appendChild(img(k));a.appendChild(l)}
 /* en las respuestas, solo si las cuatro tienen el suyo y ninguno se repite */
 function enOpciones(st,s){if(s.k!=="mc"||s.type==="word"||s.type==="pic")return;const u=s.ui!=null?HARF[S.lang].units[s.ui]:LU(),K=(s.opts||[]).map(i=>u.v[i]&&D.de(u.v[i][2]));if(K.length<2||K.some(k=>!k)||new Set(K).size<K.length)return;
-  st.querySelectorAll(".opts>.opt").forEach(b=>{const k=K[(s.opts||[]).indexOf(+b.dataset.opt)];if(k&&!b.querySelector(".d3"))b.appendChild(img(k))})}
+  st.querySelectorAll(".opts>.opt").forEach(b=>{const k=K[(s.opts||[]).indexOf(+b.dataset.opt)];if(k&&!b.querySelector(".d3"))b.appendChild(img(k))});
+  if(s.dib&&CEL.matches){st.querySelector(".opts").classList.add("dib3");const h=st.querySelector(".lh h2"),b=st.querySelector(".steplab");if(h&&!lesson.ans)h.textContent="¿Cuál es?";if(b&&b.firstChild&&!s.ui)b.firstChild.textContent="Toca lo que oyes"}}
 function tarjeta(st,w){const c=st.querySelector(":scope>.wcard");if(!c)return;const k=w&&D.de(w[2]),v=c.querySelector(".vpic:not(.d3)");
   if(CEL.matches&&!c.querySelector(".ficha3")){const f=document.createElement("div");f.className="ficha3";[...c.childNodes].forEach(n=>{if(n!==v&&!(n.classList&&n.classList.contains("d3")))f.appendChild(n)});c.appendChild(f)}
   if(k&&!c.querySelector(".d3")){const i=img(k,"vpic");v?v.replaceWith(i):c.insertBefore(i,c.firstChild)}else if(v)v.classList.add("d3")}
-function viste(){const st=$("#view .lesson .stage"),s=paso();if(!st||!s||["intro","wrap"].includes(s.k))return;
+function viste(){const st=$("#view .lesson .stage"),s=paso();if(!st||!s||s.k==="intro")return;if(s.k==="wrap")return obra(st);
   const w=palabra(s);
   if(s.k==="card")tarjeta(st,w);
   else{if(s.k==="mc"&&s.type==="pic"&&w){const k=D.de(w[2]),v=st.querySelector(".vpic.big:not(.d3)");if(k&&v)v.replaceWith(img(k,"vpic big"))}
     if(CEL.matches)junto(escena(st,s),s,w);enOpciones(st,s)}
   const sol=lesson.ans&&$("#view .dock.fb .sol");if(sol&&w&&!sol.querySelector(".d3")){const k=D.de(w[2]);if(k)sol.insertBefore(img(k),sol.firstChild)}
+  /* turco: la clase pasa en el local de su unidad, con su dueño (fotos de la maqueta, img/esc) */
+  if(CEL.matches&&S.lang==="tr"&&!lesson.syn&&lesson.u<LOCS){st.classList.add("loc3");st.style.setProperty("--loc3",`url(img/esc/${s.ui!=null&&s.ui<LOCS?s.ui:lesson.u}.webp)`)}
   if(CEL.matches&&(st.querySelector(".esc3,.wcard,.match")||st.matches(".s95")))st.classList.add("lec3");
   mide()}
+/* resultado en turco: arriba, tu edificio sube un piso de verdad */
+function obra(st){const h=st.querySelector(".v192h");if(!h||h.querySelector(".sube3")||!st.matches(".v83-pass")||S.lang!=="tr"||lesson.syn||lesson.u>=LOCS||!CEL.matches||!(window.HCALLE&&HCALLE.sube))return;
+  const d=document.createElement("div");d.className="sube3";d.setAttribute("aria-hidden","true");d.style.setProperty("--loc3",`url(img/esc/${lesson.u}.webp)`);h.insertBefore(d,h.firstChild);h.classList.add("con3");HCALLE.sube(d,lesson.u)}
 /* ¿cabe el globo arriba y Moncho abajo? */
 function mide(){const st=$("#view .stage.lec3");if(!st||!CEL.matches||document.body.classList.contains("tecl3"))return;const sobra=()=>Math.max(0,document.documentElement.scrollHeight-document.documentElement.clientHeight-2),
   a=st.querySelector(":scope>.esc3"),c=st.querySelector(":scope>.wcard"),l=st.querySelector(".l95");
@@ -137,8 +163,20 @@ function mide(){const st=$("#view .stage.lec3");if(!st||!CEL.matches||document.b
   if(l){l.classList.add("gr3");if(sobra()||l.scrollHeight>l.clientHeight+3)l.classList.remove("gr3")}
   if(sobra())for(let z=1,k=0;k<6&&sobra()&&z>.8;k++){z=Math.max(.8,z-.04);st.style.zoom=z}}
 let HOY3={};
+/* ---------- menos repetición: se oye, se toca y se arma por turnos, en vez de cuatro iguales seguidos ---------- */
+function mezclaPasos(L,ui){const U=HARF[S.lang].units[ui],st=L&&L.steps;if(!st||!L.e95||!U||U.read||L.mez3)return L;L.mez3=1;
+  const i0=st.findIndex(s=>s.k==="mc"&&s.oye);if(i0<0)return L;let n=0;while(st[i0+n]&&st[i0+n].k==="mc"&&st[i0+n].oye)n++;const X=st.slice(i0,i0+n);
+  /* dibujos distintos para las cuatro; primero palabras de esta unidad que ya se vieron */
+  const vis=st.slice(0,i0).filter(s=>s.k==="card").map(s=>s.i),mas=U.v.map((_,i)=>i).filter(i=>!vis.includes(i));let c=0;
+  X.forEach((s,j)=>{if(j%2===0&&n>1)return;const k=D.de(U.v[s.vi][2]);if(!k)return;const K=new Set([k]),O=[s.vi];for(const i of azar(vis).concat(azar(mas))){const q=D.de(U.v[i][2]);if(q&&!K.has(q)&&O.length<4){K.add(q);O.push(i)}}if(O.length===4){s.opts=azar(O);s.dib=1;c++}});
+  const fin=st.findIndex((s,i)=>i>=i0+n&&["e95g","check","wrap"].includes(s.k)),V=X.map(s=>s.vi),Y=st.slice(i0+n,fin<0?st.length:fin).filter(s=>(s.k==="spell"||s.k==="mc"&&!s.oye)&&V.includes(s.vi)&&s.ui==null&&!s._syn);if(!Y.length)return L;
+  const pegado=st[i0+n]===Y[0],R=[],usa=pegado?Y.length:1,pend=X.map(s=>Y.find(y=>y.vi===s.vi)).filter(Boolean).slice(0,usa);let y=0;
+  X.forEach((s,j)=>{R.push(s);if(j>=1&&y<pend.length&&X.slice(0,j).some(q=>q.vi===pend[y].vi))R.push(pend[y++])});if(pegado)while(y<pend.length)R.push(pend[y++]);
+  const q=new Set(R),resto=st.slice(i0+n).filter(s=>!q.has(s));L.steps=st.slice(0,i0).concat(R,resto);return L}
+const azar=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+if(typeof buildLesson==="function"){const _b=buildLesson;buildLesson=function(ui){const L=_b.apply(this,arguments);try{return mezclaPasos(L,ui)}catch(e){hc(e);return L}}}
 let fr=0;const luego=()=>{cancelAnimationFrame(fr);fr=requestAnimationFrame(()=>{try{viste()}catch(e){hc(e)}})};
-function pide(){try{if(!lesson||!lesson.steps)return;const L=[];for(let i=lesson.i;i<Math.min(lesson.steps.length,lesson.i+6);i++){const w=palabra(lesson.steps[i]);w&&L.push(w[2])}D.trae(L)}catch(e){hc(e)}}
+function pide(){try{if(!lesson||!lesson.steps)return;const L=[];for(let i=lesson.i;i<Math.min(lesson.steps.length,lesson.i+6);i++){const s=lesson.steps[i],w=palabra(s),u=s.ui!=null?HARF[S.lang].units[s.ui]:LU();w&&L.push(w[2]);if(s.k==="mc"&&u)(s.opts||[]).forEach(o=>u.v[o]&&L.push(u.v[o][2]))}D.trae(L);if(S.lang==="tr"&&!lesson.syn&&lesson.u<LOCS&&CEL.matches)new Image().src=`img/esc/${lesson.u}.webp`}catch(e){hc(e)}}
 const _r=render;render=function(){const r=_r.apply(this,arguments);try{if(lesson){viste();luego();setTimeout(luego,300);setTimeout(pide,400)}else document.body.classList.remove("tecl3")}catch(e){hc(e)}return r};
 addEventListener("resize",luego);
 /* el teclado: se sabe por el dedo en el renglón (antes de que suba) y por la ventana visible; el foco solo no basta, porque la app lo pone sin teclado */

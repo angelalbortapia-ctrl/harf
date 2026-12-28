@@ -214,6 +214,8 @@ export function crear(R,op={}){
   function festeja(){hazM({m:'salta',t:.7,s:{m:'juega',t:2.6,s:{m:'jadea',t:3}}})}
   function traeMoncho(u,junto){casa=u;const c=SU[u];if(junto&&Math.abs(mo.s-c)>1.2)mo.s=lim(c-.9,0,LT);hazM({m:Math.abs(mo.s-c)>2?'corre':'camina',a:c+((KM?ED[u].inv:ED[u].r%2)?.34:-.34)*-1,s:{m:'sienta',t:.7,s:{m:'sentado',t:9}}})}
   /* ---- se levanta un piso ---- */
+  /* alto de lo que se ve hoy en un lugar: la etiqueta va justo encima, no donde irá el techo */
+  const altoL=e=>{const p=e.d?e.T:e.n>1?e.F:e.n?e.L:null;if(!p)return .63;const g=p.me.geometry;if(!g.boundingBox)g.computeBoundingBox();return Math.min(e.hh,g.boundingBox.max.y)};
   const luzDe=p=>p.lz||p.vi.material.uniforms.l;let OBRA=null;
   function construye(u,j,listo){const e=ED[u];if(!e||quieto){listo?.();return}if(OBRA)acaba();const q=j===0?e.L:j===1?e.F:e.T;if(!q){listo?.();return}
     e.sube=1;const y0=e.lug?e.y:j===0?e.y:j===1?e.y+HH-.03:e.y+HH+e.alto-.03,y1=e.lug?e.y+e.hh:j===0?e.y+HH+.02:j===1?e.y+HH+e.alto:e.y+HH+e.alto+(e.tt||.75),mc=q.mc?q.mc():MC[q.a](q.gir||undefined,q.cal||undefined,q.loc);ve(e.c,false);ve(e.L,j>0);ve(e.F,j>1);ve(e.T,false);ve(q,true);q.me.material=mc;if(q.vi)luzDe(q).value=0;ve(e.oo,j===0&&!e.lug);ve(e.ob,!e.lug);if(j===0)obY(e,0,e.alto/FH);else obY(e,j===1?0:e.alto,j===1?e.alto/FH:1);
@@ -264,7 +266,7 @@ export function crear(R,op={}){
     fin(){muerto=true;quiereCorrer=false;ajusta();document.removeEventListener('visibilitychange',ajusta);for(const a in TX)TX[a].dispose();for(const a in HD)HD[a].t?.dispose();[tL,tI,tE,lt,hc,...PLT].forEach(t=>t.dispose());esc.traverse(o=>{o.geometry?.dispose?.();[].concat(o.material||[]).forEach(m=>m.dispose())});ren.dispose();ren.forceContextLoss();cv.remove()},pinta(){poneC(cam,C);ren.render(esc,cam)},
     /* las texturas suben una por cuadro para no congelar la app al abrir */
     async sube(){for(const a of ATLAS){ren.initTexture(TX[a]);await new Promise(r=>setTimeout(r,16))}try{await ren.compileAsync(esc,cam)}catch(_){ren.compile(esc,cam)}},
-    punto(u,q){const e=ED[u];return enP(q==='pie'?en(e,0,0,.42):en(e,0,e.lug?(e.d||e.n?e.hh+.12:.75):(e.d?HH+e.alto+(e.tt||.62):e.n||e.cur?HH+(e.n>1?e.alto:0)+.78:1.42),-.1))},
+    punto(u,q){const e=ED[u];return enP(q==='pie'?en(e,0,0,.42):en(e,0,e.lug?altoL(e)+.12:(e.d?HH+e.alto+(e.tt||.62):e.n||e.cur?HH+(e.n>1?e.alto:0)+.78:1.42),-.1))},
     torre(){return enP(KM?KM.examen(V):V(0,ZT+.62,-FT-.1))},ciu,base:'todo',get tira(){return ciu.tira||[]},get cerca(){return cerca()},get modo(){return modo},get foco(){return foco},get libre(){return libre},set libre(v){libre=v},
     mide(){const v=ventana.slice().sort((a,b)=>a-b);return {ms:prom,p50:v[v.length>>1],p95:v[v.length*.95|0],dpr,...ren.info.render,tex:ren.info.memory.textures,geo:ren.info.memory.geometries,cuadros:dibuja}},ren,esc,cam,C,M,mo,gente,THREE,paso,get obra(){return OBRA},set lento(v){lento=v}};
   return API}
