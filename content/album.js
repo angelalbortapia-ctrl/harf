@@ -10,8 +10,8 @@ function estampa(r,op){const w=r.w,cl=scr(w[0]),k=window.DIB?DIB.de(w[2]):null,s
 function hoja(f,l,todo){
   const g=new Map();f.forEach(r=>{g.has(r.i)||g.set(r.i,[]);g.get(r.i).push(r)});const us=[...g.keys()];
   if(A.l!==S.lang||!A.ab){A.l=S.lang;A.ab=new Set([us[us.length-1]])}
-  return us.map(i=>{const R=g.get(i),n=R.filter(ya).length,op=todo||A.ab.has(i),p=Math.round(n/R.length*100);
-    return `<section class="alb3 ${op?"ab":""} ${p===100?"llena":""}"><button class="albh" data-alb="${i}" aria-expanded="${op}"><span class="num">${i+1}</span><span class="tx"><b>${X(l.units[i].t)}</b><small>${p===100?"Página llena":`${n} de ${R.length} estampas`}</small><i class="ba"><u style="width:${p}%"></u></i></span>${CH}</button>${op?`<div class="list">${R.map(r=>estampa(r,wopen===r.w[0])).join("")}</div>`:""}</section>`}).join("")}
+  return us.map(i=>{const R=g.get(i),n=R.filter(ya).length,op=todo||A.ab.has(i),p=todo?0:Math.round(n/R.length*100);
+    return `<section class="alb3 ${op?"ab":""} ${p===100?"llena":""}"><button class="albh" data-alb="${i}" aria-expanded="${op}"><span class="num">${i+1}</span><span class="tx"><b>${X(l.units[i].t)}</b><small>${todo?`${R.length} ${R.length===1?"palabra":"palabras"}`:p===100?"Página llena":`${n} de ${R.length} estampas`}</small>${todo?"":`<i class="ba"><u style="width:${p}%"></u></i>`}</span>${CH}</button>${op?`<div class="list">${R.map(r=>estampa(r,wopen===r.w[0])).join("")}</div>`:""}</section>`}).join("")}
 window.HALB=(f,l)=>{try{return hoja(f,l,!!wq.trim()||wf!=="all")}catch(e){hc(e);return ""}};
 document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("[data-alb]");if(!b||!A.ab)return;const i=+b.dataset.alb,c=b.closest(".wlist"),y=b.getBoundingClientRect().top;A.ab.has(i)?A.ab.delete(i):A.ab.add(i);c.innerHTML=wordList(wordRows());
   const n=c.querySelector(`[data-alb="${i}"]`);if(n){scrollBy(0,n.getBoundingClientRect().top-y);n.focus({preventScroll:true})}});

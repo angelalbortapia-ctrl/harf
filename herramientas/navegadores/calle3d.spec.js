@@ -11,7 +11,7 @@ async function abrir(page,pf=PERFIL){const er=[];page.on('pageerror',e=>er.push(
 const lista=page=>page.waitForFunction(()=>window.HCALLE&&(HCALLE._3.st===2||HCALLE._3.st<0),null,{timeout:120000});
 const Q="[...document.body.children].map(x=>x.shadowRoot).filter(Boolean).find(x=>x.querySelector('.toda'))";
 test('el barrio en 3D',async({page},info)=>{test.setTimeout(420000);const er=await abrir(page),n=nom(info),cap=(k,m=700)=>page.waitForTimeout(m).then(()=>page.screenshot({path:`capturas/tres-${k}-${n}.png`,timeout:60000}));
-  await page.waitForFunction(()=>window.HCALLE);await page.evaluate(([p,v])=>{S.prog.tr=p;S.calle3=v;save();render()},[P,PERFIL.calle3]);await lista(page);expect(await page.evaluate(()=>HCALLE._3.st),'WebGL').toBe(2);
+  await page.waitForFunction(()=>window.HCALLE);await page.evaluate(([p,v])=>{S.prog.tr=p;S.calle3=v;save();render()},[P,PERFIL.calle3]);await page.waitForSelector('.via3');/* se baja cuando llegas a ella */await page.evaluate(()=>{const h=document.querySelector('.m55-map').getBoundingClientRect();scrollBy(0,h.top-60)});await lista(page);expect(await page.evaluate(()=>HCALLE._3.st),'WebGL').toBe(2);
   await page.evaluate(()=>{const h=document.querySelector('.m55-map').getBoundingClientRect();scrollBy(0,h.top-60)});await cap('1-inicio',2500);
   await page.locator('.via3 .cub').click();await page.waitForSelector('.t3.ok');await cap('2-todo',3500);
   console.log(n,JSON.stringify(await page.evaluate(()=>({...HCALLE._3.B.mide(),ancho:document.documentElement.scrollWidth-innerWidth}))));

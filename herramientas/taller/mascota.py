@@ -1,5 +1,5 @@
 """python3 mascota.py [0 1 2 3] : las piezas 3D de las mascotas (Pamuk, Moka, Lady, Moncho) con las medidas exactas del títere SVG (220x280).
-Cada pieza sale recortada en img/mz/<n>.json = {pieza:[x,y,ancho,alto,webp en base64]}; content/moncho3d.js las cambia por las planas y todo lo demás (ropa, gestos, movimiento) sigue igual."""
+Cada pieza sale recortada en img/mz/<n>-<pieza>.webp y sus medidas [x,y,ancho,alto] se imprimen para MED en content/moncho3d.js, que las cambia por las planas y todo lo demás (ropa, gestos, movimiento) sigue igual."""
 import sys,io,base64,json
 from kit import *
 from PIL import Image
@@ -83,4 +83,4 @@ def foto_(nom,fn,sombra):
 if __name__=='__main__':
   escena(780,28);os.makedirs('/home/claude/harf/img/mz',exist_ok=True)
   for i in [int(a) for a in sys.argv[1:]] or range(4):
-    J={n:foto_(f'{i}_{n}',a,b) for n,(a,b) in partes(C[i]).items()};t=json.dumps(J,separators=(',',':'));open(f'/home/claude/harf/img/mz/{i}.json','w').write(t);print(i,len(J),len(t)//1024,'KB',flush=True)
+    J={n:foto_(f'{i}_{n}',a,b) for n,(a,b) in partes(C[i]).items()};[open(f'/home/claude/harf/img/mz/{i}-{k}.webp','wb').write(base64.b64decode(v[4])) for k,v in J.items()];print(i,json.dumps({k:v[:4] for k,v in J.items()},separators=(',',':')),flush=True)
