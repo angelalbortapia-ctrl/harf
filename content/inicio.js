@@ -7,7 +7,7 @@ function arma(){
   if(typeof tab==="undefined"||tab!=="path"||typeof lesson!=="undefined"&&lesson)return;
   const h=document.querySelector("#view .hm .e23-hero");if(!h||h.dataset.ini)return;h.dataset.ini=1;
   const u=+h.dataset.u;h.closest(".hm").classList.add("ini");
-  if(S.lang==="tr"&&u>=0&&u<N){h.classList.add("foto");h.style.setProperty("--foto",`url(img/esc/${u}.webp)`)}
+  const fo=window.LEC&&LEC.fotoL?LEC.fotoL(u):S.lang==="tr"&&u>=0&&u<N?`url(img/esc/${u}.webp)`:null;if(fo){h.classList.add("foto");h.style.setProperty("--foto",fo)}
   if(typeof MZ_SPECIES!=="undefined"){const m=document.createElement("span"),sp=MZ_SPECIES.list[(((S.profile&&S.profile.av)|0)%4+4)%4];m.className="ini-mz";m.setAttribute("aria-hidden","true");m.innerHTML=MZ_SPECIES.build(sp,"#2E2430",{});h.appendChild(m)}
   const r=document.querySelector("#view .h60-room");if(r&&!r.querySelector(".cua3")){const i=new Image();i.className="cua3";i.alt="";i.decoding="async";i.loading="lazy";i.onload=()=>r.classList.add("t3d");i.onerror=()=>i.remove();i.src="img/cab/cuarto.webp";r.insertBefore(i,r.firstChild)}
   if(r&&!document.querySelector(".ini-t")){const t=document.createElement("h2");t.className="ini-t";t.textContent="El cuarto de "+((typeof MZ_SPECIES!=="undefined"&&MZ_SPECIES.list[(((S.profile&&S.profile.av)|0)%4+4)%4].name)||"tu mascota");r.before(t)}

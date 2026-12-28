@@ -25,7 +25,7 @@ async function baja(n,tipo,base,av){const r=await fetch(base+n);if(!r.ok)throw n
 const foto=async(b,chico)=>{try{const o={imageOrientation:'none',premultiplyAlpha:'none',colorSpaceConversion:'none'};let i=await createImageBitmap(b,o);if(chico){const m=await createImageBitmap(i,{resizeWidth:i.width>>1,resizeHeight:i.height>>1,resizeQuality:'high'});i.close();i=m}return i}
   catch(_){const i=new Image();i.src=URL.createObjectURL(b);await i.decode();return i}};
 /* las otras ciudades: su forma y sus piezas se bajan solo al abrirlas */
-export const OTRAS={A1:['./estambul.js','estambul.bin'],A2:['./esmirna.js','esmirna.bin'],B1:['./capadocia.js','capadocia.bin']};
+export const OTRAS={A1:['./estambul.js','estambul.bin'],A2:['./esmirna.js','esmirna.bin'],B1:['./capadocia.js','capadocia.bin'],arA1:['./cairo.js','cairo.bin']};
 export async function ciudad(k,base,R){const o=OTRAS[k];if(!o)return;R.ciu=R.ciu||{};if(!R.ciu[k]){const [m,b]=await Promise.all([import(o[0]),baja(o[1],'json',base)]);R.ciu[k]={m,b}}}
 export async function cargar(base,{avance,chico}={}){if(typeof DecompressionStream==='undefined')throw new Error('sin DecompressionStream');
   const P=[['a2.bin','bin',9e5],['vivos.bin','json',33e4],['moncho.glb','glb',53e4],...ATLAS.map(a=>['luz-'+a+'.webp','img',45e4])],tot=P.reduce((s,p)=>s+p[2],0);let va=0;const R={chico,fotos:{}};let fila=[Promise.resolve(),Promise.resolve()],nf=0;/* de dos en dos: abrir las once fotos juntas llenaba la memoria del teléfono */const turno=f=>{const k=nf++%2;return fila[k]=fila[k].then(f)};

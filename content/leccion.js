@@ -132,9 +132,14 @@ ${P} .wrapv .v192h:not(.con3){background:linear-gradient(transparent 150px,#FFFD
 ${P} .wrapv .v192h.fin3{background:linear-gradient(transparent 158px,#FFFDF8 188px),var(--fin3) center -182px/100% auto no-repeat,#FFFDF8!important}
 ${P} .wrapv .v192h:not(.con3)>.w3d{height:172px!important;width:140px!important;margin:12px auto 0!important;display:flex!important;align-items:flex-end;justify-content:center}
 ${P} .wrapv .v192h:not(.con3)>.v192b{display:none!important}
-${P} .wrapv .v192h:not(.con3)>.lh{margin-top:14px!important}`;document.head.appendChild(css);
+${P} .wrapv .v192h:not(.con3)>.lh{margin-top:14px!important}
+/* teléfonos bajitos: la foto se encoge para que todo quepa sin deslizar */
+@media (max-height:770px){${P} .wrapv .v192h.fin3:not(.con3){background:linear-gradient(transparent 92px,#FFFDF8 120px),var(--fin3) center -236px/100% auto no-repeat,#FFFDF8!important}
+${P} .wrapv .v192h:not(.con3)>.w3d{height:108px!important;width:96px!important;margin-top:8px!important}
+${P} .wrapv .v192h:not(.con3)>.lh{margin-top:8px!important}}`;document.head.appendChild(css);
 
-const LOCS=58;
+/* foto del local de cada unidad (img/esc), en los idiomas que ya tienen calle */
+const LOCS={tr:58,ar:21},fotoL=u=>u>=0&&u<(LOCS[S.lang]||0)?`url(img/esc/${S.lang==="tr"?"":S.lang+"-"}${u}.webp)`:null;
 const paso=()=>lesson&&tab==="path"&&lesson.steps&&lesson.steps[lesson.i]||null;
 /* la palabra de la que trata el paso: [turco, pronunciación, español] */
 function palabra(s){try{const u=s.ui!=null?HARF[S.lang].units[s.ui]:LU(),i=s.k==="card"?s.i:["mc","spell","type"].includes(s.k)?s.vi:null;return u&&i!=null&&u.v[i]||null}catch(_){return null}}
@@ -165,7 +170,7 @@ function viste(){const st=$("#view .lesson .stage"),s=paso();if(!st||!s||s.k==="
     if(CEL.matches)junto(escena(st,s),s,w);enOpciones(st,s)}
   const sol=lesson.ans&&$("#view .dock.fb .sol");if(sol&&w&&!sol.querySelector(".d3")){const k=D.de(w[2]);if(k)sol.insertBefore(img(k),sol.firstChild)}
   /* turco: la clase pasa en el local de su unidad, con su dueño (fotos de la maqueta, img/esc) */
-  if(CEL.matches&&S.lang==="tr"&&!lesson.syn&&lesson.u<LOCS){st.classList.add("loc3");st.style.setProperty("--loc3",`url(img/esc/${s.ui!=null&&s.ui<LOCS?s.ui:lesson.u}.webp)`)}
+  if(CEL.matches&&!lesson.syn&&fotoL(lesson.u)){st.classList.add("loc3");st.style.setProperty("--loc3",s.ui!=null&&fotoL(s.ui)||fotoL(lesson.u))}
   if(CEL.matches&&(st.querySelector(".esc3,.wcard,.match")||st.matches(".s95")))st.classList.add("lec3");
   gesto(st,s);aire3(st);mide()}
 /* Moncho reacciona a cada paso y cambia de lado; el local se ve desde tres encuadres */
@@ -177,10 +182,10 @@ function gesto(st,s){const a=st.querySelector(":scope>.esc3");if(!a)return;const
 /* reglas y diálogos: abajo, tu local con Moncho, en vez del paisaje plano */
 function aire3(st){const v=$("#view"),b=v&&v.querySelector(":scope>.air3"),si=v&&v.classList.contains("aire61")&&st.classList.contains("loc3");if(!si){if(b)b.remove();v&&v.classList.remove("con3d");return}v.classList.add("con3d");const d=b||document.createElement("div");if(!b){d.className="air3";setTimeout(()=>{const q=$("#view .stage");if(q===st)try{aire3(st)}catch(e){hc(e)}},450)}d.setAttribute("aria-hidden","true");if(!b)d.innerHTML=`<span>${moncho()}</span>`;d.style.setProperty("--loc3",st.style.getPropertyValue("--loc3"));if(!b)v.appendChild(d);
   let m=0;st.querySelectorAll("*").forEach(e=>{if(e.children.length)return;const r=e.getBoundingClientRect();if(r.width&&r.height)m=Math.max(m,r.bottom)});const dk=$("#view .dock"),h=(dk?dk.getBoundingClientRect().top:innerHeight-76)-m;if(h<140){d.remove();v.classList.remove("con3d");return}d.style.setProperty("--ah",Math.min(330,h-4)+"px")}
-function fin3(st){const h=st.querySelector(".v192h");if(h&&S.lang==="tr"&&!lesson.syn&&lesson.u<LOCS){h.classList.add("fin3");h.style.setProperty("--fin3",`url(img/esc/${lesson.u}.webp)`)}}
+function fin3(st){const h=st.querySelector(".v192h");if(h&&!lesson.syn&&fotoL(lesson.u)){h.classList.add("fin3");h.style.setProperty("--fin3",fotoL(lesson.u))}}
 /* resultado en turco: arriba, tu edificio sube un piso de verdad */
-function obra(st){const h=st.querySelector(".v192h");if(!h||h.querySelector(".sube3")||!st.matches(".v83-pass")||S.lang!=="tr"||lesson.syn||lesson.u>=LOCS||!CEL.matches||!(window.HCALLE&&HCALLE.sube))return;
-  const d=document.createElement("div");d.className="sube3";d.setAttribute("aria-hidden","true");d.style.setProperty("--loc3",`url(img/esc/${lesson.u}.webp)`);h.insertBefore(d,h.firstChild);h.classList.add("con3");HCALLE.sube(d,lesson.u)}
+function obra(st){const h=st.querySelector(".v192h");if(!h||h.querySelector(".sube3")||!st.matches(".v83-pass")||lesson.syn||!fotoL(lesson.u)||!CEL.matches||!(window.HCALLE&&HCALLE.sube))return;
+  const d=document.createElement("div");d.className="sube3";d.setAttribute("aria-hidden","true");d.style.setProperty("--loc3",fotoL(lesson.u));h.insertBefore(d,h.firstChild);h.classList.add("con3");HCALLE.sube(d,lesson.u)}
 /* ¿cabe el globo arriba y Moncho abajo? */
 function mide(){const st=$("#view .stage.lec3");if(!st||!CEL.matches||document.body.classList.contains("tecl3"))return;const sobra=()=>Math.max(0,document.documentElement.scrollHeight-document.documentElement.clientHeight-2),
   a=st.querySelector(":scope>.esc3"),c=st.querySelector(":scope>.wcard"),l=st.querySelector(".l95");
@@ -214,5 +219,5 @@ const CAMPO="#view .lec3 :is(input,textarea)",TE=on=>{if(document.body.classList
 document.addEventListener("pointerdown",e=>{if(CEL.matches&&"ontouchstart" in window&&e.target.matches&&e.target.matches(CAMPO))TE(true)},true);
 document.addEventListener("focusout",()=>setTimeout(()=>{const a=document.activeElement;if(!(a&&a.matches&&a.matches(CAMPO)))TE(false)},120));
 if(window.visualViewport)visualViewport.addEventListener("resize",()=>{const a=document.activeElement,c=a&&a.matches&&a.matches(CAMPO),t=visualViewport.height*visualViewport.scale<innerHeight-120;if(!c||!t)TE(false);else TE(true)});
-window.LEC={viste,mide,palabra};
+window.LEC={fotoL,viste,mide,palabra};
 })();

@@ -55,6 +55,6 @@ setTimeout(async()=>{const E=c=>W.eval(c),out=[],ok=(c,m)=>out.push((c?'OK  ':'F
   E('render()');await sl(300);ok(!!D.querySelector('[data-e96=calle]'),'  con botón para regresar a la calle');clic(D.querySelector('[data-e96=calle]'));await sl(200);ok(!!sh(),'  y la calle regresa');
   /* seguir la lección desde la calle */
   E('H54.open()');await sl(200);clic(T().querySelector('.pie .big'));await sl(400);ok(!T(),'el botón fijo cierra la calle');ok(E('!!lesson&&lesson.u===6')||!!D.querySelector('.e23-ov'),'  y abre la unidad 7');
-  E('lesson=null;tab="path";document.querySelectorAll(".e23-ov").forEach(function(n){n.remove()});S.cur={};S.lang="ar";render()');await sl(2500);E('render()');await sl(400);ok(!sh()&&!!host().querySelector('.nm-path'),'árabe conserva su mapa');ok(!D.querySelector('[data-e96]'),'  sin botón de calle');
+  E('lesson=null;tab="path";document.querySelectorAll(".e23-ov").forEach(function(n){n.remove()});S.cur={};S.lang="ar";render()');await sl(2500);E('render()');await sl(400);ok(!sh()&&!!host().querySelector('.nm-path'),'árabe sin 3D conserva su mapa');ok(!D.querySelector('[data-e96]'),'  sin botón de calle');
  }catch(e){if(e)out.push('FAIL EXC '+(e.stack||e).toString().slice(0,600))}
  console.log(out.join('\n'));console.log('errs '+JSON.stringify((b.errs||[]).filter(x=>!/HTMLMediaElement|getContext/.test(x))));process.exit(0)},6000);
