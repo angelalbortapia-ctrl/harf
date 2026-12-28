@@ -4271,7 +4271,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v377",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v378",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -8493,7 +8493,8 @@ document.addEventListener("pointerdown",()=>{loadMz()},{once:true,capture:true})
 setTimeout(()=>{try{render()}catch(e){window.__hc&&__hc(e)}},50);
 })();
 </script>
-<style>.wcard .vpic{display:block;width:96px;height:96px;margin:0 auto 6px}
+<style>html.reposo #view :is(.chr,.chr *,.mz,.es90,.nu90,.h60-amz){animation-play-state:paused!important}
+.wcard .vpic{display:block;width:96px;height:96px;margin:0 auto 6px}
 .picq{display:flex;justify-content:center;margin:2px 0 14px}
 .vpic.big{width:150px;height:150px}
 @media (max-height:700px){.vpic.big{width:118px;height:118px}.wcard .vpic{width:76px;height:76px}}
@@ -11599,25 +11600,28 @@ function prep(svg){let c=C.get(svg);if(c)return c;const q=s=>svg.querySelector(s
   C.set(svg,c);return c}
 const T=(el,v)=>{if(el){const o=el.getAttribute("transform")||"";if(o!==v)el.setAttribute("transform",v)}};
 function mouth(c,k){if(c.mouth===k)return;c.mouth=k;for(const n in c.m)c.m[n].setAttribute("opacity",n===k?1:0)}
+/* v378 · solo se escribe lo que cambió, y la mascota va a su paso: 60 por segundo cuando reacciona, habla o camina; 20 cuando nomás respira; y si nadie toca la pantalla en 25 s, se queda quieta y solo parpadea */
+const O=(el,v)=>{v=String(v);if(el&&el.getAttribute("opacity")!==v)el.setAttribute("opacity",v)};let F0=0,VL=[],VT=0,PA=false,toque=performance.now();["pointerdown","keydown","scroll"].forEach(t=>addEventListener(t,()=>{toque=performance.now()},{passive:true,capture:true}));
 function frame(now){
-  const L=document.querySelectorAll("svg.mz, svg.chr");
   const tk=talking();
-  L.forEach(svg=>{if(svg.closest(".mzhost")||svg.closest(".m48-po"))return;if(!svg.isConnected||svg.getClientRects().length===0)return;
+  if(now-VT>240||VL.some(s=>!s.isConnected)){VT=now;VL=[...document.querySelectorAll("svg.mz, svg.chr")].filter(s=>!s.closest(".mzhost,.m48-po")&&s.getClientRects().length)}
+  const viva=tk||VL.some(s=>s.dataset.rx||s.dataset.walk==="1"),pausa=!viva&&now-toque>25000;if(!viva&&now-F0<48||document.hidden){requestAnimationFrame(frame);return}F0=now;if(pausa!==PA){PA=pausa;document.documentElement.classList.toggle("reposo",pausa)}
+  VL.forEach(svg=>{if(!svg.isConnected)return;
     const c=prep(svg);if(!c.head)return;const t=now/1000+c.ph,rx=svg.dataset.rx,r0=+svg.dataset.rxt||0,age=Math.max(0,now-r0);
     let all="",head="",body="",armR="",armL="",eyes="",earR="",earL="",bL="",bR="",fx="",aura="",m="smile",happy=false,shut=false,ang=false;
     /* respira y se mece */
-    if(!RM){body=sc(110,243,1,1+.022*Math.sin(t*3.1));head=`translate(0 ${(1.6*Math.sin(t*3.1)).toFixed(2)})`}
+    if(!RM&&!pausa){body=sc(110,243,1,1+.022*Math.sin(t*3.1));head=`translate(0 ${(1.6*Math.sin(t*3.1)).toFixed(2)})`}
     /* te sigue con la mirada */
-    let dx=0,dy=0;const rc=svg.getBoundingClientRect();
-    if(now-ptr.t<4000&&ptr.x>=0){const cx=rc.left+rc.width/2,cy=rc.top+rc.height*.36;dx=Math.max(-3,Math.min(3,(ptr.x-cx)/40));dy=Math.max(-2.5,Math.min(2.5,(ptr.y-cy)/50))}
-    else if(!RM){dx=2.2*Math.sin(t*.7);dy=.8*Math.sin(t*1.1)}
+    let dx=0,dy=0;
+    if(now-ptr.t<4000&&ptr.x>=0){const rc=svg.getBoundingClientRect(),cx=rc.left+rc.width/2,cy=rc.top+rc.height*.36;dx=Math.max(-3,Math.min(3,(ptr.x-cx)/40));dy=Math.max(-2.5,Math.min(2.5,(ptr.y-cy)/50))}
+    else if(!RM&&!pausa){dx=2.2*Math.sin(t*.7);dy=.8*Math.sin(t*1.1)}
     /* suavizado: las pupilas se acercan poco a poco al objetivo */
-    c.ex=(c.ex||0)+(dx-(c.ex||0))*.18;c.ey=(c.ey||0)+(dy-(c.ey||0))*.18;dx=c.ex;dy=c.ey;
+    const kk=viva?.18:.42;c.ex=(c.ex||0)+(dx-(c.ex||0))*kk;c.ey=(c.ey||0)+(dy-(c.ey||0))*kk;dx=c.ex;dy=c.ey;
     eyes=`translate(${dx.toFixed(2)} ${dy.toFixed(2)})`;
     /* parpadeo */
     if(now>c.blink){if(now>c.blink+140){c.blink=now+2200+Math.random()*3200}else eyes=sc(110,100,1,.12)}
     /* orejas */
-    if(!RM&&now>c.ear){const k=(now-c.ear)/360;if(k>1)c.ear=now+4000+Math.random()*5000;else earR=`rotate(${(-16*Math.sin(k*Math.PI*2)).toFixed(1)} 154 70)`}
+    if(!RM&&!pausa&&now>c.ear){const k=(now-c.ear)/360;if(k>1)c.ear=now+4000+Math.random()*5000;else earR=`rotate(${(-16*Math.sin(k*Math.PI*2)).toFixed(1)} 154 70)`}
     /* saludo de vez en cuando (solo en el inicio) */
     if(!RM&&!rx&&!tk&&svg.closest(".m48-mz")&&now>c.wave){const k=(now-c.wave)/1300;if(k>1)c.wave=now+12000+Math.random()*10000;else{armR=`rotate(${(-140+18*Math.sin(k*Math.PI*6)).toFixed(1)} 138 172)`;m="big";happy=true}}
     /* habla: boca al ritmo del audio y señala */
@@ -11685,11 +11689,11 @@ function frame(now){
       else if(rx==="iwave"){happy=true;m="big";armR=`rotate(${(-140*a+18*Math.sin(tt*12)*a).toFixed(1)} 138 172)`;head=`rotate(${(4*Math.sin(tt*6)*a).toFixed(1)} 110 150)`}}
     if(c.e31k==null)c.e31k=svg.querySelector(".mz-blush")||0;if(c.e31k){if(c.e31o==null)c.e31o=c.e31k.getAttribute("opacity")||".5";const want=e31b!=null?String(e31b):c.e31o;if(c.e31k.getAttribute("opacity")!==want)c.e31k.setAttribute("opacity",want)}
     /* movimientos extra de reposo: voltea a los lados y se estira de vez en cuando (en el inicio) */
-    if(!RM&&!rx&&!emo&&!tk&&svg.dataset.walk!=="1"){if(!c.look)c.look=now+5000+Math.random()*6000;if(now>c.look){const k=(now-c.look)/1600;if(k>1)c.look=now+7000+Math.random()*8000;else{const a=Math.sin(k*Math.PI);head=`rotate(${(9*a*(c.ph>.5?1:-1)).toFixed(1)} 110 150)`;eyes=`translate(${(4*a*(c.ph>.5?1:-1)).toFixed(1)} 0)`}}
+    if(!RM&&!pausa&&!rx&&!emo&&!tk&&svg.dataset.walk!=="1"){if(!c.look)c.look=now+5000+Math.random()*6000;if(now>c.look){const k=(now-c.look)/1600;if(k>1)c.look=now+7000+Math.random()*8000;else{const a=Math.sin(k*Math.PI);head=`rotate(${(9*a*(c.ph>.5?1:-1)).toFixed(1)} 110 150)`;eyes=`translate(${(4*a*(c.ph>.5?1:-1)).toFixed(1)} 0)`}}
       if(svg.closest(".h60-mz")){if(!c.str)c.str=now+9000+Math.random()*8000;if(now>c.str){const k=(now-c.str)/1500;if(k>1)c.str=now+20000+Math.random()*15000;else{const a=Math.sin(k*Math.PI);armR=`rotate(${(-150*a).toFixed(1)} 138 172)`;armL=`rotate(${(150*a).toFixed(1)} 82 172)`;all=sc(110,258,1,(1+.05*a).toFixed(3));shut=a>.5;m=a>.5?"o":m}}}}
     if(rx!=="no"&&c.sweat&&c.sweat.getAttribute("opacity")==="1"){c.sweat.setAttribute("opacity",0);T(c.sweat,"")}
     T(c.all,all);T(c.head,head);T(c.legL,lgL);if(!ang)T(c.legR,lgR);T(c.earL,earL);T(c.body,body);T(c.armR,armR);T(c.armL,armL);T(c.eyes,eyes);T(c.earR,earR);T(c.browL,bL);T(c.browR,bR);
-    if(c.happy){c.happy.setAttribute("opacity",happy?1:0);if(c.eyes)c.eyes.setAttribute("opacity",happy||shut?0:1)}if(!c.shutEl)c.shutEl=svg.querySelector(".mz-eyesShut");if(c.shutEl)c.shutEl.setAttribute("opacity",shut&&!happy?1:0);if(!c.anger)c.anger=svg.querySelector(".mz-anger");if(c.anger)c.anger.setAttribute("opacity",ang?1:0);
+    if(c.happy){O(c.happy,happy?1:0);O(c.eyes,happy||shut?0:1)}if(!c.shutEl)c.shutEl=svg.querySelector(".mz-eyesShut");if(c.shutEl)O(c.shutEl,shut&&!happy?1:0);if(!c.anger)c.anger=svg.querySelector(".mz-anger");if(c.anger)O(c.anger,ang?1:0);
     mouth(c,m);if(c.fx&&c.fx._h!==fx){c.fx.innerHTML=fx;c.fx._h=fx}if(c.aura&&c.aura._h!==aura){c.aura.innerHTML=aura;c.aura._h=aura}
   });
   requestAnimationFrame(frame)}
@@ -12341,7 +12345,7 @@ function asks(){if(!lesson||tab!=="path")return;const s=lesson.steps[lesson.i];i
 let wrongs=0;
 if(typeof answer==="function"){const _a=answer;answer=function(){const r=_a.apply(this,arguments);try{setTimeout(()=>{const sv=document.querySelector(".h60-amz svg");const ok=!!(lesson&&lesson._c49>0);if(ok)wrongs=0;else wrongs++;if(sv){sv.dataset.rx=ok?((typeof FX!=="undefined"&&FX.combo>=3)?"fire":"ok"):"cheer";sv.dataset.rxt=performance.now()}},30)}catch(e){window.__hc&&__hc(e)}return r}}
 const _r=render;render=function(){_r.apply(this,arguments);try{if(tab==="path"&&!lesson&&!review){const hm=document.querySelector("#view .hm");if(hm)build(hm)}asks()}catch(e){console.warn("v60",e)}};
-window.H60={state};
+window.H60={state,body};
 })();
 </script>
 <style>.v58-week{margin:14px 0 0;background:#FFFDF8;border-radius:24px;padding:14px 16px;box-shadow:0 8px 24px rgba(80,55,20,.08)}
@@ -23760,6 +23764,8 @@ var r=render;render=function(){var x=r.apply(this,arguments);if(!p&&lesson&&S.la
 </script>
 <script id="e96-js" src="content/e96.js"></script>
 <script id="cafe-js" src="content/cafe.js"></script>
+<script id="dibujos-js" src="content/dibujos.js"></script>
+<script id="leccion-js" src="content/leccion.js"></script>
 <script>/* arranque: valida el estado guardado contra los datos ya cargados y pinta una sola vez */
 try{sanitizeState()}catch(e){window.__hc&&__hc(e)}
 window.__boot1=0;render();</script>
