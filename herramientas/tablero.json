@@ -1,6 +1,6 @@
 {
- "v": "v379",
- "fecha": "2026-12-28T01:19:19.418Z",
+ "v": "v380",
+ "fecha": "2026-12-28T02:44:28.404Z",
  "idiomas": {
   "tr": {
    "unidades": 80,
@@ -104,15 +104,15 @@
   }
  },
  "codigo": {
-  "css_kb": 558,
-  "hex": 2588,
-  "hex_distintos": 814,
+  "css_kb": 534,
+  "hex": 2395,
+  "hex_distintos": 628,
   "clases_vNN": 218,
-  "fisicas_left_right": 520,
-  "logicas": 31,
-  "radios_distintos": 99,
-  "sombras_distintas": 365,
-  "vh_sin_dvh": 5,
+  "fisicas_left_right": 511,
+  "logicas": 30,
+  "radios_distintos": 85,
+  "sombras_distintas": 277,
+  "vh_sin_dvh": 3,
   "dvh": 23,
   "safe_area": 37
  },

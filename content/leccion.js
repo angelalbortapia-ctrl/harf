@@ -22,7 +22,7 @@ ${P} .stage.lec3:not(:has(~.dock:not(.fb))){padding-bottom:calc(14px + env(safe-
 ${P} .stage.lec3>.steplab{margin:0!important}
 ${P} .stage.lec3>:is(.opts,.sptiles,.bank,.match){margin-top:0!important}
 /* la escena */
-${P} .stage.lec3>.esc3{flex:1 1 auto!important;display:flex!important;align-items:flex-end!important;gap:0!important;min-height:0!important;margin:0!important;padding:12px 12px 10px 4px!important;border-radius:26px!important;overflow:hidden!important;isolation:isolate;box-sizing:border-box;
+${P} .stage.lec3>.esc3{flex:1 1 auto!important;display:flex!important;align-items:flex-end!important;gap:0!important;min-height:0!important;margin:0!important;padding:12px 12px 10px 4px!important;border-radius:28px!important;overflow:hidden!important;isolation:isolate;box-sizing:border-box;
  background:var(--esc3,var(--esc61)) center bottom -2px/max(100%,440px) auto no-repeat,linear-gradient(var(--c161),var(--c261) 88%)!important}
 ${P} .stage.lec3.loc3>.esc3{background:var(--loc3) center 88%/cover no-repeat,linear-gradient(var(--c161),var(--c261) 88%)!important}
 ${P} .stage.lec3.loc3>.esc3.alta{background-position:60% 100%,center!important}
@@ -31,23 +31,23 @@ ${P} .stage.lec3>.esc3::after,${P} .stage.lec3>.esc3::before{display:none!import
 ${P} .esc3 .h60-amz{flex:none!important;width:calc(var(--mz3,140px)*.8)!important;height:var(--mz3,140px)!important;margin:0!important;align-self:flex-end!important;background:none!important}
 ${P} .esc3 .h60-amz::before,${P} .esc3 .h60-amz::after{display:none!important}
 ${P} .esc3 .h60-amz svg.mz{width:100%!important;height:100%!important;margin:0!important}
-${P} .esc3 .h60-abub{flex:1 1 0!important;min-width:0!important;align-self:center!important;margin:0 0 0 8px!important;padding:14px 16px!important;border-radius:22px!important;background:#FFFDF8!important;box-shadow:0 10px 24px -14px rgba(40,50,60,.45)!important;overflow:visible!important}
+${P} .esc3 .h60-abub{flex:1 1 0!important;min-width:0!important;align-self:center!important;margin:0 0 0 8px!important;padding:14px 16px!important;border-radius:18px!important;background:#FFFDF8!important;box-shadow:var(--e1)!important;overflow:visible!important}
 ${P} .esc3 .h60-abub::after{display:none!important}
 ${P} .esc3 .h60-abub::before{content:""!important;display:block!important;position:absolute!important;left:-11px!important;bottom:26px!important;top:auto!important;width:13px!important;height:20px!important;background:#FFFDF8!important;border:0!important;border-radius:0!important;box-shadow:none!important;transform:none!important;clip-path:polygon(100% 0,0 62%,100% 100%)!important}
 ${P} .esc3 .h60-abub .lh{gap:4px!important;margin:0!important}
-${P} .esc3 .h60-abub .lh h2{font:600 16px/1.3 var(--f-disp)!important;color:#5A4636!important;margin:0!important}
-${P} .esc3 .h60-abub .lh h1{font-size:30px!important;line-height:1.15!important;margin:0!important}
-${P} .esc3 .h60-abub .lh p.big,${P} .stage.v192o .esc3 .lh p.big{position:static!important;width:auto!important;height:auto!important;clip:auto!important;white-space:normal!important;overflow:visible!important;font:600 21px/1.3 var(--f)!important;color:#1C1915!important;margin:2px 0 0!important}
+${P} .esc3 .h60-abub .lh h2{font:600 17px/1.3 var(--f-disp)!important;color:#5A4F43!important;margin:0!important}
+${P} .esc3 .h60-abub .lh h1{font-size:26px!important;line-height:1.15!important;margin:0!important}
+${P} .esc3 .h60-abub .lh p.big,${P} .stage.v192o .esc3 .lh p.big{position:static!important;width:auto!important;height:auto!important;clip:auto!important;white-space:normal!important;overflow:visible!important;font:600 20px/1.3 var(--f)!important;color:#1C1915!important;margin:2px 0 0!important}
 ${P} .esc3 .v192q{display:none!important}
 ${P} .esc3 .lado{display:none}
 /* con lugar de sobra: el globo arriba a todo lo ancho, Moncho abajo en la calle y el dibujo a su lado */
 ${P} .stage.lec3>.esc3.alta{flex-direction:column!important;align-items:stretch!important;padding:14px 14px 12px!important}
 ${P} .esc3.alta .h60-abub{order:1;flex:none!important;align-self:stretch!important;margin:auto 0 0!important;padding:16px 18px!important;text-align:center}
 ${P} .esc3.alta .h60-abub .lh{align-items:center!important;text-align:center!important}
-${P} .esc3.alta .h60-abub .lh h2{font-size:18px!important}
-${P} .lesson:is([data-k95=check],[data-k95=storyq]) .esc3.alta .lh h2{font-size:21px!important;line-height:1.32!important;color:#1C1915!important}
+${P} .esc3.alta .h60-abub .lh h2{font-size:17px!important}
+${P} .lesson:is([data-k95=check],[data-k95=storyq]) .esc3.alta .lh h2{font-size:20px!important;line-height:1.32!important;color:#1C1915!important}
 ${P} .esc3.alta .h60-abub .lh h1{font-size:36px!important}
-${P} .esc3.alta .h60-abub .lh p.big{font-size:23px!important}
+${P} .esc3.alta .h60-abub .lh p.big{font-size:26px!important}
 ${P} .esc3.alta .h60-abub .qcenter{justify-content:center!important}
 ${P} .esc3.alta .h60-abub::before{left:var(--punta,86px)!important;bottom:-12px!important;width:24px!important;height:13px!important;clip-path:polygon(0 0,100% 0,34% 100%)!important}
 ${P} .esc3.alta .h60-amz{order:2;flex:1 1 0!important;min-height:0!important;max-height:min(300px,58%)!important;width:auto!important;height:auto!important;aspect-ratio:220/280;align-self:flex-start!important;margin:14px 0 0 14px!important;position:relative!important}
@@ -81,14 +81,14 @@ html.th-brut:root body.inlesson.inlesson.inlesson.inlesson.tecl3 #view .lec3>.es
 /* parejas: los renglones se reparten el alto */
 ${P} .stage.lec3>.match{flex:1 1 auto!important;align-content:stretch!important;grid-auto-rows:minmax(48px,1fr)!important;max-height:660px}
 ${P} .stage.lec3>.match>*{height:auto!important;align-self:stretch!important}
-${P} .stage.lec3>.match .opt{height:100%!important;font-size:19px!important}
+${P} .stage.lec3>.match .opt{height:100%!important;font-size:20px!important}
 /* palabra nueva */
-${P} .stage.lec3>.wcard{flex:1 1 auto!important;min-height:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;padding:16px 14px 18px!important;border-radius:26px!important;
+${P} .stage.lec3>.wcard{flex:1 1 auto!important;min-height:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;padding:16px 14px 18px!important;border-radius:28px!important;
  background:linear-gradient(rgba(255,253,248,.0),rgba(255,253,248,.0)),var(--esc3,var(--esc61)) center bottom -2px/max(100%,440px) auto no-repeat,linear-gradient(var(--c161),var(--c261) 88%)!important}
 ${P} .stage.lec3>.wcard::before,${P} .stage.lec3>.wcard::after{display:none!important}
 ${P} .stage.lec3>.wcard>*{position:relative;z-index:1}
 ${P} .stage.lec3>.wcard>.d3{flex:0 0 auto!important;width:auto!important;height:var(--d3,210px)!important;max-width:78%!important;margin:0 auto 4px!important}
-${P} .lec3 .ficha3{align-self:stretch;margin:auto 0 0;padding:14px 12px 14px;border-radius:22px;background:rgba(255,253,248,.95);box-shadow:0 10px 24px -16px rgba(40,50,60,.5);text-align:center}
+${P} .lec3 .ficha3{align-self:stretch;margin:auto 0 0;padding:14px 12px 14px;border-radius:18px;background:rgba(255,253,248,.95);box-shadow:var(--e1);text-align:center}
 ${P} .lec3 .wcard:not(:has(>.d3)) .ficha3{margin:auto 0}
 ${P} .lec3 .ficha3 .arow{justify-content:center}
 ${P} .stage.lec3>:is(.ctx,.u95){margin:0!important}
@@ -102,7 +102,7 @@ ${P} .stage.s95.lec3 .l95.gr3>.pl95{padding-top:28px}
 html.th-brut:root body.inlesson.inlesson main#view.aire61::before{opacity:.75!important}
 ${P} .lesson[data-k95=wrap] .stage{justify-content:space-evenly!important}
 ${P} .stage.s95.lec3 .l95.gr3 .r95 b{font-size:20px!important;line-height:1.3!important}
-${P} .stage.s95.lec3 .l95.gr3 .r95 small{font-size:16px!important}
+${P} .stage.s95.lec3 .l95.gr3 .r95 small{font-size:17px!important}
 }
 @media (max-width:640px) and (max-height:620px){
 ${P} .stage.lec3{gap:8px!important}

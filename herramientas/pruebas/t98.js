@@ -5,7 +5,7 @@ const b=lazyLoad(process.argv[2],{'harf-v2':JSON.stringify({onboarded:true,lang:
 setTimeout(async()=>{const E=c=>W.eval(c),out=[],ok=(c,m)=>out.push((c?'OK  ':'FAIL')+' '+m);const sl=ms=>new Promise(r=>setTimeout(r,ms));
  const ir=async()=>{E('lesson=null;tab="path";render()');await sl(250)},go=()=>E('(function(){var g=document.querySelector(".e23-go");return g.dataset.v61+" | "+g.querySelector("b").textContent+" | "+Object.keys(g.dataset).filter(function(k){return /^(e23h|h60|e80|gm|h48)$/.test(k)}).join()})()');
  try{await W.eval('HCL.load("tr")');await ir();
-  ok(E('["tr","ar","en","zh","fr"].every(function(l){return [E90.mesa(l),E90.librero(l)].every(function(s){var d=new DOMParser().parseFromString(s,"image/svg+xml");return d.documentElement.tagName==="svg"&&!d.querySelector("parsererror")})})'),'las 10 ilustraciones son SVG válido');
+  ok(['practicar','tutor','biblioteca'].every(function(n){return require('fs').existsSync(process.argv[2]+'/img/cab/'+n+'.webp')}),'están los 3 encabezados en 3D');
   ok(E('document.querySelectorAll(".ruta90 li").length')===5,'ruta: 4 pasos y el regalo');ok(/Repasar.*h60$/.test(go()),'1 '+go());
   E('S.daily=S.daily||{};S.daily.tr=dayStr()');await ir();ok(/\| e23h$/.test(go())&&/Unidad \d+/.test(E('document.querySelector(".e23-go span").textContent')),'2 '+go());
   ok(E('document.querySelectorAll(".ruta90 li.ok").length')===1,'el repaso queda sellado');

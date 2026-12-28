@@ -26,6 +26,8 @@ except Exception:pass
 print('ok',ver)
 # v281 · arma app.html (la página con los scripts grandes en archivos content/app/) y su lista en sw.js
 import subprocess,os
+# v380 · los estilos nuevos entran solos al sistema único (letra, esquinas, sombras, tiempos y colores)
+subprocess.run([sys.executable,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','estilo','sistema.py'),os.path.join(R,'index.html')],check=True)
 subprocess.run([sys.executable,os.path.join(os.path.dirname(os.path.abspath(__file__)),'build_app.py'),R],check=True)
 # C8 (v333) · files.json con la huella de cada archivo que guarda el service worker y "_core" = su versión:
 # así el teléfono copia de lo ya guardado lo que no cambió y solo baja lo nuevo.

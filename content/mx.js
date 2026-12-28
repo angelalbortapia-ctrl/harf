@@ -353,12 +353,12 @@ M.decorate=decorate;
 
 /* estilos (tema claro de la app) */
 const css=document.createElement("style");css.id="hmx-css";css.textContent=`
-.hx-why{margin:4px 0 10px;padding:10px 12px;border-radius:14px;background:#fff;border:1.5px solid #E6E9F0;font:600 14.5px/1.45 var(--f,system-ui);color:var(--ink,#1C2033)}
+.hx-why{margin:4px 0 10px;padding:10px 12px;border-radius:12px;background:#FFFDF8;border:1.5px solid #DDF0E2;font:600 15px/1.45 var(--f,system-ui);color:var(--ink,#1C2033)}
 .hx-l{display:block;margin-top:5px}.hx-l:first-of-type{margin-top:0}.m48-cb.hx-cb>b:first-child+.hx-l{margin-top:2px}
 .hx-l b{font-weight:800}.hx-t{font-weight:800;color:#1F4FB8}.hx-t.ar{font-size:1.15em}.hx-o{color:#1F4FB8}
-.hx-mk{background:#FFE08A;color:#7A3E00;border-radius:4px;padding:0 2px;font-weight:900}
-.hx-pr{color:#62677A;font-weight:600}.hx-tema{display:inline-block;margin-top:2px;font-size:12.5px;font-weight:700;color:#62677A}
-.hx-next{display:flex;align-items:center;gap:8px;margin:2px 0 10px;padding:9px 12px;border-radius:12px;background:#EEF4FF;color:#1F4FB8;font:700 14px/1.3 var(--f,system-ui)}
+.hx-mk{background:#FFE08A;color:#5A4F43;border-radius:4px;padding:0 2px;font-weight:900}
+.hx-pr{color:#5A4F43;font-weight:600}.hx-tema{display:inline-block;margin-top:2px;font-size:13px;font-weight:700;color:#5A4F43}
+.hx-next{display:flex;align-items:center;gap:8px;margin:2px 0 10px;padding:9px 12px;border-radius:12px;background:#EEF4FF;color:#1F4FB8;font:700 15px/1.3 var(--f,system-ui)}
 .hx-next svg{width:18px;height:18px;flex:none}
 .steplab.hx-sl{color:#1F4FB8}.steplab.hx-mix{color:#7A4CC2}
 .dock.fb .dockin{max-height:72vh;overflow:auto}

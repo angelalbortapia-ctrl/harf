@@ -1,0 +1,18 @@
+// Inicio directo, carga ligera, mascota en 3D, encabezados y álbum de Biblioteca (v380)
+const {test,expect}=require('@playwright/test');
+const at=Date.now()-2*3600e3,tr={};for(let i=0;i<6;i++)tr[i]={done:true,best:1,parts:[true,true,true],at};
+const PERFIL={onboarded:true,lang:'tr',mascot:'moncho',xp:900,streak:4,mode:'normal',profile:{name:'Prueba',av:3},comp48:1,place48:{tr:'no',ar:'no'},prog:{tr:{}}};
+test('Inicio: el local de hoy primero y sin bajar la maqueta',async({page},info)=>{test.setTimeout(150000);const er=[],ped=[],mal=[];page.on('pageerror',e=>er.push(String(e.message||e)));
+  page.on('request',r=>{if(/\/3d\/|dict\/all|tr-v\.json|tr-x\.json/.test(r.url()))ped.push(r.url().split('/').pop())});page.on('response',r=>{if(r.status()===404&&/127/.test(r.url()))mal.push(r.url())});
+  await page.route(/supabase\.co/,r=>r.abort());await page.addInitScript(p=>{try{if(!localStorage.getItem('harf-v2'))localStorage.setItem('harf-v2',JSON.stringify(p))}catch(_){}},PERFIL);
+  await page.goto('app.html');await page.waitForSelector('.e23-hero.foto',{timeout:60000});await page.evaluate(p=>{S.prog.tr=p;save();render()},tr);await page.waitForFunction(()=>window.MZ3&&MZ3.P[3]&&document.querySelector('.ini-mz svg image'),null,{timeout:30000});await page.waitForTimeout(4000);
+  const m=await page.evaluate(()=>{const g=document.querySelector('.e23-go').getBoundingClientRect(),t=document.querySelector('.ini-mz').getBoundingClientRect(),r=document.querySelector('.h60-room').getBoundingClientRect(),c=document.querySelector('.m55-map').getBoundingClientRect();return {arriba:g.top<140,cabe:g.bottom<innerHeight,mz:t.bottom<=g.bottom&&t.left>g.left,cuarto:r.top>c.bottom-2,ancho:document.documentElement.scrollWidth<=innerWidth+1,foto:getComputedStyle(document.querySelector('.e23-hero')).getPropertyValue('--foto')}});
+  expect(m).toEqual({arriba:true,cabe:true,mz:true,cuarto:true,ancho:true,foto:'url(img/esc/6.webp)'});expect(ped).toEqual([]);
+  await page.screenshot({path:`capturas/inicio-${info.project.name.replace(/\W+/g,'-')}.png`});
+  await page.evaluate(()=>document.querySelector('.m55-map').scrollIntoView({block:'end'}));await expect.poll(()=>ped.some(x=>/bin|glb/.test(x)),{timeout:30000}).toBe(true);
+  await page.evaluate(()=>{scrollTo(0,0);S.srs={tr:{Merhaba:{box:4,due:Date.now()+9e8},otel:{box:4,due:Date.now()+9e8}}};S.libTab='words';tab='lib';render()});await page.waitForSelector('.alb3.ab .est');
+  const a=await page.evaluate(()=>({n:document.querySelectorAll('.alb3').length,ab:document.querySelectorAll('.alb3.ab').length,cols:getComputedStyle(document.querySelector('.alb3 .list')).gridTemplateColumns.split(' ').length>=3,alto:document.documentElement.scrollHeight<3200,cab:/biblioteca/.test(getComputedStyle(document.querySelector('.cab61')).backgroundImage)}));expect(a).toEqual({n:7,ab:1,cols:true,alto:true,cab:true});
+  await page.locator('.albh').first().scrollIntoViewIfNeeded();await page.locator('.albh').first().click();await page.waitForFunction(()=>document.querySelectorAll('.alb3.ab').length===2);await page.locator('.albh').first().click();await page.waitForFunction(()=>document.querySelectorAll('.alb3.ab').length===1);
+  await page.screenshot({path:`capturas/album-${info.project.name.replace(/\W+/g,'-')}.png`});
+  for(const [t,s,k] of [['review','.cab61','practicar'],['tutor','.v89-hero','tutor']]){await page.evaluate(t=>{tab=t;render()},t);await page.waitForFunction(([s,k])=>{const e=document.querySelector(s);return e&&getComputedStyle(e).backgroundImage.includes(k)},[s,k],{timeout:15000})}
+  expect(mal).toEqual([]);expect(er.filter(e=>!/ResizeObserver|AbortError|NotAllowedError|play\(\)/.test(e))).toEqual([])});
