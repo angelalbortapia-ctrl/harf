@@ -94,6 +94,7 @@ ${P} .lec3 .ficha3 .arow{justify-content:center}
 ${P} .stage.lec3>:is(.ctx,.u95){margin:0!important}
 /* «¿te acuerdas?»: solo la silueta, hasta que ves el significado */
 ${P} .lec3>.wcard.e42hid>.d3{filter:brightness(0) opacity(.22)}
+${P} .lec3>.wcard.e42hid>.d3.nume{visibility:hidden}
 ${P} .lec3>.wcard>.d3{transition:filter .35s}
 /* las hojas para leer: los renglones se reparten el lugar */
 ${P} .stage.s95.lec3 .l95{display:flex;flex-direction:column;gap:10px}
@@ -112,13 +113,32 @@ ${P} .lec3 .ficha3 .word{font-size:36px!important}
 ${P} .lec3 .ficha3 :is(.arow,.mean,.e42rv){margin-top:4px!important;margin-bottom:0!important}
 ${P} .stage.lec3>.esc3:not(.alta){padding:8px 8px 6px 2px!important}
 ${P} .stage.lec3 .answer{min-height:112px!important}
-}`;document.head.appendChild(css);
+}
+/* v382 · Moncho a su tamaño, el local se ve y el encuadre cambia de un paso a otro */
+@media (max-width:640px){
+${P} .stage.lec3>.esc3.alta .h60-amz{flex:0 0 auto!important;height:var(--mzh,168px)!important;max-height:52%!important;margin-top:auto!important;margin-bottom:4px!important}
+${P} .stage.lec3>.esc3.alta .h60-abub{margin:0!important;flex:0 0 auto!important}
+${P} .stage.lec3>.esc3.alta.der .h60-abub::before{left:auto!important;right:86px!important;transform:scaleX(-1)!important}
+${P} .stage.lec3>.esc3.alta.der .h60-amz{align-self:flex-end!important;margin:auto 14px 6px 0!important}
+${P} .stage.lec3.loc3>.esc3{background-size:var(--zx,cover)!important;background-position:var(--px,center) var(--py,88%)!important}
+html.th-brut:root body.inlesson #view>.air3{position:fixed;z-index:-1;left:0;right:0;bottom:calc(76px + env(safe-area-inset-bottom));height:var(--ah,230px);pointer-events:none;background:var(--loc3) center 92%/cover no-repeat;-webkit-mask:linear-gradient(transparent,#000 42%);mask:linear-gradient(transparent,#000 42%)}
+#view>.air3>span{position:absolute;right:20px;bottom:10px;width:104px;height:132px}
+#view>.air3>span svg{width:100%;height:100%;display:block}
+html.th-brut:root body.inlesson.inlesson.inlesson main#view.aire61.con3d::before{display:none!important}
+}
+html.th-brut:root body.inlesson #view.con3d .stage .linkbtn{background:#FFFDF8!important;border-radius:999px!important;padding:8px 16px!important;box-shadow:var(--e1)!important;align-self:center;width:auto!important}
+/* final sin edificio: la escena arriba y el texto abajo, sin encimarse */
+${P} .wrapv .v192h:not(.con3){background:linear-gradient(transparent 150px,#FFFDF8 188px),var(--fin3,var(--esc61)) center bottom calc(100% - 190px)/100% auto no-repeat,#FFFDF8!important;padding-top:0!important}
+${P} .wrapv .v192h.fin3{background:linear-gradient(transparent 158px,#FFFDF8 188px),var(--fin3) center -182px/100% auto no-repeat,#FFFDF8!important}
+${P} .wrapv .v192h:not(.con3)>.w3d{height:172px!important;width:140px!important;margin:12px auto 0!important;display:flex!important;align-items:flex-end;justify-content:center}
+${P} .wrapv .v192h:not(.con3)>.v192b{display:none!important}
+${P} .wrapv .v192h:not(.con3)>.lh{margin-top:14px!important}`;document.head.appendChild(css);
 
 const LOCS=58;
 const paso=()=>lesson&&tab==="path"&&lesson.steps&&lesson.steps[lesson.i]||null;
 /* la palabra de la que trata el paso: [turco, pronunciación, español] */
 function palabra(s){try{const u=s.ui!=null?HARF[S.lang].units[s.ui]:LU(),i=s.k==="card"?s.i:["mc","spell","type"].includes(s.k)?s.vi:null;return u&&i!=null&&u.v[i]||null}catch(_){return null}}
-const img=(k,c)=>{const i=new Image();i.className="d3"+(c?" "+c:"");i.alt="";i.decoding="async";i.src=D.url(k);/* sin internet y sin guardar: vuelve el texto */i.onerror=()=>{const o=i.closest(".dib3");o&&o.classList.remove("dib3");i.remove()};return i};
+const img=(k,c)=>{const i=new Image();i.className="d3"+(/^n\d/.test(k)?" nume":"")+(c?" "+c:"");i.alt="";i.decoding="async";i.src=D.url(k);/* sin internet y sin guardar: vuelve el texto */i.onerror=()=>{const o=i.closest(".dib3");o&&o.classList.remove("dib3");i.remove()};return i};
 const moncho=()=>window.H60&&H60.body?H60.body():"";
 function escena(st,s){
   let a=st.querySelector(":scope>.h60-ask");
@@ -138,7 +158,7 @@ function enOpciones(st,s){if(s.k!=="mc"||s.type==="word"||s.type==="pic")return;
 function tarjeta(st,w){const c=st.querySelector(":scope>.wcard");if(!c)return;const k=w&&D.de(w[2]),v=c.querySelector(".vpic:not(.d3)");
   if(CEL.matches&&!c.querySelector(".ficha3")){const f=document.createElement("div");f.className="ficha3";[...c.childNodes].forEach(n=>{if(n!==v&&!(n.classList&&n.classList.contains("d3")))f.appendChild(n)});c.appendChild(f)}
   if(k&&!c.querySelector(".d3")){const i=img(k,"vpic");v?v.replaceWith(i):c.insertBefore(i,c.firstChild)}else if(v)v.classList.add("d3")}
-function viste(){const st=$("#view .lesson .stage"),s=paso();if(!st||!s||s.k==="intro")return;if(s.k==="wrap")return obra(st);
+function viste(){const st=$("#view .lesson .stage"),s=paso();if(!st||!s||s.k==="intro")return;if(s.k==="wrap"){fin3(st);return obra(st)}
   const w=palabra(s);
   if(s.k==="card")tarjeta(st,w);
   else{if(s.k==="mc"&&s.type==="pic"&&w){const k=D.de(w[2]),v=st.querySelector(".vpic.big:not(.d3)");if(k&&v)v.replaceWith(img(k,"vpic big"))}
@@ -147,7 +167,17 @@ function viste(){const st=$("#view .lesson .stage"),s=paso();if(!st||!s||s.k==="
   /* turco: la clase pasa en el local de su unidad, con su dueño (fotos de la maqueta, img/esc) */
   if(CEL.matches&&S.lang==="tr"&&!lesson.syn&&lesson.u<LOCS){st.classList.add("loc3");st.style.setProperty("--loc3",`url(img/esc/${s.ui!=null&&s.ui<LOCS?s.ui:lesson.u}.webp)`)}
   if(CEL.matches&&(st.querySelector(".esc3,.wcard,.match")||st.matches(".s95")))st.classList.add("lec3");
-  mide()}
+  gesto(st,s);aire3(st);mide()}
+/* Moncho reacciona a cada paso y cambia de lado; el local se ve desde tres encuadres */
+let GE=null,gT=0;const ENC=[["cover","50%","88%"],["155% auto","18%","84%"],["155% auto","82%","84%"]];
+function gesto(st,s){const a=st.querySelector(":scope>.esc3");if(!a)return;const n=lesson.i|0,e=ENC[n%3];a.classList.toggle("der",n%2===1);if(st.classList.contains("loc3")){a.style.setProperty("--zx",e[0]);a.style.setProperty("--px",e[1]);a.style.setProperty("--py",e[2])}
+  if(GE===s||lesson.ans)return;GE=s;clearInterval(gT);const mz=()=>document.querySelector("#view .esc3 .h60-amz svg.mz"),rx=(k,d)=>{const m=mz();if(!m||m.dataset.rx==="no"||m.dataset.rx==="ok")return;m.dataset.rx=k;if(d)m.dataset.rxd=d;m.dataset.rxt=performance.now()};
+  const R={spell:"ipiensa",order:"ipiensa",type:"ipiensa",mc:s.oye||s.type==="listen"?"iear":"iask",sceneq:"iear",storyq:"iask",check:"iask"}[s.k]||"iask";setTimeout(()=>GE===s&&rx(R),420);
+  let k=0;gT=setInterval(()=>{if(GE!==s||!mz())return clearInterval(gT);if(lesson&&lesson.ans)return;rx(["ipiensa","ilook","iear","ipiensa"][k++%4],k%2?"r":"l")},7000)}
+/* reglas y diálogos: abajo, tu local con Moncho, en vez del paisaje plano */
+function aire3(st){const v=$("#view"),b=v&&v.querySelector(":scope>.air3"),si=v&&v.classList.contains("aire61")&&st.classList.contains("loc3");if(!si){if(b)b.remove();v&&v.classList.remove("con3d");return}v.classList.add("con3d");const d=b||document.createElement("div");if(!b){d.className="air3";setTimeout(()=>{const q=$("#view .stage");if(q===st)try{aire3(st)}catch(e){hc(e)}},450)}d.setAttribute("aria-hidden","true");if(!b)d.innerHTML=`<span>${moncho()}</span>`;d.style.setProperty("--loc3",st.style.getPropertyValue("--loc3"));if(!b)v.appendChild(d);
+  let m=0;st.querySelectorAll("*").forEach(e=>{if(e.children.length)return;const r=e.getBoundingClientRect();if(r.width&&r.height)m=Math.max(m,r.bottom)});const dk=$("#view .dock"),h=(dk?dk.getBoundingClientRect().top:innerHeight-76)-m;if(h<140){d.remove();v.classList.remove("con3d");return}d.style.setProperty("--ah",Math.min(330,h-4)+"px")}
+function fin3(st){const h=st.querySelector(".v192h");if(h&&S.lang==="tr"&&!lesson.syn&&lesson.u<LOCS){h.classList.add("fin3");h.style.setProperty("--fin3",`url(img/esc/${lesson.u}.webp)`)}}
 /* resultado en turco: arriba, tu edificio sube un piso de verdad */
 function obra(st){const h=st.querySelector(".v192h");if(!h||h.querySelector(".sube3")||!st.matches(".v83-pass")||S.lang!=="tr"||lesson.syn||lesson.u>=LOCS||!CEL.matches||!(window.HCALLE&&HCALLE.sube))return;
   const d=document.createElement("div");d.className="sube3";d.setAttribute("aria-hidden","true");d.style.setProperty("--loc3",`url(img/esc/${lesson.u}.webp)`);h.insertBefore(d,h.firstChild);h.classList.add("con3");HCALLE.sube(d,lesson.u)}

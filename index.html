@@ -2328,7 +2328,7 @@ function renderWrap(l,u,AI){
     sub=pass?(nx&&!done?`Se abrió: ${esc(nx.t)}`:`Ya puedes presentar el examen ${lvl} y ganar su insignia.`)
       :V&&V.reasons&&V.reasons.length?`Sacaste ${pct}&nbsp;% a la primera. Para abrir la siguiente unidad:`:`Sacaste ${pct}&nbsp;%. Necesitas 70&nbsp;% para abrir la siguiente.`;
     post=`<div class="wpost ${pass?"stamped":"gray"}" style="--pc:${col}"><span class="pcn">${read?(S.lang==="zh"?"Tonos · ":"Lectura · "):""}Unidad ${lesson.u+1}</span><b>${esc(u.t)}</b>${typeof UICON==="function"?UICON(S.lang,lesson.u,u):""}${pass?mark:""}</div>`}
-  const stats=`<div class="wstats"><div><b class="big">${pct}%</b><small>resultado</small></div><div><b>${ok}/${graded}</b><small>aciertos</small></div><div><b>+${lesson.xp||0}</b><small>XP</small></div></div>`;
+  const stats=`<div class="wstats"><div><b class="big">${pct}%</b><small>resultado</small></div><div><b>${ok}/${graded}</b><small>aciertos</small></div></div>`;
   const ph=!lesson.exam&&!lesson.review&&!lesson.warm&&pass&&(lesson.part==null||lesson.part===(lesson.np||3)-1)?(u.s||[]).slice(0,4):[];
   const cando=ph.length?`<div class="wsec"><p class="k">${read?"Ya puedes leer":"Ya puedes decir"}</p><div class="exs">${ph.map(z=>{const t=withPunct(joinT(toks(z[0])),z[2]);return `<div class="ex">${say(t)}<div>${T(t)}${S.rom||read?`<div class="r">${esc(z[1])}</div>`:""}<div class="e">${esc(z[2])}</div></div></div>`}).join("")}</div></div>`:"";
   const miss=missed.length?`<div class="wsec ${pass?"compact":""}"><p class="k">Para repasar</p><div class="missed">${missed.slice(0,pass?4:10).map(m=>m[2]==="es"?`<div class="es"><span>${esc(m[0])}</span><span>${esc(m[1])}</span></div>`:`<div>${T(m[0])}<span>${esc(m[1])}</span></div>`).join("")}</div></div>`:"";
@@ -2336,10 +2336,10 @@ function renderWrap(l,u,AI){
   const aiB=AI&&!lesson.exam&&!lesson.review&&!lesson.warm&&l.units[lesson.u]?`<button class="btn sec wide" data-aiprac="${lesson.u}">${lesson.syn?"Otra ronda con ejercicios nuevos":"Practicar con ejercicios nuevos"}</button>`:"";
   let acts;
   if(lesson.review)acts=`<button class="btn wide" data-act="finish">Volver al repaso</button><button class="btn text" data-act="rvgo" data-all="1">Otra ronda</button>`;
-  else if(lesson.exam)acts=pass?`<button class="btn wide" data-act="finishhome">Volver al curso</button><button class="btn text" data-exam="${lesson.exam}">Repetir examen</button>`:`<button class="btn wide" data-exam="${lesson.exam}">Repetir examen</button><button class="btn text" data-act="finishhome">Volver al panel</button>`;
-  else if(lesson.syn)acts=`<button class="btn wide" data-act="finishhome">Volver al curso</button>`;
-  else if(lesson.part!=null&&pass&&!prog(S.lang)[lesson.u]?.done)acts=`<button class="btn wide" data-start="${lesson.u}">Seguir con la parte ${lesson.part+2}</button><button class="btn text" data-act="finishhome">Volver al panel</button>`;
-  else acts=pass?`<button class="btn wide" data-act="finish">${nx?"Siguiente unidad":"Volver al curso"}</button><button class="btn text" data-start="${lesson.u}">Repetir</button>`:`<button class="btn wide" data-start="${lesson.u}">Repetir unidad</button><button class="btn text" data-act="finishhome">Volver al panel</button>`;
+  else if(lesson.exam)acts=pass?`<button class="btn wide" data-act="finishhome">Volver a Aprender</button><button class="btn text" data-exam="${lesson.exam}">Repetir examen</button>`:`<button class="btn wide" data-exam="${lesson.exam}">Repetir examen</button><button class="btn text" data-act="finishhome">Volver a Aprender</button>`;
+  else if(lesson.syn)acts=`<button class="btn wide" data-act="finishhome">Volver a Aprender</button>`;
+  else if(lesson.part!=null&&pass&&!prog(S.lang)[lesson.u]?.done)acts=`<button class="btn wide" data-start="${lesson.u}">Seguir con la parte ${lesson.part+2}</button><button class="btn text" data-act="finishhome">Volver a Aprender</button>`;
+  else acts=pass?`<button class="btn wide" data-act="finish">${nx?"Siguiente unidad":"Volver a Aprender"}</button><button class="btn text" data-start="${lesson.u}">Repetir</button>`:`<button class="btn wide" data-start="${lesson.u}">Repetir unidad</button><button class="btn text" data-act="finishhome">Volver a Aprender</button>`;
   const M=typeof PED!=="undefined"?PED.MASTERY:{first:.7},U0=l.units[lesson.u]||u;
   const need=!pass&&V&&V.reasons&&V.reasons.length&&!lesson.exam&&!lesson.syn?`<ul class="need">${V.score<M.first?`<li>Llegar a ${Math.round(M.first*100)}&nbsp;% de aciertos a la primera</li>`:""}${V.lost&&V.lost.length?`<li>Corregir ${V.lost.length===1?"el ejercicio":`los ${V.lost.length} ejercicios`} que fallaste cuando vuelvan</li>`:""}${V.weak&&V.weak.length?`<li>Acertar la mitad de «${V.weak.map(g=>U0.g[g]&&esc(U0.g[g].h)).filter(Boolean).join("» y «")}»</li>`:""}</ul>`:"";
   return `<div class="stage result wrapv">${post}<div class="lh"><h1>${title}</h1><p class="sub">${sub}</p>${need}</div>${stats}${pass?cando+miss:miss}${cult}<div style="height:${aiB?150:90}px" aria-hidden="true"></div></div>
@@ -4242,7 +4242,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
    en otro celular. La app solo llama funciones public.harf_* que verifican la clave; las tablas no se pueden
    leer desde fuera. Esquema y consultas: tracking.md. */
 const HSB=(function(){
-  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v381",LSK="harf-sb";
+  const SB_URL="https://amloxigjxnyhikfyoqae.supabase.co",SB_KEY="sb_publishable_RYKGOtbEbiIkMu0f-2pZFQ_fwHSeG0t",VER="v382",LSK="harf-sb";
   const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const plat=(()=>{const u=navigator.userAgent||"";return /iPhone|iPod/.test(u)?"iphone":/iPad|Macintosh.*Mobile/.test(u)?"ipad":/Android/.test(u)?"android":/Mac/.test(u)?"mac":/Win/.test(u)?"windows":"otro"})();
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
@@ -4392,7 +4392,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
   const p=S.profile||{name:"",av:0},editing=!!S._pfEdit||!p.name;
   const done=Object.keys(HARF).map(l=>[l,Object.values(prog(l)).filter(x=>x&&x.done).length,HARF[l].units.length]).filter(x=>x[1]>0);
   const body=editing?profFormHtml(false):`<div class="pcard">${avStamp(p.av,"avs huge")}<div><b class="pname">${esc(p.name)}</b><small>${esc(profSaveNote())}</small></div></div>
-    <div class="pstats"><div><b>${S.xp||0}</b><small>XP en total</small></div><div><b>${window.E21W?E21W():(S.streak||0)}</b><small>${(window.E21W?E21W():S.streak)===1?"día esta semana":"días esta semana"}</small></div><div><b>${done.reduce((a,x)=>a+x[1],0)}</b><small>unidades terminadas</small></div></div>
+    <div class="pstats"><div><b>${window.E47?E47.total():0}</b><small>estampas</small></div><div><b>${window.E21W?E21W():(S.streak||0)}</b><small>${(window.E21W?E21W():S.streak)===1?"día esta semana":"días esta semana"}</small></div><div><b>${done.reduce((a,x)=>a+x[1],0)}</b><small>unidades terminadas</small></div></div>
     ${done.length?`<p class="sgh">Tus idiomas</p><div class="sbox">${done.map(([l,n,t])=>`<div class="plrow"><span>${esc(HARF[l].name)}</span><span>${n} de ${t} unidades</span></div>`).join("")}</div>`:""}
     <p class="sgh">Modo de práctica</p><div class="seg" role="group" aria-label="Modo de práctica">${MODES.map(m=>`<button data-mode="${m[0]}" aria-pressed="${S.mode===m[0]}">${m[1]}</button>`).join("")}</div>
     <p class="sfoot">${esc((MODES.find(m=>m[0]===S.mode)||MODES[1])[2])}</p>
@@ -4567,7 +4567,7 @@ const pfKey=les=>S.lang+":"+les.u+":"+les.part;
   try{if(les&&!was&&les.part!=null&&!les.syn&&!les.review&&!les.warm&&les.verdict){S.pfail=S.pfail||{};const k=pfKey(les);if(les.verdict.pass)delete S.pfail[k];else S.pfail[k]=(S.pfail[k]||0)+1;save()}}catch(e){window.__hc&&__hc(e)}}}
 {const _rw=renderWrap;renderWrap=function(l,u,AI){let h=_rw(l,u,AI);if(lesson&&lesson.part!=null)h=h.replace('>Repetir unidad</button>','>Repetir esta parte</button>');
   try{const les=lesson;if(les&&les.part!=null&&les.verdict&&!les.verdict.pass&&(S.pfail||{})[pfKey(les)]>=2){
-    h=h.replace('<button class="btn text" data-act="finishhome">Volver al panel</button>','<button class="btn sec wide" data-act="forcepass">Seguir de todos modos</button><button class="btn text" data-act="finishhome">Volver al panel</button>');
+    h=h.replace('<button class="btn text" data-act="finishhome">Volver a Aprender</button>','<button class="btn sec wide" data-act="forcepass">Seguir de todos modos</button><button class="btn text" data-act="finishhome">Volver a Aprender</button>');
     h=h.replace('</ul>','<li class="fpnote">Ya lo intentaste dos veces. Puedes seguir: lo que fallaste se queda en tu repaso.</li></ul>')}}catch(e){window.__hc&&__hc(e)}
   return h}}
 document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.target.closest('button[data-act="forcepass"]');if(!t||!lesson)return;
@@ -11597,6 +11597,9 @@ function frame(now){
       if(rx==="iear"){earR=`rotate(${(-22*Math.sin(tt*14)*a).toFixed(1)} 154 70)`;earL=`rotate(${(14*Math.sin(tt*11+1)*a).toFixed(1)} 66 70)`;head=`rotate(${(-6*a).toFixed(1)} 110 150)`}
       else if(rx==="ilook"){const d=svg.dataset.rxd==="r"?1:-1;head=`rotate(${(10*d*a).toFixed(1)} 110 150) translate(0 ${(-3*a).toFixed(1)})`;eyes=`translate(${(5*d*a).toFixed(1)} ${(-4*a).toFixed(1)})`;bL=`translate(0 ${(-3*a).toFixed(1)})`;bR=bL}
       else if(rx==="iyawn"){shut=a>.35;m=a>.55?"open":a>.25?"o":"smile";head=`rotate(${(-5*a).toFixed(1)} 110 150) translate(0 ${(-2*a).toFixed(1)})`;armR=`rotate(${(-120*a).toFixed(1)} 138 172)`;armL=`rotate(${(120*a).toFixed(1)} 82 172)`;all=sc(110,258,1,(1+.04*a).toFixed(3))}
+      /* v382 · preguntar (señala el globo) y pensar (mano a la barbilla, mira arriba) */
+      else if(rx==="iask"){const k=Math.min(1,tt/.35)*Math.min(1,Math.max(0,(2.4-tt)/.35));armR=`rotate(${(-128*k+6*Math.sin(tt*9)*k).toFixed(1)} 138 172)`;head=`rotate(${(7*k).toFixed(1)} 110 150) translate(0 ${(-2*k).toFixed(1)})`;eyes=`translate(${(3*k).toFixed(1)} ${(-4*k).toFixed(1)})`;bL=bR=`translate(0 ${(-4*k).toFixed(1)})`;m=tt<.9?"o":"big"}
+      else if(rx==="ipiensa"){const k=Math.min(1,tt/.4)*Math.min(1,Math.max(0,(2.5-tt)/.4));armR=`translate(${(-6*k).toFixed(1)} ${(-8*k).toFixed(1)}) rotate(${(118*k).toFixed(1)} 138 172)`;head=`rotate(${(-9*k+1.5*Math.sin(tt*4)*k).toFixed(1)} 110 150)`;eyes=`translate(${(-4*k).toFixed(1)} ${(-5*k).toFixed(1)})`;bL=`rotate(${(8*k).toFixed(1)} 90 77)`;bR=`translate(0 ${(-5*k).toFixed(1)})`;m="flat"}
       else if(rx==="iwave"){happy=true;m="big";armR=`rotate(${(-140*a+18*Math.sin(tt*12)*a).toFixed(1)} 138 172)`;head=`rotate(${(4*Math.sin(tt*6)*a).toFixed(1)} 110 150)`}}
     if(c.e31k==null)c.e31k=svg.querySelector(".mz-blush")||0;if(c.e31k){if(c.e31o==null)c.e31o=c.e31k.getAttribute("opacity")||".5";const want=e31b!=null?String(e31b):c.e31o;if(c.e31k.getAttribute("opacity")!==want)c.e31k.setAttribute("opacity",want)}
     /* movimientos extra de reposo: voltea a los lados y se estira de vez en cuando (en el inicio) */
@@ -12244,7 +12247,7 @@ function asks(){if(!lesson||tab!=="path")return;const s=lesson.steps[lesson.i];i
   const wrap=document.createElement("div");wrap.className="h60-ask";wrap.innerHTML=`<span class="h60-amz">${body()}</span><div class="h60-abub"></div>`;
   const mid=[];let n=lh.nextElementSibling;while(n&&!n.classList.contains("opts")){mid.push(n);n=n.nextElementSibling}
   lh.replaceWith(wrap);const bb=wrap.querySelector(".h60-abub");bb.appendChild(lh);mid.forEach(m=>bb.appendChild(m));
-  const op=st.querySelector(".opts");if(op){op.classList.add("h60-list");op.querySelectorAll(".opt").forEach((o,i)=>{if(!o.querySelector(".h60-n"))o.insertAdjacentHTML("afterbegin",`<span class="h60-n">${i+1}</span>`)})}}
+  const op=st.querySelector(".opts");if(op){op.classList.add("h60-list");op.querySelectorAll(".opt").forEach((o,i)=>{if(!o.querySelector(".h60-n"))o.insertAdjacentHTML("afterbegin",`<span class="h60-n">${"ABCDEF"[i]||i+1}</span>`)})}}
 /* reacciones de Pamuk en la pregunta: feliz al acertar, triste al fallar, molesto si fallas dos seguidas */
 let wrongs=0;
 if(typeof answer==="function"){const _a=answer;answer=function(){const r=_a.apply(this,arguments);try{setTimeout(()=>{const sv=document.querySelector(".h60-amz svg");const ok=!!(lesson&&lesson._c49>0);if(ok)wrongs=0;else wrongs++;if(sv){sv.dataset.rx=ok?((typeof FX!=="undefined"&&FX.combo>=3)?"fire":"ok"):"cheer";sv.dataset.rxt=performance.now()}},30)}catch(e){window.__hc&&__hc(e)}return r}}
@@ -14934,7 +14937,7 @@ function altBtn(){if(!A.f16||A.st==="loading"||IOS)return "";
 function aiCard(){
   const nm=E(NAME()),ln=E(HARF[S.lang].name.toLowerCase());
   if(A.st==="idle"||A.st==="checking")return `<div class="v89-card v89-soft"><p>Revisando si tu celular puede correr la IA…</p></div>`;
-  if(A.st==="nogpu")return `<div class="v89-card v89-soft"><b>${nm} trae retos y pláticas guiadas</b><p>${A.why==="mem"?"Tu celular no tiene memoria suficiente para la IA.":"La IA que platica libre necesita un iPhone con iOS 26 o más nuevo (Safari), o Chrome reciente en Android o computadora."} Todo lo demás funciona igual.</p></div>`;
+  if(A.st==="nogpu")return `<div class="v89-card v89-soft"><b>La plática libre necesita otro celular</b><p>${A.why==="mem"?"Tu celular no tiene memoria suficiente para la IA.":nm+" platica con IA en un iPhone con iOS 26 o más nuevo (Safari), o Chrome reciente en Android o computadora."} Mientras, elige una de estas:</p></div>`;
   if(A.st==="need")return `<div class="v89-card v89-get">
     <div class="v89-gh"><span class="v89-badge">Gratis</span><b>Dale cerebro a ${nm}</b></div>
     <p>Descarga una IA que vive en tu celular: platica contigo en ${ln}, te corrige y te explica tus errores. Sin cuenta ni pagos, y lo que escribes no sale de tu celular.</p>
@@ -14951,9 +14954,7 @@ function drawProg(){const b=document.getElementById("v89pb");if(!b){draw();retur
   const s=document.getElementById("v89ps");if(s)s.textContent=pc+"%"+(A.mb?` · ${A.mb} MB`:"");
   const t=document.getElementById("v89pt");if(t&&(/cache/i.test(A.txt)||pc>=98))t.textContent=`Despertando a ${NAME()}…`}
 function guided(){const nm=E(NAME());return `<div class="v89-guide">
-  <button class="v58-tb" data-h48="chat"><span class="v58-ti" style="background:var(--pink)"><svg viewBox="0 0 24 24" fill="none" stroke="#1C2033" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a7 7 0 0 1-10.5 6L4 19l1.2-4.6A7 7 0 1 1 20 12z"/></svg></span><span><b>Charla guiada con ${nm}</b><small>Eliges la respuesta correcta en una plática de tu unidad</small></span></button>
-  <button class="v58-tb" data-h46="rp"><span class="v58-ti" style="background:var(--lime)"><svg viewBox="0 0 24 24" fill="none" stroke="#1C2033" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span><b>Juego de rol</b><small>Actúa la escena de la unidad en voz alta</small></span></button>
-  <button class="v58-tb" data-h48="story"><span class="v58-ti" style="background:#E4DBFF"><svg viewBox="0 0 24 24" fill="none" stroke="#1C2033" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/></svg></span><span><b>Historia de la unidad</b><small>Escucha la plática y contesta preguntas</small></span></button></div>`}
+  <button class="v58-tb" data-h48="chat"><span class="v58-ti" style="background:var(--pink)"><svg viewBox="0 0 24 24" fill="none" stroke="#1C2033" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a7 7 0 0 1-10.5 6L4 19l1.2-4.6A7 7 0 1 1 20 12z"/></svg></span><span><b>Charla guiada con ${nm}</b><small>Eliges la respuesta correcta en una plática de tu unidad</small></span></button></div>`}
 function chatView(){
   const t=st(),un=units(),nm=E(NAME()),l=S.lang;
   if(!un.length){const f=U().findIndex(u=>!u.read);return `<div class="v89-card v89-soft"><b>Primero aprende a leer</b><p>La plática con ${nm} se abre al llegar a «${E(f>=0?U()[f].t:"")}».</p></div>`}
@@ -14993,14 +14994,13 @@ function quizView(){
 function view(){
   const nm=E(NAME()),ln=E(HARF[S.lang].name),ready=brain();
   const line=mode==="quiz"?"Te pregunto palabras de tus unidades. Tú eliges.":ready?`Platico contigo en ${ln.toLowerCase()}, te corrijo y te doy opciones para contestar.`:`Practica conmigo en ${ln.toLowerCase()}.`;
-  const tabs=`<div class="v89-seg" role="tablist"><button role="tab" data-v89="mode" data-m="" aria-selected="${mode!=="quiz"&&mode!=="guide"}">Platicar</button><button role="tab" data-v89="mode" data-m="quiz" aria-selected="${mode==="quiz"}">Reto</button><button role="tab" data-v89="mode" data-m="guide" aria-selected="${mode==="guide"}">Guiada</button></div>`;
   let body="";
   if(mode==="quiz")body=Q?quizView():`<div class="v89-card v89-soft"><b>Reto de ${nm}</b><p>8 preguntas de opción múltiple con las palabras de tus unidades.${ready?` Si fallas, ${nm} te explica.`:""}</p><button class="btn wide" data-v89="quiz">Empezar reto</button></div>`;
   else if(mode==="guide")body=guided();
-  else body=ready?chatView():(C.st==="checking"&&A.st!=="loading"?`<div class="v89-card v89-soft"><p>Despertando a ${nm}…</p></div>`:aiCard())+`<p class="v89-sub">Mientras tanto:</p><button class="v89-cta" data-v89="mode" data-m="quiz"><b>Reto de opción múltiple</b><small>Funciona sin IA y sin internet</small></button>`+guided();
+  else body=ready?chatView():(C.st==="checking"&&A.st!=="loading"?`<div class="v89-card v89-soft"><p>Despertando a ${nm}…</p></div>`:aiCard())+guided();
   const foot=!ready||mode==="quiz"||mode==="guide"?"":C.st==="on"?`<p class="v89-foot">IA en la nube (Google Gemini). Lo que escribes aquí se manda a Google para contestarte.${ls().dl?` <button class="btn text" data-v89="forget">Borrar la IA del celular</button>`:""}</p>`:`<p class="v89-foot">IA en tu celular · ${E(A.m.name)} (${E(A.m.short)}) · funciona sin internet. <button class="btn text" data-v89="forget">Borrar la IA</button>${A.f16?` · <button class="btn text" data-v89="model" data-k="${A.m.k==="g"?"l":"g"}">Cambiar a ${A.m.k==="g"?"la ligera":"la grande"}</button>`:""}</p>`;
   const sm=ready&&mode!=="quiz"&&mode!=="guide"&&!!st();
-  return `<div class="v58-tu v89"><div class="v89-hero${sm?" sm":""}"><div class="v89-mz" id="v89mz" aria-hidden="true"></div><div class="v89-hi"><span class="eyebrow">Tutor · ${ln}</span><h2>${nm}, tu tutor</h2><p>${line}</p>${ready?`<span class="v89-on">${C.st==="on"?"IA en la nube":"IA lista"}</span>`:""}</div></div>${tabs}${body}${foot}</div>`;
+  return `<div class="v58-tu v89"><div class="v89-hero${sm?" sm":""}"><div class="v89-mz" id="v89mz" aria-hidden="true"></div><div class="v89-hi"><span class="eyebrow">Tutor · ${ln}</span><h2>${nm}, tu tutor</h2><p>${line}</p>${ready?`<span class="v89-on">${C.st==="on"?"IA en la nube":"IA lista"}</span>`:""}</div></div>${mode?`<button class="btn text v89-vuelve" data-v89="mode" data-m="">Volver con ${nm}</button>`:""}${body}${foot}</div>`;
 }
 let drawing=false;
 function draw(){if(tab!=="tutor"||drawing)return;const v=document.getElementById("view");if(!v)return;
@@ -16929,7 +16929,7 @@ function run(){try{
   if(r){const m=r.getAttribute("aria-label").match(/^Hoy (.+?) de /);if(m)hoy=m[1]}
   let xp="0";if(wk){const m=wk.textContent.match(/(\d+)\s*\/\s*(\d+)\s*XP/);if(m)xp=m[1]+"<i>/"+m[2]+"</i>"}
   const c=document.createElement("div");c.className="v180s";
-  c.innerHTML=`<div class="v180s-r"><div>${FL}<b>${window.E21W?E21W():st}</b><small>${(window.E21W?E21W():st)===1?"día esta semana":"días esta semana"}</small></div><div>${CL}<b>${hoy}</b><small>hoy</small></div><div>${ST}<b>${xp}</b><small>XP de la semana</small></div></div><button type="button" class="v180s-more" aria-expanded="false">Ver mi semana</button>`;
+  c.innerHTML=`<div class="v180s-r"><div>${FL}<b>${window.E21W?E21W():st}</b><small>${(window.E21W?E21W():st)===1?"día esta semana":"días esta semana"}</small></div><div>${CL}<b>${hoy}</b><small>hoy</small></div><div>${ST}<b>${window.E47?E47.total():0}</b><small>estampas</small></div></div><button type="button" class="v180s-more" aria-expanded="false">Ver mi semana</button>`;
   c.querySelector(".v180s-more").onclick=function(){const o=root.classList.toggle("v180open");this.setAttribute("aria-expanded",o);this.textContent=o?"Ocultar mi semana":"Ver mi semana"};
   box.appendChild(c)}
  const tu=box.querySelector(":scope>.v89h"),cu=box.querySelector(":scope>.v58-story");
@@ -18094,11 +18094,11 @@ function fbH(ok,sol,sayT,why){var t=ok?["¡Bien!","Correcto","Exacto"][lesson.i%
 function labH(t){return '<p class="steplab">'+t+'</p>'}
 var _rl=renderLesson;renderLesson=function(){var s=lesson&&lesson.steps&&lesson.steps[lesson.i];if(!s||["e9suf","e9mp","e9turn"].indexOf(s.k)<0)return _rl.apply(this,arguments);
   var a=lesson.ans,x=lesson.x||(lesson.x={}),u=LU(),body="";
-  if(s.k==="e9suf"){var opts=s.opts.map(function(o,n){var cl=a?(o===s.ans?"ok":a.pick===o?"no":""):"";return '<button class="opt '+cl+'" data-e9s="'+E_(o)+'" '+(a?"disabled":"")+'><span class="lt">'+(n+1)+'</span><span class="grow"><span class="t" lang="tr">-'+E_(o)+'</span></span></button>'}).join("");
+  if(s.k==="e9suf"){var opts=s.opts.map(function(o,n){var cl=a?(o===s.ans?"ok":a.pick===o?"no":""):"";return '<button class="opt '+cl+'" data-e9s="'+E_(o)+'" '+(a?"disabled":"")+'><span class="lt">'+"ABCDEF"[n]+'</span><span class="grow"><span class="t" lang="tr">-'+E_(o)+'</span></span></button>'}).join("");
     body='<div class="stage e10s">'+labH("Arma la palabra · terminación")+'<div class="lh"><h2>¿Qué terminación va?</h2><p class="big">«'+E_(s.es)+'»</p></div>'+
       '<div class="e10w"><span class="e10r" lang="tr">'+E_(s.r)+'</span><span class="e10p">+</span><span class="e10b'+(a?" on":"")+'" lang="tr">'+(a?E_(s.ans):"?")+'</span></div><div class="opts">'+opts+'</div></div>'+
       (a?fbH(a.ok,'<span class="t" lang="tr">'+E_(s.r+s.ans)+'</span><div class="e">'+E_(s.es)+'</div>',s.r+s.ans,sufWhy(s.r,s.t,s.ans)):"")}
-  else if(s.k==="e9mp"){var p=s.p,w=p[s.w*2];var ob=s.o.map(function(k,n){var cl=a?(k===s.w?"ok":a.pick===k?"no":""):"";return '<button class="opt e10mp '+cl+'" data-e9m="'+k+'" '+(a?"disabled":"")+'><span class="lt">'+(n+1)+'</span><span class="grow"><span class="t" lang="tr">'+E_(p[k*2])+'</span>'+(a?'<small>'+E_(p[k*2+1])+'</small>':"")+'</span></button>'}).join("");
+  else if(s.k==="e9mp"){var p=s.p,w=p[s.w*2];var ob=s.o.map(function(k,n){var cl=a?(k===s.w?"ok":a.pick===k?"no":""):"";return '<button class="opt e10mp '+cl+'" data-e9m="'+k+'" '+(a?"disabled":"")+'><span class="lt">'+"ABCDEF"[n]+'</span><span class="grow"><span class="t" lang="tr">'+E_(p[k*2])+'</span>'+(a?'<small>'+E_(p[k*2+1])+'</small>':"")+'</span></button>'}).join("");
     body='<div class="stage">'+labH("Entrena el oído")+'<div class="lh"><h2>¿Cuál oíste?</h2></div><div class="lcenter"><button class="abtn big" data-say="'+E_(w)+'" aria-label="Escuchar">'+SPK+'</button>'+say(w,true,"Más lento",true)+'</div><div class="opts">'+ob+'</div></div>'+
       (a?fbH(a.ok,'<span class="t" lang="tr">'+E_(w)+'</span><div class="e">'+E_(p[s.w*2+1])+'</div>',w,"Las dos suenan casi igual: "+E_(p[0])+" y "+E_(p[2])+". La diferencia está en una sola vocal o consonante, y cambia el significado."):"")}
   else if(s.k==="e9turn"){var Ld=u.d.l,prev=Ld[s.li-1],me=Ld[s.li],ar=S.lang==="ar",dir=ar?' dir="rtl"':"",c=ar?"ar":"";x.tp=x.tp||[];
@@ -18579,7 +18579,7 @@ function dress(){const room=document.querySelector(".h60-room");if(!room)return;
   const mz=room.querySelector(".h60-mz");if(mz)for(const id of wear){const it=items.find(x=>x[0]===id);if(!it)continue;const w=document.createElement("span");w.className="e12-wear e12-"+(it[8]||"h");w.dataset.e12id=id;w.innerHTML=svg(it[2],it[7]);mz.appendChild(w)}}
 function chips(){const room=document.querySelector(".h60-room");if(!room)return;const l=LG(),n=coins(l),pc=doneIdx(l).length,s=st(),seen=s.pc[l]|0;
   let c=room.querySelector(".e12-chips");if(!c){c=document.createElement("div");c.className="e12-chips";room.appendChild(c)}
-  const h=`<button type="button" data-e12="ep" class="${s.ep[l]===dayKey()?"":"e12-new"}">Mi día</button><button type="button" data-e12="shop" aria-label="Tienda: ${E(moneyW(l,n))}">${E(money(l,n))}</button><button type="button" data-e12="pc" class="${pc>seen?"e12-new":""}">Postales ${pc}</button>`;
+  const h=`<button type="button" data-e12="ep" class="${s.ep[l]===dayKey()?"":"e12-new"}">Mi día</button><button type="button" data-e12="shop" aria-label="Tienda: ${E(moneyW(l,n))}">${E(money(l,n))}</button>`;
   if(c.innerHTML!==h)c.innerHTML=h}
 function tagObjs(){const room=document.querySelector(".h60-room");if(!room)return;for(const k in SEL)room.querySelectorAll(SEL[k]).forEach(el=>{if(!el.dataset.e12obj){el.dataset.e12obj=k;el.classList.add("e12-tap")}})}
 function home(){if(typeof tab!=="undefined"&&tab!=="path")return;if(typeof lesson!=="undefined"&&lesson)return;if(!document.querySelector(".h60-room"))return;
@@ -19425,14 +19425,14 @@ function renderStep(s){var a=lesson.ans,u=LU(),b="";
   if(s.k==="g2card"){var w=u.v[s.vi];b='<div class="stage g2">'+lab("Antes de practicar · recuerda")+'<div class="lh"><h2>Esta palabra sale ahora</h2></div><div class="g2pair one">'+wcard(w,[])+'</div></div>'+nextDock("Siguiente");return head()+b}
   if(s.k==="g2gram"){var g=s.gi!=null?(u.g[s.gi]||{}):{h:s.h,tip:s.tip};var ex=(g.ex||[])[0];b='<div class="stage g2">'+lab("Antes de practicar · la regla")+'<div class="lh"><h2>'+e(g.h)+'</h2></div>'+(g.tip?'<p class="g2-tip">'+e(g.tip)+'</p>':"")+(ex?'<div class="g2pair one">'+wcard(ex,[])+'</div>':"")+'</div>'+nextDock("Siguiente");return head()+b}
   if(s.k==="g2ab"){var sel=s.ord.map(function(k,n){var o=s.opts[k],c=a?(k===s.a?"ok":a.pick===k?"no":""):"",show=s.cue||s.rz;
-      return '<div class="g2o"><button class="opt '+c+'" data-g2a="'+k+'" '+(a?"disabled":"")+'><span class="lt">'+(n+1)+'</span><span class="grow"><span class="t" lang="tr">'+(show?hlw(o.t,s.hl):e(o.t))+'</span>'+((show||a)&&o.m?'<small>'+e(o.m)+'</small>':"")+'</span></button>'+(s.cmp&&!s.stress?'<button class="g2c" data-say="'+e(o.t)+'" aria-label="Oír '+e(o.t)+'">'+SAYI+'</button>':"")+'</div>'}).join("");
+      return '<div class="g2o"><button class="opt '+c+'" data-g2a="'+k+'" '+(a?"disabled":"")+'><span class="lt">'+"ABCDEF"[n]+'</span><span class="grow"><span class="t" lang="tr">'+(show?hlw(o.t,s.hl):e(o.t))+'</span>'+((show||a)&&o.m?'<small>'+e(o.m)+'</small>':"")+'</span></button>'+(s.cmp&&!s.stress?'<button class="g2c" data-say="'+e(o.t)+'" aria-label="Oír '+e(o.t)+'">'+SAYI+'</button>':"")+'</div>'}).join("");
     var ok=s.opts[s.a];
     b='<div class="stage g2">'+lab(s.ph==="solo"?"Solo · sin pistas":"Prueba · con pista")+brH(s)+'<div class="lh"><h2>'+(s.stress?"¿Dónde cae la fuerza?":"¿Cuál oíste?")+'</h2>'+(s.stress?'<p class="big" lang="tr">'+e(s.say)+'</p>':"")+'</div>'+
       '<div class="lcenter">'+playB(s.say,1)+slowB(s.say)+'</div>'+((s.cue||s.rz)&&s.tip?'<p class="g2-tip">'+e(s.tip)+'</p>':"")+'<div class="opts g2opts">'+sel+'</div></div>'+
       (a?fb(a.ok,'<span class="t" lang="tr">'+(s.stress?e(s.say)+" · "+e(ok.t):hlw(ok.t,s.hl))+'</span>'+(ok.m?'<div class="e">'+e(ok.m)+'</div>':""),s.stress?"":(s.pair?"Oíste <b>"+e(s.say)+"</b>. "+e(s.pair[0])+" y "+e(s.pair[1])+" cambian en la letra resaltada.":"")):"");
     return head()+b}
   if(s.k==="g2sq"){var ln=s.line,opts=s.ord.map(function(k,n){var o=s.opts[k],c=a?(k===s.a?"ok":a.pick===k?"no":""):"";
-      return '<div class="g2o"><button class="opt '+c+'" data-g2q="'+k+'" '+(a?"disabled":"")+'><span class="lt">'+(n+1)+'</span><span class="grow"><span class="t"'+(s.ao?' lang="tr"':"")+'>'+e(o[0])+'</span>'+((a||!s.ao)&&o[1]?'<small>'+e(o[1])+'</small>':"")+'</span></button>'+(s.ao?'<button class="g2c" data-say="'+e(o[0])+'" aria-label="Oír '+e(o[0])+'">'+SAYI+'</button>':"")+'</div>'}).join("");
+      return '<div class="g2o"><button class="opt '+c+'" data-g2q="'+k+'" '+(a?"disabled":"")+'><span class="lt">'+"ABCDEF"[n]+'</span><span class="grow"><span class="t"'+(s.ao?' lang="tr"':"")+'>'+e(o[0])+'</span>'+((a||!s.ao)&&o[1]?'<small>'+e(o[1])+'</small>':"")+'</span></button>'+(s.ao?'<button class="g2c" data-say="'+e(o[0])+'" aria-label="Oír '+e(o[0])+'">'+SAYI+'</button>':"")+'</div>'}).join("");
     b='<div class="stage g2">'+lab("En vivo")+brH(s)+(s.set?'<p class="g2-set">'+e(s.set)+'</p>':"")+
       '<div class="g2bub"><b>'+e(s.who)+'</b><span class="t tr" lang="tr">'+e(ln[0])+'</span>'+(S.rom&&ln[1]?'<i>'+e(ln[1])+'</i>':"")+(a?'<small>'+e(ln[2])+'</small>':"")+playB(ln[0])+'</div>'+
       '<div class="lh"><h2>'+e(s.q)+'</h2></div><div class="opts g2opts">'+opts+'</div></div>'+
@@ -21227,21 +21227,18 @@ function say(t){try{if(typeof speak==="function")speak(t)}catch(_){window.__hc&&
 function log(e,d){try{if(window.H82)H82.log(e,d||{})}catch(_){window.__hc&&__hc(_)}}
 /* F12 cofre */
 function giveCoins(n){try{var l=S.lang;if(!S.e12)return 0;S.e12.w[l]=(S.e12.w[l]||0)+n*5;save();return n}catch(_){return 0}}
-function chestHTML(id){return '<div class="e45ch" data-e45ch="'+id+'"><button class="e45cb" data-e45="chest" aria-label="Abrir el cofre"><svg viewBox="0 0 48 40" aria-hidden="true"><rect x="4" y="16" width="40" height="20" rx="4" fill="#B44123"/><path d="M4 18c0-8 6-14 20-14s20 6 20 14z" fill="#8F3219"/><rect x="20" y="14" width="8" height="10" rx="2" fill="#F2C14E"/></svg><span>Abre tu cofre</span></button></div>'}
-function openChest(b){var w=b.closest(".e45ch");if(!w||w.dataset.done)return;w.dataset.done=1;var r=Math.random(),n=r<.12?10:2+(Math.random()*4|0);giveCoins(n);
-  var cur=typeof money==="function"?"":"";w.innerHTML='<p class="e45got"><b>+'+n+' liras</b>'+(n>=10?' · ¡cofre dorado!':'')+'</p><p class="e45sub">Gástalas en la tienda del cuarto.</p>';
-  try{if(typeof confetti==="function"&&n>=10)confetti({particleCount:60,spread:60,origin:{y:.7}})}catch(_){window.__hc&&__hc(_)}
-  try{if(window.gsap)gsap.fromTo(w,{scale:.85},{scale:1,duration:.4,ease:"back.out(2)"})}catch(_){window.__hc&&__hc(_)}log("cofre",{n:n,id:w.dataset.e45ch})}
+/* v382 · un premio menos: lo que daba el cofre llega solo, en liras */
+function liras(){var r=Math.random(),n=r<.12?10:2+(Math.random()*4|0);giveCoins(n);log("liras_fin",{n:n});return '<p class="e45got">+'+n+' liras</p>'}
 /* F4 + F12 en la pausa del tramo (e42) */
 function tramo(){var cp=q(".e42cp .e42st");if(!cp||cp.querySelector(".e45ch"))return;var id="t"+lesson.u+"-"+lesson.part+"-"+lesson.i;
-  var seen=(lesson.e45c=lesson.e45c||{});cp.insertAdjacentHTML("beforeend",(seen[id]?"":chestHTML(id))+(window.H45&&H45.open?'<button class="linkbtn e45g" data-e45="juego">Un minuto de juego con tus fallos</button>':''))}
+  var seen=(lesson.e45c=lesson.e45c||{});cp.insertAdjacentHTML("beforeend",(seen[id]?"":(seen[id]=1,liras()))+(window.H45&&H45.open?'<button class="linkbtn e45g" data-e45="juego">Un minuto de juego con tus fallos</button>':''))}
 /* F5 + F4 + F12 al final de la parte */
 function wrap(){try{if(!lesson||lesson.review||lesson.exam||lesson.warm||lesson.syn)return;var s=lesson.steps[lesson.i];if(!s||s.k!=="wrap")return;
-  var st=q(".stage")||q("#view .lesson");if(!st||st.querySelector(".e45can"))return;var u=HARF[S.lang].units[lesson.u];if(!u||u.read||!u.s||!u.s.length)return;
+  var st=q(".stage")||q("#view .lesson");if(!st||st.querySelector(".e45can"))return;var u=HARF[S.lang].units[lesson.u];if(!u||u.read||!u.s||!u.s.length)return;if(lesson.verdict&&lesson.verdict.pass===false)return;
   var np=typeof npOf==="function"?npOf(u):3,pt=lesson.part|0,per=Math.ceil(u.s.length/np),ss=u.s.slice(pt*per,pt*per+per).filter(function(x){return x&&x[0]&&x[2]}).slice(0,3);
   if(!ss.length)ss=u.s.slice(0,3);var id="p"+lesson.u+"-"+pt;var dir=S.lang==="ar"?' dir="rtl"':"";
   var h='<div class="e45can"><p class="e45h">Ya puedes decir</p>'+ss.map(function(x){return '<div class="e45s"><button class="abtn round" data-e45say="'+esc(x[0])+'" aria-label="Escuchar">'+spk()+'</button><div><b class="'+S.lang+'" lang="'+S.lang+'"'+dir+'>'+esc(x[0])+'</b><small>'+esc(x[2])+'</small></div></div>'}).join("")+'</div>';
-  var done=(S.e45ch=S.e45ch||{});h+=done[id]?"":chestHTML(id);
+  var done=(S.e45ch=S.e45ch||{});if(!done[id]){done[id]=1;try{save()}catch(_){window.__hc&&__hc(_)}h+=liras()}
   if(pt>=np-1&&window.H45&&H45.open)h+='<button class="btn sec wide e45g" data-e45="juego">Juegos y jefe de la unidad</button>';
   st.insertAdjacentHTML("beforeend",h);try{if(window.gsap)gsap.from(".e45can .e45s",{y:12,opacity:0,stagger:.12,duration:.35})}catch(_){window.__hc&&__hc(_)}}catch(_){window.__hc&&__hc(_)}}
 /* F7 racha */
@@ -21257,11 +21254,11 @@ function milestone(){try{var n=S.streak|0;S.e45ms=S.e45ms||[];var m=MS.filter(fu
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-e45],[data-e45say],[data-e45rest]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();
   if(b.dataset.e45say!=null){say(b.dataset.e45say);return}
   if(b.dataset.e45rest!=null){S.restDay=+b.dataset.e45rest;save();var w=b.closest(".e45days");if(w)w.outerHTML='<p class="e45sub">Listo: '+b.textContent+' es tu día libre.</p>';log("racha_dia",{d:S.restDay});return}
-  var a=b.dataset.e45;if(a==="chest"){openChest(b);var w2=b.closest&&b.closest(".e45ch");var id=(w2||{}).dataset&&w2.dataset.e45ch;if(id){if(id[0]==="p"){S.e45ch=S.e45ch||{};S.e45ch[id]=1;save()}else if(lesson){(lesson.e45c=lesson.e45c||{})[id]=1}}return}
+  var a=b.dataset.e45;
   if(a==="juego"){try{H45.open();log("juego_camino",{})}catch(_){window.__hc&&__hc(_)}return}
   if(a==="msok"){var m=q(".e45ms");if(m)m.remove()}},true);
 var _r=render;render=function(){rest();var x=_r.apply(this,arguments);try{tramo()}catch(_){window.__hc&&__hc(_)}wrap();if(!lesson)milestone();return x};
-window.E45={openChest:openChest,milestone:milestone,rest:rest};
+window.E45={milestone:milestone,rest:rest};
 })();
 </script>
 <style id="e46-css">.e46c{margin:14px 0;padding:14px 16px;border-radius:18px;background:#FFFDF8;border:1.5px solid rgba(59,42,26,.12);box-shadow:0 2px 0 rgba(59,42,26,.08)}
@@ -21358,7 +21355,7 @@ function dom(w){var c=srs(S.lang)[w[0]];return !!(c&&(c.box|0)>=3)}
 function albumCount(){var n=0,t=0;units().forEach(function(i){HARF[S.lang].units[i].v.forEach(function(w){t++;if(dom(w))n++})});return [n,t]}
 function cobra(){var l=S.lang,U=HARF[l].units,b=0;S.e47=S.e47||{};var paid=(S.e47[l]=S.e47[l]||{});units().forEach(function(i){if(!paid[i]&&U[i].v.every(dom)){paid[i]=1;b+=10}});
   if(b&&S.e12){S.e12.w[l]=(S.e12.w[l]||0)+b*5;try{save()}catch(_){window.__hc&&__hc(_)}}return b}
-window.E47={cobra:cobra,dom:dom};
+window.E47={cobra:cobra,dom:dom,total:function(){var n=0;Object.keys(S.srs||{}).forEach(function(l){var q=S.srs[l]||{};for(var k in q)if((q[k].box|0)>=3)n++});return n}};
 function openAlbum(){var l=S.lang,U=HARF[l].units,dir=l==="ar"?' dir="rtl"':"",ids=units();S.e47=S.e47||{};var bonus=cobra();
   var pages=ids.map(function(i){var u=U[i],n=u.v.filter(dom).length,full=n===u.v.length;return '<section class="e47pg'+(full?" full":"")+'"><h3>'+esc(u.t)+' <small>'+n+' de '+u.v.length+'</small></h3><div class="e47st">'+u.v.map(function(w){var d=dom(w);return '<span class="e47s'+(d?" on":"")+'" lang="'+l+'"'+dir+' title="'+esc(w[2])+'">'+(d?esc(w[0]):"·")+'</span>'}).join("")+'</div>'+(full?'<p class="e47full">Página llena</p>':'')+'</section>'}).join("");
   var c=albumCount(),o=document.createElement("div");o.className="e47ov";
@@ -21381,7 +21378,7 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
     var nx=q(".dock .btn:not(.sec)");if(nx)nx.click();else{lesson.i++;render()}}catch(_){window.__hc&&__hc(_)}}},true);
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&q(".e47ov")){e.stopImmediatePropagation();q(".e47ov").remove()}},true);
 var _r=render;render=function(){var x=_r.apply(this,arguments);knowBtn();libCard();homeCard();return x};
-window.E47={albumCount:albumCount,openAlbum:openAlbum};
+window.E47=Object.assign(window.E47||{},{albumCount:albumCount,openAlbum:openAlbum});
 })();
 </script>
 <style id="e48-css">/* e48 · mascota lote 1 */
@@ -23016,16 +23013,16 @@ var _rw=renderWrap;renderWrap=function(l,u,AI){var h=_rw.apply(this,arguments);t
   if((L.testout!=null&&sc<.85)||(L.exam&&sc<.8)||(L.fix64&&sc<.8))L.verdict={pass:false,score:sc,lost:[],weak:[],reasons:[]};/* sin fiesta cuando no se pasó */
   if(L.fix64){var p=prog(S.lang)[L.u]||{},bien=!!(p.parts&&p.parts[L.fix64.part]);
     if(bien){h=titulo(h,p.done?"Unidad "+un+" superada":"Parte "+(L.fix64.part+1)+" lista","Corregiste lo que habías fallado. Eso es aprenderlo.");
-      h=acciones(h,p.done?(N>=0?B("ir:"+N,"Ir a la unidad "+(N+1)):B("casa","Volver al curso")):B("ir:"+L.u,"Seguir con la parte siguiente"))}
-    else{h=titulo(h,"Ya casi","Corregiste "+ok+" de "+n+". Quedan "+(n-ok)+": va otra vuelta corta solo con esas.");h=acciones(h,B("corrige","Corregir las que faltan")+B("casa","Volver al panel","text"))}
+      h=acciones(h,p.done?(N>=0?B("ir:"+N,"Ir a la unidad "+(N+1)):B("casa","Volver a Aprender")):B("ir:"+L.u,"Seguir con la parte siguiente"))}
+    else{h=titulo(h,"Ya casi","Corregiste "+ok+" de "+n+". Quedan "+(n-ok)+": va otra vuelta corta solo con esas.");h=acciones(h,B("corrige","Corregir las que faltan")+B("casa","Volver a Aprender","text"))}
     return h}
   if(L.testout!=null){var t=L.testout+1;
-    if(sc>=.85){h=titulo(h,"Unidad "+t+" superada","La saltaste con la prueba: "+pct+".");h=acciones(h,N>=0?B("ir:"+N,"Ir a la unidad "+(N+1)):B("casa","Volver al curso"))}
+    if(sc>=.85){h=titulo(h,"Unidad "+t+" superada","La saltaste con la prueba: "+pct+".");h=acciones(h,N>=0?B("ir:"+N,"Ir a la unidad "+(N+1)):B("casa","Volver a Aprender"))}
     else{h=titulo(h,"Todavía no","Sacaste "+pct+" y la prueba pide 85&nbsp;%. La unidad "+t+" sigue abierta: hazla completa o intenta otra vez.");h=acciones(h,B("ir:"+L.testout,"Hacer la unidad "+t)+B("prueba:"+L.testout,"Repetir la prueba","text"))}
     return h}
-  if(L.hito64){h=titulo(h,"Bloque "+(L.hito64[0]+1)+"–"+(L.hito64[1]+1)+" repasado",ok+" de "+n+" a la primera.");h=acciones(h,(N>=0?B("ir:"+N,"Seguir con la unidad "+(N+1)):B("casa","Volver al curso"))+B("hito:"+L.hito64.join("-"),"Otra ronda","text"));return h}
+  if(L.hito64){h=titulo(h,"Bloque "+(L.hito64[0]+1)+"–"+(L.hito64[1]+1)+" repasado",ok+" de "+n+" a la primera.");h=acciones(h,(N>=0?B("ir:"+N,"Seguir con la unidad "+(N+1)):B("casa","Volver a Aprender"))+B("hito:"+L.hito64.join("-"),"Otra ronda","text"));return h}
   if(L.part!=null&&!L.syn&&!L.review&&!L.warm&&!L.exam&&L.verdict&&!L.verdict.pass){var f=falladas(L).length;
-    if(f)h=h.replace(/<ul class="need">[\s\S]*?<\/ul>/,function(m){var x=m.match(/<li>Acertar la mitad[\s\S]*?<\/li>|<li class="fpnote">[\s\S]*?<\/li>/g);return x?'<ul class="need">'+x.join("")+"</ul>":""}).replace('<button class="btn text" data-act="finishhome">Volver al panel</button>',"").replace(/<button class="btn wide" data-start="\d+">Repetir (?:esta parte|unidad)<\/button>/,B("corrige",f===1?"Corregir el que fallé":"Corregir los "+f+" que fallé")+'<button class="btn text" data-start="'+L.u+'">Repetir toda la parte</button>').replace(/<p class="sub">Sacaste[\s\S]*?<\/p>/,'<p class="sub">Sacaste '+Math.round(L.verdict.score*100)+"&nbsp;% y se pide 80&nbsp;%. Corrige lo que fallaste y sigues adelante.</p>")}
+    if(f)h=h.replace(/<ul class="need">[\s\S]*?<\/ul>/,function(m){var x=m.match(/<li>Acertar la mitad[\s\S]*?<\/li>|<li class="fpnote">[\s\S]*?<\/li>/g);return x?'<ul class="need">'+x.join("")+"</ul>":""}).replace('<button class="btn text" data-act="finishhome">Volver a Aprender</button>',"").replace(/<button class="btn wide" data-start="\d+">Repetir (?:esta parte|unidad)<\/button>/,B("corrige",f===1?"Corregir el que fallé":"Corregir los "+f+" que fallé")+'<button class="btn text" data-start="'+L.u+'">Repetir toda la parte</button>').replace(/<p class="sub">Sacaste[\s\S]*?<\/p>/,'<p class="sub">Sacaste '+Math.round(L.verdict.score*100)+"&nbsp;% y se pide 80&nbsp;%. Corrige lo que fallaste y sigues adelante.</p>")}
   }catch(x){hc(x)}return h};
 document.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest("[data-j64]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();
   var a=b.dataset.j64.split(":"),L=lesson;try{typeof stopAuto==="function"&&stopAuto()}catch(x){window.__hc&&__hc(x)}
@@ -23322,14 +23319,15 @@ function hoy(){if(lesson||tab!=="path")return;var h=Q("#view .hm .e23-hero"),g=h
   antes[l]={};P.o.forEach(function(x){antes[l][x.k]=x.ok})}
 /* ---------- Practicar: qué te conviene hoy y lo demás por habilidad ---------- */
 var D={oido:'<path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M21 16a2 2 0 0 1-2 2h-1v-6h3zM3 16a2 2 0 0 0 2 2h1v-6H3z"/>',par:'<path d="M7 9a5 5 0 0 1 10 0c0 4-4 4-4 8a3 3 0 0 1-5 2M10 9a2 2 0 0 1 4 0c0 2-2 2-2 4"/>',radio:'<rect x="3" y="8" width="18" height="12" rx="3"/><path d="M7 8l10-5M15 12v4M18 12v4"/><circle cx="8.500" cy="14" r="2.500"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',rol:'<path d="M4 5h11v8H9l-3 3v-3H4zM18 9h2v8h-2v3l-3-3h-4"/>',tren:'<rect x="3" y="7" width="8" height="8" rx="2"/><rect x="13" y="7" width="8" height="8" rx="2"/><path d="M11 11h2M6 18.500h.01M9 18.500h.01M16 18.500h.01M19 18.500h.01" stroke-width="2.600"/>',cubo:'<rect x="4" y="13" width="7" height="7" rx="1.500"/><rect x="13" y="13" width="7" height="7" rx="1.500"/><rect x="8.500" y="4" width="7" height="7" rx="1.500"/>',ver:'<path d="M4 7h10M4 12h16M4 17h7"/><path d="m16 15 2 2 3-4"/>',lee:'<path d="M12 7c-2-2-5-2.500-8-2v13c3-.5 6 0 8 2 2-2 5-2.500 8-2V5c-3-.5-6 0-8 2zM12 7v13"/>',sit:'<path d="M4 20V9l8-5 8 5v11M9 20v-6h6v6"/>',mano:'<path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/>',mia:'<path d="m12 4 2.500 5 5.500.8-4 3.900.9 5.500-4.900-2.600-4.900 2.600.9-5.500-4-3.900 5.500-.8z"/>',jue:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 9h.01M15 15h.01M12 12h.01" stroke-width="3"/>',exa:'<circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="4"/><path d="M12 12h.01" stroke-width="3"/>',nota:'<rect x="5" y="3" width="14" height="18" rx="2.500"/><path d="M9 8h6M9 12h6M9 16h3"/>'};
-var GR=[["Escuchar y hablar","#F8DCCF","#8F3219",[['[data-h46=rp]',"rol",0,"Tú eres un personaje y contestas en voz alta"],['[data-e60=oido]',"oido","De oído","Sin ver la pantalla, para la calle o el camión"],['[data-mp=start]',"par","Entrena el oído","Sonidos que en español no existen"],['[data-e5open=shad]',"mic","Sombra","Repite encima de la voz, al mismo ritmo"],['[data-e5open=real]',"radio","Turco de verdad","Como se oye en la calle"]]],
+var GR=[["Escuchar y hablar","#F8DCCF","#8F3219",[['[data-h46=rp]',"rol",0,"Tú eres un personaje y contestas en voz alta"],['[data-mp=start]',"par","Entrena el oído","Sonidos que en español no existen"],['[data-e5open=shad]',"mic","Sombra","Repite encima de la voz, al mismo ritmo"],['[data-e5open=real]',"radio","Turco de verdad","Como se oye en la calle"]]],
  ["Armar palabras y frases","#F9E6B8","#7A5410",[['.pz70',"tren",0,0],['[data-f39]',"cubo",0,0],['[data-f68]',"ver",0,"Las terminaciones de cada persona"],['[data-act=pqstart]',"ver",0,"10 preguntas rápidas"]]],
  ["Leer y escribir","#D5E6DA","#1F5A42",[['[data-e5open=read]',"lee","Lectura a tu medida","Textos con palabras que ya viste"],['[data-e5open=sit]',"sit","Situaciones","El café, el taxi, el hotel"],['[data-e5open=hand]',"mano","Escribir a mano","Traza con el dedo"],['[data-e5open=my]',"mia","Tus frases","Las que tú quieres saber decir"]]],
  ["Jugar y medirte","#E4D8EE","#5E4585",[['.q62 [data-gm=open]',"jue","Juegos","Con tus palabras y tus fallos"],['[data-e5open=exam]',"exa","Exámenes","Prueba completa, como la oficial"],['.m48-pc [data-h48=lib]',"nota","Tu libreta",0]]]];
 var F39={trn:"Pega terminaciones: ev, evler, evlerimiz",trv:"Raíz, tiempo y persona: git + ti + m",en:"go, went, gone y los demás",zh:"Cuál palabra usar para contar cada cosa"};
 function visible(b){return b&&!b.disabled}
 function lista(h){return GR.map(function(g){return {n:g[0],c:g[1],t:g[2],r:[].concat.apply([],g[3].map(function(r){return A(r[0],h).filter(visible).slice(0,3).map(function(b){var c=b.closest(".phc"),ti=r[2]||((c||b).querySelector("b")||{}).textContent||b.textContent,s=r[3]||(b.dataset.f39?F39[b.dataset.m]:"")||(b.querySelector("small")||{}).textContent||"";return {b:b,i:r[1],t:ti.trim(),s:s.trim()}})}))}}).filter(function(g){return g.r.length})}
-var REN=[];
+var REN=[],ABR={};
+document.addEventListener("toggle",function(e){var d=e.target;if(d&&d.dataset&&d.dataset.ca)ABR[d.dataset.ca]=d.open},true);
 function renglon(x,g){var i=REN.push(x.b)-1;return '<button class="re90" data-r90="'+i+'"><i style="background:'+g.c+";color:"+g.t+'">'+I(D[x.i])+"</i><span><b>"+X(x.t)+"</b>"+(x.s?"<small>"+X(x.s)+"</small>":"")+"</span>"+FL+"</button>"}
 function practicar(){var h=Q("#view .phome");if(!h||lesson||tab!=="lib"||libTab()!=="prac"||Q(".g90",h))return;var L=lista(h);if(!L.length)return;REN=[];
   /* una sugerencia que cambia cada día y recorre las cuatro habilidades */
@@ -23338,7 +23336,7 @@ function practicar(){var h=Q("#view .phome");if(!h||lesson||tab!=="lib"||libTab(
   var c=document.createElement("div");c.className="g90 a90";c.innerHTML=t;
   var s=document.createElement("div");s.className="g90 b90";var i0=REN.push(x.b)-1;
   s.innerHTML='<button class="su90" data-r90="'+i0+'" style="--c:'+G.c+";--t:"+G.t+'"><i>'+I(D[x.i])+"</i><span><em>La sugerencia de hoy</em><b>"+X(x.t)+"</b><small>"+X(x.s)+"</small></span>"+FL+'</button><h2 class="h90">Más práctica</h2>'+
-    L.map(function(g){return '<section class="ca90"><h3>'+g.n+"</h3>"+g.r.map(function(r){return renglon(r,g)}).join("")+"</section>"}).join("");
+    L.map(function(g){return '<details class="ca90"'+(ABR[g.n]?" open":"")+' data-ca="'+g.n+'"><summary><i style="background:'+g.c+";color:"+g.t+'">'+I(D[g.r[0].i])+"</i><span><b>"+g.n+"</b><small>"+g.r.map(function(r){return X(r.t)}).join(" · ")+"</small></span>"+FL+"</summary>"+g.r.map(function(r){return renglon(r,g)}).join("")+"</details>"}).join("");
   h.prepend(c);var p=Q(".pal80",h);if(p)c.after(p);(p||c).after(s);
   A(".phc",h).forEach(function(e){if(e.querySelectorAll("button").length<=1)e.classList.add("no90")});h.classList.add("or90")}
 /* ---------- Repaso: un número y un botón ---------- */
@@ -23600,6 +23598,35 @@ html.th-brut:root:root body #view .est .wr{display:none}
 html.th-brut:root:root body #view .est .wm{max-width:none;text-align:center;font-size:var(--t1)!important;line-height:1.25;color:#5A4F43;padding:0!important}
 html.th-brut:root:root body #view .est .wx{position:absolute;top:0;right:0;width:36px;height:36px;min-width:0;display:grid;place-items:center;font:700 13px/1 var(--f-disp);color:#5A4F43;background:none!important;border:0;box-shadow:none!important}
 html.th-brut:root:root body #view .alb3 .wnote{grid-column:1/-1;margin:0;padding:10px 12px;border-radius:var(--q1);background:#FBF0D6;font-size:var(--t2);color:#1C1915}
+/* Biblioteca pareja: títulos sin subrayado y Lecturas con los colores de todos */
+html.th-brut:root:root body #view :is(h2.secth,.h60-sec b,.v58-wh>b){background:none!important;font:600 var(--t4)/1.2 var(--f-disp)!important;padding:0!important}
+html.th-brut:root:root body #view .rdintro{background:#FFFDF8!important;border:0!important;box-shadow:var(--e1)!important;color:#5A4F43!important}
+html.th-brut:root:root body #view .rdintro b{font:600 var(--t4)/1.2 var(--f-disp)!important;color:#1C1915!important}
+html.th-brut:root:root body #view .rdintro small{color:#8F3219!important}
+html.th-brut:root:root body #view .rdintro i{background:#B44123!important}
+html.th-brut:root:root body #view .rdintro i[style*="width:0%"]{display:none}
+/* cuarto en 3D: la foto va encima del cielo de la ventana; lo plano se queda solo para los toques */
+.hm.ini .h60-room>.cua3{position:absolute;inset:0;width:100%;height:100%;z-index:1;border-radius:inherit;pointer-events:none}
+html.th-brut:root:root body #view .hm.ini .h60-room.t3d>:is(.v74-base,.v74-floor,.v74-sill){display:none!important}
+html.th-brut:root:root body #view .hm.ini .h60-room.t3d>:is(.v74-door,.v74-knob,.v74-bed,.v74-pillow,.h60-shelf,.h60-rug,.v73-lamp){opacity:0!important;z-index:2}
+html.th-brut:root:root body #view .hm.ini .h60-room.t3d>.h60-win{z-index:0!important;left:9%!important;top:15.4%!important;width:20.4%!important;height:auto!important;aspect-ratio:1;border:0!important;box-shadow:none!important}
+html.th-brut:root:root body #view .hm.ini .h60-room.t3d>.v74-door{left:80%!important;right:auto!important;top:36%!important;width:16%!important;height:42%!important}
+html.th-brut:root:root body #view .hm.ini .h60-room.t3d>.v73-lamp{left:66%!important;right:auto!important;width:12%!important}
+html.th-brut:root:root body #view .hm.ini .h60-room.t3d>.v73-glow{z-index:2}
+html.th-brut:root:root body #view .hm.ini .h60-room.t3d>.e12-deco{z-index:3}
+html.th-brut:root:root body #view .ca90{padding:0 16px!important}
+.ca90>summary{display:flex;align-items:center;gap:12px;min-height:72px;padding:10px 0;list-style:none;cursor:pointer}
+.ca90>summary::-webkit-details-marker{display:none}
+.ca90>summary>i{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center}
+.ca90>summary>i svg{width:22px;height:22px}
+.ca90>summary>span{flex:1;min-width:0}
+.ca90>summary b{display:block;font:700 17px/1.25 var(--f);color:#1C1915}
+.ca90>summary small{display:block;font:500 13px/1.35 var(--f);color:#5A4F43;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ca90>summary>svg{flex:none;width:18px;height:18px;color:#8F3219;transition:transform .2s}
+.ca90[open]>summary>svg{transform:rotate(90deg)}
+.ca90[open]>summary{border-bottom:1px solid rgba(59,42,26,.11)}
+html.th-brut:root:root body #view .post3{display:flex;align-items:center;gap:12px;width:100%;margin-top:10px;padding:14px;border-radius:18px;background:#FFFDF8;box-shadow:var(--e1);text-align:left;font:700 15px/1.3 var(--f);color:#1C1915}
+.post3 small{display:block;font:500 13px/1.3 var(--f);color:#5A4F43}
 /* Inicio: el local de hoy primero */
 html.th-brut:root:root body #view .hm.ini .m48{gap:18px!important}
 html.th-brut:root:root body #view .hm.ini .h60>*{margin-block:0!important}

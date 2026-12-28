@@ -15,6 +15,7 @@ function hoja(f,l,todo){
 window.HALB=(f,l)=>{try{return hoja(f,l,!!wq.trim()||wf!=="all")}catch(e){hc(e);return ""}};
 document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("[data-alb]");if(!b||!A.ab)return;const i=+b.dataset.alb,c=b.closest(".wlist"),y=b.getBoundingClientRect().top;A.ab.has(i)?A.ab.delete(i):A.ab.add(i);c.innerHTML=wordList(wordRows());
   const n=c.querySelector(`[data-alb="${i}"]`);if(n){scrollBy(0,n.getBoundingClientRect().top-y);n.focus({preventScroll:true})}});
-if(typeof render==="function"){const _r=render;render=function(){const r=_r.apply(this,arguments);try{if(tab==="lib"&&!lesson&&window.E47&&document.querySelector(".wlist .alb3.llena")){const b=E47.cobra();if(b&&typeof toast==="function")toast(`Página llena: ganaste ${b} liras`)}}catch(e){hc(e)}return r}}
+if(typeof render==="function"){const _r=render;render=function(){const r=_r.apply(this,arguments);try{if(tab==="lib"&&!lesson&&window.E12&&E12.openPc){const w=document.querySelector("#view .wlist");if(w&&!document.querySelector(".post3")){const n=Object.values(S.prog[S.lang]||{}).filter(p=>p&&p.done).length;if(n){const b=document.createElement("button");b.className="post3";b.innerHTML=`<span>Tus postales<small>${n===1?"1 recuerdo":n+" recuerdos"} de tus unidades</small></span>`;b.onclick=()=>E12.openPc();(document.querySelector("#view .legend")||w).after(b)}}}
+    if(tab==="lib"&&!lesson&&window.E47&&document.querySelector(".wlist .alb3.llena")){const b=E47.cobra();if(b&&typeof toast==="function")toast(`Página llena: ganaste ${b} liras`)}}catch(e){hc(e)}return r}}
 try{if(tab==="lib")render()}catch(e){hc(e)}
 })();

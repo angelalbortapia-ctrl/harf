@@ -13,13 +13,12 @@ setTimeout(async()=>{const E=c=>W.eval(c),out=[],ok=(c,m)=>out.push((c?'OK  ':'F
   const yd=new Date(Date.now()-864e5).getDay();E(`S.restDay=${yd};S.last="${d(2)}";S.streak=8;render()`);ok(E('S.streak')===8&&E(`S.last==="${d(1)}"`),'día libre no rompe la racha');
   // tramo pause chest
   E(`(function(){lesson=buildLesson(4,0);S.cur.tr=lesson;render();lesson.i=E42.cutOf(lesson);lesson.x={};render()})()`);
-  ok(E('!!document.querySelector(".e42cp .e45ch")'),'cofre en la pausa');const c0=E('(S.e12&&S.e12.w.tr)|0');
-  E('document.querySelector("[data-e45=\\"chest\\"]").click()');out.push('cofre: '+E('document.querySelector(".e45got").textContent')+' w '+c0+'→'+E('(S.e12&&S.e12.w.tr)|0'));
+  ok(/^\+\d+ liras$/.test(E('(document.querySelector(".e42cp .e45got")||{}).textContent||""')),'liras en la pausa, sin cofre');ok(E('(S.e12&&S.e12.w.tr)|0')>0,'se guardaron');
   ok(E('!!document.querySelector(".e45g")'),'botón de juego en la pausa');
   // wrap
-  E(`(function(){lesson=buildLesson(4,2);S.cur.tr=lesson;render();lesson.i=lesson.steps.findIndex(s=>s.k==="wrap");lesson.ans=null;render()})()`);
+  E(`(function(){lesson=buildLesson(4,2);S.cur.tr=lesson;render();lesson.steps.forEach((s,i)=>{if(!["wrap","intro"].includes(s.k))lesson.res[i]=true});lesson.i=lesson.steps.findIndex(s=>s.k==="wrap");lesson.ans=null;render()})()`);
   ok(E('document.querySelectorAll(".e45can .e45s").length')>0,'final: ya puedes decir '+E('document.querySelectorAll(".e45can .e45s").length'));
-  ok(E('!!document.querySelector(".e45can ~ .e45ch")'),'cofre al final de la parte');
+  ok(E('!!document.querySelector(".e45can ~ .e45got")')&&!E('document.querySelector(".e45ch")'),'liras al final de la parte');
   ok(E('!!document.querySelector(".e45g")'),'juegos y jefe al cerrar la unidad');
  }catch(e){out.push('EXC '+e.stack)}
  out.push('errs '+JSON.stringify(b.errs.filter(x=>!/HTMLMediaElement|nofetch|getContext|clearRect/.test(x)).slice(0,5)));console.log(out.join('\n'));process.exit(0)},9000);
